@@ -6,6 +6,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8790
 URL = f"http://localhost:{PORT}/index.html"
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
+
+def _noise_wav():
+    """Fake mic = steady room noise (~-60 dBFS). Chromium's default fake mic beeps with digital-silence gaps,
+    so the calibration median sometimes landed in a gap (-155 dB) and the sensor test flaked (1 in 12)."""
+    import wave, random, struct, tempfile
+    path = pathlib.Path(tempfile.gettempdir()) / "jl_room_noise.wav"
+    if not path.exists():
+        rnd = random.Random(7)
+        with wave.open(str(path), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+            w.writeframes(b"".join(struct.pack("<h", int(rnd.gauss(0, 33))) for _ in range(16000 * 3)))
+    return path
+NOISE = _noise_wav()
 CODE = os.environ.get("JL_CODE", "")  # codul real nu stă în repo (e public); fără el, testele de deblocare se sar
 skips = []
 fails, notes = [], []
@@ -29,7 +42,7 @@ async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OP
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME, args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
+        b = await p.chromium.launch(executable_path=CHROME, args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={NOISE}"])
         dev = p.devices["Pixel 7"]
         # 1. Start în română, Ursa Mare gratuită, nicio cerere externă
         ctx, pg = await new_page(b, dev, block_mic=True)
@@ -60,9 +73,11 @@ async def main():
         await pg.fill("#gateIn", str(nums[w[0]] * nums[w[1]])); await pg.click("#gateF button")
         href = await pg.get_attribute("#buyBtn", "href") or ""
         check(await pg.is_visible("#buyBtn") and href.startswith("https://buy.stripe.com/") and "3,99" in await pg.text_content("#buyBtn"), f"răspuns corect: apare plata Stripe ({href})")
-        await pg.click("summary")
+        # secțiunea părinților rămâne deschisă intenționat: jocul trebuie s-o închidă și să re-armeze poarta
         # 3. Joc complet în modul deget
         await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        rearm = await pg.evaluate("[document.getElementById('buyBtn').hidden, document.querySelector('#start details').open, document.getElementById('gate').hidden]")
+        check(rearm == [True, False, True], f"pornirea jocului ascunde linkul de plată și închide secțiunea părinților ({rearm})")
         s = await pg.evaluate("({...window.__jl})")
         check(s["useTouch"] and not s["useMove"] and not s["useSound"], "fără senzori -> mod deget")
         await pg.evaluate("window.__jl.dur=5")
@@ -133,7 +148,7 @@ async def main():
         await pg.evaluate("window.__sh=0;setInterval(()=>{const n=window.__sh?3:0.03;dispatchEvent(new DeviceMotionEvent('devicemotion',{accelerationIncludingGravity:{x:(Math.random()-.5)*n,y:9.8+(Math.random()-.5)*n,z:(Math.random()-.5)*n}}))},16)")
         await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
         s = await pg.evaluate("({...window.__jl})")
-        check(s["useMove"] and s["useSound"] and not s["useTouch"], "cu senzori -> mișcare + sunet")
+        check(s["useMove"] and s["useSound"] and not s["useTouch"], f"cu senzori -> mișcare + sunet ({s['useMove']},{s['useSound']},{s['useTouch']})")
         await pg.evaluate("window.__sh=1"); await pg.wait_for_timeout(500)
         check(not await pg.evaluate("window.__jl.still"), "scuturarea e detectată")
         await pg.evaluate("window.__sh=0"); await pg.wait_for_timeout(900)

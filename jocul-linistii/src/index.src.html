@@ -360,6 +360,8 @@ function render(){
 $('lang').addEventListener('click',()=>{L=L==='ro'?'en':'ro';sv('jl-lang',L);render();});
 $('prevC').addEventListener('click',()=>setCons(nextPlayable(S.ci,-1)));$('nextC').addEventListener('click',()=>setCons(nextPlayable(S.ci,1)));
 $('packBtn').addEventListener('click',()=>{newGate();$('gate').hidden=false;$('gateMsg').textContent='';renderPack();$('gateIn').focus();});
+// Codex P2 (#18): an adult's earlier answer must not leave the buy link open for the child.
+function lockPack(){$('gate').hidden=true;$('buyBtn').hidden=true;$('gateIn').value='';$('gateMsg').textContent='';$('start').querySelector('details').open=false;renderPack();}
 $('gateF').addEventListener('submit',e=>{e.preventDefault();if(+$('gateIn').value.trim()===gateA*gateB&&saleOpen()){$('gate').hidden=true;$('buyBtn').hidden=false;renderPack();}else{$('gateMsg').textContent=t('gateBad');newGate();}});
 
 async function tryCode(raw,silent){
@@ -385,6 +387,7 @@ const hideChips=()=>{for(const el of ['cMove','cSound','cTouch'])$(el).hidden=tr
 
 async function begin(){
   if(!isFree(CONS[S.ci]))return;
+  lockPack();
   $('start').hidden=true;$('end').hidden=true;
   const my=++run;
   S.phase='calib';S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
