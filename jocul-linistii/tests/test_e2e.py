@@ -25,6 +25,23 @@ NOISE = _noise_wav()
 CODE = os.environ.get("JL_CODE", "")  # codul real nu stă în repo (e public); fără el, testele de deblocare se sar
 skips = []
 fails, notes = [], []
+def light(png):
+    """(media canalului albastru, luminanța medie) a unei capturi, 0–255."""
+    import io
+
+    from PIL import Image
+    im = Image.open(io.BytesIO(png)).convert("RGB").resize((90, 195))
+    px = list(im.getdata()); n = len(px)
+    return sum(q[2] for q in px) / n, sum(.2126 * q[0] + .7152 * q[1] + .0722 * q[2] for q in px) / n
+
+def peak(png):
+    """Cel mai luminos pixel (luminanță 0–255): media pe tot ecranul ascunde un titlu mic rămas aprins (Codex P2, #19)."""
+    import io
+
+    from PIL import Image
+    im = Image.open(io.BytesIO(png)).convert("L")
+    return max(im.getdata())
+
 def check(cond, msg):
     (notes if cond else fails).append(("OK  " if cond else "FAIL") + " " + msg)
 
@@ -86,6 +103,8 @@ async def main():
         await pg.evaluate("window.__jl.dur=5")
         await pg.mouse.move(195, 420); await pg.mouse.down(); await pg.wait_for_timeout(2000)
         p1 = await pg.evaluate("window.__jl.p")
+        b_play, l_play = light(await pg.screenshot())
+        check(b_play < 20 and l_play < 30, f"în timpul jocului: chihlimbar pe negru (albastru {b_play:.1f}, luminanță {l_play:.1f})")
         for i in range(8):
             await pg.mouse.move(195 + (i % 2) * 40, 420); await pg.wait_for_timeout(50)
         await pg.wait_for_timeout(300)
@@ -96,8 +115,32 @@ async def main():
         story = await pg.text_content("#stT")
         check(await pg.is_visible("#end") and "Calisto" in story, "apare povestea Ursei Mari în română")
         await pg.screenshot(path=str(ROOT / "tests/shots/ro_end.png"))
+        check("Întreabă blând" in await pg.text_content("#endAsk") and await pg.is_visible("#gnBtn") and "Încă o dată" not in await pg.inner_text("#end"), "final: întrebare blândă, „Noapte bună”, fără „Încă o dată”")
+        b_end, l_end = light(await pg.screenshot())
+        check(b_end < 20 and l_end < 40, f"panoul de final e întunecat și cald (albastru {b_end:.1f}, luminanță {l_end:.1f})")
+        await pg.click("#gnBtn"); await pg.wait_for_timeout(300)
+        check(await pg.evaluate("window.__jl.phase") == "gn" and "căsuța" in await pg.text_content("#hint"), "„Noapte bună”: copilul e invitat să atingă căsuța")
+        await pg.mouse.click(195, 560); await pg.wait_for_timeout(6500)
+        shot = await pg.screenshot(); b_s, l_s = light(shot); pk = peak(shot)
+        check(await pg.evaluate("window.__jl.phase") == "sleep" and l_s < 2 and b_s < 2 and pk < 12, f"după atingere ecranul se stinge complet, inclusiv titlul (luminanță {l_s:.2f}, cel mai luminos pixel {pk})")
+        await pg.mouse.dblclick(195, 400); await pg.wait_for_timeout(400)
+        check(await pg.evaluate("window.__jl.phase") == "idle" and await pg.is_visible("#start") and not await pg.evaluate("document.body.classList.contains('night')"), "dublă atingere pe negru: înapoi la început")
+        await pg.wait_for_timeout(1600)  # tranziția de opacitate a titlului durează 1,5 s
+        check(await pg.evaluate("getComputedStyle(document.querySelector('.top')).opacity") == "1", "înapoi la început, titlul reapare")
         intro = await pg.evaluate("document.querySelector('[data-t=intro]').textContent")
         check("sperie" not in intro and "așteaptă" in intro, "textul nu mai spune că Luminița se sperie")
+        # 3a. Povestea înainte de joc (varianta A), aleasă de părinte
+        ctx3, pg3 = await new_page(b, dev, block_mic=True)
+        await pg3.goto(URL); await pg3.wait_for_timeout(800)
+        await pg3.click("summary"); await pg3.click('#storyAt button[data-v="A"]'); await pg3.click("summary")
+        await pg3.tap("#go"); await pg3.wait_for_timeout(500)
+        check(await pg3.is_visible("#pre") and "Calisto" in await pg3.text_content("#preT") and "Întreabă blând" in await pg3.text_content("#preAsk"), "varianta A: povestea și întrebarea vin înainte de joc")
+        await pg3.click("#preGo"); await pg3.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        check(not await pg3.is_visible("#pre"), "varianta A: după poveste începe jocul")
+        await pg3.reload(); await pg3.wait_for_timeout(600)
+        check(await pg3.evaluate("document.querySelector('#storyAt [data-v=A]').getAttribute('aria-pressed')") == "true", "alegerea poveștii rămâne salvată")
+        check(not pg3.errs, f"fără erori în varianta A ({pg3.errs[:3]})")
+        await ctx3.close()
         # 3b. Plafon blând: copilul se mișcă mereu -> Luminița obosește, o atingere o duce acasă
         ctx2, pg2 = await new_page(b, dev, block_mic=True)
         await pg2.goto(URL); await pg2.wait_for_timeout(800)
@@ -114,7 +157,7 @@ async def main():
         check(not pg2.errs, f"fără erori la plafon ({pg2.errs[:3]})")
         await ctx2.close()
         # 4. Comutare în engleză
-        await pg.click("#again"); await pg.click("#lang")
+        await pg.click("#lang")
         check(await pg.text_content("h1") == "The Quiet Game", "comutare în engleză")
         check("Orion" in await pg.text_content("#cName"), "după Ursa Mare urmează Orion (singura altă gratuită)")
         # 5. Cod greșit / corect
