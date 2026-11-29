@@ -1,6 +1,6 @@
 # Jocul liniștii v2: plan de dezvoltare (ciornă pentru consultare)
 
-> Stare: ciornă 2, 29 nov 2026 — integrează critica Gemini (`gemini-flash-lite`, izz-ro#613) și verificarea Codex (PR #17). Construită din cercetare (surse la final), apoi supusă criticii Codex și Gemini.
+> Stare: ciornă 2, 29 nov 2026 — integrează critica Gemini (`gemini-flash-lite`, izz-ro#613) și verificarea Codex (PR #17: trei verificări fără probleme; la întrebările de conținut nu răspunde, face doar verificare de cod — secțiunea 6b e verificarea mea directă în cod). Construită din cercetare (surse la final), apoi supusă criticii Codex și Gemini.
 > Etichete: [FAPT] = din sursă sau din cod · [INTERPRETARE] = dedus · [OPINIE] = judecată de design.
 
 ## 1. Ce vrem de la v2, într-o frază
@@ -51,6 +51,13 @@ Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** c
 3. **F3 — Corpul se calmează (1 zi):** #4. Criterii: 3–4 cicluri, ~4 s inspir / ~6 s expir, se poate sări.
 4. **F4 — Împreună (1–2 zile):** #6 + #9.
 5. **F5 — Cerul meu (2 zile):** #8.
+
+## 6b. Ce s-ar putea strica în ce există deja (verificat în cod)
+- **Calibrarea microfonului** (`index.src.html:379–386`, faza `calib`) măsoară zgomotul de fond. Sunetul opțional de la respirații (#4) trebuie să se oprească **înainte** de calibrare, altfel pragul de liniște iese greșit. Faza de respirații se pune înaintea lui `startSensors` și trebuie să respecte același mecanism de anulare (`run`), introdus după observația Codex P1 despre microfonul rămas pornit.
+- **Testele E2E** verifică azi butonul Stripe pe constelația blocată (`tests/test_e2e.py:44–45`) și povestea la final (`:61–62`). #1 și #3 le schimbă intenționat: testele se rescriu în aceeași felie, nu după.
+- **Deblocarea prin `#cod-` și plata Stripe** nu se schimbă: poarta pentru părinți mută doar butonul, nu linkul, iar redirecționarea de după plată rămâne aceeași.
+- **Modul offline (PWA)**: orice fișier nou (de exemplu sunetul de val) trebuie adăugat în lista din `src/sw.src.js`, altfel nu merge fără internet.
+- **Modul cu degetul**: respirațiile și plafonul de timp trebuie să meargă identic și fără senzori.
 
 ## 7. Cum aflăm dacă merge (fără să promitem ce nu știm)
 - **Test cu 5–10 familii**, două săptămâni: o întrebare scurtă seara pentru părinte (1–5: cât de calm a fost copilul după joc; a cerut „încă o dată”?) și o întrebare deschisă. Fără date medicale.
