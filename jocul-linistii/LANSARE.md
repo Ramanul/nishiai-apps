@@ -88,7 +88,7 @@ Reguli pentru toate postările:
 >
 > No account, no ads, no tracking, runs in the browser: https://ramanul.github.io/nishiai-apps/
 >
-> Four constellations are free. I'd love honest feedback, especially on whether the difficulty feels right on your phone.
+> Two constellations are free. I'd love honest feedback, especially on whether the difficulty feels right on your phone.
 
 ### TikTok / Reels — clip de 15 s (fără voce)
 
