@@ -37,7 +37,8 @@ async def main():
         # 2. Constelație blocată -> panou de cumpărare, fără link de plată încă
         await pg.click("#prevC")  # Ursa Mare -> Peștii (blocată)
         check(await pg.is_visible("#buy") and not await pg.is_visible("#go"), "constelația blocată arată pachetul complet")
-        check(await pg.get_attribute("#buyBtn", "aria-disabled") == "true", "fără PAY.url butonul de plată e inactiv")
+        href = await pg.get_attribute("#buyBtn", "href") or ""
+        check(href.startswith("https://buy.stripe.com/") and "3,99" in await pg.text_content("#buyBtn"), f"butonul de plată duce la Stripe ({href})")
         await pg.click("#nextC")
         # 3. Joc complet în modul deget
         await pg.tap("#go"); await pg.wait_for_timeout(2400)
