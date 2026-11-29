@@ -320,6 +320,17 @@ async def main():
         res = await pg.evaluate("window.__jlRes()")
         check(await pg.evaluate("window.__jl.phase") == "idle" and not res["mic"], f"oprit în timpul calibrării -> microfon eliberat ({res})")
         await ctx.close()
+        # 8b. Pagina ascunsă cât timp se deblochează sunetul: microfonul nu rămâne pornit (Codex P2, #21)
+        ctx, pg = await new_page(b, dev, mic=True)
+        await ctx.add_init_script("""{const r=AudioContext.prototype.resume;let n=0;AudioContext.prototype.resume=function(){return ++n>1?new Promise(x=>setTimeout(x,1500)).then(()=>r.call(this)):r.call(this)};
+          const g=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);window.__tracks=[];navigator.mediaDevices.getUserMedia=c=>g(c).then(s=>{window.__tracks.push(...s.getTracks());return s;});}""")
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        await pg.tap("#go"); await pg.wait_for_timeout(500)
+        await pg.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))")
+        await pg.wait_for_timeout(2500)
+        live = await pg.evaluate("window.__tracks.filter(t=>t.readyState==='live').length")
+        check(await pg.evaluate("window.__jl.phase") == "idle" and live == 0 and not (await pg.evaluate("window.__jlRes()"))["mic"], f"oprit cât se deblochează sunetul -> microfonul se închide ({live} piste active)")
+        await ctx.close()
         # 9. Paginile legale se deschid
         ctx, pg = await new_page(b, dev)
         for page in ("confidentialitate.html", "termeni.html"):

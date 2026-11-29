@@ -340,9 +340,11 @@ async function startSensors(my,motionP){
     const ac=actx||audioCtx();if(!ac){sm.getTracks().forEach(k=>k.stop());throw new Error('no audio');}
     if(my!==run){sm.getTracks().forEach(k=>k.stop());return;}
     try{await ac.resume?.();}catch(e){}
+    if(my!==run||ac.state==='closed'){sm.getTracks().forEach(k=>k.stop());return;}  // oprit cât aștepta (Codex P2, #21)
     if(mic)stopMic();
-    an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);
-    const node=ac.createMediaStreamSource(sm);node.connect(an);mic={sm,node};
+    try{an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);
+      const node=ac.createMediaStreamSource(sm);node.connect(an);mic={sm,node};}
+    catch(e){sm.getTracks().forEach(k=>k.stop());throw e;}
   }catch(e){if(my===run){mic=null;an=null;}}
 }
 function stopMic(){if(mic){mic.sm.getTracks().forEach(k=>k.stop());try{mic.node.disconnect();}catch(e){}}mic=null;an=null;}
