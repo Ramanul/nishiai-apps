@@ -10,7 +10,10 @@ CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 def _noise_wav():
     """Fake mic = steady room noise (~-60 dBFS). Chromium's default fake mic beeps with digital-silence gaps,
     so the calibration median sometimes landed in a gap (-155 dB) and the sensor test flaked (1 in 12)."""
-    import wave, random, struct, tempfile
+    import random
+    import struct
+    import tempfile
+    import wave
     path = pathlib.Path(tempfile.gettempdir()) / "jl_room_noise.wav"
     if not path.exists():
         rnd = random.Random(7)
