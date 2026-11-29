@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jocul liniștii</title>
+<meta name="description" content="Un joc de culcare pentru copii: Luminița coboară din stele doar când e liniște. A bedtime game for kids: Glimmer only comes down from the stars when it is quiet.">
+<meta name="theme-color" content="#120a2e">
+<style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* VOICE occasion, hushed: un joc de culcare, liniștit, fără sunete și fără flash-uri
+   IDEA o fereastră spre cerul de noapte: Luminița coboară din stele spre căsuța de pe deal doar când e liniște
+   PICTURE scena de noapte pe tot ecranul (canvas): cer, constelație reală care se aprinde, dealuri, căsuță, globul de lumină
+   COLOUR noapte violet-indigo #120a2e, lumină perlată #e6f7ff cu halou lila #b9a6ff, fereastră piersică #ffb59e
+   TYPE Fredoka (titluri) + Nunito (text)
+   LAYOUT o singură scenă cât ecranul; titlu mic sus-stânga, senzori sus-dreapta, panou de comandă jos */
+:root{color-scheme:dark;--bg:#120a2e;--ink:#f1edff;--soft:#b8b0dc;--panel:rgba(22,14,54,.86);--edge:rgba(185,166,255,.28);--light:#e6f7ff;--halo:#b9a6ff;--warm:#ffb59e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
+h1{font:600 22px/1.05 Fredoka,Nunito,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.sub{color:var(--soft);font-size:13px;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--edge);background:rgba(18,10,46,.6);color:var(--ink);white-space:nowrap}
+.chip.bad{background:rgba(255,181,158,.22);color:#ffd9cc;border-color:rgba(255,181,158,.5)}
+.chip[hidden]{display:none}
+.panel{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(520px,calc(100% - 32px));max-height:calc(100% - 110px);overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);user-select:text;-webkit-user-select:text}
+.panel[hidden]{display:none}
+.panel h2{font:600 24px/1.1 Fredoka,Nunito,system-ui,sans-serif;margin:0 0 6px}
+.panel p{margin:0 0 12px;color:var(--soft)}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.lbl{width:96px;font-size:14px;color:var(--soft)}
+.seg{display:flex;flex:1;gap:6px}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--light);color:#1b1240;border-color:var(--light)}
+.pick{display:flex;flex:1;align-items:center;gap:6px}
+.pick button{width:44px;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 22px Fredoka,Nunito,sans-serif;cursor:pointer}
+.pick span{flex:1;text-align:center;font:600 16px/1.2 Fredoka,Nunito,system-ui,sans-serif}
+.pick small{display:block;font:600 12px Nunito,sans-serif;color:var(--warm)}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:16px;background:linear-gradient(180deg,#f3fbff,#cfe9ff);color:#1b1240;font:600 19px/1.2 Fredoka,Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 30px rgba(185,166,255,.35);text-decoration:none;text-align:center;padding:8px 14px}
+.go[hidden]{display:none}
+.go[aria-disabled=true]{opacity:.55;cursor:default;box-shadow:none}
+.go:active{transform:translateY(1px)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--halo);outline-offset:2px}
+.lockmsg{font-size:14px}
+details{margin-top:12px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;min-height:32px;padding-top:4px;color:var(--ink)}
+details p{margin:8px 0 0}
+form{display:flex;gap:8px;margin-top:10px}
+form[hidden]{display:none}
+input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);font:16px Nunito,sans-serif;padding:0 12px;text-transform:uppercase}
+form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+.foot{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.foot a,.foot button{color:var(--soft);background:none;border:0;padding:6px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hud{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;pointer-events:none}
+.hud[hidden]{display:none}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(185,166,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--halo),var(--light))}
+.stop{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--edge);background:rgba(18,10,46,.7);color:var(--soft);font:600 14px Nunito,sans-serif;cursor:pointer}
+.hint{position:fixed;left:0;right:0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);text-align:center;font:500 18px/1.3 Fredoka,Nunito,system-ui,sans-serif;color:var(--soft);padding:0 16px;pointer-events:none;transition:opacity .6s}
+.story{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px}
+.story h3{font:600 17px Fredoka,Nunito,sans-serif;margin:0 0 6px}
+.story p{color:var(--ink);font-size:16px;line-height:1.6}
+.fact{font-size:14px!important;color:var(--soft)!important}
+.count{font:600 15px Fredoka,Nunito,sans-serif;color:var(--warm);margin-bottom:4px}
+@media(max-width:380px){.lbl{width:100%}.panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){.hint{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="top">
+  <div><h1 data-t="title"></h1><div class="sub" id="sub"></div></div>
+  <div class="chips" aria-live="polite">
+    <span class="chip" id="cMove" hidden></span><span class="chip" id="cSound" hidden></span><span class="chip" id="cTouch" hidden></span>
+  </div>
+</div>
+
+<section class="panel" id="start">
+  <h2 data-t="h2"></h2>
+  <p data-t="intro"></p>
+  <div class="row"><span class="lbl" data-t="lCons"></span>
+    <div class="pick"><button id="prevC" data-a="prev">‹</button><span id="cName"></span><button id="nextC" data-a="next">›</button></div></div>
+  <div class="row"><span class="lbl" data-t="lDur"></span>
+    <div class="seg" id="dur"><button data-v="60" aria-pressed="true">1 min</button><button data-v="120" aria-pressed="false">2 min</button><button data-v="180" aria-pressed="false">3 min</button></div></div>
+  <div class="row"><span class="lbl" data-t="lLvl"></span>
+    <div class="seg" id="lvl"><button data-v="0" aria-pressed="false" data-t="easy"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" aria-pressed="false" data-t="hard"></button></div></div>
+  <button class="go" id="go" data-t="go"></button>
+  <div id="buy" hidden><p class="lockmsg" id="lockMsg"></p><a class="go" id="buyBtn" rel="noopener" target="_blank"></a></div>
+  <details><summary data-t="parents"></summary>
+    <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p>
+    <p id="nights"></p>
+    <p id="unlockState"></p>
+    <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
+    <p id="codeMsg" aria-live="polite"></p>
+  </details>
+  <div class="foot"><button id="lang"></button><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
+</section>
+
+<div class="hint" id="hint"></div>
+<div class="hud" id="hud" hidden><div class="bar"><i id="prog"></i></div><button class="stop" id="stop" data-t="stop"></button></div>
+
+<section class="panel" id="end" hidden>
+  <h2 data-t="night"></h2>
+  <p id="endTxt"></p>
+  <div class="count" id="endCount"></div>
+  <div class="story"><h3 data-t="story"></h3><p id="stT"></p><p class="fact"><b data-t="didyou"></b> <span id="stF"></span></p></div>
+  <button class="go" id="again" data-t="again"></button>
+</section>
+
+<script>
+{
+const CONS = __CONS__;
+const STORIES = __STORIES__;
+/* Configurare vânzare: PAY.url = linkul de plată Stripe; după plată, redirect la ...#cod-<COD> */
+const PAY = {url:'', price:{ro:'3,99 €', en:'€3.99'}};
+const CODE_HASH = 'b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639';
+const FREE = ['UMa','UMi','Ori','Leo'];
+const T = {
+ro:{title:'Jocul liniștii',idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
+intro:'Stai nemișcat și în liniște. La fiecare zgomot sau mișcare, Luminița se sperie și urcă puțin înapoi. Respiră încet, odată cu ea.',
+lCons:'Constelația',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',normal:'Normal',hard:'Greu',go:'Începe',prev:'Constelația anterioară',next:'Constelația următoare',
+parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
+p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece pe deget: copilul ține degetul pe ecran, fără să-l miște.',
+p3:'La final apare povestea constelației, de citit cu voce tare. Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
+p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',
+apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
+unlocked:'Ai deblocat toate constelațiile. Codul tău: ',free:'Gratuit: Ursa Mare, Ursa Mică, Orion și Leul. Ai un cod? Scrie-l mai jos.',
+privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
+calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
+still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
+night:'Noapte bună',endTxt:n=>`Luminița a ajuns acasă și s-a culcat în căsuță. Ai aprins constelația ${n}.`,zod:'Este una dintre cele 12 constelații ale zodiacului.',
+story:'Povestea de azi',didyou:'Știai că?',again:'Încă o dată',nights:n=>`Nopți liniștite: ${n}`,cons:n=>`Constelația: ${n}`,
+locked:'blocată',lockMsg:p=>`Constelația aceasta face parte din pachetul complet: toate cele 24 de constelații, cu poveștile lor, pentru o singură plată de ${p}.`,
+buy:p=>`Deblochează toate cele 24 · ${p}`,soon:'Pachetul complet vine în curând'},
+en:{title:'The Quiet Game',idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
+intro:'Stay still and quiet. Every time there is a noise or a movement, Glimmer gets startled and floats back up a little. Breathe slowly, along with her.',
+lCons:'Constellation',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal',hard:'Hard',go:'Start',prev:'Previous constellation',next:'Next constellation',
+parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
+p2:'If the microphone or motion sensor is unavailable, the game switches to finger mode: your child rests a finger on the screen and keeps it still.',
+p3:'At the end, the constellation’s story appears for you to read aloud. The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
+p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',
+apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
+unlocked:'You have unlocked all constellations. Your code: ',free:'Free: Ursa Major, Ursa Minor, Orion and Leo. Have a code? Enter it below.',
+privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
+calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
+still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
+night:'Good night',endTxt:n=>`Glimmer is home and tucked into the little house. You lit up ${n}.`,zod:'It is one of the 12 constellations of the zodiac.',
+story:'Tonight’s story',didyou:'Did you know?',again:'Play again',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,
+locked:'locked',lockMsg:p=>`This constellation is part of the full pack: all 24 constellations with their stories, for a single payment of ${p}.`,
+buy:p=>`Unlock all 24 · ${p}`,soon:'The full pack is coming soon'}};
+
+const $ = id => document.getElementById(id);
+const st = k => {try{return localStorage.getItem(k);}catch(e){return null;}};
+const sv = (k,v) => {try{localStorage.setItem(k,v);}catch(e){}};
+let L = st('jl-lang') || ((navigator.language||'').toLowerCase().startsWith('ro') ? 'ro' : 'en');
+const t = k => T[L][k];
+const cv = $('sky'), cx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
+const S = {ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,unlocked:st('jl-unlocked')==='1'};
+window.__jl = S;
+let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0};
+const name = c => c[L];
+const isFree = c => S.unlocked || FREE.includes(c.id);
+
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+function placeCons(){
+  const c=CONS[S.ci],top=Math.max(96,H*.13),bot=H*.5,bw=Math.min(W*.84,560),bh=Math.max(120,bot-top);
+  const k=Math.min(bw/c.w,bh/c.h),w=c.w*k,h=c.h*k,x0=(W-w)/2,y0=top+(bh-h)/2;
+  cons=c.p.map(([x,y])=>({x:x0+x*k,y:y0+y*k}));box={x:x0,y:y0,w,h};
+}
+function layout(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const r=rnd(7);stars=Array.from({length:Math.round(W*H/2600)},()=>({x:r()*W,y:r()*H*.7,s:r()*1.3+.3,ph:r()*6.28}));
+  placeCons();
+}
+function hill(y0,amp,f,ph,col){
+  cx.fillStyle=col;cx.beginPath();cx.moveTo(0,H);
+  for(let i=0,n=Math.ceil(W/8);i<=n;i++){const x=Math.min(W,i*8);cx.lineTo(x,y0+Math.sin(x/W*f+ph)*amp+Math.sin(x/W*f*2.3+ph*2)*amp*.35);}
+  cx.lineTo(W,H);cx.closePath();cx.fill();
+}
+function house(){
+  const hx=W*.5,hy=H*.7,s=Math.min(W,H)*.09;
+  cx.fillStyle='#0c0622';
+  cx.beginPath();cx.moveTo(hx-s,hy);cx.lineTo(hx-s,hy-s*.9);cx.lineTo(hx,hy-s*1.7);cx.lineTo(hx+s,hy-s*.9);cx.lineTo(hx+s,hy);cx.closePath();cx.fill();
+  cx.fillRect(hx+s*.45,hy-s*1.55,s*.25,s*.5);
+  const glow=S.phase==='done'?1:.35+S.p*.4;
+  const g=cx.createRadialGradient(hx,hy-s*.55,2,hx,hy-s*.55,s*2.2);
+  g.addColorStop(0,`rgba(255,181,158,${.35*glow})`);g.addColorStop(1,'rgba(255,181,158,0)');
+  cx.fillStyle=g;cx.fillRect(hx-s*3,hy-s*3,s*6,s*4);
+  cx.fillStyle=`rgba(255,${190+40*glow|0},${160+30*glow|0},${.55+.45*glow})`;
+  cx.fillRect(hx-s*.28,hy-s*.85,s*.56,s*.5);
+  cx.fillStyle='#0c0622';cx.fillRect(hx-s*.02,hy-s*.85,s*.04,s*.5);cx.fillRect(hx-s*.28,hy-s*.62,s*.56,s*.04);
+  return {x:hx,y:hy-s*.6,s};
+}
+function orbPos(h){
+  const e=S.p<.5?2*S.p*S.p:1-((-2*S.p+2)**2)/2;
+  const sx=W*.5+Math.sin(S.t*.35)*W*.18*(1-e), sy=H*.1;
+  let x=sx+(h.x-sx)*e, y=sy+(h.y-h.s*1.6-sy)*e, r=6+e*22;
+  if(S.phase==='done'){const k=Math.min(1,(S.t-S.endT)/2.5);y+=(h.s*1.6)*k;r*=1-k*.75;}
+  x+=Math.sin(S.t*40)*S.shake*6;y-=S.shake*10;
+  return {x,y,r};
+}
+function draw(){
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0624');g.addColorStop(.6,'#22184f');g.addColorStop(1,'#3a2a6e');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=`rgba(230,240,255,${a})`;cx.fillRect(s.x,s.y,s.s,s.s);}
+  const c=CONS[S.ci],done=S.phase==='done',lit=done?cons.length:Math.floor(S.p*cons.length);
+  cx.lineWidth=1;cx.strokeStyle='rgba(185,166,255,.14)';cx.beginPath();
+  for(const [i,j] of c.e){cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);}
+  cx.stroke();
+  cx.lineWidth=1.5;cx.strokeStyle='rgba(205,190,255,.6)';cx.beginPath();
+  for(const [i,j] of c.e){if(i<lit&&j<lit){cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);}}
+  cx.stroke();
+  cons.forEach((q,i)=>{const on=i<lit;
+    if(on){const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,13);gl.addColorStop(0,'rgba(230,247,255,.45)');gl.addColorStop(1,'rgba(230,247,255,0)');cx.fillStyle=gl;cx.fillRect(q.x-13,q.y-13,26,26);}
+    cx.fillStyle=on?'#f3f8ff':'rgba(185,166,255,.45)';cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
+  if(done){const k=Math.min(1,(S.t-S.endT)/1.5);cx.globalAlpha=k;cx.fillStyle='#d9d0ff';cx.font='600 18px Fredoka, Nunito, system-ui, sans-serif';cx.textAlign='center';
+    cx.fillText(name(c),W/2,Math.min(box.y+box.h+30,H*.56));cx.globalAlpha=1;cx.textAlign='start';}
+  hill(H*.66,H*.03,3,1,'#2a1d5c');hill(H*.72,H*.025,4,2.4,'#1c1243');
+  const h=house();hill(H*.8,H*.02,5,4,'#140c33');
+  const o=orbPos(h), breath=reduce?0:Math.sin(S.t*Math.PI/4);
+  const hr=o.r*(3.2+(S.calm?breath*.8:0));
+  const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
+  q.addColorStop(0,'rgba(230,247,255,.9)');q.addColorStop(.25,'rgba(185,166,255,.35)');q.addColorStop(1,'rgba(185,166,255,0)');
+  cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();
+  cx.fillStyle='#f6fcff';cx.beginPath();cx.arc(o.x,o.y,o.r*.55,0,7);cx.fill();
+  if(S.phase==='play'&&S.useTouch&&!S.held){cx.strokeStyle='rgba(230,247,255,.5)';cx.setLineDash([4,6]);cx.beginPath();cx.arc(o.x,o.y,o.r*1.6+10,0,7);cx.stroke();cx.setLineDash([]);}
+  if(done){const k=Math.min(1,Math.max(0,(S.t-S.endT-4)/6));cx.fillStyle=`rgba(5,2,15,${k*.7})`;cx.fillRect(0,0,W,H);}
+}
+
+let mic=null,an=null,buf=null,lastG=null,motionSeen=0;
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  motionSeen++;
+  if(lastG){const d=Math.abs(a.x-lastG.x)+Math.abs(a.y-lastG.y)+Math.abs(a.z-lastG.z);S.moveAmt+=(d-S.moveAmt)*(d>S.moveAmt?.5:.08);}
+  lastG={x:a.x,y:a.y,z:a.z};
+}
+async function startSensors(){
+  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){await DeviceMotionEvent.requestPermission();}}catch(e){}
+  addEventListener('devicemotion',onMotion);
+  try{
+    const sm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    let ac;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){sm.getTracks().forEach(k=>k.stop());throw e;}
+    an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);
+    ac.createMediaStreamSource(sm).connect(an);mic={sm,ac};
+  }catch(e){mic=null;an=null;}
+}
+function stopSensors(){
+  removeEventListener('devicemotion',onMotion);
+  if(mic){mic.sm.getTracks().forEach(k=>k.stop());mic.ac.close().catch(()=>{});mic=null;an=null;}
+}
+function readDb(){
+  if(!an)return;an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;
+  const db=20*Math.log10(Math.sqrt(s/buf.length)+1e-9);S.db+=(db-S.db)*(db>S.db?.5:.12);
+}
+
+let lastP=null;
+cv.addEventListener('pointerdown',e=>{S.held=true;lastP={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!S.held||!lastP)return;S.touchAmt+=Math.hypot(e.clientX-lastP.x,e.clientY-lastP.y);lastP={x:e.clientX,y:e.clientY};});
+const lift=()=>{S.held=false;lastP=null;};
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+
+let wake=null;
+async function keepAwake(){try{wake=await navigator.wakeLock?.request('screen');}catch(e){wake=null;}}
+
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);S[key]=+b.dataset.v;});}
+seg('dur','dur');seg('lvl','lvl');
+
+const nights=()=>+(st('jl-nopti')||0);
+function setCons(i){
+  S.ci=(i+CONS.length)%CONS.length;placeCons();
+  const c=CONS[S.ci],free=isFree(c);
+  $('cName').textContent=name(c);
+  if(!free){const sm=document.createElement('small');sm.textContent=t('locked');$('cName').append(sm);}
+  $('go').hidden=!free;$('buy').hidden=free;
+  if(!free){$('lockMsg').textContent=t('lockMsg')(PAY.price[L]);
+    const b=$('buyBtn');
+    if(PAY.url){b.href=PAY.url;b.textContent=t('buy')(PAY.price[L]);b.removeAttribute('aria-disabled');}
+    else{b.removeAttribute('href');b.textContent=t('soon');b.setAttribute('aria-disabled','true');}}
+}
+function nextPlayable(i){for(let k=1;k<=CONS.length;k++){const j=(i+k)%CONS.length;if(isFree(CONS[j]))return j;}return i;}
+function render(){
+  document.documentElement.lang=L;document.title=t('title');
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
+  $('lang').textContent=t('langBtn');$('codeIn').placeholder=t('codePh');
+  if(S.phase==='idle')$('sub').textContent=t('idle');
+  $('nights').textContent=nights()?t('nights')(nights()):'';
+  const us=$('unlockState');us.textContent=S.unlocked?t('unlocked'):t('free');
+  if(S.unlocked){const cb=document.createElement('b');cb.style.whiteSpace='nowrap';cb.textContent=st('jl-code')||'';us.append(cb);}
+  $('codeF').hidden=S.unlocked;
+  setCons(S.ci);
+}
+$('lang').addEventListener('click',()=>{L=L==='ro'?'en':'ro';sv('jl-lang',L);render();});
+$('prevC').addEventListener('click',()=>setCons(S.ci-1));$('nextC').addEventListener('click',()=>setCons(S.ci+1));
+
+async function tryCode(raw,silent){
+  const norm=(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!norm)return false;
+  if(!crypto?.subtle){if(!silent)$('codeMsg').textContent=t('codeNo');return false;}
+  const hb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm));
+  const hx=[...new Uint8Array(hb)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hx===CODE_HASH){S.unlocked=true;sv('jl-unlocked','1');sv('jl-code',(raw||'').toUpperCase().trim());render();$('codeMsg').textContent=t('codeOk');return true;}
+  if(!silent)$('codeMsg').textContent=t('codeBad');return false;
+}
+$('codeF').addEventListener('submit',e=>{e.preventDefault();tryCode($('codeIn').value,false);});
+
+function chips(){
+  const Lv=LV[S.lvl];
+  const set=(el,show,ok,txt)=>{el.hidden=!show;el.textContent=txt;el.classList.toggle('bad',!ok);};
+  set($('cMove'),S.useMove,S.still,t(S.still?'still':'moving'));
+  set($('cSound'),S.useSound,S.quiet,t(S.quiet?'quiet':'noise'));
+  const fOk=S.held&&S.touchAmt<Lv.px;
+  set($('cTouch'),S.useTouch,fOk,t(S.held?(fOk?'fStill':'fMove'):'fPlace'));
+}
+const hideChips=()=>{for(const el of ['cMove','cSound','cTouch'])$(el).hidden=true;};
+
+async function begin(){
+  if(!isFree(CONS[S.ci]))return;
+  $('start').hidden=true;$('end').hidden=true;
+  S.phase='calib';S.p=0;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
+  $('hint').textContent=t('calib');$('hint').style.opacity=1;
+  await startSensors();keepAwake();
+  const samples=[];const t0=performance.now();
+  await new Promise(res=>{const tick=()=>{readDb();samples.push(S.db);performance.now()-t0<1800?setTimeout(tick,60):res();};tick();});
+  if(S.phase!=='calib')return;
+  if(an&&samples.length>5){samples.sort((a,b)=>a-b);S.base=samples[Math.floor(samples.length*.5)];}
+  S.useSound=!!an&&isFinite(S.base)&&S.base>-140;
+  S.useMove=motionSeen>3;
+  S.useTouch=!S.useMove&&!S.useSound;
+  $('hint').textContent=t(S.useTouch?'hTouch':'hStill');
+  setTimeout(()=>{if(S.phase==='play')$('hint').style.opacity=S.useTouch?.85:0;},4000);
+  $('sub').textContent=t('cons')(name(CONS[S.ci]));
+  $('hud').hidden=false;S.phase='play';
+}
+function finish(){
+  S.phase='done';S.endT=S.t;S.calm=false;stopSensors();$('hud').hidden=true;$('hint').style.opacity=0;hideChips();
+  const n=nights()+1;sv('jl-nopti',n);sv('jl-ci',S.ci);
+  const c=CONS[S.ci],sy=STORIES[c.id][L];
+  $('endTxt').textContent=t('endTxt')(name(c))+(c.z?' '+t('zod'):'');
+  $('endCount').textContent=t('nights')(n);$('stT').textContent=sy.t;$('stF').textContent=sy.f;
+  render();
+  setTimeout(()=>{if(S.phase==='done'){$('end').hidden=false;$('end').scrollTop=0;}},2600);
+}
+function stop(){S.phase='idle';S.p=0;S.calm=false;stopSensors();try{wake?.release();}catch(e){}$('hud').hidden=true;$('hint').style.opacity=0;$('start').hidden=false;hideChips();render();}
+$('go').addEventListener('click',begin);
+$('again').addEventListener('click',()=>{S.phase='idle';setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;render();});
+$('stop').addEventListener('click',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(S.phase==='play'||S.phase==='calib'))stop();});
+addEventListener('resize',layout);
+
+let prev=performance.now();
+function frame(now){
+  const dt=Math.min(.1,(now-prev)/1000);prev=now;S.t+=dt;
+  if(S.phase==='play'){
+    const Lv=LV[S.lvl];readDb();
+    S.still=!S.useMove||S.moveAmt<Lv.move;
+    S.quiet=!S.useSound||S.db<Math.max(S.base+Lv.db,Lv.floor);
+    const touchOk=!S.useTouch||(S.held&&S.touchAmt<Lv.px);
+    S.touchAmt*=Math.pow(.02,dt);
+    const ok=S.still&&S.quiet&&touchOk;
+    if(!ok)S.lastBad=S.t;
+    S.calm=ok&&S.t-S.lastBad>.25;
+    if(S.calm)S.p=Math.min(1,S.p+dt/S.dur);
+    else if(!ok){S.p=Math.max(0,S.p-dt/S.dur*.6);if(!S.useTouch||S.held)S.shake=Math.min(1,S.shake+dt*4);}
+    $('prog').style.width=(S.p*100).toFixed(1)+'%';
+    chips();
+    if(S.p>=1)finish();
+  }
+  S.shake=Math.max(0,S.shake-dt*2);
+  draw();requestAnimationFrame(frame);
+}
+
+const lastCi=+(st('jl-ci')??-1);
+layout();
+S.ci=lastCi<0?CONS.findIndex(c=>c.id==='UMa'):nextPlayable(lastCi);
+render();
+const hm=location.hash.match(/^#cod-([A-Za-z0-9-]+)$/);
+if(hm)tryCode(hm[1],false).then(ok=>{if(ok){$('start').querySelector('details').open=true;}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

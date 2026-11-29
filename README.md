@@ -8,6 +8,7 @@ Small, local-first products by NISHIAI (Alexandru Stanciu). No cloud, no telemet
 | [`chrome-extensions/table-exporter/`](chrome-extensions/table-exporter/) | Chrome MV3 extension: export page tables to CSV. | tested E2E |
 | [`chrome-extensions/cookie-decliner/`](chrome-extensions/cookie-decliner/) | Chrome MV3 extension: clicks "Reject all" on consent banners. | tested E2E |
 | [`csv-viewer/`](csv-viewer/) | Android (Kotlin/Compose) CSV viewer: open from SAF, search/filter. | v1.0, tested on emulator |
+| [`jocul-linistii/`](jocul-linistii/) | Web bedtime game for kids (RO/EN): a light comes down only when the child keeps still and quiet; lights up 24 real constellations with a story each. Mic/motion processed on-device only. | v1.0, tested E2E (25/25) |
 
 ## Verification before release
 

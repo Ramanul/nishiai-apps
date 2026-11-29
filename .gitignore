@@ -8,3 +8,6 @@ chrome-extensions/testprofile*/
 chrome-extensions/test-downloads/
 
 store/dist/
+
+# jocul-linistii: capturi din teste (regenerabile)
+jocul-linistii/tests/shots/
