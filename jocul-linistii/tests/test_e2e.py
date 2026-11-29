@@ -232,11 +232,16 @@ async def main():
         await ctx.close()
         # 7c. Respirația merge și în modul deget, și se oprește curat când pagina e ascunsă
         ctx, pg = await new_page(b, dev, block_mic=True, breath=True)
+        # iOS: cererea de permisiune pentru mișcare trebuie făcută cât timp atingerea e încă „activă” (Codex P2, #20)
+        # măsurăm întârzierea de la atingere: iOS refuză cererea dacă vine după respirația de 21 s
+        await ctx.add_init_script("addEventListener('pointerdown',()=>{window.__t0=window.__t0||performance.now()},true);window.DeviceMotionEvent&&(DeviceMotionEvent.requestPermission=()=>{window.__rp=performance.now()-window.__t0;return Promise.resolve('granted')})")
         await pg.goto(URL); await pg.wait_for_timeout(600)
-        await pg.tap("#go"); await pg.wait_for_timeout(400)
+        await pg.tap("#go"); await pg.wait_for_timeout(1500)
         await pg.evaluate("window.__jl.bT-=20.5")  # sare la ultima jumătate de secundă a celor 3 cicluri (21 s)
         await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
         check(await pg.evaluate("window.__jl.useTouch") and await pg.is_hidden("#skipB"), "respirația se termină singură, apoi modul deget fără microfon")
+        rp = await pg.evaluate("window.__rp")
+        check(rp is not None and rp < 500, f"permisiunea de mișcare se cere din atingerea „Începe”, nu după respirație ({rp} ms după atingere)")
         await ctx.close()
         ctx, pg = await new_page(b, dev, mic=True, breath=True)
         await pg.add_init_script("localStorage.setItem('jl-wave','1')")

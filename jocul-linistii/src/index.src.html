@@ -328,8 +328,10 @@ function onMotion(e){
   if(lastG){const d=Math.abs(a.x-lastG.x)+Math.abs(a.y-lastG.y)+Math.abs(a.z-lastG.z);S.moveAmt+=(d-S.moveAmt)*(d>S.moveAmt?.5:.08);}
   lastG={x:a.x,y:a.y,z:a.z};
 }
-async function startSensors(my){
-  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){await DeviceMotionEvent.requestPermission();}}catch(e){}
+/* iOS: requestPermission cere o atingere „proaspătă”, deci se apelează sincron din gestul „Începe”, înainte de respirație (Codex P2, #20). */
+function askMotion(){try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission)return DeviceMotionEvent.requestPermission().catch(()=>'denied');}catch(e){}return Promise.resolve('n/a');}
+async function startSensors(my,motionP){
+  try{await motionP;}catch(e){}
   if(my!==run)return;
   addEventListener('devicemotion',onMotion);
   try{
@@ -481,12 +483,13 @@ $('preGo').addEventListener('click',()=>{$('pre').hidden=true;play();});
 async function play(){
   $('start').hidden=true;$('end').hidden=true;$('pre').hidden=true;
   const my=++run;
+  const motionP=askMotion();
   if(S.breath){const ok=await breathe(my);if(!ok||my!==run)return;}
   if(await waveStop()){await new Promise(r=>setTimeout(r,800));if(my!==run)return;}
   S.phase='calib';S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
   $('hint').textContent=t('calib');$('hint').style.opacity=1;
   S.sensAt=performance.now();
-  await startSensors(my);
+  await startSensors(my,motionP);
   if(my!==run||S.phase!=='calib')return;
   keepAwake(my);
   const samples=[];const t0=performance.now();
