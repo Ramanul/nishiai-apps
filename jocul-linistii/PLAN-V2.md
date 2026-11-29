@@ -47,7 +47,7 @@ Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** c
 
 ## 6. Felii verticale (fiecare livrabilă și verificabilă separat)
 1. **F1 — Siguranță și încredere (1 zi):** schimbările #1, #5, #7. Criterii: copilul nu vede niciun preț; textul nu mai conține „sperie”/„startled”; testul E2E simulează un copil care se mișcă mereu și confirmă finalul în ≤ 2× durata.
-2. **F2 — Seara întunecată (1–2 zile):** #2 + #3 + #10. Criterii: luminanța medie a ecranelor de după start sub un prag măsurat în test (capturi, medie de pixeli); ultimul cadru e negru; povestea e citită înainte de joc.
+2. **F2 — Seara întunecată (1–2 zile):** #2 + #3 + #10. Criterii: luminanța medie a ecranelor de după start sub un prag măsurat în test (capturi, medie de pixeli); ultimul cadru e negru; ambele variante ale poveștii (A și B) funcționează și se aleg din panoul pentru părinți.
 3. **F3 — Corpul se calmează (1 zi):** #4. Criterii: 3–4 cicluri, ~4 s inspir / ~6 s expir, se poate sări.
 4. **F4 — Împreună (1–2 zile):** #6 + #9.
 5. **F5 — Cerul meu (2 zile):** #8.
