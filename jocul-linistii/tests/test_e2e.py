@@ -96,7 +96,18 @@ async def main():
         await pg.evaluate("window.__sh=0"); await pg.wait_for_timeout(900)
         check(await pg.evaluate("window.__jl.still"), "revine la nemișcat")
         await ctx.close()
-        # 8. Paginile legale se deschid
+        # 8. Pagina ascunsă cât timp se cere microfonul: nu rămâne microfonul pornit (Codex P1)
+        ctx, pg = await new_page(b, dev, mic=True)
+        await ctx.add_init_script("""{const g=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+          navigator.mediaDevices.getUserMedia=c=>new Promise(r=>setTimeout(r,1200)).then(()=>g(c));}""")
+        await pg.goto(URL); await pg.wait_for_timeout(800)
+        await pg.tap("#go"); await pg.wait_for_timeout(300)
+        await pg.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))")
+        await pg.wait_for_timeout(3500)
+        res = await pg.evaluate("window.__jlRes()")
+        check(await pg.evaluate("window.__jl.phase") == "idle" and not res["mic"], f"oprit în timpul calibrării -> microfon eliberat ({res})")
+        await ctx.close()
+        # 9. Paginile legale se deschid
         ctx, pg = await new_page(b, dev)
         for page in ("confidentialitate.html", "termeni.html"):
             r = await pg.goto(f"http://localhost:{PORT}/{page}")
