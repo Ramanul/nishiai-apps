@@ -1,0 +1,74 @@
+# Jocul liniștii v2: plan de dezvoltare (ciornă pentru consultare)
+
+> Stare: ciornă 1, 29 nov 2026. Construită din cercetare (surse la final), apoi supusă criticii Codex și Gemini.
+> Etichete: [FAPT] = din sursă sau din cod · [INTERPRETARE] = dedus · [OPINIE] = judecată de design.
+
+## 1. Ce vrem de la v2, într-o frază
+Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** cu copilul, care îl calmează pe copil în loc să-l stimuleze, și care se termină cu **ecranul stins** — nu un joc la care copilul vrea „încă o dată”.
+
+## 2. Principii (din cercetare)
+1. **Ecranul în pat e partea riscantă, nu ecranul în sine.** [FAPT] Într-un studiu cu măsurare obiectivă (11–14 ani), ecranul din cele 2 ore dinainte de culcare n-a fost asociat cu somn mai slab; ecranul **odată ajuns în pat**, mai ales interactiv, da: ~10 minute de adormire întârziată pentru fiecare 10 minute de ecran interactiv (Brosnan et al., JAMA Pediatrics 2024). [INTERPRETARE] Jocul trebuie să fie scurt, aproape fără interacțiune și să se termine singur.
+2. **Copiii mici sunt foarte sensibili la lumina de seară.** [FAPT] La preșcolari, chiar lumina slabă (5–40 lux) în ora dinainte de culcare a scăzut melatonina în medie cu ~77% (Hartstein et al., J Pineal Res 2022). [INTERPRETARE] Fiecare ecran trebuie să fie întunecat și cald; panourile albe și butoanele luminoase de acum sunt o problemă.
+3. **Rutina contează mai mult decât jocul.** [FAPT] O rutină de culcare constantă e asociată, în funcție de câte seri pe săptămână e făcută, cu adormire mai rapidă, mai puține treziri și somn mai lung (Mindell et al., SLEEP 2015, ~10.000 de copii din 14 țări); rutinele bazate pe limbaj (poveste, cântec) au asocieri cu durata somnului și dezvoltarea cognitivă (Hale et al., 2011).
+4. **Împreună e mai bine decât singur.** [FAPT] Folosirea media împreună cu un adult are o asociere pozitivă mică cu ce învață copiii de 0–6 ani (meta-analiză, g≈0,20; Taylor et al., 2024).
+5. **Nemișcarea la semnal e un exercițiu de autocontrol.** [FAPT] Jocurile de tip „stop/start” (Statuile, Semaforul) antrenează controlul inhibitor la preșcolari (Tominey & McClelland; revizuire Savina 2024). [INTERPRETARE] Mecanica noastră e din aceeași familie — e un punct forte de spus părinților, fără promisiuni medicale.
+6. **Câteva respirații lente calmează corpul, dar copiii au nevoie de ghidaj.** [FAPT] Un video scurt cu „miroase floarea / suflă lumânarea” a scăzut ritmul cardiac și a crescut RSA la copii de ~7 ani, într-un experiment pe teren cu 342 de copii (Obradović et al., Stanford, 2021).
+7. **Fricile de noapte sunt frecvente.** [FAPT] 73% dintre copiii de 4–12 ani raportează frici de noapte (Muris et al., 2001), iar părinții le subestimează. [INTERPRETARE] Nimic în joc nu trebuie să sperie: nici textul, nici sunetul, nici întunericul brusc.
+8. **Recompensele așteptate scad plăcerea proprie.** [FAPT] Meta-analiza Deci, Koestner & Ryan (1999, 128 de studii): recompensele condiționate de participare sau finalizare scad motivația intrinsecă; cele tangibile mai mult la copii; feedbackul verbal pozitiv o crește. [INTERPRETARE] Fără puncte, insigne, serii zilnice sau notificări.
+9. **Designul manipulativ e regula în aplicațiile pentru preșcolari.** [FAPT] 4 din 5 aplicații folosite de copii de 3–5 ani aveau „dark patterns” (prelungirea jocului, presiune de cumpărare, reclame), mai des la familiile defavorizate (Radesky et al., JAMA Netw Open 2022). [OPINIE] Asta e diferențierea noastră și trebuie apărată explicit.
+
+## 3. Ce e bine deja și păstrăm
+- [FAPT, din cod] Jocul **nu are „pierdut”**: progresul doar scade puțin la mișcare și crește la liniște (`index.src.html`, bucla `frame`).
+- Fără reclame, fără cont, nicio cerere spre alte site-uri; microfonul măsoară doar nivelul, local.
+- Durata la alegere (1/2/3 min), poveștile reale cu „Știai că?”, modul cu degetul când lipsesc senzorii.
+
+## 4. Ce schimbăm — în ordinea priorității
+
+| # | Schimbare | De ce (principiul) | Cost estimat |
+|---|---|---|---|
+| 1 | **Butonul de cumpărare ajunge în zona pentru părinți**, în spatele unei mici porți („ține apăsat 3 s” sau o întrebare simplă pentru adult). La constelațiile blocate copilul vede doar „Asta se deschide cu un părinte”. | 9: azi oferta apare direct copilului, în mijlocul jocului — e presiune de cumpărare pe un copil. | mic |
+| 2 | **Mod de noapte strict**: toate ecranele de după start în tonuri calde și întunecate (fără alb pur), luminozitate scăzută a interfeței, iar finalul **se stinge complet** („Noapte bună” pe negru, apoi ecran negru). | 1, 2 | mic–mediu |
+| 3 | **Povestea se mută înainte de joc.** Părintele citește povestea constelației (pe ecran întunecat, text cald), apoi copilul „o aduce acasă” pe Luminiță stând liniștit, iar jocul se încheie pe întuneric, fără alt text de citit. | 1, 3, 4: limba și rutina rămân, ultimul lucru văzut e întunericul. | mediu |
+| 4 | **Trei respirații ghidate la început**: Luminița se umflă (inspiră — „miroase floarea”) și se micșorează (expiră — „suflă lumânarea”), 3–4 cicluri. Fără detectarea respirației: doar ritm vizual. | 6 | mic |
+| 5 | **Fără frică în text**: „Luminița se sperie” devine „Luminița se oprește și așteaptă”. Nicio animație de „tremurat”. | 7 | foarte mic |
+| 6 | **O întrebare pentru părinte la fiecare constelație** („Ce formă vezi în stele?”, „Ce ai visa cu Ursa Mare?”), afișată discret înainte de poveste. | 4 | mic (texte RO/EN × 24) |
+| 7 | **Plafon blând de timp**: dacă după 2× durata aleasă copilul tot nu reușește (senzor prea sensibil, copil agitat), Luminița „găsește singură drumul” și jocul se termină frumos. Nimeni nu adoarme frustrat. | 7, 8; riscul principal din feedback-ul Gemini de la lansare | mic |
+| 8 | **„Cerul meu”**: constelațiile aprinse rămân pe un cer personal, ca o colecție. **Fără serii zilnice, fără notificări, fără „ai ratat o seară”.** Contorul „Nopți liniștite” rămâne doar un număr, care nu se resetează niciodată. | 8: feedback informativ, nu recompensă condiționată | mediu |
+| 9 | **Panou pentru părinte**, local pe telefon: ce constelații s-au jucat, cât a durat, cât de des a fost nevoie de ajutor. Nimic nu pleacă de pe telefon. | 3, 4 | mediu |
+
+## 5. Ce NU facem (anti-modele)
+- Puncte, monede, insigne, cutii-surpriză, recompense aleatorii.
+- Serii zilnice, notificări push, mesaje de tip „Luminița e tristă că n-ai venit”.
+- „Încă o dată?” evidențiat la final; butonul de reluare dispare în modul de noapte.
+- Oferte de cumpărare văzute de copil; numărători inverse; „ofertă limitată”.
+- Promisiuni medicale („îl adoarme”, „tratează insomnia”). Spunem ce face jocul, nu ce garantează.
+- Analiză/tracking prin terți.
+
+## 6. Felii verticale (fiecare livrabilă și verificabilă separat)
+1. **F1 — Siguranță și încredere (1 zi):** schimbările #1, #5, #7. Criterii: copilul nu vede niciun preț; textul nu mai conține „sperie”/„startled”; testul E2E simulează un copil care se mișcă mereu și confirmă finalul în ≤ 2× durata.
+2. **F2 — Seara întunecată (1–2 zile):** #2 + #3. Criterii: luminanța medie a ecranelor de după start sub un prag măsurat în test (capturi, medie de pixeli); ultimul cadru e negru; povestea e citită înainte de joc.
+3. **F3 — Corpul se calmează (1 zi):** #4. Criterii: 3–4 cicluri, ~4 s inspir / ~6 s expir, se poate sări.
+4. **F4 — Împreună (1–2 zile):** #6 + #9.
+5. **F5 — Cerul meu (2 zile):** #8.
+
+## 7. Cum aflăm dacă merge (fără să promitem ce nu știm)
+- **Test cu 5–10 familii**, două săptămâni: o întrebare scurtă seara pentru părinte (1–5: cât de calm a fost copilul după joc; a cerut „încă o dată”?) și o întrebare deschisă. Fără date medicale.
+- **Semnale de oprire:** dacă părinții spun că jocul îi agită pe copii sau că cer să-l joace din nou, schimbăm direcția — înainte de orice marketing.
+
+## 8. Unde ar putea fi greșit planul
+- Studiul despre ecranul în pat e pe copii de **11–14 ani** și pe ecran interactiv obișnuit; nu e testat pe un joc de nemișcare la 3–8 ani.
+- Respirațiile ghidate au fost măsurate cu video, ziua, nu cu un joc, seara.
+- Mutarea poveștii înainte de joc poate face jocul mai puțin atractiv pentru copii: se testează în F2, nu se presupune.
+- Poarta pentru părinți poate scădea vânzările; ea e alegerea corectă etic, dar costul trebuie măsurat.
+
+## Surse
+- Brosnan B. et al. Screen Use at Bedtime and Sleep Duration and Quality Among Youths. JAMA Pediatrics, 2024.
+- Hartstein L.E. et al. High sensitivity of melatonin suppression response to evening light in preschool-aged children. J Pineal Res, 2022.
+- Mindell J.A. et al. Bedtime routines for young children: a dose-dependent association with sleep outcomes. SLEEP, 2015.
+- Hale L. et al. A longitudinal study of preschoolers' language-based bedtime routines, sleep duration, and well-being. 2011.
+- Taylor et al. Adult–child co-use and children's learning from digital media: a meta-analysis. 2024.
+- Savina E. (2024), revizuire despre jocurile stop/start; Tominey & McClelland, jocurile de autoreglare în grădiniță.
+- Obradović J. et al. Slow-paced breathing and young children's stress physiology. Developmental Psychobiology, 2021.
+- Muris P. et al. Children's nighttime fears: parent–child ratings. 2001.
+- Deci E.L., Koestner R., Ryan R.M. A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. Psychol Bull, 1999.
+- Radesky J. et al. Prevalence and characteristics of manipulative design in mobile applications used by children. JAMA Netw Open, 2022.
