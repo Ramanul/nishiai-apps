@@ -5,7 +5,7 @@
 const VER = 'jl-__VER__';
 const SHELL = ['./', 'index.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'fonts/fredoka-latin-600-normal.woff2', 'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
+  'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
   'fonts/nunito-latin-ext-400-normal.woff2', 'fonts/nunito-latin-ext-700-normal.woff2'];
 
 self.addEventListener('install', e => {
