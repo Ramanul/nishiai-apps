@@ -483,6 +483,7 @@ async function play(){
   $('start').hidden=true;$('end').hidden=true;$('pre').hidden=true;
   const my=++run;
   const motionP=askMotion();
+  keepAwake(my);  // înainte de respirație: un ecran care se stinge în 15 s ar opri jocul (Codex P2, #20)
   if(S.breath){const ok=await breathe(my);if(!ok||my!==run)return;}
   if(await waveStop()){await new Promise(r=>setTimeout(r,800));if(my!==run)return;}
   S.phase='calib';S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
@@ -490,7 +491,6 @@ async function play(){
   S.sensAt=performance.now();
   await startSensors(my,motionP);
   if(my!==run||S.phase!=='calib')return;
-  keepAwake(my);
   const samples=[];const t0=performance.now();
   await new Promise(res=>{const tick=()=>{readDb();samples.push(S.db);performance.now()-t0<1800?setTimeout(tick,60):res();};tick();});
   if(my!==run||S.phase!=='calib')return;
