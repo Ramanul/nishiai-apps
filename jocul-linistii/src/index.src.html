@@ -102,6 +102,7 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
     <p id="unlockState"></p>
     <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
     <p id="codeMsg" aria-live="polite"></p>
+    <p id="lost"></p>
   </details>
   <div class="foot"><button id="lang"></button><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
 </section>
@@ -134,7 +135,7 @@ p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece p
 p3:'La final apare povestea constelației, de citit cu voce tare. Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
 p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
-unlocked:'Ai deblocat toate constelațiile. Codul tău: ',free:'Gratuit: Ursa Mare, Ursa Mică, Orion și Leul. Ai un cod? Scrie-l mai jos.',
+unlocked:'Ai deblocat toate constelațiile. Notează codul, merge și pe alt telefon: ',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Ursa Mică, Orion și Leul. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
@@ -150,7 +151,7 @@ p2:'If the microphone or motion sensor is unavailable, the game switches to fing
 p3:'At the end, the constellation’s story appears for you to read aloud. The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
 p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
-unlocked:'You have unlocked all constellations. Your code: ',free:'Free: Ursa Major, Ursa Minor, Orion and Leo. Have a code? Enter it below.',
+unlocked:'You have unlocked all constellations. Write down your code, it also works on another phone: ',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Ursa Minor, Orion and Leo. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
@@ -319,6 +320,7 @@ function render(){
   const us=$('unlockState');us.textContent=S.unlocked?t('unlocked'):t('free');
   if(S.unlocked){const cb=document.createElement('b');cb.style.whiteSpace='nowrap';cb.textContent=st('jl-code')||'';us.append(cb);}
   $('codeF').hidden=S.unlocked;
+  const lo=$('lost');lo.hidden=S.unlocked;lo.textContent=t('lost');const ml=document.createElement('a');ml.href='mailto:andifreelancer2@gmail.com?subject=Jocul%20linistii';ml.textContent='andifreelancer2@gmail.com';lo.append(ml,t('lost2'));
   setCons(S.ci);
 }
 $('lang').addEventListener('click',()=>{L=L==='ro'?'en':'ro';sv('jl-lang',L);render();});

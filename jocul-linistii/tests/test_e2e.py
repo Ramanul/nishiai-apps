@@ -64,9 +64,12 @@ async def main():
         # 5. Cod greșit / corect
         await pg.click("summary"); await pg.fill("#codeIn", "gresit"); await pg.click("#codeF button"); await pg.wait_for_timeout(200)
         check("not correct" in await pg.text_content("#codeMsg"), "codul greșit e refuzat")
+        lost = await pg.text_content("#lost") or ""
+        check(await pg.is_visible("#lost") and "andifreelancer2@gmail.com" in lost and await pg.get_attribute("#lost a", "href") == "mailto:andifreelancer2@gmail.com?subject=Jocul%20linistii", "blocat: apare contactul pentru cod pierdut")
         if CODE:
             await pg.fill("#codeIn", CODE.lower()); await pg.click("#codeF button"); await pg.wait_for_timeout(300)
             check(await pg.evaluate("window.__jl.unlocked"), "codul corect deblochează")
+            check(not await pg.is_visible("#lost") and CODE.upper() in await pg.text_content("#unlockState"), "deblocat: contactul dispare, codul rămâne vizibil")
             await pg.click("#prevC"); await pg.click("#prevC")
             check(await pg.is_visible("#go"), "după deblocare și constelațiile plătite se pot juca")
             await pg.screenshot(path=str(ROOT / "tests/shots/en_unlocked.png"))
