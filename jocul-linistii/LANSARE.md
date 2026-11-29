@@ -31,7 +31,13 @@ Trimite linkul la 5–10 părinți cu copii de 3–8 ani (prieteni, familie, un 
 
 ---
 
-## P3 · Plata (Alexandru, ~15 minute)
+## P3 · Plata — ✅ făcut 29 nov. 2026
+
+Produs `prod_ViRXPmjOadtO43`, preț 3,99 EUR (TVA inclus), link https://buy.stripe.com/3cI14meHX9uvfSv7Xn3VC00, Managed Payments activ (Stripe e vânzătorul înregistrat și se ocupă de TVA), redirect după plată către joc cu codul de deblocare.
+
+Pașii de mai jos rămân ca referință.
+
+### Referință: cum s-a configurat
 
 Contul tău Stripe e deja activ (persoană fizică, EUR).
 
