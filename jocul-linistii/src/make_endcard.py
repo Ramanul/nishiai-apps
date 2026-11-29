@@ -1,6 +1,6 @@
 """Cadrul final (1080x1920) lipit la sfârșitul clipului de prezentare: cum se instalează jocul.
 
-Rulare: python3 make_endcard.py OUT.png
+Rulare: python3 make_endcard.py OUT.png [ro|en]
 """
 import sys
 
@@ -10,6 +10,15 @@ from make_icons import draw as draw_icon
 from make_og import font_for, text
 
 W, H = 1080, 1920
+TXT = {
+    "ro": ["Jocul liniștii", "Se instalează pe telefon", "ca o aplicație, gratis", "merge și fără internet",
+           "apasă „Instalează jocul pe telefon”", "sau din meniul browserului: „Adaugă pe ecranul",
+           "de pornire” / „Instalează aplicația”"],
+    "en": ["The Quiet Game", "Installs on your phone", "like an app, for free", "works offline too",
+           "tap “Install the game on this phone”", "or in the browser menu:",
+           "“Add to Home screen” / “Install app”"],
+}
+URL = "ramanul.github.io/nishiai-apps"
 
 
 def centered(d, y, s, size, fill):
@@ -17,28 +26,28 @@ def centered(d, y, s, size, fill):
     text(d, ((W - width) / 2, y), s, size, fill)
 
 
-def main(out):
+def render(lang="ro"):
+    t = TXT[lang]
     img = Image.new("RGB", (W, H), "#120a2e")
     art = draw_icon().resize((760, 760), Image.LANCZOS)
     mask = Image.new("L", (760, 760), 0)
     md = ImageDraw.Draw(mask)
     for r in range(380, 0, -4):  # mască radială: marginile pătratului se topesc în fundal
-        md.ellipse((380 - r, 380 - r, 380 + r, 380 + r), fill=int(255 * min(1, (380 - r) / 120 + 0.0)))
+        md.ellipse((380 - r, 380 - r, 380 + r, 380 + r), fill=int(255 * min(1, (380 - r) / 120)))
     img.paste(art, ((W - 760) // 2, 150), mask)
     d = ImageDraw.Draw(img)
-    centered(d, 960, "Jocul liniștii", 104, (245, 242, 255))
-    centered(d, 1120, "Se instalează pe telefon", 64, (215, 205, 255))
-    centered(d, 1205, "ca o aplicație, gratis", 64, (215, 205, 255))
-    centered(d, 1300, "merge și fără internet", 52, (190, 180, 235))
-    # caseta cu adresa
+    centered(d, 960, t[0], 104, (245, 242, 255))
+    centered(d, 1120, t[1], 64, (215, 205, 255))
+    centered(d, 1205, t[2], 64, (215, 205, 255))
+    centered(d, 1300, t[3], 52, (190, 180, 235))
     d.rounded_rectangle((90, 1470, W - 90, 1640), radius=40, fill=(243, 251, 255))
-    centered(d, 1517, "ramanul.github.io/nishiai-apps", 56, (27, 18, 64))
-    centered(d, 1690, "apasă „Instalează jocul pe telefon”", 44, (190, 180, 235))
-    centered(d, 1755, "sau din meniul browserului: „Adaugă pe ecranul", 40, (190, 180, 235))
-    centered(d, 1808, "de pornire” / „Instalează aplicația”", 40, (190, 180, 235))
-    img.save(out, optimize=True)
-    print(out)
+    centered(d, 1517, URL, 56, (27, 18, 64))
+    centered(d, 1690, t[4], 44, (190, 180, 235))
+    centered(d, 1755, t[5], 40, (190, 180, 235))
+    centered(d, 1808, t[6], 40, (190, 180, 235))
+    return img
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    render(sys.argv[2] if len(sys.argv) > 2 else "ro").save(sys.argv[1], optimize=True)
+    print(sys.argv[1])
