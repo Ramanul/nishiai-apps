@@ -1,0 +1,40 @@
+# Publică jocul-linistii/ pe GitHub Pages la fiecare push în main care atinge folderul.
+# O singură dată, manual (Alexandru): Settings → Pages → Build and deployment → Source: „GitHub Actions”.
+# Nu are declanșare programată (schedule).
+name: Jocul liniștii — GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["jocul-linistii/**", ".github/workflows/jocul-linistii-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construiește index.html din surse
+        run: python3 jocul-linistii/src/build.py
+      - name: Pregătește doar fișierele publice
+        run: |
+          mkdir -p _site/fonts
+          cp jocul-linistii/index.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
+          cp jocul-linistii/fonts/* _site/fonts/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jocul liniștii</title>
+<meta name="description" content="Un joc de culcare pentru copii: Luminița coboară din stele doar când e liniște. A bedtime game for kids: Glimmer only comes down from the stars when it is quiet.">
+<meta name="theme-color" content="#120a2e">
+<style>
+@font-face{font-family:Fredoka;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* VOICE occasion, hushed: un joc de culcare, liniștit, fără sunete și fără flash-uri
+   IDEA o fereastră spre cerul de noapte: Luminița coboară din stele spre căsuța de pe deal doar când e liniște
+   PICTURE scena de noapte pe tot ecranul (canvas): cer, constelație reală care se aprinde, dealuri, căsuță, globul de lumină
+   COLOUR noapte violet-indigo #120a2e, lumină perlată #e6f7ff cu halou lila #b9a6ff, fereastră piersică #ffb59e
+   TYPE Fredoka (titluri) + Nunito (text)
+   LAYOUT o singură scenă cât ecranul; titlu mic sus-stânga, senzori sus-dreapta, panou de comandă jos */
+:root{color-scheme:dark;--bg:#120a2e;--ink:#f1edff;--soft:#b8b0dc;--panel:rgba(22,14,54,.86);--edge:rgba(185,166,255,.28);--light:#e6f7ff;--halo:#b9a6ff;--warm:#ffb59e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
+h1{font:600 22px/1.05 Fredoka,Nunito,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.sub{color:var(--soft);font-size:13px;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--edge);background:rgba(18,10,46,.6);color:var(--ink);white-space:nowrap}
+.chip.bad{background:rgba(255,181,158,.22);color:#ffd9cc;border-color:rgba(255,181,158,.5)}
+.chip[hidden]{display:none}
+.panel{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(520px,calc(100% - 32px));max-height:calc(100% - 110px);overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:22px;padding:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);user-select:text;-webkit-user-select:text}
+.panel[hidden]{display:none}
+.panel h2{font:600 24px/1.1 Fredoka,Nunito,system-ui,sans-serif;margin:0 0 6px}
+.panel p{margin:0 0 12px;color:var(--soft)}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.lbl{width:96px;font-size:14px;color:var(--soft)}
+.seg{display:flex;flex:1;gap:6px}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--light);color:#1b1240;border-color:var(--light)}
+.pick{display:flex;flex:1;align-items:center;gap:6px}
+.pick button{width:44px;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 22px Fredoka,Nunito,sans-serif;cursor:pointer}
+.pick span{flex:1;text-align:center;font:600 16px/1.2 Fredoka,Nunito,system-ui,sans-serif}
+.pick small{display:block;font:600 12px Nunito,sans-serif;color:var(--warm)}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:16px;background:linear-gradient(180deg,#f3fbff,#cfe9ff);color:#1b1240;font:600 19px/1.2 Fredoka,Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 30px rgba(185,166,255,.35);text-decoration:none;text-align:center;padding:8px 14px}
+.go[hidden]{display:none}
+.go[aria-disabled=true]{opacity:.55;cursor:default;box-shadow:none}
+.go:active{transform:translateY(1px)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--halo);outline-offset:2px}
+.lockmsg{font-size:14px}
+details{margin-top:12px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;min-height:32px;padding-top:4px;color:var(--ink)}
+details p{margin:8px 0 0}
+form{display:flex;gap:8px;margin-top:10px}
+form[hidden]{display:none}
+input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);font:16px Nunito,sans-serif;padding:0 12px;text-transform:uppercase}
+form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 15px Nunito,sans-serif;cursor:pointer}
+.foot{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.foot a,.foot button{color:var(--soft);background:none;border:0;padding:6px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hud{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;pointer-events:none}
+.hud[hidden]{display:none}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(185,166,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--halo),var(--light))}
+.stop{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--edge);background:rgba(18,10,46,.7);color:var(--soft);font:600 14px Nunito,sans-serif;cursor:pointer}
+.hint{position:fixed;left:0;right:0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 58px);text-align:center;font:500 18px/1.3 Fredoka,Nunito,system-ui,sans-serif;color:var(--soft);padding:0 16px;pointer-events:none;transition:opacity .6s}
+.story{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px}
+.story h3{font:600 17px Fredoka,Nunito,sans-serif;margin:0 0 6px}
+.story p{color:var(--ink);font-size:16px;line-height:1.6}
+.fact{font-size:14px!important;color:var(--soft)!important}
+.count{font:600 15px Fredoka,Nunito,sans-serif;color:var(--warm);margin-bottom:4px}
+@media(max-width:380px){.lbl{width:100%}.panel{padding:14px}}
+@media(prefers-reduced-motion:reduce){.hint{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="top">
+  <div><h1 data-t="title"></h1><div class="sub" id="sub"></div></div>
+  <div class="chips" aria-live="polite">
+    <span class="chip" id="cMove" hidden></span><span class="chip" id="cSound" hidden></span><span class="chip" id="cTouch" hidden></span>
+  </div>
+</div>
+
+<section class="panel" id="start">
+  <h2 data-t="h2"></h2>
+  <p data-t="intro"></p>
+  <div class="row"><span class="lbl" data-t="lCons"></span>
+    <div class="pick"><button id="prevC" data-a="prev">‹</button><span id="cName"></span><button id="nextC" data-a="next">›</button></div></div>
+  <div class="row"><span class="lbl" data-t="lDur"></span>
+    <div class="seg" id="dur"><button data-v="60" aria-pressed="true">1 min</button><button data-v="120" aria-pressed="false">2 min</button><button data-v="180" aria-pressed="false">3 min</button></div></div>
+  <div class="row"><span class="lbl" data-t="lLvl"></span>
+    <div class="seg" id="lvl"><button data-v="0" aria-pressed="false" data-t="easy"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" aria-pressed="false" data-t="hard"></button></div></div>
+  <button class="go" id="go" data-t="go"></button>
+  <div id="buy" hidden><p class="lockmsg" id="lockMsg"></p><a class="go" id="buyBtn" rel="noopener" target="_blank"></a></div>
+  <details><summary data-t="parents"></summary>
+    <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p>
+    <p id="nights"></p>
+    <p id="unlockState"></p>
+    <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
+    <p id="codeMsg" aria-live="polite"></p>
+  </details>
+  <div class="foot"><button id="lang"></button><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
+</section>
+
+<div class="hint" id="hint"></div>
+<div class="hud" id="hud" hidden><div class="bar"><i id="prog"></i></div><button class="stop" id="stop" data-t="stop"></button></div>
+
+<section class="panel" id="end" hidden>
+  <h2 data-t="night"></h2>
+  <p id="endTxt"></p>
+  <div class="count" id="endCount"></div>
+  <div class="story"><h3 data-t="story"></h3><p id="stT"></p><p class="fact"><b data-t="didyou"></b> <span id="stF"></span></p></div>
+  <button class="go" id="again" data-t="again"></button>
+</section>
+
+<script>
+{
+const CONS = [{"id":"Ari","ro":"Berbecul","en":"Aries, the Ram","z":1,"w":1.0,"h":0.641,"p":[[0.0,0.0],[0.747,0.321],[0.976,0.524],[1.0,0.641]],"e":[[0,1],[1,2],[2,3]]},{"id":"Tau","ro":"Taurul","en":"Taurus, the Bull","z":1,"w":1.0,"h":0.916,"p":[[0.0,0.235],[0.461,0.415],[0.514,0.436],[0.579,0.444],[0.557,0.385],[0.721,0.539],[0.516,0.334],[0.98,0.617],[0.109,0.0],[0.706,0.739],[1.0,0.638],[0.917,0.916]],"e":[[0,1],[1,2],[2,3],[3,4],[3,5],[4,6],[6,8],[5,7],[7,9],[7,10],[10,11]]},{"id":"Gem","ro":"Gemenii","en":"Gemini, the Twins","z":1,"w":1.0,"h":0.935,"p":[[0.0,0.182],[0.099,0.245],[0.127,0.0],[0.265,0.491],[0.37,0.092],[0.281,0.756],[0.444,0.561],[0.665,0.337],[0.753,0.759],[0.907,0.452],[0.67,0.935],[1.0,0.445]],"e":[[11,9],[9,7],[7,4],[4,2],[2,0],[0,1],[1,3],[3,6],[3,5],[6,8],[8,10]]},{"id":"Cnc","ro":"Racul","en":"Cancer, the Crab","z":1,"w":0.53,"h":1.0,"p":[[0.0,0.864],[0.173,0.545],[0.191,0.377],[0.53,1.0],[0.153,0.0]],"e":[[0,1],[1,2],[1,3],[2,4]]},{"id":"Leo","ro":"Leul","en":"Leo, the Lion","z":1,"w":1.0,"h":0.476,"p":[[0.0,0.36],[0.302,0.352],[0.314,0.18],[0.837,0.476],[0.739,0.215],[0.841,0.315],[0.762,0.095],[0.942,0.0],[1.0,0.072]],"e":[[3,5],[3,1],[5,4],[4,2],[4,6],[2,0],[0,1],[6,7],[7,8]]},{"id":"Vir","ro":"Fecioara","en":"Virgo, the Maiden","z":1,"w":1.0,"h":0.471,"p":[[0.0,0.191],[0.259,0.201],[0.404,0.246],[0.534,0.35],[0.454,0.471],[0.683,0.265],[0.179,0.365],[0.61,0.162],[0.802,0.248],[0.021,0.363],[0.575,0.0],[0.97,0.194],[1.0,0.085]],"e":[[12,11],[11,8],[8,5],[5,3],[5,7],[3,4],[3,2],[4,6],[6,9],[10,7],[2,1],[1,0]]},{"id":"Lib","ro":"Balanța","en":"Libra, the Scales","z":1,"w":0.538,"h":1.0,"p":[[0.0,1.0],[0.015,0.917],[0.016,0.267],[0.234,0.0],[0.538,0.332],[0.374,0.776]],"e":[[5,4],[4,3],[4,2],[3,2],[2,1],[1,0]]},{"id":"Sco","ro":"Scorpionul","en":"Scorpius, the Scorpion","z":1,"w":0.959,"h":1.0,"p":[[0.0,0.889],[0.036,0.835],[0.1,1.0],[0.102,0.743],[0.299,0.988],[0.435,0.944],[0.454,0.76],[0.468,0.602],[0.599,0.348],[0.662,0.275],[0.742,0.242],[0.959,0.128],[0.92,0.0],[0.956,0.28]],"e":[[13,11],[11,12],[11,10],[10,9],[9,8],[8,7],[7,6],[6,5],[5,4],[4,2],[2,0],[0,1],[1,3]]},{"id":"Sgr","ro":"Săgetătorul","en":"Sagittarius, the Archer","z":1,"w":0.839,"h":1.0,"p":[[0.0,0.381],[0.008,0.698],[0.147,0.318],[0.068,0.93],[0.237,0.3],[0.314,0.323],[0.47,0.357],[0.382,0.404],[0.396,0.2],[0.48,0.235],[0.543,0.382],[0.415,0.479],[0.355,0.176],[0.452,0.178],[0.682,0.334],[0.725,0.489],[0.275,0.86],[0.69,0.645],[0.289,0.105],[0.809,0.19],[0.839,0.522],[0.29,1.0],[0.73,0.733],[0.254,0.067],[0.251,0.0]],"e":[[22,17],[17,15],[17,11],[17,20],[15,14],[15,10],[15,20],[14,19],[14,10],[21,16],[16,11],[11,10],[11,7],[10,6],[3,1],[1,0],[0,2],[2,4],[4,5],[5,6],[6,7],[6,8],[6,9],[8,12],[8,13],[12,18],[18,23],[23,24],[13,9]]},{"id":"Cap","ro":"Capricornul","en":"Capricornus, the Sea-Goat","z":1,"w":1.0,"h":0.653,"p":[[0.0,0.175],[0.08,0.195],[0.241,0.452],[0.28,0.194],[0.61,0.653],[0.459,0.209],[0.67,0.577],[1.0,0.0],[0.863,0.24],[0.956,0.104]],"e":[[7,9],[7,5],[9,8],[8,6],[6,4],[4,2],[2,0],[0,1],[1,3],[3,5]]},{"id":"Aqr","ro":"Vărsătorul","en":"Aquarius, the Water Bearer","z":1,"w":1.0,"h":0.521,"p":[[0.0,0.457],[0.134,0.243],[0.113,0.502],[0.19,0.521],[0.278,0.203],[0.373,0.034],[0.41,0.032],[0.43,0.0],[0.45,0.063],[0.54,0.039],[0.477,0.206],[0.734,0.16],[0.533,0.344],[0.968,0.249],[1.0,0.264]],"e":[[14,13],[13,11],[11,9],[11,12],[9,8],[9,10],[8,6],[6,5],[6,7],[5,4],[4,1],[1,3],[1,2],[1,0]]},{"id":"Psc","ro":"Peștii","en":"Pisces, the Fish","z":1,"w":1.0,"h":0.64,"p":[[0.0,0.604],[0.052,0.595],[0.108,0.463],[0.127,0.545],[0.192,0.33],[0.191,0.532],[0.303,0.211],[0.283,0.503],[0.294,0.13],[0.341,0.498],[0.266,0.065],[0.308,0.0],[0.417,0.505],[0.678,0.519],[0.786,0.544],[0.751,0.591],[0.853,0.525],[0.777,0.629],[0.898,0.546],[0.864,0.64],[0.92,0.593],[1.0,0.579]],"e":[[8,11],[8,10],[8,6],[11,10],[6,4],[4,2],[2,0],[0,1],[1,3],[3,5],[5,7],[7,9],[9,12],[12,13],[13,14],[14,16],[14,15],[16,18],[18,20],[20,19],[20,21],[19,17],[17,15]]},{"id":"UMa","ro":"Ursa Mare (cu Carul Mare)","en":"Ursa Major (with the Big Dipper)","z":0,"w":1.0,"h":0.734,"p":[[0.0,0.182],[0.146,0.118],[0.245,0.142],[0.364,0.16],[0.412,0.244],[0.568,0.091],[0.416,0.37],[0.572,0.204],[0.788,0.026],[0.491,0.698],[0.54,0.45],[0.762,0.125],[0.784,0.228],[0.959,0.0],[0.49,0.734],[0.725,0.507],[0.741,0.474],[0.857,0.26],[0.992,0.317],[1.0,0.293]],"e":[[3,5],[3,4],[3,2],[5,7],[5,8],[7,4],[7,11],[7,12],[4,6],[2,1],[1,0],[6,9],[6,10],[9,14],[10,15],[10,16],[8,13],[13,11],[12,17],[17,19],[17,18]]},{"id":"UMi","ro":"Ursa Mică (Carul Mic)","en":"Ursa Minor (the Little Dipper)","z":0,"w":0.615,"h":1.0,"p":[[0.0,0.0],[0.02,0.245],[0.103,0.517],[0.332,0.715],[0.264,0.87],[0.615,0.807],[0.579,1.0]],"e":[[3,4],[3,5],[3,2],[4,6],[6,5],[2,1],[1,0]]},{"id":"Cas","ro":"Cassiopeia","en":"Cassiopeia","z":0,"w":1.0,"h":0.609,"p":[[0.0,0.0],[0.226,0.312],[0.513,0.284],[0.697,0.609],[1.0,0.357]],"e":[[0,1],[1,2],[2,3],[3,4]]},{"id":"Ori","ro":"Orion","en":"Orion","z":0,"w":0.662,"h":1.0,"p":[[0.0,0.2],[0.069,0.001],[0.075,0.354],[0.145,0.0],[0.133,0.429],[0.036,0.183],[0.248,0.736],[0.296,0.348],[0.376,0.465],[0.188,1.0],[0.285,0.711],[0.32,0.682],[0.619,0.338],[0.381,0.751],[0.605,0.228],[0.655,0.379],[0.464,0.948],[0.539,0.167],[0.662,0.442],[0.498,0.161],[0.652,0.487],[0.628,0.591],[0.593,0.615]],"e":[[5,3],[3,1],[1,0],[0,2],[2,4],[4,8],[4,7],[4,6],[8,12],[8,11],[8,7],[12,15],[12,14],[22,21],[21,20],[20,18],[18,15],[14,17],[17,19],[16,13],[13,11],[11,10],[6,9],[6,10]]},{"id":"Cyg","ro":"Lebăda","en":"Cygnus, the Swan","z":0,"w":0.874,"h":1.0,"p":[[0.0,0.883],[0.245,0.763],[0.447,0.535],[0.324,0.333],[0.642,0.733],[0.706,0.345],[0.874,1.0],[0.781,0.077],[0.848,0.0]],"e":[[0,1],[1,2],[2,5],[2,3],[2,4],[5,7],[7,8],[4,6]]},{"id":"Lyr","ro":"Lira","en":"Lyra, the Lyre","z":0,"w":0.649,"h":1.0,"p":[[0.0,1.0],[0.147,0.392],[0.272,0.907],[0.428,0.291],[0.437,0.0],[0.649,0.116]],"e":[[3,4],[3,5],[3,1],[3,2],[4,5],[1,0],[0,2]]},{"id":"Aql","ro":"Vulturul","en":"Aquila, the Eagle","z":0,"w":0.864,"h":1.0,"p":[[0.0,0.781],[0.215,0.401],[0.251,0.684],[0.275,0.272],[0.604,0.573],[0.334,0.18],[0.862,0.0],[0.864,1.0]],"e":[[5,3],[3,1],[3,4],[3,6],[1,0],[0,2],[2,4],[4,6],[4,7]]},{"id":"Peg","ro":"Pegas","en":"Pegasus","z":0,"w":1.0,"h":0.732,"p":[[0.0,0.46],[0.086,0.077],[0.462,0.488],[0.477,0.146],[0.577,0.57],[0.557,0.24],[0.599,0.09],[0.612,0.606],[0.578,0.268],[0.786,0.0],[0.826,0.732],[0.816,0.212],[1.0,0.622],[0.954,0.191]],"e":[[9,6],[6,3],[3,1],[3,2],[3,5],[1,0],[0,2],[2,4],[4,7],[7,10],[10,12],[5,8],[8,11],[11,13]]},{"id":"CMa","ro":"Câinele Mare","en":"Canis Major, the Great Dog","z":0,"w":0.767,"h":1.0,"p":[[0.0,0.953],[0.185,0.785],[0.248,0.645],[0.267,0.868],[0.476,0.259],[0.304,0.924],[0.333,0.276],[0.767,0.334],[0.761,1.0],[0.233,0.199],[0.358,0.0]],"e":[[7,4],[4,2],[4,6],[2,1],[1,3],[1,0],[3,5],[5,8],[6,9],[6,10],[9,10]]},{"id":"Per","ro":"Perseu","en":"Perseus","z":0,"w":1.0,"h":0.989,"p":[[0.0,0.288],[0.038,0.324],[0.068,0.218],[0.215,0.34],[0.185,0.55],[0.26,0.326],[0.078,0.647],[0.343,0.26],[0.049,0.82],[0.463,0.107],[0.073,0.989],[0.539,0.0],[0.162,0.977],[0.53,0.133],[0.443,0.269],[0.448,0.462],[0.61,0.27],[0.464,0.62],[1.0,0.117],[0.442,0.676],[0.53,0.614],[0.492,0.706],[0.541,0.669]],"e":[[12,10],[10,8],[8,6],[6,4],[4,3],[3,5],[3,1],[5,7],[7,9],[9,11],[11,13],[13,14],[14,15],[14,16],[15,17],[17,19],[17,20],[19,21],[21,22],[22,20],[2,0],[0,1],[16,18]]},{"id":"Boo","ro":"Boarul","en":"Boötes, the Herdsman","z":0,"w":0.508,"h":1.0,"p":[[0.0,0.472],[0.088,0.299],[0.156,0.644],[0.233,0.36],[0.328,0.85],[0.232,0.561],[0.306,0.157],[0.166,1.0],[0.459,0.867],[0.266,0.0],[0.314,0.0],[0.508,0.891]],"e":[[11,8],[8,4],[4,5],[4,2],[4,7],[5,3],[3,1],[3,6],[1,0],[0,2],[6,10],[6,9],[10,9]]},{"id":"Cru","ro":"Crucea Sudului","en":"Crux, the Southern Cross","z":0,"w":0.694,"h":1.0,"p":[[0.0,0.442],[0.694,0.282],[0.437,1.0],[0.347,0.0]],"e":[[0,1],[2,3]]}];
+const STORIES = {"Ari":{"ro":{"t":"Demult, trăia un berbec cu lâna de aur care putea zbura. Doi frați aveau mare nevoie de ajutor, așa că berbecul i-a luat în spinare și a zburat cu ei peste mare, până într-un loc sigur. Zeii au fost atât de mișcați de bunătatea lui, încât l-au așezat printre stele.","f":"Berbecul are doar câteva stele luminoase. Cea mai strălucitoare se numește Hamal, un nume arab care înseamnă chiar „berbecul”."},"en":{"t":"Long ago there lived a ram with golden fleece who could fly. Two children badly needed help, so the ram let them climb onto his back and flew with them across the sea to a safe place. The gods were so touched by his kindness that they placed him among the stars.","f":"Aries has only a few bright stars. The brightest is called Hamal, an Arabic name that simply means “the ram”."}},"Tau":{"ro":{"t":"Un taur alb și blând a apărut odată pe malul mării, unde se juca prințesa Europa. Era atât de liniștit, încât Europa s-a urcat pe spatele lui. Taurul a pornit ușor prin valuri și a dus-o până pe o insulă frumoasă, Creta. De la numele ei vine numele continentului nostru.","f":"În Taur se află un mic roi de stele pe care românii îl numesc Cloșca cu pui."},"en":{"t":"Once, a gentle white bull appeared on the seashore where Princess Europa was playing. He was so calm that Europa climbed onto his back. The bull waded softly through the waves and carried her all the way to a beautiful island called Crete. Our continent, Europe, is named after her.","f":"Taurus holds a small cluster of stars called the Pleiades, also known as the Seven Sisters."}},"Gem":{"ro":{"t":"Castor și Pollux erau doi frați gemeni care făceau totul împreună: alergau, înotau și călătoreau pe mare. Nu se despărțeau niciodată. Când a venit vremea să plece din lumea oamenilor, au cerut să rămână tot împreună. Așa au ajuns unul lângă altul pe cer, pentru totdeauna.","f":"Cele două stele strălucitoare din Gemeni poartă chiar numele lor: Castor și Pollux."},"en":{"t":"Castor and Pollux were twin brothers who did everything together: they ran, swam and sailed the seas side by side. They were never apart. When the time came for them to leave the world of people, they asked to stay together. So they were placed next to each other in the sky, forever.","f":"The two bright stars of Gemini carry their names: Castor and Pollux."}},"Cnc":{"ro":{"t":"Racul era mic, dar foarte curajos. Într-o zi a ieșit din apă să-și ajute prietena, zeița Hera, și l-a ciupit de picior pe cel mai puternic erou, Heracle. Eroul abia l-a observat, dar Hera n-a uitat curajul micului rac și i-a dat un loc între stele.","f":"În mijlocul Racului e un roi de stele numit Stupul, pentru că seamănă cu un roi de albine luminoase."},"en":{"t":"The crab was small but very brave. One day it climbed out of the water to help its friend, the goddess Hera, and pinched the toe of the strongest hero of all, Heracles. The hero barely noticed, but Hera never forgot the little crab's courage and gave it a place among the stars.","f":"In the middle of Cancer is a star cluster called the Beehive, because it looks like a swarm of glowing bees."}},"Leo":{"ro":{"t":"Era odată un leu cu blana aurie, atât de puternic încât nimic nu-i putea face rău. Eroul Heracle l-a înfruntat fără arme, doar cu puterea brațelor lui. După lupta lor, regele zeilor a așezat leul pe cer, ca toată lumea să-și amintească de curajul lui.","f":"Cea mai strălucitoare stea din Leu se numește Regulus, adică „micul rege”."},"en":{"t":"Once upon a time there was a lion with golden fur, so strong that nothing could harm him. The hero Heracles faced him without any weapons, using only the strength of his arms. After their struggle, the king of the gods placed the lion in the sky so that everyone would remember his courage.","f":"Leo's brightest star is called Regulus, which means “little king”."}},"Vir":{"ro":{"t":"Astreea era zeița dreptății și îi iubea pe oameni. Pe vremuri trăia printre ei și îi învăța să fie corecți și buni. Când oamenii au început să se certe prea des, s-a ridicat pe cer, dar a rămas aproape, ca să ne vegheze. În mână ține un spic de grâu.","f":"Spicul de grâu este steaua Spica, una dintre cele mai luminoase stele de pe cer."},"en":{"t":"Astraea was the goddess of fairness, and she loved people. Long ago she lived among them and taught them to be honest and kind. When people began to quarrel too often, she rose into the sky, but she stayed close by to watch over us. In her hand she holds an ear of wheat.","f":"The ear of wheat is the star Spica, one of the brightest stars in the sky."}},"Lib":{"ro":{"t":"Lângă Astreea, zeița dreptății, stă balanța ei. Cu ea cântărea faptele oamenilor, ca să fie mereu corectă cu toată lumea. Balanța e singurul semn din zodiac care nu e un om sau un animal, ci un obiect.","f":"Pe vremuri, stelele Balanței erau socotite cleștii Scorpionului. Numele lor arabe înseamnă și astăzi „clește”."},"en":{"t":"Next to Astraea, the goddess of fairness, hang her scales. She used them to weigh what people did, so that she would always be fair to everyone. Libra is the only sign of the zodiac that is not a person or an animal, but an object.","f":"Long ago, the stars of Libra were thought of as the Scorpion's claws. Their Arabic names still mean “claw” today."}},"Sco":{"ro":{"t":"Vânătorul Orion se lăuda că e cel mai mare vânător din lume. Ca să-l învețe să fie mai modest, Pământul a trimis un scorpion mic. Amândoi au fost puși pe cer, dar departe unul de altul: când Scorpionul răsare, Orion apune. Așa nu se mai ceartă niciodată.","f":"Inima roșie a Scorpionului este steaua Antares, o stea uriașă, de sute de ori mai mare decât Soarele."},"en":{"t":"Orion the hunter liked to boast that he was the greatest hunter in the world. To teach him to be more modest, the Earth sent a small scorpion. Both were placed in the sky, but far apart: when the Scorpion rises, Orion sets. That way they never quarrel again.","f":"The Scorpion's red heart is the star Antares, a giant hundreds of times wider than our Sun."}},"Sgr":{"ro":{"t":"Săgetătorul este un centaur, jumătate om și jumătate cal, cel mai bun arcaș dintre toți. Își ține arcul mereu încordat, cu săgeata îndreptată spre inima Scorpionului. Așa păzește cerul de vară și îi ocrotește pe ceilalți.","f":"În direcția Săgetătorului se află centrul galaxiei noastre, Calea Lactee."},"en":{"t":"Sagittarius is a centaur, half person and half horse, and the finest archer of all. He always keeps his bow drawn, with the arrow pointing at the Scorpion's heart. That is how he guards the summer sky and protects the others.","f":"The centre of our galaxy, the Milky Way, lies in the direction of Sagittarius."}},"Cap":{"ro":{"t":"Pan, zeul pădurilor, avea picioare de capră. Într-o zi s-a speriat de un uriaș și a sărit în grabă într-un râu. Partea de jos i s-a transformat în coadă de pește, iar cea de sus a rămas de capră. Zeii au zâmbit și l-au pus pe cer așa cum era: o capră de mare.","f":"Capricornul e una dintre cele mai vechi constelații. Babilonienii o desenau tot ca pe o capră cu coadă de pește, acum peste 3.000 de ani."},"en":{"t":"Pan, the god of the woods, had the legs of a goat. One day a giant frightened him and he leapt into a river in a hurry. His lower half turned into a fish tail, while his top half stayed a goat. The gods smiled and placed him in the sky just as he was: a sea-goat.","f":"Capricornus is one of the oldest constellations. The Babylonians drew it as a goat with a fish tail more than 3,000 years ago."}},"Aqr":{"ro":{"t":"Ganimede era un tânăr care turna apă și nectar zeilor la ospețele lor. Pe cer, el varsă mereu apă dintr-un ulcior. Apa curge printre stele și ajunge la un pește din sudul cerului, care o bea cu gura deschisă.","f":"Peștele care bea apa e o altă constelație, Peștele Austral. Steaua lui cea mai luminoasă, Fomalhaut, înseamnă „gura peștelui”."},"en":{"t":"Ganymede was a young man who poured water and nectar for the gods at their feasts. In the sky he is always pouring water from a jar. The water flows among the stars and reaches a fish in the southern sky, who drinks it with its mouth wide open.","f":"The fish drinking the water is another constellation, the Southern Fish. Its brightest star, Fomalhaut, means “mouth of the fish”."}},"Psc":{"ro":{"t":"Zeița Afrodita și fiul ei, Eros, au fugit odată de un uriaș periculos. Ca să scape, s-au transformat în doi pești și au sărit în râu. Ca să nu se piardă unul de altul în apă, și-au legat cozile cu o panglică. Pe cer îi vedem și azi, legați, înotând împreună.","f":"Peștii sunt o constelație mare, dar stelele ei sunt slabe. Ai nevoie de un cer foarte întunecat ca să-i vezi."},"en":{"t":"The goddess Aphrodite and her son Eros once ran from a dangerous giant. To escape, they turned into two fish and jumped into a river. So they would not lose each other in the water, they tied their tails together with a ribbon. We can still see them in the sky, tied together, swimming side by side.","f":"Pisces is a large constellation, but its stars are faint. You need a very dark sky to see them."}},"UMa":{"ro":{"t":"Calisto era o fată care iubea pădurile. Printr-o vrajă, a fost transformată într-o ursoaică. Regele zeilor a așezat-o pe cer, iar lângă ea și-a pus fiul, care a devenit Ursa Mică. Așa, mama și copilul sunt mereu aproape unul de altul.","f":"Șapte stele din Ursa Mare formează Carul Mare. Ultimele două stele ale carului arată spre Steaua Polară."},"en":{"t":"Callisto was a girl who loved the forests. Through a spell, she was turned into a bear. The king of the gods placed her in the sky, and next to her he placed her son, who became the Little Bear. That way, mother and child are always close to each other.","f":"Seven stars of Ursa Major form the Big Dipper. The last two stars of its bowl point towards the North Star."}},"UMi":{"ro":{"t":"Ursa Mică este puiul Ursei Mari. Stă aproape de mama lui și se învârte cu ea în jurul unui punct de pe cer. În vârful cozii are o stea foarte importantă: Steaua Polară.","f":"Steaua Polară arată mereu nordul. De sute de ani, călătorii și marinarii se orientează după ea."},"en":{"t":"Ursa Minor is the cub of the Great Bear. It stays close to its mother and turns with her around one point in the sky. At the tip of its tail is a very important star: the North Star.","f":"The North Star always shows where north is. For hundreds of years, travellers and sailors have found their way by it."}},"Cas":{"ro":{"t":"Cassiopeia era o regină care se lăuda că e cea mai frumoasă din lume. Zeii mării s-au supărat și au așezat-o pe cer, pe tronul ei. Dar tronul se învârte în jurul Stelei Polare, așa că jumătate din noapte regina stă cu capul în jos. Așa învață puțină modestie.","f":"Cassiopeia se recunoaște ușor: cele cinci stele ale ei formează un W pe cer."},"en":{"t":"Cassiopeia was a queen who boasted that she was the most beautiful in the world. The sea gods grew cross and placed her in the sky, on her throne. But the throne turns around the North Star, so for half the night the queen sits upside down. That way she learns a little modesty.","f":"Cassiopeia is easy to spot: her five stars make a W in the sky."}},"Ori":{"ro":{"t":"Orion era un vânător uriaș și foarte puternic. Mergea prin păduri însoțit de câinii lui credincioși. Pe cer îl recunoști după cele trei stele aliniate din mijloc: cingătoarea lui.","f":"În Orion sunt două dintre cele mai luminoase stele: Betelgeuse, roșiatică, și Rigel, albăstruie."},"en":{"t":"Orion was a giant, very strong hunter. He walked through the forests with his faithful dogs. In the sky you can recognise him by the three stars in a row across his middle: his belt.","f":"Orion holds two of the brightest stars in the sky: reddish Betelgeuse and bluish Rigel."}},"Cyg":{"ro":{"t":"Cycnus avea un prieten foarte drag, care a căzut într-un râu adânc. Cycnus s-a scufundat din nou și din nou ca să-l găsească, la fel ca o lebădă. Zeii au fost mișcați de prietenia lui, l-au transformat într-o lebădă și l-au lăsat să zboare pe cer, de-a lungul Căii Lactee.","f":"Lebăda se mai numește și Crucea Nordului, pentru că stelele ei formează o cruce mare."},"en":{"t":"Cycnus had a very dear friend who fell into a deep river. Cycnus dived again and again to find him, just like a swan. The gods were moved by his friendship, turned him into a swan and let him fly across the sky, along the Milky Way.","f":"Cygnus is also called the Northern Cross, because its stars form a large cross."}},"Lyr":{"ro":{"t":"Orfeu cânta la liră atât de frumos, încât animalele veneau să-l asculte, copacii se aplecau spre el, iar râurile își încetineau curgerea. Ca muzica lui să nu fie uitată, lira a fost așezată pe cer.","f":"Steaua Vega din Liră e una dintre cele mai strălucitoare de pe cerul nopții."},"en":{"t":"Orpheus played the lyre so beautifully that animals came to listen, trees leaned towards him and rivers slowed down. So that his music would never be forgotten, his lyre was placed in the sky.","f":"The star Vega in Lyra is one of the brightest in the night sky."}},"Aql":{"ro":{"t":"Vulturul era pasărea regelui zeilor. Zbura mai sus decât oricine și ducea în gheare fulgerele lui. Pentru credința lui, a primit un loc pe cer, cu aripile larg deschise.","f":"Altair, steaua Vulturului, formează împreună cu Vega și Deneb un triunghi mare, numit Triunghiul de vară."},"en":{"t":"The eagle was the bird of the king of the gods. It flew higher than anyone and carried his thunderbolts in its claws. For its loyalty, it was given a place in the sky, with its wings spread wide.","f":"Altair, the Eagle's star, forms a large triangle with Vega and Deneb called the Summer Triangle."}},"Peg":{"ro":{"t":"Pegas era un cal alb cu aripi, care zbura printre nori. Odată a lovit cu copita un munte, iar din piatră a țâșnit un izvor cu apă limpede. Poeții spuneau că apa lui aduce idei frumoase. Pegas a zburat atât de sus, încât a rămas printre stele.","f":"Patru stele din Pegas formează un pătrat mare, ușor de găsit toamna pe cer."},"en":{"t":"Pegasus was a white horse with wings who flew among the clouds. Once he struck a mountain with his hoof, and a spring of clear water gushed from the rock. Poets said its water brought beautiful ideas. Pegasus flew so high that he stayed among the stars.","f":"Four stars of Pegasus form a great square that is easy to find in the autumn sky."}},"CMa":{"ro":{"t":"Câinele Mare este câinele credincios al vânătorului Orion. Merge mereu în urma stăpânului său pe cer, ca să-l păzească, și nu-l lasă niciodată singur.","f":"În Câinele Mare strălucește Sirius, cea mai luminoasă stea de pe cerul nopții."},"en":{"t":"Canis Major is the faithful dog of Orion the hunter. He always follows his master across the sky to keep watch over him, and never leaves him alone.","f":"Canis Major is home to Sirius, the brightest star in the night sky."}},"Per":{"ro":{"t":"Perseu era un erou tânăr și curajos. Într-o zi a văzut o prințesă, Andromeda, în pericol pe o stâncă de lângă mare. Perseu a zburat cu sandalele lui cu aripi, a înfruntat monstrul mării și a salvat-o. Pe cer stau aproape unul de altul.","f":"În fiecare august, „stelele căzătoare” numite Perseide par să vină din direcția lui Perseu."},"en":{"t":"Perseus was a young and brave hero. One day he saw a princess, Andromeda, in danger on a rock by the sea. Perseus flew there with his winged sandals, faced the sea monster and saved her. In the sky they stay close to each other.","f":"Every August, the shooting stars called the Perseids seem to come from the direction of Perseus."}},"Boo":{"ro":{"t":"Boarul este un păstor care merge pe cer în urma celor două urse. Le mână cu grijă în jurul Stelei Polare, ca să nu se rătăcească niciodată.","f":"Steaua lui cea mai luminoasă, Arcturus, înseamnă „paznicul ursoaicei”."},"en":{"t":"Boötes is a herdsman who walks across the sky behind the two bears. He gently guides them around the North Star so they never get lost.","f":"His brightest star, Arcturus, means “guardian of the bear”."}},"Cru":{"ro":{"t":"Crucea Sudului nu se vede din România, ci doar din jumătatea de sud a Pământului. Acolo, marinarii o căutau noaptea ca să afle unde e sudul, așa cum noi căutăm Steaua Polară ca să aflăm nordul.","f":"Este cea mai mică dintre cele 88 de constelații. Apare pe steagurile Australiei, Noii Zeelande și Braziliei."},"en":{"t":"The Southern Cross cannot be seen from Europe, only from the southern half of the Earth. There, sailors looked for it at night to find out where south was, just as we look for the North Star to find north.","f":"It is the smallest of the 88 constellations. It appears on the flags of Australia, New Zealand and Brazil."}}};
+/* Configurare vânzare: PAY.url = linkul de plată Stripe; după plată, redirect la ...#cod-<COD> */
+const PAY = {url:'', price:{ro:'3,99 €', en:'€3.99'}};
+const CODE_HASH = 'b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639';
+const FREE = ['UMa','UMi','Ori','Leo'];
+const T = {
+ro:{title:'Jocul liniștii',idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
+intro:'Stai nemișcat și în liniște. La fiecare zgomot sau mișcare, Luminița se sperie și urcă puțin înapoi. Respiră încet, odată cu ea.',
+lCons:'Constelația',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',normal:'Normal',hard:'Greu',go:'Începe',prev:'Constelația anterioară',next:'Constelația următoare',
+parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
+p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece pe deget: copilul ține degetul pe ecran, fără să-l miște.',
+p3:'La final apare povestea constelației, de citit cu voce tare. Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
+p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',
+apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
+unlocked:'Ai deblocat toate constelațiile. Codul tău: ',free:'Gratuit: Ursa Mare, Ursa Mică, Orion și Leul. Ai un cod? Scrie-l mai jos.',
+privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
+calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
+still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
+night:'Noapte bună',endTxt:n=>`Luminița a ajuns acasă și s-a culcat în căsuță. Ai aprins constelația ${n}.`,zod:'Este una dintre cele 12 constelații ale zodiacului.',
+story:'Povestea de azi',didyou:'Știai că?',again:'Încă o dată',nights:n=>`Nopți liniștite: ${n}`,cons:n=>`Constelația: ${n}`,
+locked:'blocată',lockMsg:p=>`Constelația aceasta face parte din pachetul complet: toate cele 24 de constelații, cu poveștile lor, pentru o singură plată de ${p}.`,
+buy:p=>`Deblochează toate cele 24 · ${p}`,soon:'Pachetul complet vine în curând'},
+en:{title:'The Quiet Game',idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
+intro:'Stay still and quiet. Every time there is a noise or a movement, Glimmer gets startled and floats back up a little. Breathe slowly, along with her.',
+lCons:'Constellation',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal',hard:'Hard',go:'Start',prev:'Previous constellation',next:'Next constellation',
+parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
+p2:'If the microphone or motion sensor is unavailable, the game switches to finger mode: your child rests a finger on the screen and keeps it still.',
+p3:'At the end, the constellation’s story appears for you to read aloud. The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
+p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',
+apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
+unlocked:'You have unlocked all constellations. Your code: ',free:'Free: Ursa Major, Ursa Minor, Orion and Leo. Have a code? Enter it below.',
+privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
+calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
+still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
+night:'Good night',endTxt:n=>`Glimmer is home and tucked into the little house. You lit up ${n}.`,zod:'It is one of the 12 constellations of the zodiac.',
+story:'Tonight’s story',didyou:'Did you know?',again:'Play again',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,
+locked:'locked',lockMsg:p=>`This constellation is part of the full pack: all 24 constellations with their stories, for a single payment of ${p}.`,
+buy:p=>`Unlock all 24 · ${p}`,soon:'The full pack is coming soon'}};
+
+const $ = id => document.getElementById(id);
+const st = k => {try{return localStorage.getItem(k);}catch(e){return null;}};
+const sv = (k,v) => {try{localStorage.setItem(k,v);}catch(e){}};
+let L = st('jl-lang') || ((navigator.language||'').toLowerCase().startsWith('ro') ? 'ro' : 'en');
+const t = k => T[L][k];
+const cv = $('sky'), cx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
+const S = {ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,unlocked:st('jl-unlocked')==='1'};
+window.__jl = S;
+let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0};
+const name = c => c[L];
+const isFree = c => S.unlocked || FREE.includes(c.id);
+
+function rnd(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647;}
+function placeCons(){
+  const c=CONS[S.ci],top=Math.max(96,H*.13),bot=H*.5,bw=Math.min(W*.84,560),bh=Math.max(120,bot-top);
+  const k=Math.min(bw/c.w,bh/c.h),w=c.w*k,h=c.h*k,x0=(W-w)/2,y0=top+(bh-h)/2;
+  cons=c.p.map(([x,y])=>({x:x0+x*k,y:y0+y*k}));box={x:x0,y:y0,w,h};
+}
+function layout(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const r=rnd(7);stars=Array.from({length:Math.round(W*H/2600)},()=>({x:r()*W,y:r()*H*.7,s:r()*1.3+.3,ph:r()*6.28}));
+  placeCons();
+}
+function hill(y0,amp,f,ph,col){
+  cx.fillStyle=col;cx.beginPath();cx.moveTo(0,H);
+  for(let i=0,n=Math.ceil(W/8);i<=n;i++){const x=Math.min(W,i*8);cx.lineTo(x,y0+Math.sin(x/W*f+ph)*amp+Math.sin(x/W*f*2.3+ph*2)*amp*.35);}
+  cx.lineTo(W,H);cx.closePath();cx.fill();
+}
+function house(){
+  const hx=W*.5,hy=H*.7,s=Math.min(W,H)*.09;
+  cx.fillStyle='#0c0622';
+  cx.beginPath();cx.moveTo(hx-s,hy);cx.lineTo(hx-s,hy-s*.9);cx.lineTo(hx,hy-s*1.7);cx.lineTo(hx+s,hy-s*.9);cx.lineTo(hx+s,hy);cx.closePath();cx.fill();
+  cx.fillRect(hx+s*.45,hy-s*1.55,s*.25,s*.5);
+  const glow=S.phase==='done'?1:.35+S.p*.4;
+  const g=cx.createRadialGradient(hx,hy-s*.55,2,hx,hy-s*.55,s*2.2);
+  g.addColorStop(0,`rgba(255,181,158,${.35*glow})`);g.addColorStop(1,'rgba(255,181,158,0)');
+  cx.fillStyle=g;cx.fillRect(hx-s*3,hy-s*3,s*6,s*4);
+  cx.fillStyle=`rgba(255,${190+40*glow|0},${160+30*glow|0},${.55+.45*glow})`;
+  cx.fillRect(hx-s*.28,hy-s*.85,s*.56,s*.5);
+  cx.fillStyle='#0c0622';cx.fillRect(hx-s*.02,hy-s*.85,s*.04,s*.5);cx.fillRect(hx-s*.28,hy-s*.62,s*.56,s*.04);
+  return {x:hx,y:hy-s*.6,s};
+}
+function orbPos(h){
+  const e=S.p<.5?2*S.p*S.p:1-((-2*S.p+2)**2)/2;
+  const sx=W*.5+Math.sin(S.t*.35)*W*.18*(1-e), sy=H*.1;
+  let x=sx+(h.x-sx)*e, y=sy+(h.y-h.s*1.6-sy)*e, r=6+e*22;
+  if(S.phase==='done'){const k=Math.min(1,(S.t-S.endT)/2.5);y+=(h.s*1.6)*k;r*=1-k*.75;}
+  x+=Math.sin(S.t*40)*S.shake*6;y-=S.shake*10;
+  return {x,y,r};
+}
+/* Ordinea liniilor: una câte una, ca un creion — întâi continuă din ultima stea, apoi închide buclele, apoi ramurile, apoi componente noi */
+const EO=new Map();
+function edgeOrder(c){
+  if(EO.has(c.id))return EO.get(c.id);
+  const E=c.e,used=E.map(()=>false),lit=new Set([0]),out=[];let last=0;
+  const find=test=>{for(let i=0;i<E.length;i++){if(used[i])continue;const [a,b]=E[i];const r=test(a,b)||test(b,a);if(r)return [i,r];}return null;};
+  while(out.length<E.length){
+    const hit=find((a,b)=>a===last&&!lit.has(b)&&[a,b])||find((a,b)=>a===last&&lit.has(b)&&[a,b])||find((a,b)=>lit.has(a)&&!lit.has(b)&&[a,b])||find((a,b)=>lit.has(a)&&lit.has(b)&&[a,b])||find((a,b)=>[a,b]);
+    const [i,[a,b]]=hit;used[i]=true;out.push([a,b]);lit.add(a);lit.add(b);last=b;
+  }
+  EO.set(c.id,out);return out;
+}
+function draw(){
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0624');g.addColorStop(.6,'#22184f');g.addColorStop(1,'#3a2a6e');
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=`rgba(230,240,255,${a})`;cx.fillRect(s.x,s.y,s.s,s.s);}
+  const c=CONS[S.ci],done=S.phase==='done',O=edgeOrder(c),n=O.length,f=done?n:S.p*n,k=Math.min(n,Math.floor(f)),fr=f-k;
+  cx.lineWidth=1;cx.strokeStyle='rgba(185,166,255,.14)';cx.beginPath();
+  for(const [i,j] of c.e){cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);}
+  cx.stroke();
+  const lit=new Set();if(S.p>0||done)lit.add(O[0][0]);
+  cx.lineWidth=1.5;cx.strokeStyle='rgba(205,190,255,.6)';cx.beginPath();
+  for(let m=0;m<k;m++){const [i,j]=O[m];cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);lit.add(i);lit.add(j);}
+  if(k<n&&fr>0){const [i,j]=O[k],a=cons[i],b=cons[j];lit.add(i);cx.moveTo(a.x,a.y);cx.lineTo(a.x+(b.x-a.x)*fr,a.y+(b.y-a.y)*fr);}
+  cx.stroke();
+  cons.forEach((q,i)=>{const on=lit.has(i);
+    if(on){const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,13);gl.addColorStop(0,'rgba(230,247,255,.45)');gl.addColorStop(1,'rgba(230,247,255,0)');cx.fillStyle=gl;cx.fillRect(q.x-13,q.y-13,26,26);}
+    cx.fillStyle=on?'#f3f8ff':'rgba(185,166,255,.45)';cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
+  if(done){const k=Math.min(1,(S.t-S.endT)/1.5);cx.globalAlpha=k;cx.fillStyle='#d9d0ff';cx.font='600 18px Fredoka, Nunito, system-ui, sans-serif';cx.textAlign='center';
+    cx.fillText(name(c),W/2,Math.min(box.y+box.h+30,H*.56));cx.globalAlpha=1;cx.textAlign='start';}
+  hill(H*.66,H*.03,3,1,'#2a1d5c');hill(H*.72,H*.025,4,2.4,'#1c1243');
+  const h=house();hill(H*.8,H*.02,5,4,'#140c33');
+  const o=orbPos(h), breath=reduce?0:Math.sin(S.t*Math.PI/4);
+  const hr=o.r*(3.2+(S.calm?breath*.8:0));
+  const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
+  q.addColorStop(0,'rgba(230,247,255,.9)');q.addColorStop(.25,'rgba(185,166,255,.35)');q.addColorStop(1,'rgba(185,166,255,0)');
+  cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();
+  cx.fillStyle='#f6fcff';cx.beginPath();cx.arc(o.x,o.y,o.r*.55,0,7);cx.fill();
+  if(S.phase==='play'&&S.useTouch&&!S.held){cx.strokeStyle='rgba(230,247,255,.5)';cx.setLineDash([4,6]);cx.beginPath();cx.arc(o.x,o.y,o.r*1.6+10,0,7);cx.stroke();cx.setLineDash([]);}
+  if(done){const k=Math.min(1,Math.max(0,(S.t-S.endT-4)/6));cx.fillStyle=`rgba(5,2,15,${k*.7})`;cx.fillRect(0,0,W,H);}
+}
+
+let mic=null,an=null,buf=null,lastG=null,motionSeen=0;
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  motionSeen++;
+  if(lastG){const d=Math.abs(a.x-lastG.x)+Math.abs(a.y-lastG.y)+Math.abs(a.z-lastG.z);S.moveAmt+=(d-S.moveAmt)*(d>S.moveAmt?.5:.08);}
+  lastG={x:a.x,y:a.y,z:a.z};
+}
+async function startSensors(my){
+  try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){await DeviceMotionEvent.requestPermission();}}catch(e){}
+  if(my!==run)return;
+  addEventListener('devicemotion',onMotion);
+  try{
+    const sm=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    let ac;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){sm.getTracks().forEach(k=>k.stop());throw e;}
+    if(my!==run){sm.getTracks().forEach(k=>k.stop());ac.close().catch(()=>{});return;}
+    if(mic)stopMic();
+    an=ac.createAnalyser();an.fftSize=1024;buf=new Float32Array(an.fftSize);
+    ac.createMediaStreamSource(sm).connect(an);mic={sm,ac};
+  }catch(e){if(my===run){mic=null;an=null;}}
+}
+function stopMic(){if(mic){mic.sm.getTracks().forEach(k=>k.stop());mic.ac.close().catch(()=>{});}mic=null;an=null;}
+function stopSensors(){removeEventListener('devicemotion',onMotion);stopMic();}
+function readDb(){
+  if(!an)return;an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;
+  const db=20*Math.log10(Math.sqrt(s/buf.length)+1e-9);S.db+=(db-S.db)*(db>S.db?.5:.12);
+}
+
+let lastP=null;
+cv.addEventListener('pointerdown',e=>{S.held=true;lastP={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!S.held||!lastP)return;S.touchAmt+=Math.hypot(e.clientX-lastP.x,e.clientY-lastP.y);lastP={x:e.clientX,y:e.clientY};});
+const lift=()=>{S.held=false;lastP=null;};
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+
+let wake=null,run=0;
+async function keepAwake(my){try{const w=await navigator.wakeLock?.request('screen');if(!w)return;if(my!==run||S.phase==='idle'||S.phase==='done'){w.release().catch(()=>{});return;}wake=w;}catch(e){}}
+function releaseWake(){const w=wake;wake=null;try{w?.release().catch(()=>{});}catch(e){}}
+window.__jlRes=()=>({mic:!!mic,wake:!!wake});
+
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);S[key]=+b.dataset.v;});}
+seg('dur','dur');seg('lvl','lvl');
+
+const nights=()=>+(st('jl-nopti')||0);
+function setCons(i){
+  S.ci=(i+CONS.length)%CONS.length;placeCons();
+  const c=CONS[S.ci],free=isFree(c);
+  $('cName').textContent=name(c);
+  if(!free){const sm=document.createElement('small');sm.textContent=t('locked');$('cName').append(sm);}
+  $('go').hidden=!free;$('buy').hidden=free;
+  if(!free){$('lockMsg').textContent=t('lockMsg')(PAY.price[L]);
+    const b=$('buyBtn');
+    if(PAY.url){b.href=PAY.url;b.textContent=t('buy')(PAY.price[L]);b.removeAttribute('aria-disabled');}
+    else{b.removeAttribute('href');b.textContent=t('soon');b.setAttribute('aria-disabled','true');}}
+}
+function nextPlayable(i){for(let k=1;k<=CONS.length;k++){const j=(i+k)%CONS.length;if(isFree(CONS[j]))return j;}return i;}
+function render(){
+  document.documentElement.lang=L;document.title=t('title');
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
+  $('lang').textContent=t('langBtn');$('codeIn').placeholder=t('codePh');
+  if(S.phase==='idle')$('sub').textContent=t('idle');
+  $('nights').textContent=nights()?t('nights')(nights()):'';
+  const us=$('unlockState');us.textContent=S.unlocked?t('unlocked'):t('free');
+  if(S.unlocked){const cb=document.createElement('b');cb.style.whiteSpace='nowrap';cb.textContent=st('jl-code')||'';us.append(cb);}
+  $('codeF').hidden=S.unlocked;
+  setCons(S.ci);
+}
+$('lang').addEventListener('click',()=>{L=L==='ro'?'en':'ro';sv('jl-lang',L);render();});
+$('prevC').addEventListener('click',()=>setCons(S.ci-1));$('nextC').addEventListener('click',()=>setCons(S.ci+1));
+
+async function tryCode(raw,silent){
+  const norm=(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!norm)return false;
+  if(!crypto?.subtle){if(!silent)$('codeMsg').textContent=t('codeNo');return false;}
+  const hb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm));
+  const hx=[...new Uint8Array(hb)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hx===CODE_HASH){S.unlocked=true;sv('jl-unlocked','1');sv('jl-code',(raw||'').toUpperCase().trim());render();$('codeMsg').textContent=t('codeOk');return true;}
+  if(!silent)$('codeMsg').textContent=t('codeBad');return false;
+}
+$('codeF').addEventListener('submit',e=>{e.preventDefault();tryCode($('codeIn').value,false);});
+
+function chips(){
+  const Lv=LV[S.lvl];
+  const set=(el,show,ok,txt)=>{el.hidden=!show;el.textContent=txt;el.classList.toggle('bad',!ok);};
+  set($('cMove'),S.useMove,S.still,t(S.still?'still':'moving'));
+  set($('cSound'),S.useSound,S.quiet,t(S.quiet?'quiet':'noise'));
+  const fOk=S.held&&S.touchAmt<Lv.px;
+  set($('cTouch'),S.useTouch,fOk,t(S.held?(fOk?'fStill':'fMove'):'fPlace'));
+}
+const hideChips=()=>{for(const el of ['cMove','cSound','cTouch'])$(el).hidden=true;};
+
+async function begin(){
+  if(!isFree(CONS[S.ci]))return;
+  $('start').hidden=true;$('end').hidden=true;
+  const my=++run;
+  S.phase='calib';S.p=0;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
+  $('hint').textContent=t('calib');$('hint').style.opacity=1;
+  await startSensors(my);
+  if(my!==run||S.phase!=='calib')return;
+  keepAwake(my);
+  const samples=[];const t0=performance.now();
+  await new Promise(res=>{const tick=()=>{readDb();samples.push(S.db);performance.now()-t0<1800?setTimeout(tick,60):res();};tick();});
+  if(my!==run||S.phase!=='calib')return;
+  if(an&&samples.length>5){samples.sort((a,b)=>a-b);S.base=samples[Math.floor(samples.length*.5)];}
+  S.useSound=!!an&&isFinite(S.base)&&S.base>-140;
+  S.useMove=motionSeen>3;
+  S.useTouch=!S.useMove&&!S.useSound;
+  $('hint').textContent=t(S.useTouch?'hTouch':'hStill');
+  setTimeout(()=>{if(S.phase==='play')$('hint').style.opacity=S.useTouch?.85:0;},4000);
+  $('sub').textContent=t('cons')(name(CONS[S.ci]));
+  $('hud').hidden=false;S.phase='play';
+}
+function finish(){
+  S.phase='done';S.endT=S.t;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;hideChips();
+  const n=nights()+1;sv('jl-nopti',n);sv('jl-ci',S.ci);
+  const c=CONS[S.ci],sy=STORIES[c.id][L];
+  $('endTxt').textContent=t('endTxt')(name(c))+(c.z?' '+t('zod'):'');
+  $('endCount').textContent=t('nights')(n);$('stT').textContent=sy.t;$('stF').textContent=sy.f;
+  render();
+  setTimeout(()=>{if(S.phase==='done'){$('end').hidden=false;$('end').scrollTop=0;}},2600);
+}
+function stop(){run++;S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('start').hidden=false;hideChips();render();}
+$('go').addEventListener('click',begin);
+$('again').addEventListener('click',()=>{S.phase='idle';setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;render();});
+$('stop').addEventListener('click',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(S.phase==='play'||S.phase==='calib'))stop();});
+addEventListener('resize',layout);
+
+let prev=performance.now();
+function frame(now){
+  const dt=Math.min(.1,(now-prev)/1000);prev=now;S.t+=dt;
+  if(S.phase==='play'){
+    const Lv=LV[S.lvl];readDb();
+    S.still=!S.useMove||S.moveAmt<Lv.move;
+    S.quiet=!S.useSound||S.db<Math.max(S.base+Lv.db,Lv.floor);
+    const touchOk=!S.useTouch||(S.held&&S.touchAmt<Lv.px);
+    S.touchAmt*=Math.pow(.02,dt);
+    const ok=S.still&&S.quiet&&touchOk;
+    if(!ok)S.lastBad=S.t;
+    S.calm=ok&&S.t-S.lastBad>.25;
+    if(S.calm)S.p=Math.min(1,S.p+dt/S.dur);
+    else if(!ok){S.p=Math.max(0,S.p-dt/S.dur*.6);if(!S.useTouch||S.held)S.shake=Math.min(1,S.shake+dt*4);}
+    $('prog').style.width=(S.p*100).toFixed(1)+'%';
+    chips();
+    if(S.p>=1)finish();
+  }
+  S.shake=Math.max(0,S.shake-dt*2);
+  draw();requestAnimationFrame(frame);
+}
+
+const lastCi=+(st('jl-ci')??-1);
+layout();
+S.ci=lastCi<0?CONS.findIndex(c=>c.id==='UMa'):nextPlayable(lastCi);
+render();
+const hm=location.hash.match(/^#cod-([A-Za-z0-9-]+)$/);
+if(hm)tryCode(hm[1],false).then(ok=>{if(ok){$('start').querySelector('details').open=true;}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
