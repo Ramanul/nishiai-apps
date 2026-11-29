@@ -28,6 +28,7 @@ fails, notes = [], []
 def light(png):
     """(media canalului albastru, luminanța medie) a unei capturi, 0–255."""
     import io
+
     from PIL import Image
     im = Image.open(io.BytesIO(png)).convert("RGB").resize((90, 195))
     px = list(im.getdata()); n = len(px)
@@ -38,8 +39,10 @@ def check(cond, msg):
 
 SALE_OPEN = "2026-12-03T10:00:00+02:00"  # după deschiderea vânzării; testele de flux complet rulează aici
 
-async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OPEN):
+async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OPEN, breath=False):
     ctx = await b.new_context(**dev, locale=lang, permissions=["microphone"] if mic else [])
+    if not breath:  # respirația (21 s) e testată separat, la secțiunea 7b
+        await ctx.add_init_script("try{if(!localStorage.getItem('jl-breath'))localStorage.setItem('jl-breath','0')}catch(e){}")
     if now:  # mută ceasul paginii, păstrând curgerea timpului
         await ctx.add_init_script(f"{{const o=Date.parse('{now}')-Date.now(),n=Date.now.bind(Date);Date.now=()=>n()+o;}}")
     if block_mic:
@@ -188,6 +191,51 @@ async def main():
         check(not await pg.evaluate("window.__jl.still"), "scuturarea e detectată")
         await pg.evaluate("window.__sh=0"); await pg.wait_for_timeout(900)
         check(await pg.evaluate("window.__jl.still"), "revine la nemișcat")
+        await ctx.close()
+        # 7b. F3 — respirația ghidată (implicit pornită) și valurile opționale
+        ctx, pg = await new_page(b, dev, mic=True, breath=True)
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        await pg.click("summary")
+        bp = await pg.evaluate("[...document.querySelectorAll('#breathOn button,#waveOn button')].map(x=>x.getAttribute('aria-pressed'))")
+        check(bp == ["true", "false", "false", "true"], f"implicit: respirația pornită, valurile oprite ({bp})")
+        await pg.click('#waveOn button[data-v="1"]')
+        check(await pg.evaluate("localStorage.getItem('jl-wave')") == "1", "părintele pornește valurile și alegerea se salvează")
+        await pg.click("summary")
+        await pg.tap("#go"); await pg.wait_for_timeout(500)
+        check(await pg.evaluate("window.__jl.phase") == "breath" and await pg.is_visible("#skipB"), "jocul începe cu respirația, cu buton „Sari peste”")
+        check("Trage aer" in await pg.text_content("#hint"), "primul pas: „Trage aer ușor”")
+        w0 = await pg.evaluate("[window.__jlWave&&window.__jlWave.ac.state, window.__jl.bk]")
+        await pg.wait_for_timeout(2200)
+        k_in = await pg.evaluate("window.__jl.bk")
+        await pg.wait_for_timeout(2400)
+        k_out = await pg.evaluate("window.__jl.bk")
+        check(w0[0] == "running", f"valurile cântă în timpul respirației ({w0[0]})")
+        check(k_in > 0.7 and k_out < k_in and "Suflă" in await pg.text_content("#hint"), f"Luminița crește la inspir ({k_in:.2f}) și scade la expir ({k_out:.2f})")
+        await pg.click("#skipB")
+        await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        gap = await pg.evaluate("window.__jl.sensAt-window.__jl.waveOffAt")
+        res = await pg.evaluate("window.__jlRes()")
+        check(gap >= 1750 and not res["wave"], f"valurile se sting, apoi 800 ms de liniște înainte de microfon ({gap:.0f} ms de la oprire)")
+        s = await pg.evaluate("({...window.__jl})")
+        check(s["useSound"], "după valuri, microfonul calibrează normal")
+        check(not pg.errs, f"fără erori în respirație ({pg.errs[:3]})")
+        await ctx.close()
+        # 7c. Respirația merge și în modul deget, și se oprește curat când pagina e ascunsă
+        ctx, pg = await new_page(b, dev, block_mic=True, breath=True)
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        await pg.tap("#go"); await pg.wait_for_timeout(400)
+        await pg.evaluate("window.__jl.bT-=20.5")  # sare la ultima jumătate de secundă a celor 3 cicluri (21 s)
+        await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        check(await pg.evaluate("window.__jl.useTouch") and await pg.is_hidden("#skipB"), "respirația se termină singură, apoi modul deget fără microfon")
+        await ctx.close()
+        ctx, pg = await new_page(b, dev, mic=True, breath=True)
+        await pg.add_init_script("localStorage.setItem('jl-wave','1')")
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        await pg.tap("#go"); await pg.wait_for_timeout(800)
+        await pg.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))")
+        await pg.wait_for_timeout(2500)
+        res = await pg.evaluate("window.__jlRes()")
+        check(await pg.evaluate("window.__jl.phase") == "idle" and not res["wave"] and not res["mic"], f"ascuns în timpul respirației -> oprit, fără sunet și fără microfon ({res})")
         await ctx.close()
         # 8. Pagina ascunsă cât timp se cere microfonul: nu rămâne microfonul pornit (Codex P1)
         ctx, pg = await new_page(b, dev, mic=True)
