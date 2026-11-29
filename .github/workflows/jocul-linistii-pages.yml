@@ -34,7 +34,7 @@ jobs:
           cp jocul-linistii/index.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
           cp jocul-linistii/fonts/* _site/fonts/
           mkdir -p _site/media && cp jocul-linistii/media/* _site/media/
-          cp jocul-linistii/manifest.webmanifest jocul-linistii/sw.js _site/
+          cp jocul-linistii/manifest.webmanifest jocul-linistii/sw.js jocul-linistii/og.png _site/
           mkdir -p _site/icons && cp jocul-linistii/icons/* _site/icons/
       - uses: actions/upload-pages-artifact@v3
         with:

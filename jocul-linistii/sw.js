@@ -2,7 +2,7 @@
    Pagina: rețea întâi (ca actualizările să ajungă), cache dacă nu e rețea.
    Restul (fonturi, iconițe, pagini legale): cache întâi.
    Versiunea e amprenta lui index.html, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
-const VER = 'jl-603619b323e0';
+const VER = 'jl-1818f30bd39d';
 const SHELL = ['./', 'index.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/fredoka-latin-600-normal.woff2', 'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
