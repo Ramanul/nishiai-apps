@@ -110,6 +110,8 @@ body.night .chip{color:#c88a50;border-color:rgba(255,150,70,.3);background:rgba(
 body.night .chip.bad{color:#e0a060;background:rgba(120,50,10,.35)}
 .ask{font-size:15px;color:var(--soft);font-style:italic}
 #pre[hidden]{display:none}
+.top{transition:opacity 1.5s}
+.top.gone{opacity:0;pointer-events:none}
 @media(max-width:380px){.lbl{width:100%}.panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){.hint{transition:none}}
 </style>
@@ -460,11 +462,11 @@ function finish(){
   render();
   setTimeout(()=>{if(S.phase==='done'){$('end').hidden=false;$('end').scrollTop=0;}},2600);
 }
-function stop(){run++;S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;$('start').hidden=false;document.body.classList.remove('night');hideChips();render();}
+function stop(){run++;document.querySelector('.top').classList.remove('gone');S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;$('start').hidden=false;document.body.classList.remove('night');hideChips();render();}
 /* Noapte bună: copilul atinge căsuța, lumina din fereastră se stinge, apoi tot ecranul. Fără „încă o dată”. */
 function goodNight(){if(S.phase!=='done')return;$('end').hidden=true;S.phase='gn';S.gnT=S.t;$('hint').textContent=t('gnHint');$('hint').style.opacity=1;}
-function sleep(){if(S.phase!=='gn')return;S.phase='sleep';S.sleepT=S.t;$('hint').style.opacity=0;}
-function toStart(){S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;document.body.classList.remove('night');$('hint').style.opacity=0;render();}
+function sleep(){if(S.phase!=='gn')return;S.phase='sleep';S.sleepT=S.t;document.querySelector('.top').classList.add('gone');$('hint').style.opacity=0;}
+function toStart(){document.querySelector('.top').classList.remove('gone');S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;document.body.classList.remove('night');$('hint').style.opacity=0;render();}
 window.__jlHome=toStart;
 $('gnBtn').addEventListener('click',goodNight);
 let lastTap=0;
