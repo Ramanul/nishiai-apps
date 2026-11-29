@@ -116,7 +116,7 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
     <div class="seg" id="lvl"><button data-v="0" aria-pressed="false" data-t="easy"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" aria-pressed="false" data-t="hard"></button></div></div>
   <button class="go" id="go" data-t="go"></button>
   <div id="buy" hidden><p class="lockmsg" id="lockMsg"></p><a class="go" id="buyBtn" rel="noopener" target="_blank"></a></div>
-  <button class="inst" id="inst" hidden data-t="install"></button>
+  <button class="inst" id="inst" data-t="install"></button>
   <details><summary data-t="parents"></summary>
     <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p><p data-t="p5"></p>
     <p id="nights"></p>
@@ -436,8 +436,10 @@ if(hm)tryCode(hm[1],false).then(ok=>{if(ok){$('start').querySelector('details').
 /* Aplicație instalabilă (PWA): butonul apare doar când browserul oferă instalarea. */
 let instEv=null;
 const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!isApp)$('inst').hidden=false;});
-$('inst').addEventListener('click',async()=>{if(!instEv)return;const ev=instEv;instEv=null;$('inst').hidden=true;try{await ev.prompt();await ev.userChoice;}catch(e){}});
+if(isApp)$('inst').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;});
+/* Fără ofertă de la browser (ex. browserul Huawei): deschide instrucțiunile din meniul browserului. */
+$('inst').addEventListener('click',async()=>{if(!instEv){const d=$('start').querySelector('details');d.open=true;document.querySelector('[data-t="p5"]').scrollIntoView({block:'center',behavior:'smooth'});return;}const ev=instEv;instEv=null;$('inst').hidden=true;try{await ev.prompt();await ev.userChoice;}catch(e){}});
 addEventListener('appinstalled',()=>{instEv=null;$('inst').hidden=true;});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 requestAnimationFrame(frame);

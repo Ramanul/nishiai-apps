@@ -34,6 +34,8 @@ def main(out):
     d.rounded_rectangle((90, 1470, W - 90, 1640), radius=40, fill=(243, 251, 255))
     centered(d, 1517, "ramanul.github.io/nishiai-apps", 56, (27, 18, 64))
     centered(d, 1690, "apasă „Instalează jocul pe telefon”", 44, (190, 180, 235))
+    centered(d, 1755, "sau din meniul browserului: „Adaugă pe ecranul", 40, (190, 180, 235))
+    centered(d, 1808, "de pornire” / „Instalează aplicația”", 40, (190, 180, 235))
     img.save(out, optimize=True)
     print(out)
 

@@ -129,7 +129,9 @@ async def main():
         check(man["display"] == "standalone" and man["start_url"] == "./" and any(i["sizes"] == "512x512" and i.get("purpose") == "maskable" for i in man["icons"]), "manifest valid, cu iconiță maskable 512")
         bad = [i["src"] for i in man["icons"] if not (await pg.request.get(f"http://localhost:{PORT}/{i['src']}")).ok]
         check(not bad, f"toate iconițele din manifest există ({bad})")
-        check(await pg.is_hidden("#inst"), "butonul de instalare e ascuns cât browserul nu oferă instalarea")
+        check(await pg.is_visible("#inst"), "butonul de instalare e vizibil și fără oferta browserului")
+        await pg.click("#inst"); await pg.wait_for_timeout(400)
+        check(await pg.evaluate("document.querySelector('#start details').open") and await pg.is_visible('[data-t="p5"]'), "fără oferta browserului, butonul arată instrucțiunile din meniu")
         await pg.evaluate("{const e=new Event('beforeinstallprompt');e.prompt=()=>{window.__pr=1;return Promise.resolve()};e.userChoice=Promise.resolve({outcome:'accepted'});dispatchEvent(e)}")
         check(await pg.is_visible("#inst") and "Instalează" in await pg.text_content("#inst"), "butonul apare când browserul oferă instalarea")
         await pg.click("#inst"); await pg.wait_for_timeout(200)
