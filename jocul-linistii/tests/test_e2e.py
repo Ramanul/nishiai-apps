@@ -34,6 +34,14 @@ def light(png):
     px = list(im.getdata()); n = len(px)
     return sum(q[2] for q in px) / n, sum(.2126 * q[0] + .7152 * q[1] + .0722 * q[2] for q in px) / n
 
+def peak(png):
+    """Cel mai luminos pixel (luminanță 0–255): media pe tot ecranul ascunde un titlu mic rămas aprins (Codex P2, #19)."""
+    import io
+
+    from PIL import Image
+    im = Image.open(io.BytesIO(png)).convert("L")
+    return max(im.getdata())
+
 def check(cond, msg):
     (notes if cond else fails).append(("OK  " if cond else "FAIL") + " " + msg)
 
@@ -115,10 +123,12 @@ async def main():
         await pg.click("#gnBtn"); await pg.wait_for_timeout(300)
         check(await pg.evaluate("window.__jl.phase") == "gn" and "căsuța" in await pg.text_content("#hint"), "„Noapte bună”: copilul e invitat să atingă căsuța")
         await pg.mouse.click(195, 560); await pg.wait_for_timeout(6500)
-        b_s, l_s = light(await pg.screenshot())
-        check(await pg.evaluate("window.__jl.phase") == "sleep" and l_s < 2 and b_s < 2, f"după atingere ecranul se stinge complet (luminanță {l_s:.2f})")
+        shot = await pg.screenshot(); b_s, l_s = light(shot); pk = peak(shot)
+        check(await pg.evaluate("window.__jl.phase") == "sleep" and l_s < 2 and b_s < 2 and pk < 12, f"după atingere ecranul se stinge complet, inclusiv titlul (luminanță {l_s:.2f}, cel mai luminos pixel {pk})")
         await pg.mouse.dblclick(195, 400); await pg.wait_for_timeout(400)
         check(await pg.evaluate("window.__jl.phase") == "idle" and await pg.is_visible("#start") and not await pg.evaluate("document.body.classList.contains('night')"), "dublă atingere pe negru: înapoi la început")
+        await pg.wait_for_timeout(1600)  # tranziția de opacitate a titlului durează 1,5 s
+        check(await pg.evaluate("getComputedStyle(document.querySelector('.top')).opacity") == "1", "înapoi la început, titlul reapare")
         intro = await pg.evaluate("document.querySelector('[data-t=intro]').textContent")
         check("sperie" not in intro and "așteaptă" in intro, "textul nu mai spune că Luminița se sperie")
         # 3a. Povestea înainte de joc (varianta A), aleasă de părinte
