@@ -26,7 +26,7 @@ Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** c
 
 | # | Schimbare | De ce (principiul) | Cost estimat |
 |---|---|---|---|
-| 1 | **Butonul de cumpărare ajunge în zona pentru părinți**, în spatele unei porți pentru adulți: o adunare aleatorie cu numere scrise în litere (copiii de 6–7 ani învață repede un gest fix, deci nu „ține apăsat”). La constelațiile blocate copilul vede doar „Asta se deschide cu un părinte”. | 9: azi oferta apare direct copilului, în mijlocul jocului — e presiune de cumpărare pe un copil. | mic |
+| 1 | **Butonul de cumpărare ajunge în zona pentru părinți**, în spatele unei porți pentru adulți: o adunare aleatorie cu numere scrise în litere (copiii de 6–7 ani învață repede un gest fix, deci nu „ține apăsat”). Copilul nu vede constelațiile blocate și nicio ofertă; cumpărarea există doar în „Pentru părinți”. | 9: azi oferta apare direct copilului, în mijlocul jocului — e presiune de cumpărare pe un copil. | mic |
 | 2 | **Mod de noapte strict**: fundal negru absolut (`#000`), text și lumini doar în chihlimbar/portocaliu închis, fără alb și fără albastru pe ecranele de după start [INTERPRETARE: studiul Hartstein n-a testat culori, doar intensități; paleta caldă e o măsură de prudență], iar finalul **se stinge complet** („Noapte bună” pe negru, apoi ecran negru). | 1, 2 | mic–mediu |
 | 3 | **Unde stă povestea — se testează, nu se presupune.** Varianta A: părintele citește povestea înainte, apoi copilul o aduce acasă pe Luminiță, iar jocul se încheie pe întuneric. Varianta B (obiecția Gemini: copiii de 3–5 ani pot fi nerăbdători să ajungă „la joc”): jocul întâi, apoi povestea pe ecran foarte slab, chihlimbar, și ecranul se stinge după ea. Ambele se oferă în F2 ca setare pentru părinte; alegem după testul cu familii. | 1, 3, 4 | mediu |
 | 4 | **Trei respirații ghidate la început**: Luminița se umflă (inspiră — „miroase floarea”) și se micșorează (expiră — „suflă lumânarea”), 3–4 cicluri, cu un sunet foarte încet de val, opțional, doar în această fază (înainte să pornească microfonul). Fără detectarea respirației. | 6; Gemini: un cerc abstract e greu de urmat fără un indiciu auditiv | mic |
@@ -37,6 +37,12 @@ Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** c
 | 9 | **Panou pentru părinte**, local pe telefon: doar serile petrecute împreună și constelațiile aprinse. Fără „reușite/eșecuri” și fără cât a fost nevoie de ajutor, ca să nu adauge anxietate de performanță. Nimic nu pleacă de pe telefon. | 3, 4 | mediu |
 | 10 | **„Noapte bună, stea”**: ultimul gest e al copilului — atinge steaua ca să-i spună noapte bună, apoi ecranul se stinge; mutăm atenția de pe ecran spre ursuleț, pătură, părinte. [INTERPRETARE, inspirat din ideea de obiect de tranziție (Winnicott); nu am un studiu care să testeze asta într-o aplicație] | 1, 7 | mic |
 
+### Regula serii
+La culcare, nimic nu cere atenție, nu poate fi ratat și nu creează dorință (cerută de Alexandru, 29 nov):
+- **Seara nu se vinde deloc.** După „Începe” nu mai există nicio legătură cu cumpărarea; pachetul se cumpără doar din „Pentru părinți”.
+- **Copilul vede doar constelațiile pe care le poate juca.** Cele blocate apar doar părintelui.
+- **Adunarea e doar încuietoarea adulților**: nu face parte din joc; un copil care ajunge la ea o închide fără să piardă nimic.
+
 ## 5. Ce NU facem (anti-modele)
 - Puncte, monede, insigne, cutii-surpriză, recompense aleatorii.
 - Serii zilnice, notificări push, mesaje de tip „Luminița e tristă că n-ai venit”.
@@ -46,7 +52,7 @@ Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** c
 - Analiză/tracking prin terți.
 
 ## 6. Felii verticale (fiecare livrabilă și verificabilă separat)
-1. **F1 — Siguranță și încredere (1 zi):** schimbările #1, #5, #7. Criterii: copilul nu vede niciun preț; textul nu mai conține „sperie”/„startled”; testul E2E simulează un copil care se mișcă mereu și confirmă finalul în ≤ 2× durata.
+1. **F1 — Siguranță și încredere (1 zi):** schimbările #1, #5, #7. Criterii: copilul nu vede niciun preț și nicio constelație blocată în fluxul de seară; textul nu mai conține „sperie”/„startled”; testul E2E simulează un copil care se mișcă mereu și confirmă finalul în ≤ 2× durata.
 2. **F2 — Seara întunecată (1–2 zile):** #2 + #3 + #10. Criterii: luminanța medie a ecranelor de după start sub un prag măsurat în test (capturi, medie de pixeli); ultimul cadru e negru; ambele variante ale poveștii (A și B) funcționează și se aleg din panoul pentru părinți.
 3. **F3 — Corpul se calmează (1 zi):** #4. Criterii: 3–4 cicluri, ~4 s inspir / ~6 s expir, se poate sări.
 4. **F4 — Împreună (1–2 zile):** #6 + #9.
