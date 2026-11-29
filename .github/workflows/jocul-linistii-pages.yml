@@ -33,6 +33,7 @@ jobs:
           mkdir -p _site/fonts
           cp jocul-linistii/index.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
           cp jocul-linistii/fonts/* _site/fonts/
+          mkdir -p _site/media && cp jocul-linistii/media/* _site/media/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
