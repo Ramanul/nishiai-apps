@@ -92,6 +92,24 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
 .story p{color:var(--ink);font-size:16px;line-height:1.6}
 .fact{font-size:14px!important;color:var(--soft)!important}
 .count{font:600 15px Fredoka,Nunito,sans-serif;color:var(--warm);margin-bottom:4px}
+/* Modul de noapte: după „Începe”, totul trece în chihlimbar pe negru (copiii mici sunt foarte sensibili la lumina de seară). */
+body.night{background:#000}
+body.night h1,body.night .sub{color:#b8783f}
+body.night .panel{background:rgba(0,0,0,.92);border-color:rgba(255,150,70,.22)}
+body.night .panel h2,body.night .story h3{color:#e0a060}
+body.night .panel p,body.night .story p{color:#c88a50}
+body.night .fact{color:#a87240!important}
+body.night .count{color:#c88a50}
+body.night .story{border-color:rgba(255,150,70,.2)}
+body.night .go{background:transparent;border:1px solid rgba(255,160,80,.45);color:#e0a060;box-shadow:none}
+body.night .hint{color:#c88a50}
+body.night .bar{background:rgba(255,150,70,.14)}
+body.night .bar i{background:linear-gradient(90deg,#7a3f12,#d08a4a)}
+body.night .stop{color:#c88a50;border-color:rgba(255,150,70,.3);background:rgba(0,0,0,.6)}
+body.night .chip{color:#c88a50;border-color:rgba(255,150,70,.3);background:rgba(0,0,0,.6)}
+body.night .chip.bad{color:#e0a060;background:rgba(120,50,10,.35)}
+.ask{font-size:15px;color:var(--soft);font-style:italic}
+#pre[hidden]{display:none}
 @media(max-width:380px){.lbl{width:100%}.panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){.hint{transition:none}}
 </style>
@@ -110,6 +128,7 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
   <h2 data-t="h2"></h2>
   <p data-t="intro"></p>
   <p class="pnote" data-t="pnote"></p>
+  <p class="pnote" data-t="dimTip"></p>
   <div class="row"><span class="lbl" data-t="lCons"></span>
     <div class="pick"><button id="prevC" data-a="prev">‹</button><span id="cName"></span><button id="nextC" data-a="next">›</button></div></div>
   <div class="row"><span class="lbl" data-t="lDur"></span>
@@ -120,6 +139,8 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
   <button class="inst" id="inst" data-t="install"></button>
   <details><summary data-t="parents"></summary>
     <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p><p data-t="p5"></p>
+    <div class="row"><span class="lbl" data-t="lStory"></span>
+      <div class="seg" id="storyAt"><button data-v="B" aria-pressed="true" data-t="storyB"></button><button data-v="A" aria-pressed="false" data-t="storyA"></button></div></div>
     <p id="nights"></p>
     <div id="pack"><p class="lockmsg" id="packMsg"></p><button class="inst" id="packBtn" data-t="packBtn"></button>
       <div id="gate" hidden><p id="gateQ"></p><form id="gateF"><input id="gateIn" inputmode="numeric" autocomplete="off" aria-labelledby="gateQ"><button data-t="gateOk"></button></form><p id="gateMsg" aria-live="polite"></p></div>
@@ -135,12 +156,18 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
 <div class="hint" id="hint"></div>
 <div class="hud" id="hud" hidden><div class="bar"><i id="prog"></i></div><button class="stop" id="stop" data-t="stop"></button></div>
 
+<section class="panel" id="pre" hidden>
+  <h2 id="preName"></h2>
+  <div class="story"><h3 data-t="story"></h3><p id="preT"></p><p class="fact"><b data-t="didyou"></b> <span id="preF"></span></p><p class="ask" id="preAsk"></p></div>
+  <button class="go" id="preGo" data-t="preGo"></button>
+</section>
+
 <section class="panel" id="end" hidden>
   <h2 data-t="night"></h2>
   <p id="endTxt"></p>
   <div class="count" id="endCount"></div>
-  <div class="story"><h3 data-t="story"></h3><p id="stT"></p><p class="fact"><b data-t="didyou"></b> <span id="stF"></span></p></div>
-  <button class="go" id="again" data-t="again"></button>
+  <div class="story" id="endStory"><h3 data-t="story"></h3><p id="stT"></p><p class="fact"><b data-t="didyou"></b> <span id="stF"></span></p><p class="ask" id="endAsk"></p></div>
+  <button class="go" id="gnBtn" data-t="gnBtn"></button>
 </section>
 
 <script>
@@ -155,35 +182,35 @@ const FREE = ['UMa','Ori'];
 const SALE_START = Date.parse('2026-12-02T00:00:00+02:00');
 const saleOpen = () => Date.now() >= SALE_START;
 const T = {
-ro:{title:'Jocul liniștii',packBtn:'Cumpără pachetul complet',gateOk:'OK',gateQ:(a,b)=>`Doar pentru adulți: cât fac ${a} ori ${b}?`,gateBad:'Nu e corect. Încearcă alt calcul.',iosKeep:' Pe iPhone, instalează jocul pe ecranul principal ca deblocarea să rămână salvată; altfel păstrează codul.',tired:'Luminița a obosit. Atinge-o blând ca s-o conduci acasă.',docTitle:'Jocul liniștii – joc de culcare pentru copii',pnote:'Pentru părinți: un joc de culcare de 1–3 minute, fără reclame și fără cont. Detaliile și pachetul complet sunt jos, la „Pentru părinți”.',packOpen:p=>`Pachetul complet: toate cele 24 de constelații, cu poveștile lor. ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare și Orion.`,packSoon:p=>`Pachetul complet, cu toate cele 24 de constelații și poveștile lor, se poate cumpăra de miercuri, 2 decembrie: ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare și Orion.`,idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
+ro:{title:'Jocul liniștii',dimTip:'Înainte de joc: dă luminozitatea telefonului la minim.',lStory:'Povestea',storyB:'La final',storyA:'Înainte de joc',preGo:'Am citit povestea, începe',gnBtn:'Noapte bună',gnHint:'Spune-i noapte bună Luminiței: atinge căsuța.',sleepTxt:'Noapte bună. Poți încuia telefonul.',asks:['Întreabă blând: cum ar fi să plutești lângă {n}?','Întreabă blând: ce culoare are liniștea lângă {n}?','Întreabă blând: pe cine ai lua cu tine până la {n}?','Întreabă blând: ce sunet ai auzi lângă {n}?','Întreabă blând: unde ar dormi {n} în noaptea asta?','Întreabă blând: ce i-ai spune încet lui {n}?'],packBtn:'Cumpără pachetul complet',gateOk:'OK',gateQ:(a,b)=>`Doar pentru adulți: cât fac ${a} ori ${b}?`,gateBad:'Nu e corect. Încearcă alt calcul.',iosKeep:' Pe iPhone, instalează jocul pe ecranul principal ca deblocarea să rămână salvată; altfel păstrează codul.',tired:'Luminița a obosit. Atinge-o blând ca s-o conduci acasă.',docTitle:'Jocul liniștii – joc de culcare pentru copii',pnote:'Pentru părinți: un joc de culcare de 1–3 minute, fără reclame și fără cont. Detaliile și pachetul complet sunt jos, la „Pentru părinți”.',packOpen:p=>`Pachetul complet: toate cele 24 de constelații, cu poveștile lor. ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare și Orion.`,packSoon:p=>`Pachetul complet, cu toate cele 24 de constelații și poveștile lor, se poate cumpăra de miercuri, 2 decembrie: ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare și Orion.`,idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
 intro:'Stai nemișcat și în liniște. Când e zgomot sau mișcare, Luminița se oprește și te așteaptă, apoi coboară mai departe. Respiră încet, odată cu ea.',
 lCons:'Constelația',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',normal:'Normal',hard:'Greu',go:'Începe',prev:'Constelația anterioară',next:'Constelația următoare',
 parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
 p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece pe deget: copilul ține degetul pe ecran, fără să-l miște.',
-p3:'La final apare povestea constelației, de citit cu voce tare. Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
-p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
+p3:'Povestea constelației e de citit cu voce tare, la final sau înainte de joc (alegi mai jos). Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
+p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
 unlocked:'Ai deblocat toate constelațiile. Notează codul, merge și pe alt telefon: ',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare și Orion. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
 night:'Noapte bună',endTxt:n=>`Luminița a ajuns acasă și s-a culcat în căsuță. Ai aprins constelația ${n}.`,zod:'Este una dintre cele 12 constelații ale zodiacului.',
-story:'Povestea de azi',didyou:'Știai că?',again:'Încă o dată',nights:n=>`Nopți liniștite: ${n}`,cons:n=>`Constelația: ${n}`,
+story:'Povestea de azi',didyou:'Știai că?',nights:n=>`Nopți liniștite: ${n}`,cons:n=>`Constelația: ${n}`,
 buy:p=>`Plătește ${p} cu Stripe`},
-en:{title:'The Quiet Game',packBtn:'Buy the full pack',gateOk:'OK',gateQ:(a,b)=>`Adults only: what is ${a} times ${b}?`,gateBad:'Not quite. Try another one.',iosKeep:' On iPhone, add the game to your Home Screen so the unlock stays saved; otherwise keep the code.',tired:'Glimmer is tired. Touch her gently to lead her home.',docTitle:'The Quiet Game – a bedtime game for kids',pnote:'For parents: a 1–3 minute bedtime game, no ads and no account. Details and the full pack are below, under “For parents”.',packOpen:p=>`The full pack: all 24 constellations with their stories. ${p}, one payment, no subscription. Free: Ursa Major and Orion.`,packSoon:p=>`The full pack, with all 24 constellations and their stories, can be bought from Wednesday, 2 December: ${p}, one payment, no subscription. Free: Ursa Major and Orion.`,idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
+en:{title:'The Quiet Game',dimTip:'Before playing: turn the phone brightness all the way down.',lStory:'The story',storyB:'At the end',storyA:'Before playing',preGo:'We read the story, start',gnBtn:'Good night',gnHint:'Say good night to Glimmer: touch the little house.',sleepTxt:'Good night. You can lock the phone now.',asks:['Ask gently: what would it feel like to float next to {n}?','Ask gently: what colour is the quiet near {n}?','Ask gently: who would you take with you to {n}?','Ask gently: what sound would you hear near {n}?','Ask gently: where would {n} sleep tonight?','Ask gently: what would you whisper to {n}?'],packBtn:'Buy the full pack',gateOk:'OK',gateQ:(a,b)=>`Adults only: what is ${a} times ${b}?`,gateBad:'Not quite. Try another one.',iosKeep:' On iPhone, add the game to your Home Screen so the unlock stays saved; otherwise keep the code.',tired:'Glimmer is tired. Touch her gently to lead her home.',docTitle:'The Quiet Game – a bedtime game for kids',pnote:'For parents: a 1–3 minute bedtime game, no ads and no account. Details and the full pack are below, under “For parents”.',packOpen:p=>`The full pack: all 24 constellations with their stories. ${p}, one payment, no subscription. Free: Ursa Major and Orion.`,packSoon:p=>`The full pack, with all 24 constellations and their stories, can be bought from Wednesday, 2 December: ${p}, one payment, no subscription. Free: Ursa Major and Orion.`,idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
 intro:'Stay still and quiet. When there is a noise or a movement, Glimmer stops and waits for you, then keeps coming down. Breathe slowly, along with her.',
 lCons:'Constellation',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal',hard:'Hard',go:'Start',prev:'Previous constellation',next:'Next constellation',
 parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
 p2:'If the microphone or motion sensor is unavailable, the game switches to finger mode: your child rests a finger on the screen and keeps it still.',
-p3:'At the end, the constellation’s story appears for you to read aloud. The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
-p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
+p3:'The constellation’s story is for you to read aloud, at the end or before playing (choose below). The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
+p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
 unlocked:'You have unlocked all constellations. Write down your code, it also works on another phone: ',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major and Orion. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
 night:'Good night',endTxt:n=>`Glimmer is home and tucked into the little house. You lit up ${n}.`,zod:'It is one of the 12 constellations of the zodiac.',
-story:'Tonight’s story',didyou:'Did you know?',again:'Play again',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,
+story:'Tonight’s story',didyou:'Did you know?',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,
 buy:p=>`Pay ${p} with Stripe`}};
 
 const $ = id => document.getElementById(id);
@@ -194,10 +221,12 @@ const t = k => T[L][k];
 const cv = $('sky'), cx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
-const S = {ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,unlocked:st('jl-unlocked')==='1'};
+const S = {night:0,storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,unlocked:st('jl-unlocked')==='1'};
 window.__jl = S;
 let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0};
 const name = c => c[L];
+/* C(zi, noapte): culoarea se amestecă după S.night (0 = ecranul de start, 1 = noapte, chihlimbar pe negru). */
+const C=(d,n,a)=>{const k=S.night,m=i=>Math.round(d[i]+(n[i]-d[i])*k);const al=a!=null?a:(d[3]+(n[3]-d[3])*k);return `rgba(${m(0)},${m(1)},${m(2)},${al})`;};
 const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isFree = c => S.unlocked || FREE.includes(c.id);
 
@@ -220,23 +249,23 @@ function hill(y0,amp,f,ph,col){
 }
 function house(){
   const hx=W*.5,hy=H*.7,s=Math.min(W,H)*.09;
-  cx.fillStyle='#0c0622';
+  cx.fillStyle=C([12,6,34,1],[6,3,1,1]);
   cx.beginPath();cx.moveTo(hx-s,hy);cx.lineTo(hx-s,hy-s*.9);cx.lineTo(hx,hy-s*1.7);cx.lineTo(hx+s,hy-s*.9);cx.lineTo(hx+s,hy);cx.closePath();cx.fill();
   cx.fillRect(hx+s*.45,hy-s*1.55,s*.25,s*.5);
-  const glow=S.phase==='done'?1:.35+S.p*.4;
+  const glow=(S.phase==='done'||S.phase==='gn')?1:(S.phase==='sleep'?Math.max(0,1-(S.t-S.sleepT)/1.5):.35+S.p*.4);
   const g=cx.createRadialGradient(hx,hy-s*.55,2,hx,hy-s*.55,s*2.2);
-  g.addColorStop(0,`rgba(255,181,158,${.35*glow})`);g.addColorStop(1,'rgba(255,181,158,0)');
+  g.addColorStop(0,C([255,181,158,0],[255,140,60,0],.35*glow));g.addColorStop(1,C([255,181,158,0],[255,140,60,0],0));
   cx.fillStyle=g;cx.fillRect(hx-s*3,hy-s*3,s*6,s*4);
-  cx.fillStyle=`rgba(255,${190+40*glow|0},${160+30*glow|0},${.55+.45*glow})`;
+  cx.fillStyle=C([255,190+40*glow|0,160+30*glow|0,1],[230,140+30*glow|0,60,1],.25+.65*glow);
   cx.fillRect(hx-s*.28,hy-s*.85,s*.56,s*.5);
-  cx.fillStyle='#0c0622';cx.fillRect(hx-s*.02,hy-s*.85,s*.04,s*.5);cx.fillRect(hx-s*.28,hy-s*.62,s*.56,s*.04);
+  cx.fillStyle=C([12,6,34,1],[6,3,1,1]);cx.fillRect(hx-s*.02,hy-s*.85,s*.04,s*.5);cx.fillRect(hx-s*.28,hy-s*.62,s*.56,s*.04);
   return {x:hx,y:hy-s*.6,s};
 }
 function orbPos(h){
   const e=S.p<.5?2*S.p*S.p:1-((-2*S.p+2)**2)/2;
   const sx=W*.5+Math.sin(S.t*.35)*W*.18*(1-e), sy=H*.1;
   let x=sx+(h.x-sx)*e, y=sy+(h.y-h.s*1.6-sy)*e, r=6+e*22;
-  if(S.phase==='done'){const k=Math.min(1,(S.t-S.endT)/2.5);y+=(h.s*1.6)*k;r*=1-k*.75;}
+  if(S.phase==='done'||S.phase==='gn'||S.phase==='sleep'){const k=Math.min(1,(S.t-S.endT)/2.5);y+=(h.s*1.6)*k;r*=1-k*.75;}
   return {x,y,r};
 }
 /* Ordinea liniilor: una câte una, ca un creion — întâi continuă din ultima stea, apoi închide buclele, apoi ramurile, apoi componente noi */
@@ -252,33 +281,36 @@ function edgeOrder(c){
   EO.set(c.id,out);return out;
 }
 function draw(){
-  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0624');g.addColorStop(.6,'#22184f');g.addColorStop(1,'#3a2a6e');
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,C([11,6,36,1],[0,0,0,1]));g.addColorStop(.6,C([34,24,79,1],[4,2,0,1]));g.addColorStop(1,C([58,42,110,1],[9,4,1,1]));
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=`rgba(230,240,255,${a})`;cx.fillRect(s.x,s.y,s.s,s.s);}
-  const c=CONS[S.ci],done=S.phase==='done',O=edgeOrder(c),n=O.length,f=done?n:S.p*n,k=Math.min(n,Math.floor(f)),fr=f-k;
-  cx.lineWidth=1;cx.strokeStyle='rgba(185,166,255,.14)';cx.beginPath();
+  for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=C([230,240,255,0],[200,120,60,0],a*(1-.55*S.night));cx.fillRect(s.x,s.y,s.s,s.s);}
+  const c=CONS[S.ci],done=S.phase==='done'||S.phase==='gn'||S.phase==='sleep',O=edgeOrder(c),n=O.length,f=done?n:S.p*n,k=Math.min(n,Math.floor(f)),fr=f-k;
+  cx.lineWidth=1;cx.strokeStyle=C([185,166,255,.14],[200,110,50,.12]);cx.beginPath();
   for(const [i,j] of c.e){cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);}
   cx.stroke();
   const lit=new Set();if(S.p>0||done)lit.add(O[0][0]);
-  cx.lineWidth=1.5;cx.strokeStyle='rgba(205,190,255,.6)';cx.beginPath();
+  cx.lineWidth=1.5;cx.strokeStyle=C([205,190,255,.6],[230,150,80,.5]);cx.beginPath();
   for(let m=0;m<k;m++){const [i,j]=O[m];cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);lit.add(i);lit.add(j);}
   if(k<n&&fr>0){const [i,j]=O[k],a=cons[i],b=cons[j];lit.add(i);cx.moveTo(a.x,a.y);cx.lineTo(a.x+(b.x-a.x)*fr,a.y+(b.y-a.y)*fr);}
   cx.stroke();
   cons.forEach((q,i)=>{const on=lit.has(i);
-    if(on){const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,13);gl.addColorStop(0,'rgba(230,247,255,.45)');gl.addColorStop(1,'rgba(230,247,255,0)');cx.fillStyle=gl;cx.fillRect(q.x-13,q.y-13,26,26);}
-    cx.fillStyle=on?'#f3f8ff':'rgba(185,166,255,.45)';cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
-  if(done){const k=Math.min(1,(S.t-S.endT)/1.5);cx.globalAlpha=k;cx.fillStyle='#d9d0ff';cx.font='600 18px Fredoka, Nunito, system-ui, sans-serif';cx.textAlign='center';
+    if(on){const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,13);gl.addColorStop(0,C([230,247,255,.45],[240,160,90,.3]));gl.addColorStop(1,C([230,247,255,0],[240,160,90,0]));cx.fillStyle=gl;cx.fillRect(q.x-13,q.y-13,26,26);}
+    cx.fillStyle=on?C([243,248,255,1],[240,170,100,1]):C([185,166,255,.45],[170,100,50,.35]);cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
+  if(done){const k=Math.min(1,(S.t-S.endT)/1.5);cx.globalAlpha=k;cx.fillStyle=C([217,208,255,1],[214,140,80,1]);cx.font='600 18px Fredoka, Nunito, system-ui, sans-serif';cx.textAlign='center';
     cx.fillText(name(c),W/2,Math.min(box.y+box.h+30,H*.56));cx.globalAlpha=1;cx.textAlign='start';}
-  hill(H*.66,H*.03,3,1,'#2a1d5c');hill(H*.72,H*.025,4,2.4,'#1c1243');
-  const h=house();hill(H*.8,H*.02,5,4,'#140c33');
+  hill(H*.66,H*.03,3,1,C([42,29,92,1],[13,7,3,1]));hill(H*.72,H*.025,4,2.4,C([28,18,67,1],[8,4,2,1]));
+  const h=house();hill(H*.8,H*.02,5,4,C([20,12,51,1],[4,2,1,1]));
   const o=orbPos(h), breath=reduce?0:Math.sin(S.t*Math.PI/4);
   const hr=o.r*(3.2+(S.calm?breath*.8:0))*(1-S.shake*.25);
   const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
-  q.addColorStop(0,'rgba(230,247,255,.9)');q.addColorStop(.25,'rgba(185,166,255,.35)');q.addColorStop(1,'rgba(185,166,255,0)');
+  q.addColorStop(0,C([230,247,255,.9],[255,190,110,.8]));q.addColorStop(.25,C([185,166,255,.35],[230,120,40,.28]));q.addColorStop(1,C([185,166,255,0],[230,120,40,0]));
   cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();
-  cx.fillStyle='#f6fcff';cx.beginPath();cx.arc(o.x,o.y,o.r*.55,0,7);cx.fill();
-  if(S.phase==='play'&&S.useTouch&&!S.held){cx.strokeStyle='rgba(230,247,255,.5)';cx.setLineDash([4,6]);cx.beginPath();cx.arc(o.x,o.y,o.r*1.6+10,0,7);cx.stroke();cx.setLineDash([]);}
-  if(done){const k=Math.min(1,Math.max(0,(S.t-S.endT-4)/6));cx.fillStyle=`rgba(5,2,15,${k*.7})`;cx.fillRect(0,0,W,H);}
+  if(S.phase!=='sleep'){cx.fillStyle=C([246,252,255,1],[255,200,140,1]);cx.beginPath();cx.arc(o.x,o.y,o.r*.55,0,7);cx.fill();}
+  if(S.phase==='play'&&S.useTouch&&!S.held){cx.strokeStyle=C([230,247,255,.5],[230,150,80,.45]);cx.setLineDash([4,6]);cx.beginPath();cx.arc(o.x,o.y,o.r*1.6+10,0,7);cx.stroke();cx.setLineDash([]);}
+  if(done||S.phase==='gn'){const k=Math.min(1,Math.max(0,(S.t-S.endT-4)/6));cx.fillStyle=`rgba(0,0,0,${k*.6})`;cx.fillRect(0,0,W,H);}
+  if(S.phase==='sleep'){const k=Math.min(1,(S.t-S.sleepT)/5);cx.fillStyle=`rgba(0,0,0,${.6+.4*k})`;cx.fillRect(0,0,W,H);
+    const a=Math.max(0,Math.min(1,(S.t-S.sleepT-1)/1.5))*Math.max(0,1-(S.t-S.sleepT-4)/2.5);
+    if(a>0){cx.globalAlpha=a*.7;cx.fillStyle='#b8783f';cx.font='500 18px Fredoka, Nunito, system-ui, sans-serif';cx.textAlign='center';cx.fillText(t('sleepTxt'),W/2,H*.45);cx.globalAlpha=1;cx.textAlign='start';}}
 }
 
 let mic=null,an=null,buf=null,lastG=null,motionSeen=0;
@@ -322,6 +354,9 @@ window.__jlRes=()=>({mic:!!mic,wake:!!wake});
 function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);S[key]=+b.dataset.v;});}
 seg('dur','dur');seg('lvl','lvl');
+S.storyAt=st('jl-story')==='A'?'A':'B';
+$('storyAt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.storyAt=b.dataset.v;sv('jl-story',S.storyAt);render();});
+const ask=c=>{const a=t('asks');return a[(CONS.indexOf(c)+nights())%a.length].replace('{n}',name(c));};
 
 const nights=()=>+(st('jl-nopti')||0);
 function setCons(i){
@@ -354,6 +389,7 @@ function render(){
   $('codeF').hidden=S.unlocked;
   const lo=$('lost');lo.hidden=S.unlocked;lo.textContent=t('lost');const ml=document.createElement('a');ml.href='mailto:andifreelancer2@gmail.com?subject=Jocul%20linistii';ml.textContent='andifreelancer2@gmail.com';lo.append(ml,t('lost2'));
   if(!$('gate').hidden)newGate();
+  for(const x of $('storyAt').children)x.setAttribute('aria-pressed',x.dataset.v===S.storyAt);
   renderPack();
   setCons(S.ci);
 }
@@ -385,10 +421,17 @@ function chips(){
 }
 const hideChips=()=>{for(const el of ['cMove','cSound','cTouch'])$(el).hidden=true;};
 
-async function begin(){
+function begin(){
   if(!isFree(CONS[S.ci]))return;
   lockPack();
-  $('start').hidden=true;$('end').hidden=true;
+  document.body.classList.add('night');
+  if(S.storyAt==='A'){const c=CONS[S.ci],sy=STORIES[c.id][L];$('start').hidden=true;S.phase='pre';
+    $('preName').textContent=name(c);$('preT').textContent=sy.t;$('preF').textContent=sy.f;$('preAsk').textContent=ask(c);$('pre').hidden=false;$('pre').scrollTop=0;return;}
+  play();
+}
+$('preGo').addEventListener('click',()=>{$('pre').hidden=true;play();});
+async function play(){
+  $('start').hidden=true;$('end').hidden=true;$('pre').hidden=true;
   const my=++run;
   S.phase='calib';S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
   $('hint').textContent=t('calib');$('hint').style.opacity=1;
@@ -412,13 +455,21 @@ function finish(){
   const n=nights()+1;sv('jl-nopti',n);sv('jl-ci',S.ci);
   const c=CONS[S.ci],sy=STORIES[c.id][L];
   $('endTxt').textContent=t('endTxt')(name(c))+(c.z?' '+t('zod'):'');
-  $('endCount').textContent=t('nights')(n);$('stT').textContent=sy.t;$('stF').textContent=sy.f;
+  $('endCount').textContent=t('nights')(n);$('stT').textContent=sy.t;$('stF').textContent=sy.f;$('endAsk').textContent=ask(c);
+  $('endStory').hidden=S.storyAt==='A';
   render();
   setTimeout(()=>{if(S.phase==='done'){$('end').hidden=false;$('end').scrollTop=0;}},2600);
 }
-function stop(){run++;S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('start').hidden=false;hideChips();render();}
+function stop(){run++;S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;$('start').hidden=false;document.body.classList.remove('night');hideChips();render();}
+/* Noapte bună: copilul atinge căsuța, lumina din fereastră se stinge, apoi tot ecranul. Fără „încă o dată”. */
+function goodNight(){if(S.phase!=='done')return;$('end').hidden=true;S.phase='gn';S.gnT=S.t;$('hint').textContent=t('gnHint');$('hint').style.opacity=1;}
+function sleep(){if(S.phase!=='gn')return;S.phase='sleep';S.sleepT=S.t;$('hint').style.opacity=0;}
+function toStart(){S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;document.body.classList.remove('night');$('hint').style.opacity=0;render();}
+window.__jlHome=toStart;
+$('gnBtn').addEventListener('click',goodNight);
+let lastTap=0;
+cv.addEventListener('pointerdown',()=>{if(S.phase==='gn')sleep();else if(S.phase==='sleep'&&S.t-S.sleepT>3){const now=performance.now();if(now-lastTap<600)toStart();lastTap=now;}});
 $('go').addEventListener('click',begin);
-$('again').addEventListener('click',()=>{S.phase='idle';setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;render();});
 $('stop').addEventListener('click',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(S.phase==='play'||S.phase==='calib'))stop();});
 addEventListener('resize',layout);
@@ -426,6 +477,8 @@ addEventListener('resize',layout);
 let prev=performance.now();
 function frame(now){
   const dt=Math.min(.1,(now-prev)/1000);prev=now;S.t+=dt;
+  S.night+=((S.phase==='idle'?0:1)-S.night)*Math.min(1,dt*1.2);
+  if(S.phase==='gn'&&S.t-S.gnT>20)sleep();
   if(S.phase==='play'){
     const Lv=LV[S.lvl];readDb();
     S.still=!S.useMove||S.moveAmt<Lv.move;
