@@ -12,8 +12,12 @@ fails, notes = [], []
 def check(cond, msg):
     (notes if cond else fails).append(("OK  " if cond else "FAIL") + " " + msg)
 
-async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO"):
+SALE_OPEN = "2026-12-03T10:00:00+02:00"  # după deschiderea vânzării; testele de flux complet rulează aici
+
+async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OPEN):
     ctx = await b.new_context(**dev, locale=lang, permissions=["microphone"] if mic else [])
+    if now:  # mută ceasul paginii, păstrând curgerea timpului
+        await ctx.add_init_script(f"{{const o=Date.parse('{now}')-Date.now(),n=Date.now.bind(Date);Date.now=()=>n()+o;}}")
     if block_mic:
         await ctx.add_init_script("navigator.mediaDevices.getUserMedia=()=>Promise.reject(new Error('blocked'))")
     pg = await ctx.new_page()
@@ -60,7 +64,7 @@ async def main():
         # 4. Comutare în engleză
         await pg.click("#again"); await pg.click("#lang")
         check(await pg.text_content("h1") == "The Quiet Game", "comutare în engleză")
-        check("Ursa Minor" in await pg.text_content("#cName"), "după Ursa Mare urmează Ursa Mică (gratuită)")
+        check("Orion" in await pg.text_content("#cName"), "după Ursa Mare urmează Orion (singura altă gratuită)")
         # 5. Cod greșit / corect
         await pg.click("summary"); await pg.fill("#codeIn", "gresit"); await pg.click("#codeF button"); await pg.wait_for_timeout(200)
         check("not correct" in await pg.text_content("#codeMsg"), "codul greșit e refuzat")
@@ -117,6 +121,15 @@ async def main():
             r = await pg.goto(f"http://localhost:{PORT}/{page}")
             check(r.ok and "andifreelancer2@gmail.com" in await pg.content(), f"{page} se deschide și are contact")
         check(not pg.ext, "paginile legale nu încarcă nimic din exterior")
+        await ctx.close()
+        # 9b. Înainte de deschiderea vânzării (2 decembrie): fără buton de plată, cu data
+        ctx, pg = await new_page(b, dev, now="2026-11-30T12:00:00+02:00")
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        await pg.click("#prevC")
+        lm = await pg.text_content("#lockMsg")
+        check(await pg.is_visible("#lockMsg") and "miercuri, 2 decembrie" in lm and not await pg.is_visible("#buyBtn"), "înainte de 2 decembrie: constelația blocată arată data, fără buton de plată")
+        check("de miercuri, 2 decembrie" in await pg.text_content(".pnote") and "Ursa Mare și Orion" in await pg.text_content(".pnote"), "înainte de 2 decembrie: nota pentru părinți anunță data")
+        check(not pg.errs, f"fără erori înainte de deschiderea vânzării ({pg.errs[:3]})")
         await ctx.close()
         # 10. Aplicație instalabilă (PWA): manifest, iconițe, buton, offline
         ctx, pg = await new_page(b, dev)

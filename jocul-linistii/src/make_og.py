@@ -48,7 +48,7 @@ def main():
     text(d, (70, 150), "Jocul liniștii", 92, (245, 242, 255))
     text(d, (72, 285), "Luminița coboară doar când", 40, (215, 205, 255))
     text(d, (72, 337), "copilul stă liniștit", 40, (215, 205, 255))
-    text(d, (72, 445), "Joc de culcare · 4 constelații gratuite", 30, (190, 180, 235))
+    text(d, (72, 445), "Joc de culcare · încearcă-l gratuit", 30, (190, 180, 235))
     text(d, (72, 487), "Se instalează pe telefon · merge offline", 30, (190, 180, 235))
     out = HERE.parent / "og.png"
     img.convert("RGB").save(out, optimize=True)

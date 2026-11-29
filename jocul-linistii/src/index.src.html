@@ -10,12 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="Jocul liniștii">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jocul liniștii – joc de culcare pentru copii</title>
-<meta name="description" content="Luminița coboară din stele doar cât copilul stă liniștit și desenează o constelație adevărată. Joc de culcare pentru copii, cu 4 constelații gratuite.">
+<meta name="description" content="Luminița coboară din stele doar cât copilul stă liniștit și desenează o constelație adevărată. Joc de culcare pentru copii; încearcă-l gratuit.">
 <link rel="canonical" href="https://ramanul.github.io/nishiai-apps/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ramanul.github.io/nishiai-apps/">
 <meta property="og:title" content="Jocul liniștii – joc de culcare pentru copii">
-<meta property="og:description" content="Luminița coboară din stele doar cât copilul stă liniștit și desenează o constelație adevărată. Joc de culcare pentru copii, cu 4 constelații gratuite.">
+<meta property="og:description" content="Luminița coboară din stele doar cât copilul stă liniștit și desenează o constelație adevărată. Joc de culcare pentru copii; încearcă-l gratuit.">
 <meta property="og:image" content="https://ramanul.github.io/nishiai-apps/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -146,9 +146,12 @@ const STORIES = __STORIES__;
 /* Configurare vânzare: PAY.url = linkul de plată Stripe; după plată, redirect la ...#cod-<COD> */
 const PAY = {url:'https://buy.stripe.com/3cI14meHX9uvfSv7Xn3VC00', price:{ro:'3,99 €', en:'€3.99'}};
 const CODE_HASH = 'b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639';
-const FREE = ['UMa','UMi','Ori','Leo'];
+const FREE = ['UMa','Ori'];
+/* Vânzarea se deschide miercuri, 2 decembrie 2026, 00:00 ora României; până atunci butonul de plată e ascuns. */
+const SALE_START = Date.parse('2026-12-02T00:00:00+02:00');
+const saleOpen = () => Date.now() >= SALE_START;
 const T = {
-ro:{title:'Jocul liniștii',docTitle:'Jocul liniștii – joc de culcare pentru copii',pnote:'Pentru părinți: un joc de culcare de 1–3 minute. 4 constelații sunt gratuite; toate 24 costă 3,99 €, o singură plată, fără abonament și fără reclame.',idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
+ro:{title:'Jocul liniștii',docTitle:'Jocul liniștii – joc de culcare pentru copii',pnote:'Pentru părinți: un joc de culcare de 1–3 minute. Ursa Mare și Orion sunt gratuite; toate 24 costă 3,99 €, o singură plată, fără abonament și fără reclame.',pnoteSoon:'Pentru părinți: un joc de culcare de 1–3 minute. Ursa Mare și Orion sunt gratuite. Pachetul complet, cu toate 24, se poate cumpăra de miercuri, 2 decembrie: 3,99 €, o singură plată, fără abonament și fără reclame.',lockSoon:p=>`Constelația aceasta face parte din pachetul complet: toate cele 24 de constelații, cu poveștile lor. Se poate cumpăra de miercuri, 2 decembrie, cu ${p}, o singură plată.`,idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
 intro:'Stai nemișcat și în liniște. La fiecare zgomot sau mișcare, Luminița se sperie și urcă puțin înapoi. Respiră încet, odată cu ea.',
 lCons:'Constelația',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',normal:'Normal',hard:'Greu',go:'Începe',prev:'Constelația anterioară',next:'Constelația următoare',
 parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
@@ -156,7 +159,7 @@ p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece p
 p3:'La final apare povestea constelației, de citit cu voce tare. Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
 p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
-unlocked:'Ai deblocat toate constelațiile. Notează codul, merge și pe alt telefon: ',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Ursa Mică, Orion și Leul. Ai un cod? Scrie-l mai jos.',
+unlocked:'Ai deblocat toate constelațiile. Notează codul, merge și pe alt telefon: ',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare și Orion. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
@@ -164,7 +167,7 @@ night:'Noapte bună',endTxt:n=>`Luminița a ajuns acasă și s-a culcat în căs
 story:'Povestea de azi',didyou:'Știai că?',again:'Încă o dată',nights:n=>`Nopți liniștite: ${n}`,cons:n=>`Constelația: ${n}`,
 locked:'blocată',lockMsg:p=>`Constelația aceasta face parte din pachetul complet: toate cele 24 de constelații, cu poveștile lor, pentru o singură plată de ${p}.`,
 buy:p=>`Deblochează toate cele 24 · ${p}`,soon:'Pachetul complet vine în curând'},
-en:{title:'The Quiet Game',docTitle:'The Quiet Game – a bedtime game for kids',pnote:'For parents: a 1–3 minute bedtime game. 4 constellations are free; all 24 cost €3.99, one payment, no subscription and no ads.',idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
+en:{title:'The Quiet Game',docTitle:'The Quiet Game – a bedtime game for kids',pnote:'For parents: a 1–3 minute bedtime game. Ursa Major and Orion are free; all 24 cost €3.99, one payment, no subscription and no ads.',pnoteSoon:'For parents: a 1–3 minute bedtime game. Ursa Major and Orion are free. The full pack with all 24 can be bought from Wednesday, 2 December: €3.99, one payment, no subscription and no ads.',lockSoon:p=>`This constellation is part of the full pack: all 24 constellations with their stories. It can be bought from Wednesday, 2 December, for ${p}, one payment.`,idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
 intro:'Stay still and quiet. Every time there is a noise or a movement, Glimmer gets startled and floats back up a little. Breathe slowly, along with her.',
 lCons:'Constellation',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal',hard:'Hard',go:'Start',prev:'Previous constellation',next:'Next constellation',
 parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
@@ -172,7 +175,7 @@ p2:'If the microphone or motion sensor is unavailable, the game switches to fing
 p3:'At the end, the constellation’s story appears for you to read aloud. The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
 p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
-unlocked:'You have unlocked all constellations. Write down your code, it also works on another phone: ',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Ursa Minor, Orion and Leo. Have a code? Enter it below.',
+unlocked:'You have unlocked all constellations. Write down your code, it also works on another phone: ',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major and Orion. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
@@ -325,8 +328,8 @@ function setCons(i){
   $('cName').textContent=name(c);
   if(!free){const sm=document.createElement('small');sm.textContent=t('locked');$('cName').append(sm);}
   $('go').hidden=!free;$('buy').hidden=free;
-  if(!free){$('lockMsg').textContent=t('lockMsg')(PAY.price[L]);
-    const b=$('buyBtn');
+  if(!free){$('lockMsg').textContent=saleOpen()?t('lockMsg')(PAY.price[L]):t('lockSoon')(PAY.price[L]);
+    const b=$('buyBtn');b.hidden=!saleOpen();
     if(PAY.url){b.href=PAY.url;b.textContent=t('buy')(PAY.price[L]);b.removeAttribute('aria-disabled');}
     else{b.removeAttribute('href');b.textContent=t('soon');b.setAttribute('aria-disabled','true');}}
 }
@@ -334,6 +337,7 @@ function nextPlayable(i){for(let k=1;k<=CONS.length;k++){const j=(i+k)%CONS.leng
 function render(){
   document.documentElement.lang=L;document.title=t('docTitle');
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  if(!saleOpen())document.querySelector('.pnote').textContent=t('pnoteSoon');
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
   $('lang').textContent=t('langBtn');$('codeIn').placeholder=t('codePh');
   if(S.phase==='idle')$('sub').textContent=t('idle');
