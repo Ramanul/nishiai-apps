@@ -1,6 +1,6 @@
 # Jocul liniștii v2: plan de dezvoltare (ciornă pentru consultare)
 
-> Stare: ciornă 2, 29 nov 2026 — integrează critica Gemini (`gemini-flash-lite`, izz-ro#613) și verificarea Codex (PR #17: trei verificări fără probleme; la întrebările de conținut nu răspunde, face doar verificare de cod — secțiunea 6b e verificarea mea directă în cod). Construită din cercetare (surse la final), apoi supusă criticii Codex și Gemini.
+> Stare: versiunea 3, 29 nov 2026 — **F1, F2, F3 construite** (PR #18 și #19 în `main`, #20 în revizie). Integrează critica lui Neon (ritmul respirației, plafonul de timp, poarta prin înmulțire, riscurile iOS, protocolul încrucișat) și un **test simulat cu părinți** (secțiunea 7b). Consultări: Gemini (`gemini-flash-lite-latest`, izz-ro#613; Hydrogen fără cotă azi) și Codex (doar verificare de cod: 4 constatări P2 pe #18–#20, toate reparate cu test).
 > Etichete: [FAPT] = din sursă sau din cod · [INTERPRETARE] = dedus · [OPINIE] = judecată de design.
 
 ## 1. Ce vrem de la v2, într-o frază
@@ -26,22 +26,22 @@ Un ritual de seară de 3–5 minute pe care părintele îl face **împreună** c
 
 | # | Schimbare | De ce (principiul) | Cost estimat |
 |---|---|---|---|
-| 1 | **Butonul de cumpărare ajunge în zona pentru părinți**, în spatele unei porți pentru adulți: o adunare aleatorie cu numere scrise în litere (copiii de 6–7 ani învață repede un gest fix, deci nu „ține apăsat”). Copilul nu vede constelațiile blocate și nicio ofertă; cumpărarea există doar în „Pentru părinți”. | 9: azi oferta apare direct copilului, în mijlocul jocului — e presiune de cumpărare pe un copil. | mic |
+| 1 | **Butonul de cumpărare ajunge în zona pentru părinți**, în spatele unei porți pentru adulți: o **înmulțire** aleatorie cu numere 3–9 scrise în litere (Neon: o adunare o rezolvă un copil de clasa I; „șase ori șapte” e instantaneu pentru un adult și greu sub 8–9 ani). Linkul de plată dispare din nou când copilul pornește jocul (Codex P2, #18). Copilul nu vede constelațiile blocate și nicio ofertă; cumpărarea există doar în „Pentru părinți”. | 9: azi oferta apare direct copilului, în mijlocul jocului — e presiune de cumpărare pe un copil. | mic |
 | 2 | **Mod de noapte strict**: fundal negru absolut (`#000`), text și lumini doar în chihlimbar/portocaliu închis, fără alb și fără albastru pe ecranele de după start [INTERPRETARE: studiul Hartstein n-a testat culori, doar intensități; paleta caldă e o măsură de prudență], iar finalul **se stinge complet** („Noapte bună” pe negru, apoi ecran negru). | 1, 2 | mic–mediu |
 | 3 | **Unde stă povestea — se testează, nu se presupune.** Varianta A: părintele citește povestea înainte, apoi copilul o aduce acasă pe Luminiță, iar jocul se încheie pe întuneric. Varianta B (obiecția Gemini: copiii de 3–5 ani pot fi nerăbdători să ajungă „la joc”): jocul întâi, apoi povestea pe ecran foarte slab, chihlimbar, și ecranul se stinge după ea. Ambele se oferă în F2 ca setare pentru părinte; alegem după testul cu familii. | 1, 3, 4 | mediu |
-| 4 | **Trei respirații ghidate la început**: Luminița se umflă (inspiră — „miroase floarea”) și se micșorează (expiră — „suflă lumânarea”), 3–4 cicluri, cu un sunet foarte încet de val, opțional, doar în această fază (înainte să pornească microfonul). Fără detectarea respirației. | 6; Gemini: un cerc abstract e greu de urmat fără un indiciu auditiv | mic |
+| 4 | **Trei respirații ghidate la început**: Luminița se umflă (inspiră — „miroase floarea”) și se micșorează (expiră — „suflă lumânarea”), **3 cicluri de 3 s inspir / 4 s expir** (Neon: 4/6 s e ritm de adult; preșcolarii respiră de 20–25 de ori pe minut), se poate sări. Sunet de val opțional, **sintetizat în Web Audio** (fără fișier), care se stinge, apoi 800 ms de liniște înainte de microfon. Fără detectarea respirației. | 6; Gemini: un cerc abstract e greu de urmat fără un indiciu auditiv | mic |
 | 5 | **Fără frică în text**: „Luminița se sperie” devine „Luminița se oprește și așteaptă”. Nicio animație de „tremurat”. Narațiunea spune că Luminița e în siguranță, aproape de copil și de părinte, niciodată singură în întuneric. | 7 | foarte mic |
 | 6 | **O întrebare blândă pentru părinte la fiecare constelație**, senzorială și afectivă, nu de gândire („Ce ai simți dacă ai zbura lângă Ursa Mare?”), afișată discret lângă poveste. [OPINIE] Obiecția Gemini că o întrebare „reactivează creierul” nu are sursă; reținem doar că întrebările analitice nu-și au locul la culcare. | 4 | mic (texte RO/EN × 24) |
-| 7 | **Plafon blând de timp, fără mesaj de eșec**: dacă după 2× durata aleasă Luminița n-a ajuns, ea „a obosit și merge la culcare” și îl invită pe copil: „O conduci acasă?” — finalul e o alegere a copilului, nu un cronometru expirat. Nimeni nu adoarme frustrat. | 7, 8; riscul principal din feedback-ul Gemini de la lansare | mic |
-| 8 | **„Cerul meu”**: constelațiile aprinse rămân pe un cer personal, ca o colecție. **Fără serii zilnice, fără notificări, fără „ai ratat o seară”.** Contorul „Nopți liniștite” rămâne doar un număr, care nu se resetează niciodată. Cerul nu arată locuri goale sau „x din 24”: nimic nu sugerează ce lipsește. | 8: feedback informativ, nu recompensă condiționată | mediu |
+| 7 | **Plafon blând de timp, fără mesaj de eșec**: după **min(2 × durata, durata + 90 s, 240 s)** apare „Luminița a obosit. Atinge-o blând ca s-o conduci acasă.” — o invitație cu o singură ieșire (Neon: o întrebare permite un „Nu!”); fără atingere, merge singură acasă după 18 s. Nimeni nu adoarme frustrat. | 7, 8; riscul principal din feedback-ul Gemini de la lansare | mic |
+| 8 | **„Cerul meu”**: constelațiile aprinse rămân pe un cer personal, ca o colecție. **Fără serii zilnice, fără notificări, fără „ai ratat o seară”.** Contorul „Nopți liniștite” rămâne un număr care nu se resetează și se vede **doar la părinți** (test simulat, 29 nov). „Cerul meu” se explorează pe ecranul de start, ziua; seara steaua nouă se așază pe cer 2–3 s, fără butoane (Neon). Cerul nu arată locuri goale sau „x din 24”: nimic nu sugerează ce lipsește. | 8: feedback informativ, nu recompensă condiționată | mediu |
 | 9 | **Panou pentru părinte**, local pe telefon: doar serile petrecute împreună și constelațiile aprinse. Fără „reușite/eșecuri” și fără cât a fost nevoie de ajutor, ca să nu adauge anxietate de performanță. Nimic nu pleacă de pe telefon. | 3, 4 | mediu |
-| 10 | **„Noapte bună, stea”**: ultimul gest e al copilului — atinge steaua ca să-i spună noapte bună, apoi ecranul se stinge; mutăm atenția de pe ecran spre ursuleț, pătură, părinte. [INTERPRETARE, inspirat din ideea de obiect de tranziție (Winnicott); nu am un studiu care să testeze asta într-o aplicație] | 1, 7 | mic |
+| 10 | **„Noapte bună, stea”**: ultimul gest e al copilului — atinge steaua ca să-i spună noapte bună, apoi ecranul se stinge; mutăm atenția de pe ecran spre ursuleț, pătură, părinte. [INTERPRETARE: ideea de obiect de tranziție (Winnicott) privește ursulețul sau pătura, nu gestul pe ecran; gestul doar mută atenția spre ele. Nu am un studiu care să testeze asta într-o aplicație] | 1, 7 | mic |
 
 ### Regula serii
 La culcare, nimic nu cere atenție, nu poate fi ratat și nu creează dorință (cerută de Alexandru, 29 nov):
 - **Seara nu se vinde deloc.** După „Începe” nu mai există nicio legătură cu cumpărarea; pachetul se cumpără doar din „Pentru părinți”.
 - **Copilul vede doar constelațiile pe care le poate juca.** Cele blocate apar doar părintelui.
-- **Adunarea e doar încuietoarea adulților**: nu face parte din joc; un copil care ajunge la ea o închide fără să piardă nimic.
+- **Înmulțirea e doar încuietoarea adulților**: nu face parte din joc; un copil care ajunge la ea o închide fără să piardă nimic.
 
 ## 5. Ce NU facem (anti-modele)
 - Puncte, monede, insigne, cutii-surpriză, recompense aleatorii.
@@ -52,28 +52,49 @@ La culcare, nimic nu cere atenție, nu poate fi ratat și nu creează dorință 
 - Analiză/tracking prin terți.
 
 ## 6. Felii verticale (fiecare livrabilă și verificabilă separat)
-1. **F1 — Siguranță și încredere (1 zi):** schimbările #1, #5, #7. Criterii: copilul nu vede niciun preț și nicio constelație blocată în fluxul de seară; textul nu mai conține „sperie”/„startled”; testul E2E simulează un copil care se mișcă mereu și confirmă finalul în ≤ 2× durata.
-2. **F2 — Seara întunecată (1–2 zile):** #2 + #3 + #10. Criterii: luminanța medie a ecranelor de după start sub un prag măsurat în test (capturi, medie de pixeli); ultimul cadru e negru; ambele variante ale poveștii (A și B) funcționează și se aleg din panoul pentru părinți.
-3. **F3 — Corpul se calmează (1 zi):** #4. Criterii: 3–4 cicluri, ~4 s inspir / ~6 s expir, se poate sări.
-4. **F4 — Împreună (1–2 zile):** #6 + #9.
-5. **F5 — Cerul meu (2 zile):** #8.
+**Ordinea, după Neon:** F1–F3 înainte de testul cu familii; F4–F5 doar după test, dacă ritualul calmează și părinții cer continuitate.
+1. **F1 — Siguranță și încredere — GATA (PR #18, în `main`).** Copilul nu vede preț și nici constelații blocate; poarta prin înmulțire; fără „sperie” și fără tremur; plafonul blând de timp. Verificat local: E2E.
+2. **F2 — Seara întunecată — GATA (PR #19, în `main`).** Chihlimbariu pe negru după „Începe” (măsurat în capturi: canal albastru ~2/255); povestea A sau B, aleasă de părinte; întrebarea blândă; „Noapte bună” → ecran negru complet, inclusiv titlul (cel mai luminos pixel 0). Fără „Încă o dată”.
+3. **F3 — Corpul se calmează — CONSTRUIT (PR #20, în revizie).** 3 × (3 s / 4 s), Luminița crește și scade, „Sari peste”; valuri opționale în Web Audio; permisiunea iOS pentru mișcare cerută din atingerea „Începe”. E2E 81/81.
+4. **Testul cu familii — URMĂTORUL PAS** (secțiunea 7). Poartă de decizie pentru F4–F5.
+5. **F4 — Împreună (#6 rămas, #9)** și **F5 — Cerul meu (#8)**: doar după test.
 
 ## 6b. Ce s-ar putea strica în ce există deja (verificat în cod)
 - **Calibrarea microfonului** (`index.src.html:379–386`, faza `calib`) măsoară zgomotul de fond. Sunetul opțional de la respirații (#4) trebuie să se oprească **înainte** de calibrare, altfel pragul de liniște iese greșit. Faza de respirații se pune înaintea lui `startSensors` și trebuie să respecte același mecanism de anulare (`run`), introdus după observația Codex P1 despre microfonul rămas pornit.
 - **Testele E2E** verifică azi butonul Stripe pe constelația blocată (`tests/test_e2e.py:44–45`) și povestea la final (`:61–62`). #1 și #3 le schimbă intenționat: testele se rescriu în aceeași felie, nu după.
 - **Deblocarea prin `#cod-` și plata Stripe** nu se schimbă: poarta pentru părinți mută doar butonul, nu linkul, iar redirecționarea de după plată rămâne aceeași.
 - **Modul offline (PWA)**: orice fișier nou (de exemplu sunetul de val) trebuie adăugat în lista din `src/sw.src.js`, altfel nu merge fără internet.
-- **Modul cu degetul**: respirațiile și plafonul de timp trebuie să meargă identic și fără senzori.
+- **Modul cu degetul**: respirațiile și plafonul de timp trebuie să meargă identic și fără senzori. [FAPT] Verificat în E2E (respirația se termină singură, apoi modul deget).
+- **iOS — permisiunea pentru mișcare** cere o atingere „proaspătă”; după 21 s de respirație era refuzată în tăcere. Reparat: cererea pleacă din atingerea „Începe” (Codex P2, #20; testul măsoară 3 ms față de 1559 ms înainte).
+- **iOS — sesiunea audio**: microfonul trece Safari în modul de voce, ceea ce poate tăia sau muta sunetul. Valul se oprește și `AudioContext`-ul se închide înainte de microfon. **Neverificat pe un iPhone fizic** — nu avem unul aici; se cere în testul cu familii.
+- **iOS — datele locale se pot șterge după 7 zile** fără vizite, dacă jocul nu e pe ecranul principal: la părinți apare îndemnul de instalare și codul de deblocare rămâne vizibil.
+- **Browserul nu poate controla luminozitatea**: sfatul „dă luminozitatea la minim” stă chiar deasupra butonului „Începe”.
 
 ## 7. Cum aflăm dacă merge (fără să promitem ce nu știm)
-- **Test cu 5–10 familii**, două săptămâni: o întrebare scurtă seara pentru părinte (1–5: cât de calm a fost copilul după joc; a cerut „încă o dată”?) și o întrebare deschisă. Fără date medicale.
+- **Test cu 6–10 familii, design încrucișat** (Neon): grupul 1 are respirația pornită în săptămâna 1 și oprită în săptămâna 2, grupul 2 invers; ordinea se alege la întâmplare. Comparația se face pe același copil, deci are sens și pe un eșantion mic. Gemini avertizează că jurnalul se abandonează după 3–4 seri: acceptăm seri lipsă și analizăm doar serile completate.
+- **O dată, la înscriere:** vârsta copilului; un copil sau mai mulți în cameră; Android sau iPhone.
+- **Jurnalul de seară (5 întrebări, sub 30 de secunde):**
+  1. Față de momentul în care ați început, copilul e: 1 mai agitat · 2 · 3 la fel · 4 · 5 vizibil mai calm. *(măsoară schimbarea, nu temperamentul serii — Neon)*
+  2. A cerut „încă o dată”? Da / Nu.
+  3. În cât timp a adormit după joc? sub 10 min · 10–20 min · peste 20 min · nu știu.
+  4. Jocul a mers cu microfonul sau cu degetul? *(altfel confundăm o problemă de microfon cu un eșec al ritualului)*
+  5. Ceva de spus? (opțional)
 - **Semnale de oprire:** dacă părinții spun că jocul îi agită pe copii sau că cer să-l joace din nou, schimbăm direcția — înainte de orice marketing.
+
+## 7b. Test simulat cu părinți (29 nov) — ce a ieșit
+[FAPT] Simulare, **nu familii reale**: 6 profiluri de părinți (mamă obosită cu un băiat de 4 ani, tată sceptic la ecrane, fată de 7 ani agitată, bunică puțin tehnică, părinte expat cu iPhone în engleză, doi frați în aceeași cameră), puse prin fluxul real (textele exacte ale fiecărui ecran) de `gemini-flash-lite-latest` (izz-ro#613). Fiecare constatare a fost verificată în cod înainte să fie acceptată.
+- **Acceptat și reparat (PR #20):** contorul de nopți nu mai apare copilului; sfatul cu luminozitatea stă lângă „Începe”; la părinți se explică faptul că ecranul negru e intenționat și cum se revine.
+- **Respins, fals față de cod:** „vede prețul la final” (nu există preț în fluxul copilului); „nu primește niciun semn că s-a oprit Luminița” (apar jetoanele „Te miști” / „E zgomot”); „zgomotul de fond o blochează” (calibrarea e relativă la zgomotul camerei).
+- **Respins, contrar regulii serii:** textul „atinge dublu ca să revii” pe ecranul negru (ar invita copilul la încă o tură; informația stă la părinți).
+- **Deschis, de urmărit în testul real:** doi copii în aceeași cameră (zgomotul unuia îl oprește pe celălalt); bunici cu telefon vechi și text mic; răbdarea copiilor de 4 ani cu respirația de 21 s.
+- **Limita simulării:** un model de limbă mic, fără ecrane văzute (doar textul lor), a produs și afirmații false (vezi mai sus). Simularea găsește întrebări de pus, nu dovezi.
 
 ## 8. Unde ar putea fi greșit planul
 - Extrapolăm de la studii pe alte vârste și alte activități; nimic din plan nu e dovedit pentru acest joc la 3–8 ani — de aici testul cu familii.
 - Studiul despre ecranul în pat e pe copii de **11–14 ani** și pe ecran interactiv obișnuit; nu e testat pe un joc de nemișcare la 3–8 ani.
 - Respirațiile ghidate au fost măsurate cu video, ziua, nu cu un joc, seara.
 - Mutarea poveștii înainte de joc poate face jocul mai puțin atractiv pentru copii: se testează în F2, nu se presupune.
+- Testul simulat nu e dovadă: aceleași reacții pot să nu apară la familii reale.
 - Poarta pentru părinți poate scădea vânzările; ea e alegerea corectă etic, dar costul trebuie măsurat.
 
 ## Ce am respins din consultare
