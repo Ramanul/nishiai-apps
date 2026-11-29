@@ -122,6 +122,10 @@ async def main():
         ctx, pg = await new_page(b, dev)
         await pg.goto(URL); await pg.wait_for_timeout(500)
         man = await pg.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json())")
+        og = await pg.get_attribute('meta[property="og:image"]', "content")
+        check(og == "https://ramanul.github.io/nishiai-apps/og.png" and (ROOT / "og.png").exists() and await pg.title() == "Jocul liniștii – joc de culcare pentru copii", "titlu și imagine de distribuire setate")
+        pn = await pg.text_content(".pnote")
+        check(await pg.is_visible(".pnote") and "3,99 €" in pn and "fără abonament" in pn, "nota pentru părinți arată prețul și plata unică")
         check(man["display"] == "standalone" and man["start_url"] == "./" and any(i["sizes"] == "512x512" and i.get("purpose") == "maskable" for i in man["icons"]), "manifest valid, cu iconiță maskable 512")
         bad = [i["src"] for i in man["icons"] if not (await pg.request.get(f"http://localhost:{PORT}/{i['src']}")).ok]
         check(not bad, f"toate iconițele din manifest există ({bad})")
