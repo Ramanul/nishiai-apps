@@ -2,7 +2,12 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jocul liniștii">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jocul liniștii</title>
 <meta name="description" content="Un joc de culcare pentru copii: Luminița coboară din stele doar când e liniște. A bedtime game for kids: Glimmer only comes down from the stars when it is quiet.">
@@ -45,6 +50,8 @@ h1{font:600 22px/1.05 Fredoka,Nunito,system-ui,sans-serif;margin:0;letter-spacin
 .pick button{width:44px;min-height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 22px Fredoka,Nunito,sans-serif;cursor:pointer}
 .pick span{flex:1;text-align:center;font:600 16px/1.2 Fredoka,Nunito,system-ui,sans-serif}
 .pick small{display:block;font:600 12px Nunito,sans-serif;color:var(--warm)}
+.inst[hidden]{display:none}
+.inst{display:block;width:100%;min-height:44px;margin-top:10px;border-radius:14px;border:1px solid var(--edge);background:transparent;color:var(--ink);font:600 16px Nunito,sans-serif;cursor:pointer}
 .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:8px;border:0;border-radius:16px;background:linear-gradient(180deg,#f3fbff,#cfe9ff);color:#1b1240;font:600 19px/1.2 Fredoka,Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 30px rgba(185,166,255,.35);text-decoration:none;text-align:center;padding:8px 14px}
 .go[hidden]{display:none}
 .go[aria-disabled=true]{opacity:.55;cursor:default;box-shadow:none}
@@ -96,8 +103,9 @@ form button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid v
     <div class="seg" id="lvl"><button data-v="0" aria-pressed="false" data-t="easy"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" aria-pressed="false" data-t="hard"></button></div></div>
   <button class="go" id="go" data-t="go"></button>
   <div id="buy" hidden><p class="lockmsg" id="lockMsg"></p><a class="go" id="buyBtn" rel="noopener" target="_blank"></a></div>
+  <button class="inst" id="inst" hidden data-t="install"></button>
   <details><summary data-t="parents"></summary>
-    <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p>
+    <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p><p data-t="p5"></p>
     <p id="nights"></p>
     <p id="unlockState"></p>
     <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
@@ -133,7 +141,7 @@ lCons:'Constelația',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',norma
 parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
 p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece pe deget: copilul ține degetul pe ecran, fără să-l miște.',
 p3:'La final apare povestea constelației, de citit cu voce tare. Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
-p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',
+p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la jumătate, înainte de somn.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
 unlocked:'Ai deblocat toate constelațiile. Notează codul, merge și pe alt telefon: ',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Ursa Mică, Orion și Leul. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
@@ -149,7 +157,7 @@ lCons:'Constellation',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal
 parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
 p2:'If the microphone or motion sensor is unavailable, the game switches to finger mode: your child rests a finger on the screen and keeps it still.',
 p3:'At the end, the constellation’s story appears for you to read aloud. The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
-p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',
+p4:'Works best with the phone lying on the bed next to your child, brightness at half, just before sleep.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
 unlocked:'You have unlocked all constellations. Write down your code, it also works on another phone: ',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Ursa Minor, Orion and Leo. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
@@ -412,6 +420,13 @@ S.ci=lastCi<0?CONS.findIndex(c=>c.id==='UMa'):nextPlayable(lastCi);
 render();
 const hm=location.hash.match(/^#cod-([A-Za-z0-9-]+)$/);
 if(hm)tryCode(hm[1],false).then(ok=>{if(ok){$('start').querySelector('details').open=true;}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
+/* Aplicație instalabilă (PWA): butonul apare doar când browserul oferă instalarea. */
+let instEv=null;
+const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!isApp)$('inst').hidden=false;});
+$('inst').addEventListener('click',async()=>{if(!instEv)return;const ev=instEv;instEv=null;$('inst').hidden=true;try{await ev.prompt();await ev.userChoice;}catch(e){}});
+addEventListener('appinstalled',()=>{instEv=null;$('inst').hidden=true;});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 requestAnimationFrame(frame);
 }
 </script>

@@ -1,5 +1,5 @@
 """Construiește index.html din index.src.html + constellations.json + stories.json (fără dependențe)."""
-import json, pathlib, sys
+import hashlib, json, pathlib, sys
 here = pathlib.Path(__file__).parent
 cons = json.loads((here / "constellations.json").read_text(encoding="utf-8"))
 stories = json.loads((here / "stories.json").read_text(encoding="utf-8"))
@@ -12,3 +12,8 @@ out = src.replace("__CONS__", dump(cons)).replace("__STORIES__", dump(stories))
 assert "__CONS__" not in out and "__STORIES__" not in out
 (here.parent / "index.html").write_text(out, encoding="utf-8")
 print(f"index.html: {len(out)} bytes, {len(cons)} constelații")
+ver = hashlib.sha256(out.encode("utf-8")).hexdigest()[:12]
+sw = (here / "sw.src.js").read_text(encoding="utf-8").replace("__VER__", ver)
+assert "__VER__" not in sw
+(here.parent / "sw.js").write_text(sw, encoding="utf-8")
+print(f"sw.js: cache jl-{ver}")
