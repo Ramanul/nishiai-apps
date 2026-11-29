@@ -118,6 +118,7 @@ async def main():
         check(await pg.is_visible("#end") and "Calisto" in story, "apare povestea Ursei Mari în română")
         await pg.screenshot(path=str(ROOT / "tests/shots/ro_end.png"))
         check("Întreabă blând" in await pg.text_content("#endAsk") and await pg.is_visible("#gnBtn") and "Încă o dată" not in await pg.inner_text("#end"), "final: întrebare blândă, „Noapte bună”, fără „Încă o dată”")
+        check("Nopți" not in await pg.inner_text("#end"), "copilul nu vede contorul de nopți pe panoul de final (test simulat, Gemini)")
         b_end, l_end = light(await pg.screenshot())
         check(b_end < 20 and l_end < 40, f"panoul de final e întunecat și cald (albastru {b_end:.1f}, luminanță {l_end:.1f})")
         await pg.click("#gnBtn"); await pg.wait_for_timeout(300)
@@ -127,6 +128,8 @@ async def main():
         check(await pg.evaluate("window.__jl.phase") == "sleep" and l_s < 2 and b_s < 2 and pk < 12, f"după atingere ecranul se stinge complet, inclusiv titlul (luminanță {l_s:.2f}, cel mai luminos pixel {pk})")
         await pg.mouse.dblclick(195, 400); await pg.wait_for_timeout(400)
         check(await pg.evaluate("window.__jl.phase") == "idle" and await pg.is_visible("#start") and not await pg.evaluate("document.body.classList.contains('night')"), "dublă atingere pe negru: înapoi la început")
+        check(await pg.evaluate("document.getElementById('go').previousElementSibling.dataset.t") == "dimTip", "sfatul cu luminozitatea stă chiar deasupra butonului „Începe”")
+        check("Nopți liniștite: 1" in await pg.evaluate("document.getElementById('nights').textContent") and "atinge-l de două ori" in await pg.evaluate("document.querySelector('[data-t=p4]').textContent"), "la părinți: contorul de nopți și cum revii de pe ecranul negru")
         await pg.wait_for_timeout(1600)  # tranziția de opacitate a titlului durează 1,5 s
         check(await pg.evaluate("getComputedStyle(document.querySelector('.top')).opacity") == "1", "înapoi la început, titlul reapare")
         intro = await pg.evaluate("document.querySelector('[data-t=intro]').textContent")

@@ -130,13 +130,13 @@ body.night .chip.bad{color:#e0a060;background:rgba(120,50,10,.35)}
   <h2 data-t="h2"></h2>
   <p data-t="intro"></p>
   <p class="pnote" data-t="pnote"></p>
-  <p class="pnote" data-t="dimTip"></p>
   <div class="row"><span class="lbl" data-t="lCons"></span>
     <div class="pick"><button id="prevC" data-a="prev">‹</button><span id="cName"></span><button id="nextC" data-a="next">›</button></div></div>
   <div class="row"><span class="lbl" data-t="lDur"></span>
     <div class="seg" id="dur"><button data-v="60" aria-pressed="true">1 min</button><button data-v="120" aria-pressed="false">2 min</button><button data-v="180" aria-pressed="false">3 min</button></div></div>
   <div class="row"><span class="lbl" data-t="lLvl"></span>
     <div class="seg" id="lvl"><button data-v="0" aria-pressed="false" data-t="easy"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" aria-pressed="false" data-t="hard"></button></div></div>
+  <p class="pnote" data-t="dimTip"></p>
   <button class="go" id="go" data-t="go"></button>
   <button class="inst" id="inst" data-t="install"></button>
   <details><summary data-t="parents"></summary>
@@ -172,7 +172,6 @@ body.night .chip.bad{color:#e0a060;background:rgba(120,50,10,.35)}
 <section class="panel" id="end" hidden>
   <h2 data-t="night"></h2>
   <p id="endTxt"></p>
-  <div class="count" id="endCount"></div>
   <div class="story" id="endStory"><h3 data-t="story"></h3><p id="stT"></p><p class="fact"><b data-t="didyou"></b> <span id="stF"></span></p><p class="ask" id="endAsk"></p></div>
   <button class="go" id="gnBtn" data-t="gnBtn"></button>
 </section>
@@ -195,7 +194,7 @@ lCons:'Constelația',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',norma
 parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
 p2:'Dacă microfonul sau senzorul de mișcare nu sunt disponibile, jocul trece pe deget: copilul ține degetul pe ecran, fără să-l miște.',
 p3:'Povestea constelației e de citit cu voce tare, la final sau înainte de joc (alegi mai jos). Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute.',
-p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
+p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final. Ecranul negru e intenționat: ca să revii la început, atinge-l de două ori.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
 unlocked:'Ai deblocat toate constelațiile. Notează codul, merge și pe alt telefon: ',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare și Orion. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
@@ -210,7 +209,7 @@ lCons:'Constellation',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal
 parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
 p2:'If the microphone or motion sensor is unavailable, the game switches to finger mode: your child rests a finger on the screen and keeps it still.',
 p3:'The constellation’s story is for you to read aloud, at the end or before playing (choose below). The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones.',
-p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
+p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end. The black screen is on purpose: to come back to the start, tap it twice.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
 unlocked:'You have unlocked all constellations. Write down your code, it also works on another phone: ',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major and Orion. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
@@ -509,7 +508,7 @@ function finish(){
   const n=nights()+1;sv('jl-nopti',n);sv('jl-ci',S.ci);
   const c=CONS[S.ci],sy=STORIES[c.id][L];
   $('endTxt').textContent=t('endTxt')(name(c))+(c.z?' '+t('zod'):'');
-  $('endCount').textContent=t('nights')(n);$('stT').textContent=sy.t;$('stF').textContent=sy.f;$('endAsk').textContent=ask(c);
+  $('stT').textContent=sy.t;$('stF').textContent=sy.f;$('endAsk').textContent=ask(c);
   $('endStory').hidden=S.storyAt==='A';
   render();
   setTimeout(()=>{if(S.phase==='done'){$('end').hidden=false;$('end').scrollTop=0;}},2600);
