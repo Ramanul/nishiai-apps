@@ -174,9 +174,11 @@ async def main():
         await pg4.goto(URL); await pg4.wait_for_timeout(800)
         check(await pg4.is_visible("#modeSel") and await pg4.evaluate("document.querySelector('#modeSel [data-v=\"0\"]').getAttribute('aria-pressed')") == "true", "implicit: „În liniște”, alegerea e vizibilă pe ecranul de start")
         await pg4.click('#modeSel button[data-v="1"]')
+        await pg4.evaluate("window.__gum=0;const g=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=(...a)=>{window.__gum++;return g(...a);};0")
         await pg4.tap("#go"); await pg4.wait_for_function("window.__jl.phase==='play'", timeout=30000)
         s4 = await pg4.evaluate("({...window.__jl})"); r4 = await pg4.evaluate("window.__jlRes()")
-        check(s4["useTouch"] and not s4["useSound"] and not s4["useMove"] and not r4["mic"], f"„Cu degetul”: mod deget, microfonul nu pornește ({r4})")
+        gum = await pg4.evaluate("window.__gum")
+        check(s4["useTouch"] and not s4["useSound"] and not s4["useMove"] and not r4["mic"] and gum == 0, f"„Cu degetul”: mod deget, microfonul nici nu e cerut ({r4}, getUserMedia apelat de {gum} ori)")
         await pg4.click("#stop") if await pg4.is_visible("#stop") else await pg4.evaluate("stop()")
         await pg4.reload(); await pg4.wait_for_timeout(600)
         check(await pg4.evaluate("document.querySelector('#modeSel [data-v=\"1\"]').getAttribute('aria-pressed')") == "true", "alegerea „Cu degetul” rămâne salvată")
@@ -185,6 +187,9 @@ async def main():
         check(2 * geo["r"] <= 0.56 * geo["s"] + 0.5 and geo["halo"] <= 0.9 * geo["s"], f"la final, Luminița încape în fereastră și halo-ul e mic (r {geo['r']:.1f}, halo {geo['halo']:.1f}, căsuța {geo['s']:.1f})")
         uma = await pg4.evaluate("(()=>{const c=window.__jlCons().find(c=>c.id==='UMa'),O=edgeOrder(c),y=O.map(([a,b])=>c.p[b][1]);return {first:y.slice(0,5),last:y[y.length-1],max:Math.max(...c.p.map(q=>q[1])),n:O.length,e:c.e.length};})()")
         check(uma["n"] == uma["e"] and abs(uma["last"] - uma["max"]) < 1e-9 and max(uma["first"]) < 0.3, f"Ursa Mare: întâi partea de sus, ultima linie jos, spre fereastră ({uma})")
+        bad = await pg4.evaluate("""(()=>{const bad=[];for(const c of window.__jlCons()){const O=edgeOrder(c),k=e=>[...e].sort((x,y)=>x-y).join('-');
+          const want=new Set(c.e.map(k)),got=O.map(k);if(got.length!==want.size||new Set(got).size!==got.length||got.some(x=>!want.has(x)))bad.push(c.id+':muchii');}return bad;})()""")
+        check(not bad, f"toate cele 24 de constelații: fiecare linie se desenează exact o dată ({bad})")
         check(not pg4.errs, f"fără erori în modul deget ales ({pg4.errs[:3]})")
         await ctx4.close()
         # 4. Comutare în engleză
