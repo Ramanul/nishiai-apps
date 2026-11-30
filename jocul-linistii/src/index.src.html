@@ -188,8 +188,8 @@ body.night .chip.bad{color:#e0a060;background:rgba(120,50,10,.35)}
 const CONS = __CONS__;
 const STORIES = __STORIES__;
 /* Configurare vânzare: PAY.url = linkul de plată Stripe; după plată, redirect la ...#cod-<COD> */
-const BILLS = 'https://billing.stripe.com/p/login/14A7sEdcu70Ebu13pa5J600';  // portalul Stripe: clientul își vede și descarcă facturile
-const PAY = {url:'https://buy.stripe.com/14A7sEdcu70Ebu13pa5J600', price:{ro:'3,99 €', en:'€3.99'}};
+const BILLS = 'https://link.com';  // Managed Payments: comenzile și chitanțele clientului sunt în contul Link
+const PAY = {url:'https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601', price:{ro:'3,99 €', en:'€3.99'}};
 const CODE_HASH = 'b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639';
 const FREE = ['UMa','Ori','Cat'];
 /* Vânzarea se deschide miercuri, 2 decembrie 2026, 00:00 ora României; până atunci butonul de plată e ascuns. */
@@ -204,7 +204,7 @@ p2:'La „Cum se joacă” alegeți: „În liniște” (telefonul ascultă cât
 p3:'Povestea constelației e de citit cu voce tare, la final sau înainte de joc (alegi mai jos). Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute. La „Animale care dorm”, figurile din stele sunt desenate de noi (nu sunt constelații), iar poveștile sunt scurte și liniștite, făcute pentru adormire.',
 p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final. Ecranul negru e intenționat: ca să revii la început, atinge-l de două ori.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații și cele 8 animale sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
-unlocked:'Ai deblocat toate constelațiile și animalele. Notează codul, merge și pe alt telefon: ',bills:'Facturile mele (codul e scris și pe factură)',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Orion și Pisica. Ai un cod? Scrie-l mai jos.',
+unlocked:'Ai deblocat toate constelațiile și animalele. Notează codul, merge și pe alt telefon: ',bills:'Comenzile și chitanțele mele (contul Link)',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Orion și Pisica. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
@@ -219,7 +219,7 @@ p2:'Under “How to play”, choose “Quietly” (the phone listens to how quie
 p3:'The constellation’s story is for you to read aloud, at the end or before playing (choose below). The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones. In “Sleepy animals”, the star figures are drawn by us (they are not constellations), and the stories are short and calm, made for falling asleep.',
 p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end. The black screen is on purpose: to come back to the start, tap it twice.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations and 8 animals are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
-unlocked:'You have unlocked all constellations and animals. Write down your code, it also works on another phone: ',bills:'My invoices (the code is also printed on the invoice)',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Orion and the Cat. Have a code? Enter it below.',
+unlocked:'You have unlocked all constellations and animals. Write down your code, it also works on another phone: ',bills:'My orders and receipts (Link account)',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Orion and the Cat. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',

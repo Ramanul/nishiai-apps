@@ -33,7 +33,7 @@ Trimite linkul la 5–10 părinți cu copii de 3–8 ani (prieteni, familie, un 
 
 ## P3 · Plata — ✅ refăcut 30 nov. 2026 pe contul nou
 
-**Actualizat 30 nov. 2026 — cont Stripe nou (NISHIAI / Publimag.ro):** produs `prod_ViuKrdTPRsFmBG`, preț 3,99 EUR (TVA inclus), link https://buy.stripe.com/14A7sEdcu70Ebu13pa5J600, factură automată, redirect după plată către joc cu codul de deblocare. **Managed Payments NU e activ** pe contul nou: vânzătorul e Alexandru (NISHIAI); termenii au fost corectați. Portal facturi pentru clienți: https://billing.stripe.com/p/login/14A7sEdcu70Ebu13pa5J600 (link „Facturile mele” la „Pentru părinți”). Plățile pornesc după ce Stripe termină verificarea identității.
+**Actualizat 30 nov. 2026 — Stripe Managed Payments activ:** produs `prod_ViuKrdTPRsFmBG` (cod fiscal `txcd_10201003`), 3,99 EUR cu TVA inclus, link https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601. Vânzătorul înregistrat e Link (Stripe): calculează și virează TVA-ul, trimite chitanța/factura pe e-mail, gestionează disputele. Pe extras: `LINK.COM* NISHIAI`. Clienții își văd comenzile în contul Link (https://link.com); rambursări și prin https://support.link.com/topics/sold-through-link. Redirect după plată spre joc, cu codul de deblocare. Linkul vechi fără Managed Payments (`14A7sEdcu70E…`) se dezactivează după publicarea acestei versiuni.
 
 Vechiul cont (închis): produs `prod_ViRXPmjOadtO43`, link `buy.stripe.com/3cI14…` — nu mai funcționează.
 

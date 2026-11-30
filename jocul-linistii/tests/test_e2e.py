@@ -86,7 +86,7 @@ async def main():
         await pg.click("summary")
         check(await pg.is_visible("#packBtn") and not await pg.is_visible("#buyBtn") and "3,99 €" in await pg.text_content("#packMsg"), "la părinți: oferta e explicată, fără link de plată direct")
         bills = await pg.get_attribute("#bills", "href") or ""
-        check(await pg.is_visible("#bills") and bills.startswith("https://billing.stripe.com/p/login/") and "Facturile mele" in await pg.text_content("#bills"), f"la părinți: link „Facturile mele” către portalul Stripe ({bills})")
+        check(await pg.is_visible("#bills") and bills == "https://link.com" and "chitanțele mele" in await pg.text_content("#bills"), f"la părinți: link către comenzile din contul Link ({bills})")
         await pg.click("#packBtn")
         q = await pg.text_content("#gateQ")
         check(await pg.is_visible("#gate") and "ori" in q, f"poarta pentru adulți cere o înmulțire în litere ({q})")
@@ -97,7 +97,7 @@ async def main():
         q = await pg.text_content("#gateQ"); w = q.split("fac ")[1].rstrip("?").split(" ori ")
         await pg.fill("#gateIn", str(nums[w[0]] * nums[w[1]])); await pg.click("#gateF button")
         href = await pg.get_attribute("#buyBtn", "href") or ""
-        check(await pg.is_visible("#buyBtn") and href == "https://buy.stripe.com/14A7sEdcu70Ebu13pa5J600" and "3,99" in await pg.text_content("#buyBtn"), f"răspuns corect: apare plata Stripe ({href})")
+        check(await pg.is_visible("#buyBtn") and href == "https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601" and "3,99" in await pg.text_content("#buyBtn"), f"răspuns corect: apare plata Stripe ({href})")
         check(nums[w[0]] >= 11 and 3 <= nums[w[1]] <= 5, f"poarta: un număr de două cifre ori 3–5 ({w})")
         await pg.click("summary"); await pg.click("summary")
         check(not await pg.is_visible("#buyBtn") and await pg.is_visible("#packBtn"), "închizi secțiunea părinților -> linkul de plată se ascunde din nou (Neon)")
