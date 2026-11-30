@@ -34,7 +34,7 @@ const CODE_HASH = '…';                                   // SHA-256 al codului
 const FREE = ['UMa','UMi','Ori','Leo'];
 ```
 
-Plata: Stripe Payment Link cu Managed Payments (Stripe e merchant of record). Fără `PAY.url`, butonul de cumpărare arată „Pachetul complet vine în curând” și e inactiv.
+Plata: Stripe Payment Link cu factură automată; vânzătorul e NISHIAI (Managed Payments nu e activ pe contul Stripe actual). Clienții își descarcă facturile din portalul Stripe (`BILLS`, link „Facturile mele” la „Pentru părinți”). Fără `PAY.url`, butonul de cumpărare arată „Pachetul complet vine în curând” și e inactiv.
 Deblocarea: link de după plată `…/#cod-<COD>` sau codul introdus la „Pentru părinți”.
 
 Limită cunoscută: deblocarea se verifică în browser, deci un utilizator tehnic o poate ocoli. Acceptat pentru v1 (preț mic); o verificare pe server ar cere un backend.
