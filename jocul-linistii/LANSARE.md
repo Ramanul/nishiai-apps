@@ -31,9 +31,11 @@ Trimite linkul la 5–10 părinți cu copii de 3–8 ani (prieteni, familie, un 
 
 ---
 
-## P3 · Plata — ✅ făcut 29 nov. 2026
+## P3 · Plata — ✅ refăcut 30 nov. 2026 pe contul nou
 
-Produs `prod_ViRXPmjOadtO43`, preț 3,99 EUR (TVA inclus), link https://buy.stripe.com/3cI14meHX9uvfSv7Xn3VC00, Managed Payments activ (Stripe e vânzătorul înregistrat și se ocupă de TVA), redirect după plată către joc cu codul de deblocare.
+**Actualizat 30 nov. 2026 — cont Stripe nou (NISHIAI / Publimag.ro):** produs `prod_ViuKrdTPRsFmBG`, preț 3,99 EUR (TVA inclus), link https://buy.stripe.com/14A7sEdcu70Ebu13pa5J600, factură automată, redirect după plată către joc cu codul de deblocare. **Managed Payments NU e activ** pe contul nou: vânzătorul e Alexandru (NISHIAI); termenii au fost corectați. Portal facturi pentru clienți: https://billing.stripe.com/p/login/14A7sEdcu70Ebu13pa5J600 (link „Facturile mele” la „Pentru părinți”). Plățile pornesc după ce Stripe termină verificarea identității.
+
+Vechiul cont (închis): produs `prod_ViRXPmjOadtO43`, link `buy.stripe.com/3cI14…` — nu mai funcționează.
 
 Pașii de mai jos rămân ca referință.
 
