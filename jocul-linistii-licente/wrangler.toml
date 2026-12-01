@@ -23,12 +23,11 @@ LEGACY_CODE_HASH = "b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d9382258
 STRIPE_PAYMENT_LINK_ID = ""
 
 # D1 database storing unique license codes (strong consistency, atomic UNIQUE(session_id)).
-# Create with: npx wrangler d1 create jocul-linistii-licente
-# Then replace REPLACE_WITH_D1_DATABASE_ID with the returned database_id.
+# Created in Cloudflare D1 (EEUR); apply schema with: npx wrangler d1 migrations apply jocul-linistii-licente --remote
 [[d1_databases]]
 binding = "LICENSES_DB"
 database_name = "jocul-linistii-licente"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "bda59519-288f-4cd7-8648-03ff15131bc3"
 migrations_dir = "migrations"
 
 # Cloudflare Workers Rate Limiting API (available on both Free and Paid plans; Wrangler >= 4.36.0).

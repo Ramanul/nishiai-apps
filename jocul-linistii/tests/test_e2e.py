@@ -229,8 +229,15 @@ async def main():
         await pg.click("#lang")
         check(await pg.text_content("h1") == "The Quiet Game", "comutare în engleză")
         check("Orion" in await pg.text_content("#cName"), "după Ursa Mare urmează Orion (singura altă gratuită)")
-        # 5. Cod greșit / corect
-        await pg.click("summary"); await pg.fill("#codeIn", "gresit"); await pg.click("#codeF button"); await pg.wait_for_timeout(200)
+        check(not pg.ext, f"nicio cerere către alte site-uri în timpul jocului ({pg.ext[:3]})")
+        # 5. Cod greșit / corect (Worker simulat ermetic, fără rețea externă)
+        worker_api = "https://jocul-linistii-licente.andifreelancer2.workers.dev"
+        async def mock_verify(route):
+            body = route.request.post_data_json or {}
+            ok = bool(CODE) and body.get("code", "").upper() == CODE.upper()
+            await route.fulfill(status=200, content_type="application/json", body='{"valid":' + ("true" if ok else "false") + "}")
+        await pg.route(f"{worker_api}/verifica", mock_verify)
+        await pg.click("summary"); await pg.fill("#codeIn", "gresit"); await pg.click("#codeF button"); await pg.wait_for_timeout(300)
         check("not correct" in await pg.text_content("#codeMsg"), "codul greșit e refuzat")
         lost = await pg.text_content("#lost") or ""
         check(await pg.is_visible("#lost") and "andifreelancer2@gmail.com" in lost and await pg.get_attribute("#lost a", "href") == "mailto:andifreelancer2@gmail.com?subject=Jocul%20linistii", "blocat: apare contactul pentru cod pierdut")
@@ -244,22 +251,34 @@ async def main():
             await pg.screenshot(path=str(ROOT / "tests/shots/en_unlocked.png"))
         else:
             skips.append("SKIP codul corect (setează JL_CODE)")
-        check(not pg.ext, f"nicio cerere către alte site-uri ({pg.ext[:3]})")
+        other_ext = [u for u in pg.ext if not u.startswith(worker_api)]
+        check(not other_ext, f"nicio cerere către alte site-uri în afara Worker-ului de licențe ({other_ext[:3]})")
         check(not pg.errs, f"fără erori în consolă ({pg.errs[:3]})")
         await ctx.close()
-        # 6. Deblocare din link de după plată (#cod-...)
+        # 6. Deblocare din link de după plată (#cod-... — compatibilitate cumpărători vechi, inclusiv Worker căzut)
         ctx, pg = await new_page(b, dev, block_mic=True, lang="en-US")
+        await pg.route(f"{worker_api}/**", lambda route: route.abort())
         await pg.goto(URL + "#cod-" + (CODE or "X")); await pg.wait_for_timeout(1200)
         if CODE:
-            check(await pg.evaluate("window.__jl.unlocked"), "linkul #cod-... deblochează automat")
+            check(await pg.evaluate("window.__jl.unlocked"), "linkul #cod-... deblochează automat și cu Worker-ul căzut (fallback local)")
             check("#cod" not in pg.url, "codul e scos din bara de adrese")
             ctxw, pgw = await new_page(b, dev, block_mic=True, lang="en-US")
+            await pgw.route(f"{worker_api}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":false}'))
             await pgw.goto(URL + "#cod-GRESIT-1"); await pgw.wait_for_timeout(1000)
             check("#cod-GRESIT-1" in pgw.url and not await pgw.evaluate("window.__jl.unlocked"), "cod greșit în link: linkul rămâne în bară, ca să poată fi refolosit (Neon)")
             await ctxw.close()
         else:
             skips.append("SKIP linkul #cod-... (setează JL_CODE)")
         check(await pg.text_content("h1") == "The Quiet Game", "browser în engleză -> joc în engleză")
+        await ctx.close()
+        # 6b. Deblocare cu cod unic din ?session_id=cs_... (Faza 2, Worker simulat)
+        ctx, pg = await new_page(b, dev, block_mic=True, lang="ro-RO")
+        await pg.route(f"{worker_api}/cod*", lambda route: route.fulfill(status=200, content_type="application/json", body='{"code":"K7M9-P3Q2-W8X4","status":"active"}'))
+        await pg.goto(URL + "?session_id=cs_live_e2eTest123456"); await pg.wait_for_timeout(800)
+        us_txt = await pg.text_content("#unlockState") or ""
+        check(await pg.evaluate("window.__jl.unlocked") and "K7M9-P3Q2-W8X4" in us_txt and "Notează codul, îți trebuie pe alt telefon" in us_txt, "session_id afișează codul unic și textul clar în română")
+        check(await pg.is_visible("#copyCode") and "session_id" not in pg.url, "session_id e scos din URL și butonul Copiază codul e vizibil")
+        check(not pg.errs, f"fără erori în fluxul session_id ({pg.errs[:3]})")
         await ctx.close()
         # 7. Senzori: mișcare + microfon (fals)
         ctx, pg = await new_page(b, dev, mic=True)

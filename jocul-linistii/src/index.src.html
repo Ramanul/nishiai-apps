@@ -69,6 +69,7 @@ h1{font:600 22px/1.05 Nunito,system-ui,sans-serif;margin:0;letter-spacing:-.01em
 .go:active{transform:translateY(1px)}
 button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--halo);outline-offset:2px}
 .lockmsg{font-size:14px}
+.codebox{display:block;margin:10px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--light);background:rgba(230,247,255,.1);color:var(--light);font:700 22px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;user-select:all;-webkit-user-select:all;word-break:break-word}
 #pack[hidden],#gate[hidden]{display:none}
 #pack{border-top:1px solid var(--edge);margin-top:10px;padding-top:8px}
 details{margin-top:12px;font-size:14px;color:var(--soft)}
@@ -115,6 +116,7 @@ body.night .chip.bad{color:#e0a060;background:rgba(120,50,10,.35)}
 @media(prefers-reduced-motion:reduce){.hint,.top{transition:none}}
 body.night button:focus-visible,body.night summary:focus-visible,body.night a:focus-visible,body.night input:focus-visible{outline-color:#c88a50}
 body.night .inst{color:#c88a50;border-color:rgba(255,150,70,.3)}
+body.night .codebox{border-color:rgba(255,160,80,.45);background:rgba(255,150,70,.08);color:#e0a060}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
@@ -159,7 +161,7 @@ body.night .inst{color:#c88a50;border-color:rgba(255,150,70,.3)}
       <div id="gate" hidden><p id="gateQ"></p><form id="gateF"><input id="gateIn" inputmode="numeric" autocomplete="off" aria-labelledby="gateQ"><button data-t="gateOk"></button></form><p id="gateMsg" aria-live="polite"></p></div>
       <a class="go" id="buyBtn" hidden rel="noopener" target="_blank"></a></div>
     <p id="unlockState"></p>
-    <button class="inst" id="copyCode" hidden data-t="copy"></button>
+    <button type="button" class="inst" id="copyCode" hidden data-t="copy"></button>
     <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
     <p id="codeMsg" aria-live="polite"></p>
     <p id="lost"></p>
@@ -190,9 +192,10 @@ body.night .inst{color:#c88a50;border-color:rgba(255,150,70,.3)}
 {
 const CONS = __CONS__;
 const STORIES = __STORIES__;
-/* Configurare vânzare: PAY.url = linkul de plată Stripe; după plată, redirect la ...#cod-<COD> */
+/* Configurare vânzare: PAY.url = linkul de plată Stripe; după plată, redirect la ...?session_id={CHECKOUT_SESSION_ID} (compatibil și cu vechiul #cod-<COD>) */
 const BILLS = 'https://link.com';  // Managed Payments: comenzile și chitanțele clientului sunt în contul Link
 const PAY = {url:'https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601', price:{ro:'3,99 €', en:'€3.99'}};
+const LICENSE_API = 'https://jocul-linistii-licente.andifreelancer2.workers.dev';
 const CODE_HASH = 'b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639';
 const FREE = ['UMa','Ori','Cat'];
 /* Vânzarea se deschide miercuri, 2 decembrie 2026, 00:00 ora României; până atunci butonul de plată e ascuns. */
@@ -206,8 +209,8 @@ parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul ș
 p2:'La „Cum se joacă” alegeți: „În liniște” (telefonul ascultă cât de liniște e și simte mișcarea; îl puteți lăsa jos) sau „Cu degetul” (copilul ține degetul pe ecran, fără să-l miște). Alegerea se ține minte. Dacă microfonul și senzorul de mișcare nu sunt disponibile, jocul trece singur pe deget.',
 p3:'Povestea constelației e de citit cu voce tare, la final sau înainte de joc (alegi mai jos). Constelațiile sunt cele reale: cele 12 ale zodiacului și alte 12 cunoscute. La „Animale care dorm”, figurile din stele sunt desenate de noi (nu sunt constelații), iar poveștile sunt scurte și liniștite, făcute pentru adormire.',
 p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final. Ecranul negru e intenționat: ca să revii la început, atinge-l de două ori.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
-apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații și cele 8 animale sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',
-unlocked:'Ai deblocat toate constelațiile și animalele. Notează codul, merge și pe alt telefon: ',bills:'Comenzile și chitanțele mele (contul Link)',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Orion și Pisica. Ai un cod? Scrie-l mai jos.',
+apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații și cele 8 animale sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',codeWait:'Verificăm codul…',codeNet:'Nu am putut contacta serverul. Verifică internetul și încearcă din nou.',codeRate:'Prea multe încercări. Așteaptă un minut și încearcă din nou.',copyFail:'Nu am putut copia automat. Apasă lung pe cod și copiază-l manual.',sessWait:'Verificăm plata și pregătim codul tău unic…',sessOk:'Plata a fost confirmată! Notează codul, îți trebuie pe alt telefon.',sessFail:'Nu am putut prelua codul acum. Verifică internetul și reîncarcă pagina, sau scrie-ne mai jos.',
+unlocked:'Ai deblocat toate constelațiile și animalele. Notează codul, îți trebuie pe alt telefon: ',bills:'Comenzile și chitanțele mele (contul Link)',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Orion și Pisica. Ai un cod? Scrie-l mai jos.',
 privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
@@ -221,8 +224,8 @@ parents:'For parents',p1:'The phone only measures how loud the room is and sense
 p2:'Under “How to play”, choose “Quietly” (the phone listens to how quiet it is and feels movement; you can put it down) or “With a finger” (your child rests a finger on the screen and keeps it still). The choice is remembered. If the microphone and motion sensor are unavailable, the game switches to finger mode by itself.',
 p3:'The constellation’s story is for you to read aloud, at the end or before playing (choose below). The constellations are the real ones: the 12 of the zodiac and 12 other well-known ones. In “Sleepy animals”, the star figures are drawn by us (they are not constellations), and the stories are short and calm, made for falling asleep.',
 p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end. The black screen is on purpose: to come back to the start, tap it twice.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
-apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations and 8 animals are unlocked.',codeNo:'The code can only be checked on a secure page (https).',
-unlocked:'You have unlocked all constellations and animals. Write down your code, it also works on another phone: ',bills:'My orders and receipts (Link account)',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Orion and the Cat. Have a code? Enter it below.',
+apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations and 8 animals are unlocked.',codeNo:'The code can only be checked on a secure page (https).',codeWait:'Checking the code…',codeNet:'Could not reach the server. Check your internet connection and try again.',codeRate:'Too many attempts. Wait a minute and try again.',copyFail:'Could not copy automatically. Long-press the code to copy it manually.',sessWait:'Confirming your payment and preparing your unique code…',sessOk:'Payment confirmed! Write down your code, you will need it on another phone.',sessFail:'Could not fetch your code right now. Check your connection and reload the page, or email us below.',
+unlocked:'You have unlocked all constellations and animals. Write down your code, you will need it on another phone: ',bills:'My orders and receipts (Link account)',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Orion and the Cat. Have a code? Enter it below.',
 privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
@@ -554,8 +557,9 @@ function render(){
   if(S.phase==='idle')$('sub').textContent=t('idle');
   $('nights').textContent=nights()?t('nights')(nights()):'';
   const us=$('unlockState');us.textContent=S.unlocked?t('unlocked'):t('free');
-  if(S.unlocked){const cb=document.createElement('b');cb.style.whiteSpace='nowrap';cb.textContent=st('jl-code')||'';us.append(cb);if(!isApp)us.append(t('iosKeep'));}
-  $('codeF').hidden=S.unlocked;$('copyCode').hidden=!S.unlocked||!navigator.clipboard||!st('jl-code');
+  const savedCode=st('jl-code')||'';
+  if(S.unlocked){if(savedCode){const cb=document.createElement('strong');cb.className='codebox';cb.id='codeVal';cb.textContent=savedCode;us.append(cb);}if(!isApp)us.append(t('iosKeep'));}
+  $('codeF').hidden=S.unlocked;$('copyCode').hidden=!S.unlocked||!savedCode;
   const lo=$('lost');lo.hidden=S.unlocked;lo.textContent=t('lost');const ml=document.createElement('a');ml.href='mailto:andifreelancer2@gmail.com?subject=Jocul%20linistii';ml.textContent='andifreelancer2@gmail.com';lo.append(ml,t('lost2'));
   if(!$('gate').hidden)newGate();
   for(const x of $('storyAt').children)x.setAttribute('aria-pressed',x.dataset.v===S.storyAt);
@@ -574,17 +578,113 @@ function lockPack(){$('gate').hidden=true;$('buyBtn').hidden=true;$('gateIn').va
 $('start').querySelector('details').addEventListener('toggle',e=>{if(!e.target.open&&(!$('gate').hidden||!$('buyBtn').hidden))lockPack();});
 $('gateF').addEventListener('submit',e=>{e.preventDefault();if(+$('gateIn').value.trim()===gateA*gateB&&saleOpen()){$('gate').hidden=true;$('buyBtn').hidden=false;renderPack();}else{$('gateMsg').textContent=t('gateBad');newGate();}});
 
-async function tryCode(raw,silent){
-  const norm=(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(!norm)return false;
-  if(!crypto?.subtle){if(!silent)$('codeMsg').textContent=t('codeNo');return false;}
+const SESSION_RE=/^cs_(test|live)_[A-Za-z0-9_]{8,200}$/;
+let codeBusy=false,lastCopyMsg='';
+async function fetchWithTimeout(url,opts,ms=7000){
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;
+  const tid=ac?setTimeout(()=>ac.abort(),ms):null;
+  try{return await fetch(url,ac?{...opts,signal:ac.signal}:opts);}
+  finally{if(tid)clearTimeout(tid);}
+}
+async function checkLocalHash(norm){
+  if(!crypto?.subtle)return {ok:false,noCrypto:true};
   const hb=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm));
   const hx=[...new Uint8Array(hb)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  if(hx===CODE_HASH){S.unlocked=true;sv('jl-unlocked','1');sv('jl-code',(raw||'').toUpperCase().trim());render();$('codeMsg').textContent=t('codeOk');return true;}
-  if(!silent)$('codeMsg').textContent=t('codeBad');return false;
+  return {ok:hx===CODE_HASH,noCrypto:false};
 }
-$('copyCode').addEventListener('click',()=>{navigator.clipboard.writeText(st('jl-code')||'').then(()=>{$('codeMsg').textContent=t('copied');},()=>{});});
-$('codeF').addEventListener('submit',e=>{e.preventDefault();tryCode($('codeIn').value,false);});
+function applyUnlock(displayCode,msgKey){
+  S.unlocked=true;sv('jl-unlocked','1');sv('jl-code',displayCode);
+  render();
+  if(msgKey)$('codeMsg').textContent=t(msgKey);
+}
+function showParentsCode(){
+  const d=$('start').querySelector('details');
+  if(d)d.open=true;
+  try{$('unlockState').scrollIntoView({block:'center'});}catch(e){}
+}
+async function tryCode(raw,silent){
+  const display=(raw||'').toUpperCase().trim();
+  const norm=display.replace(/[^A-Z0-9]/g,'');
+  if(!norm)return false;
+  if(!silent)$('codeMsg').textContent=t('codeWait');
+  let workerUnreachable=false;
+  try{
+    const res=await fetchWithTimeout(LICENSE_API+'/verifica',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({code:display})
+    });
+    if(res.status===429){if(!silent)$('codeMsg').textContent=t('codeRate');return false;}
+    if(res.ok){
+      const data=await res.json().catch(()=>null);
+      if(data&&typeof data.valid==='boolean'){
+        if(data.valid){applyUnlock(display,'codeOk');return true;}
+        if(!silent)$('codeMsg').textContent=t('codeBad');
+        return false;
+      }
+      workerUnreachable=true;
+    }else workerUnreachable=true;
+  }catch(e){workerUnreachable=true;}
+  if(workerUnreachable){
+    const loc=await checkLocalHash(norm);
+    if(loc.ok){applyUnlock(display,'codeOk');return true;}
+    if(!silent)$('codeMsg').textContent=t(loc.noCrypto?'codeNo':'codeNet');
+  }
+  return false;
+}
+async function claimSession(sid){
+  if(!SESSION_RE.test(sid))return false;
+  showParentsCode();
+  $('codeMsg').textContent=t('sessWait');
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const res=await fetchWithTimeout(LICENSE_API+'/cod?session_id='+encodeURIComponent(sid),{
+        method:'GET',
+        headers:{'Accept':'application/json'}
+      });
+      if(res.ok){
+        const data=await res.json().catch(()=>null);
+        const code=typeof data?.code==='string'?data.code.trim().toUpperCase():'';
+        if(code){
+          applyUnlock(code,'sessOk');
+          showParentsCode();
+          try{
+            const u=new URL(location.href);
+            u.searchParams.delete('session_id');
+            const qs=u.searchParams.toString();
+            history.replaceState(null,'',u.pathname+(qs?'?'+qs:'')+u.hash);
+          }catch(e){}
+          return true;
+        }
+      }
+      if(res.status===400||res.status===403)break;
+      if(res.status===429){$('codeMsg').textContent=t('codeRate');return false;}
+    }catch(e){}
+    if(attempt<2)await new Promise(r=>setTimeout(r,600*(attempt+1)));
+  }
+  $('codeMsg').textContent=t('sessFail');
+  return false;
+}
+function legacyCopy(text){
+  if(!document.execCommand)return false;
+  const prev=document.activeElement,ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';
+  document.body.append(ta);ta.select();
+  try{return document.execCommand('copy');}
+  catch(e){return false;}
+  finally{ta.remove();try{prev?.focus({preventScroll:true});}catch(e){}}
+}
+$('copyCode').addEventListener('click',async()=>{
+  const code=st('jl-code')||'';if(!code)return;
+  let ok=false;
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(code);ok=true;}else ok=legacyCopy(code);}
+  catch(e){ok=legacyCopy(code);}
+  let msg=t(ok?'copied':'copyFail');
+  if(msg===lastCopyMsg)msg+='\u00A0';
+  lastCopyMsg=msg;
+  $('codeMsg').textContent=msg;
+});
+$('codeF').addEventListener('submit',async e=>{e.preventDefault();if(codeBusy)return;codeBusy=true;try{await tryCode($('codeIn').value,false);}finally{codeBusy=false;}});
 
 function chips(){
   const Lv=LV[S.lvl];
@@ -746,8 +846,11 @@ const rawCi=+(st('jl-ci')??-1),lastCi=Number.isInteger(rawCi)&&rawCi>=0&&rawCi<C
 layout();
 S.ci=lastCi>=0&&secOf(CONS[lastCi])===S.sec?nextPlayable(lastCi):(S.sec==='c'?CONS.findIndex(c=>c.id==='UMa'):firstOf('a'));
 render();
+const sp=new URLSearchParams(location.search);
+const sid=(sp.get('session_id')||'').trim();
 const hm=location.hash.match(/^#cod-([A-Za-z0-9-]+)$/);
-if(hm)tryCode(hm[1],false).then(ok=>{if(!ok)return;$('start').querySelector('details').open=true;$('unlockState').scrollIntoView({block:'center'});try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
+if(sid&&SESSION_RE.test(sid))claimSession(sid);
+else if(hm)tryCode(hm[1],false).then(ok=>{if(!ok)return;showParentsCode();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}});
 /* Aplicație instalabilă (PWA): butonul apare doar când browserul oferă instalarea. */
 let instEv=null;
 if(isApp)$('inst').hidden=true;
