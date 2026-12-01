@@ -1,0 +1,13 @@
+{
+  "name": "jocul-linistii-licente",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker pentru emiterea și verificarea codurilor unice de deblocare ale Jocului liniștii.",
+  "scripts": {
+    "test": "node tests/worker.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
