@@ -20,7 +20,7 @@ ALLOWED_ORIGIN = "https://ramanul.github.io"
 # Public SHA-256 hash of the legacy shared unlock code (same as CODE_HASH in jocul-linistii).
 LEGACY_CODE_HASH = "b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639"
 # Optional: set to the Stripe Payment Link ID (plink_...) to restrict issuance strictly to this product.
-STRIPE_PAYMENT_LINK_ID = ""
+STRIPE_PAYMENT_LINK_ID = "plink_1UhWqF3WLXNqpLDM3E1UI3nh"
 
 # D1 database storing unique license codes (strong consistency, atomic UNIQUE(session_id)).
 # Created in Cloudflare D1 (EEUR); apply schema with: npx wrangler d1 migrations apply jocul-linistii-licente --remote
