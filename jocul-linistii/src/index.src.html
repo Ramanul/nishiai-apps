@@ -241,7 +241,8 @@ const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move
 const S = {gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,unlocked:st('jl-unlocked')==='1'};
 window.__jl = S;
 window.__jlCons = () => CONS;  // pentru testul de ordine a liniilor
-let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0};
+window.__jlTrack = () => track;
+let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0},track={segs:[],starLitP:[],first:0,last:0};
 const name = c => c[L];
 /* C(zi, noapte): culoarea se amestecă după S.night (0 = ecranul de start, 1 = noapte, chihlimbar pe negru). */
 const C=(d,n,a)=>{const k=S.night,m=i=>Math.round(d[i]+(n[i]-d[i])*k);const al=a!=null?a:(d[3]+(n[3]-d[3])*k);return `rgba(${m(0)},${m(1)},${m(2)},${al})`;};
@@ -253,6 +254,7 @@ function placeCons(){
   const c=CONS[S.ci],top=Math.max(96,H*.13),bot=H*.44,bw=Math.min(W*.84,560),bh=Math.max(120,bot-top);
   const k=Math.min(bw/c.w,bh/c.h),w=c.w*k,h=c.h*k,x0=(W-w)/2,y0=top+(bh-h)/2;
   cons=c.p.map(([x,y])=>({x:x0+x*k,y:y0+y*k}));box={x:x0,y:y0,w,h};
+  buildTrack();
 }
 function layout(){
   dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
@@ -265,11 +267,11 @@ function hill(y0,amp,f,ph,col){
   for(let i=0,n=Math.ceil(W/8);i<=n;i++){const x=Math.min(W,i*8);cx.lineTo(x,y0+Math.sin(x/W*f+ph)*amp+Math.sin(x/W*f*2.3+ph*2)*amp*.35);}
   cx.lineTo(W,H);cx.closePath();cx.fill();
 }
-/* Fereastra camerei copilului (cerut de Alexandru, 30 nov). Refăcută după consultarea cu Neon (30 nov, seara):
-   - în timpul jocului casa e caldă și locuită: acoperiș, horn (fără fum: pe ecran întunecat, cercurile de fum arătau ca niște pete), lumină de veghe slabă în cameră, perdea deschisă prinsă cu panglică,
+/* Fereastra camerei copilului (cerut de Alexandru, 30 nov; rafinat 1 dec):
+   - în timpul jocului casa e caldă și locuită: acoperiș, horn (fără fum), lumină de veghe slabă în cameră, perdea deschisă fără clemă,
      ramă și cruce subțiri de lemn cald (fără „gratii” negre și fără siluete în care un copil de 3–8 ani să vadă figuri);
-   - la final Luminița NU aprinde camera: lumina se strânge doar în jurul ei, apoi lumina camerei se stinge încet de tot
-     și rămâne doar sfera, care respiră lent (copilul care se culcă). Așa copilul leagă stingerea luminii de momentul cel mai liniștit.
+   - Luminița aprinde stelele constelației / animalului una câte una pe măsură ce ajunge la ele, fără să inunde camera cu lumină;
+   - la final Luminița intră blând pe fereastră, lumina camerei se stinge lin și Luminița se domolește odată cu ea, apoi la „Noapte bună” adoarme de tot.
    winBack() desenează peretele, acoperișul, camera și perdeaua; winFront() rama și pervazul, după Luminiță. */
 const cl01=x=>Math.max(0,Math.min(1,x));
 const easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -277,9 +279,9 @@ function winGeo(){
   const u=Math.min(W,H*.55),w=u*.36,h=w*1.3,cxw=W*.5,cyw=H*.68;
   return {w,h,x0:cxw-w/2,y0:cyw-h/2,cx:cxw,cy:cyw};
 }
-/* Lumina camerei: veghe caldă și constantă în joc (.38–.44); la final se stinge lin în 4,5 s, cu coadă foarte moale (Neon). */
+/* Lumina camerei: veghe caldă și constantă în joc (.38–.42); la final se stinge lin în 4,5 s, cu coadă foarte moale. */
 function roomGlow(){
-  if(S.phase==='done'||S.phase==='gn'){const u=cl01((S.t-S.endT-3.2)/4.5);return .42*Math.pow(.5*(1+Math.cos(Math.PI*u)),1.4);}
+  if(S.phase==='done'||S.phase==='gn'){const u=cl01((S.t-S.endT-2.5)/4.5);return .42*Math.pow(.5*(1+Math.cos(Math.PI*u)),1.4);}
   if(S.phase==='sleep')return 0;
   return .38+.04*S.p;
 }
@@ -300,41 +302,38 @@ function winBack(){
   cx.fillStyle=hg;cx.fillRect(x0-w,y0-h*.6,w*3,h*2.2);
   cx.fillStyle=C([200,190,255,0],[210,130,62,0],.045*(.3+.7*f));cx.beginPath();                            // luciul geamului
   cx.moveTo(x0+w*.62,y0);cx.lineTo(x0+w*.74,y0);cx.lineTo(x0+w*.56,y0+h*.4);cx.lineTo(x0+w*.48,y0+h*.4);cx.closePath();cx.fill();
-  cx.fillStyle=C([60,40,100,1],[Math.round(22+66*f),Math.round(11+35*f),Math.round(5+15*f),1]);cx.beginPath();   // perdeaua, prinsă lateral
-  cx.moveTo(x0,y0);cx.lineTo(x0+w*.48,y0);cx.quadraticCurveTo(x0+w*.3,y0+h*.3,x0+w*.22,y0+h*.5);
-  cx.quadraticCurveTo(x0+w*.19,y0+h*.75,x0+w*.28,y0+h);cx.lineTo(x0,y0+h);cx.closePath();cx.fill();
+  cx.fillStyle=C([60,40,100,1],[Math.round(22+66*f),Math.round(11+35*f),Math.round(5+15*f),1]);cx.beginPath();   // perdeaua, deschisă lateral
+  cx.moveTo(x0,y0);cx.lineTo(x0+w*.48,y0);cx.bezierCurveTo(x0+w*.26,y0+h*.34,x0+w*.18,y0+h*.68,x0+w*.28,y0+h);
+  cx.lineTo(x0,y0+h);cx.closePath();cx.fill();
   cx.strokeStyle=C([40,26,80,.3],[56,28,12,.3]);cx.lineWidth=1.5;
   for(const q of [.08,.15]){cx.beginPath();cx.moveTo(x0+w*q,y0+3);cx.quadraticCurveTo(x0+w*(q+.02),y0+h*.5,x0+w*(q+.01),y0+h-3);cx.stroke();}
-  if(k>0){cx.strokeStyle=C([255,190,150,0],[215,130,58,0],.28*k);cx.beginPath();cx.moveTo(x0+w*.48,y0);cx.quadraticCurveTo(x0+w*.3,y0+h*.3,x0+w*.22,y0+h*.5);
-    cx.quadraticCurveTo(x0+w*.19,y0+h*.75,x0+w*.28,y0+h);cx.stroke();}
-  cx.fillStyle=C([150,120,220,0],[165,92,40,0],.45*(.3+.7*f));cx.beginPath();cx.ellipse(x0+w*.21,y0+h*.5,w*.06,3,0,0,7);cx.fill();   // panglica
+  if(k>0){cx.strokeStyle=C([255,190,150,0],[215,130,58,0],.28*k);cx.beginPath();cx.moveTo(x0+w*.48,y0);
+    cx.bezierCurveTo(x0+w*.26,y0+h*.34,x0+w*.18,y0+h*.68,x0+w*.28,y0+h);cx.stroke();}
   return {x:x0+w*.75,y:y0+h*.68,s:w*.27,g};  // centrul panoului liber de jos, departe de cruce (review Carbon)
 }
 function winFront(hh){
   const {w,h,x0,y0}=hh.g,k=roomGlow();
   cx.strokeStyle=C([38,24,72,1],[48,24,10,1]);cx.lineWidth=3.5;cx.strokeRect(x0,y0,w,h);
-  cx.strokeStyle=C([150,130,230,0],[185,105,42,0],.18+.28*k);cx.lineWidth=1;cx.strokeRect(x0+2.5,y0+2.5,w-5,h-5);
+  cx.strokeStyle=C([150,130,230,0],[185,105,42,0],.12+.34*k);cx.lineWidth=1;cx.strokeRect(x0+2.5,y0+2.5,w-5,h-5);
   cx.strokeStyle=C([38,24,72,.85],[58,30,12,.85]);cx.lineWidth=2;cx.beginPath();cx.moveTo(x0+w/2,y0);cx.lineTo(x0+w/2,y0+h);cx.moveTo(x0,y0+h*.4);cx.lineTo(x0+w,y0+h*.4);cx.stroke();
   cx.fillStyle=C([30,20,60,1],[54,28,12,1]);cx.fillRect(x0-w*.12,y0+h,w*1.24,10);                         // pervazul
-  cx.fillStyle=C([255,190,150,0],[210,125,52,0],.15+.35*k);cx.fillRect(x0-w*.12,y0+h,w*1.24,1.5);
+  cx.fillStyle=C([255,190,150,0],[210,125,52,0],.1+.4*k);cx.fillRect(x0-w*.12,y0+h,w*1.24,1.5);
 }
-function orbPos(h){
-  const e=S.p<.5?2*S.p*S.p:1-((-2*S.p+2)**2)/2;
-  const sx=W*.5+(reduce?0:Math.sin(S.t*.35)*W*.18*(1-e)), sy=H*.1;
-  const rEnd=Math.max(5,h.s*.25);  // diametrul încape în fereastră (0,56·s): cercul nu mai e mult mai mare decât ea
-  let x=sx+(h.x-sx)*e, y=sy+(h.y-h.s*1.6-sy)*e, r=6+e*(rEnd-6);
-  if(S.phase==='done'||S.phase==='gn'||S.phase==='sleep'){const k=easeIO(cl01((S.t-S.endT)/2.5)),rRest=Math.min(rEnd,Math.max(6.5,h.s*.19));y+=(h.s*1.6)*k;r=rEnd+(rRest-rEnd)*k;
-    if(S.phase==='sleep'&&!reduce)y+=2.5*cl01((S.t-S.sleepT)/3);}
-  return {x,y,r,e};
-}
-/* Ordinea liniilor: de sus spre fereastra căsuței, ca privirea copilului să coboare odată cu Luminița (cerut de Alexandru, 30 nov).
-   key = cât de sus/departe e o stea față de fereastră (sub constelație, la mijloc). Pe rând: (1) închide bucla din steaua curentă;
-   (2) continuă spre steaua cea mai de sus de pe frontieră, preferând continuarea din ultima stea dacă e aproape la fel de sus;
-   (3) componentă nouă: steaua neaprinsă cea mai de sus. Total „urcări” ale privirii pe cele 24 de constelații: 21,96 → 11,45 înălțimi. */
+/* Ordinea liniilor: la animale (buclă închisă), un singur drum continuu de la steaua cea mai de sus, fără salturi;
+   la constelații, de sus spre fereastra căsuței, ca privirea copilului să coboare odată cu Luminița. */
 const EO=new Map();
 function edgeOrder(c){
   if(EO.has(c.id))return EO.get(c.id);
-  const P=c.p,E=c.e,xT=c.w/2,yT=c.h*1.6,EPS=.08*Math.hypot(c.w,c.h);
+  const P=c.p,E=c.e;
+  if(c.a){
+    const m=E.length;
+    if(m===P.length&&E.every(([a,b],i)=>a===i&&b===(i+1)%m)){
+      let v0=0;for(let i=1;i<m;i++)if(P[i][1]<P[v0][1])v0=i;
+      const out=[];for(let s=0;s<m;s++)out.push([(v0+s)%m,(v0+s+1)%m]);
+      EO.set(c.id,out);return out;
+    }
+  }
+  const xT=c.w/2,yT=c.h*1.6,EPS=.08*Math.hypot(c.w,c.h);
   const key=i=>(yT-P[i][1])+.35*Math.abs(P[i][0]-xT);
   const used=E.map(()=>false),lit=new Set(),out=[];let last=-1;
   const take=(i,a,b)=>{used[i]=true;out.push([a,b]);lit.add(a);lit.add(b);last=b;};
@@ -351,21 +350,75 @@ function edgeOrder(c){
   }
   EO.set(c.id,out);return out;
 }
+/* Drumul continuu al Luminiței: coboară din cer la prima stea, trece prin fiecare stea și o aprinde când ajunge la ea,
+   apoi coboară lin de la ultima stea la fereastra camerei. */
+const P_ENTRY=.04,P_EXIT=.12,P_BODY=1-P_ENTRY-P_EXIT;
+function buildTrack(){
+  const c=CONS[S.ci],O=edgeOrder(c),segs=[],starLitP=cons.map(()=>Infinity);
+  if(!O.length){track={segs,starLitP,first:0,last:0};return;}
+  let cur=O[0][0];
+  for(let m=0;m<O.length;m++){
+    const [a,b]=O[m];
+    if(a!==cur){const d=Math.hypot(cons[a].x-cons[cur].x,cons[a].y-cons[cur].y);segs.push({draw:false,from:cur,to:a,len:Math.max(12,d*.55)});}
+    const d=Math.hypot(cons[b].x-cons[a].x,cons[b].y-cons[a].y);
+    segs.push({draw:true,from:a,to:b,len:Math.max(16,d)});
+    cur=b;
+  }
+  const tot=segs.reduce((s,g)=>s+g.len,0)||1;
+  let acc=0;
+  starLitP[O[0][0]]=P_ENTRY;
+  for(const g of segs){
+    g.p0=P_ENTRY+(acc/tot)*P_BODY;acc+=g.len;g.p1=P_ENTRY+(acc/tot)*P_BODY;
+    if(g.p0<starLitP[g.from])starLitP[g.from]=g.p0;
+    if(g.p1<starLitP[g.to])starLitP[g.to]=g.p1;
+  }
+  track={segs,starLitP,first:O[0][0],last:cur};
+}
+function orbPos(h){
+  const p=cl01(S.p),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
+  const rEnd=Math.max(5,h.s*.25);  // diametrul încape în fereastră (0,56·s): cercul nu mai e mult mai mare decât ea
+  const rMid=6+(rEnd-6)*.35,sy=H*.1,sway=reduce?0:Math.sin(S.t*.35)*W*.18;
+  let x=W*.5+sway,y=sy,r=6;
+  const done=S.phase==='done'||S.phase==='gn'||S.phase==='sleep';
+  if(done||p>=1){x=h.x;y=h.y-h.s*1.6;r=rEnd;}
+  else if(track.segs.length&&p>0){
+    if(p<=P_ENTRY){
+      const u=easeIO(p/P_ENTRY),sx=W*.5+sway*(1-u),t0=cons[track.first];
+      x=sx+(t0.x-sx)*u;y=sy+(t0.y-sy)*u;
+    }else if(p<1-P_EXIT){
+      let seg=track.segs[track.segs.length-1];
+      for(const g of track.segs){if(p<=g.p1){seg=g;break;}}
+      const u=cl01((p-seg.p0)/Math.max(1e-6,seg.p1-seg.p0)),a=cons[seg.from],b=cons[seg.to];
+      x=a.x+(b.x-a.x)*u;y=a.y+(b.y-a.y)*u;
+      r=6+(rMid-6)*cl01((p-P_ENTRY)/P_BODY);
+    }else{
+      const u=easeIO(cl01((p-(1-P_EXIT))/P_EXIT)),lp=cons[track.last];
+      x=lp.x+(h.x-lp.x)*u;y=lp.y+(h.y-h.s*1.6-lp.y)*u;
+      r=rMid+(rEnd-rMid)*u;
+    }
+  }
+  if(done){const k=easeIO(cl01((S.t-S.endT)/2.5)),rRest=Math.min(rEnd,Math.max(6.5,h.s*.19));y+=(h.s*1.6)*k;r=rEnd+(rRest-rEnd)*k;
+    if(S.phase==='sleep'&&!reduce)y+=2.5*cl01((S.t-S.sleepT)/3);}
+  return {x,y,r,e};
+}
 function draw(){
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,C([11,6,36,1],[0,0,0,1]));g.addColorStop(.6,C([34,24,79,1],[4,2,0,1]));g.addColorStop(1,C([58,42,110,1],[15,7,3,1]));
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
   for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=C([230,240,255,0],[200,120,60,0],a*(1-.55*S.night));cx.fillRect(s.x,s.y,s.s,s.s);}
-  const c=CONS[S.ci],done=S.phase==='done'||S.phase==='gn'||S.phase==='sleep',O=edgeOrder(c),n=O.length,f=done?n:S.p*n,k=Math.min(n,Math.floor(f)),fr=f-k;
+  const c=CONS[S.ci],done=S.phase==='done'||S.phase==='gn'||S.phase==='sleep';
   cx.lineWidth=1;cx.strokeStyle=C([185,166,255,.14],[200,110,50,.12]);cx.beginPath();
   for(const [i,j] of c.e){cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);}
   cx.stroke();
-  const lit=new Set();if(S.p>0||done)lit.add(O[0][0]);
   cx.lineWidth=1.5;cx.strokeStyle=C([205,190,255,.6],[230,150,80,.5]);cx.beginPath();
-  for(let m=0;m<k;m++){const [i,j]=O[m];cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);lit.add(i);lit.add(j);}
-  if(k<n&&fr>0){const [i,j]=O[k],a=cons[i],b=cons[j];lit.add(i);cx.moveTo(a.x,a.y);cx.lineTo(a.x+(b.x-a.x)*fr,a.y+(b.y-a.y)*fr);}
+  for(const seg of track.segs){
+    if(!seg.draw)continue;
+    if(done||S.p>=seg.p1){cx.moveTo(cons[seg.from].x,cons[seg.from].y);cx.lineTo(cons[seg.to].x,cons[seg.to].y);}
+    else if(S.p>seg.p0){const u=(S.p-seg.p0)/Math.max(1e-6,seg.p1-seg.p0),a=cons[seg.from],b=cons[seg.to];cx.moveTo(a.x,a.y);cx.lineTo(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u);}
+  }
   cx.stroke();
-  cons.forEach((q,i)=>{const on=lit.has(i);
-    if(on){const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,13);gl.addColorStop(0,C([230,247,255,.45],[240,160,90,.3]));gl.addColorStop(1,C([230,247,255,0],[240,160,90,0]));cx.fillStyle=gl;cx.fillRect(q.x-13,q.y-13,26,26);}
+  cons.forEach((q,i)=>{const lp=track.starLitP[i],on=done||S.p>=lp;
+    if(on){const just=done||reduce?0:cl01(1-(S.p-lp)/.04),sr=13+4*just;
+      const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,sr);gl.addColorStop(0,C([230,247,255,.45+.15*just],[240,160,90,.3+.14*just]));gl.addColorStop(1,C([230,247,255,0],[240,160,90,0]));cx.fillStyle=gl;cx.fillRect(q.x-sr,q.y-sr,sr*2,sr*2);}
     cx.fillStyle=on?C([243,248,255,1],[240,170,100,1]):C([185,166,255,.45],[170,100,50,.35]);cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
   hill(H*.66,H*.03,3,1,C([42,29,92,1],[13,7,3,1]));hill(H*.72,H*.025,4,2.4,C([28,18,67,1],[8,4,2,1]));
   const h=winBack();
@@ -388,23 +441,22 @@ function draw(){
   if(S.phase==='sleep'){const ts=S.t-S.sleepT,a=cl01((ts-1.5)/2)*cl01(1-(ts-6)/2.5);
     if(a>0){cx.globalAlpha=a*.55;cx.fillStyle='#b8743c';cx.font='500 18px Nunito, system-ui, sans-serif';cx.textAlign='center';wrapText(t('sleepTxt'),W/2,H*.36,Math.min(W*.82,360),26);cx.globalAlpha=1;cx.textAlign='start';}}
 }
-/* Sfera de la final: îmbrățișare de lumină doar în jurul ei (2,2–4,2 s), apoi respirație lentă de 8 s;
-   în „sleep” adoarme și ea în 10 s, ca un jar care se răcește (Neon). */
+/* Sfera de la final: fără aprindere bruscă; intră blând în fereastră și se domolește odată cu stingerea camerei (2,5–7 s),
+   sugerând stingerea luminii înainte de culcare; în „sleep” se stinge complet în 10 s. */
 function endOrb(o,mul){
-  const td=S.t-S.endT,j=easeIO(cl01(td/1.2)),lb=S.phase==='sleep'?0:Math.sin(Math.PI*cl01((td-2.2)/2)),bw=cl01((td-4)/2);
+  const td=S.t-S.endT,dim=easeIO(cl01((td-2.5)/4.5)),bw=cl01((td-3.5)/2.5);
   const v=S.t%8,b=reduce?.5:(v<3.5?.5-.5*Math.cos(Math.PI*v/3.5):.5+.5*Math.cos(Math.PI*(v-3.5)/4.5));
-  let oa=1,sc=1,m=0;
-  if(S.phase==='sleep'){const u=cl01((S.t-S.sleepT-2)/10);oa=Math.pow(1-u,2.2);sc=1-.45*u;m=u;}
+  let oa=1-.42*dim,sc=1-.15*dim,m=.25*dim;
+  if(S.phase==='sleep'){const u=cl01((S.t-S.sleepT-2)/10);oa*=Math.pow(1-u,2.2);sc*=(1-.4*u);m=Math.min(1,m+(1-m)*u);}
   oa*=mul;if(oa<=.001)return;
-  const hr=o.r*(1.6+.9*j+1.9*lb+(.55*b-.1)*bw)*sc;
+  const hr=o.r*(1.6-.25*dim+(.25*b-.05)*bw)*sc;
   const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
-  q.addColorStop(0,C([230,247,255,0],[255,Math.round(198-38*bw),Math.round(120-48*bw),0],((.68+.14*lb)*(1-bw)+(.5+.12*b)*bw)*oa));
-  q.addColorStop(.35,C([185,166,255,0],[242,144,52,0],(.24+.18*lb+.06*b*bw)*oa));
-  q.addColorStop(.75,C([185,166,255,0],[190,84,20,0],(.06+.1*lb)*oa));
+  q.addColorStop(0,C([230,247,255,0],[255,Math.round(190-35*dim),Math.round(115-45*dim),0],(.62-.14*dim+.06*b*bw)*oa));
+  q.addColorStop(.4,C([185,166,255,0],[230,125,42,0],(.22-.08*dim+.03*b*bw)*oa));
   q.addColorStop(1,C([185,166,255,0],[180,75,15,0],0));
   cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();
-  const cr=Math.round(255-80*m),cg=Math.round(200-14*j-124*m),cb=Math.round(140-32*j-90*m);
-  cx.fillStyle=C([246,252,255,0],[cr,cg,cb,0],(1-.1*j)*oa);cx.beginPath();cx.arc(o.x,o.y,o.r*(.55+.05*b*bw)*sc,0,7);cx.fill();
+  const cr=Math.round(255-75*m),cg=Math.round(200-124*m),cb=Math.round(140-90*m);
+  cx.fillStyle=C([246,252,255,0],[cr,cg,cb,0],oa);cx.beginPath();cx.arc(o.x,o.y,o.r*(.55+.04*b*bw)*sc,0,7);cx.fill();
 }
 function wrapText(txt,x,y,maxW,lh){
   const words=txt.split(' ');let line='',lines=[];
