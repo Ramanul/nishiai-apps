@@ -1,6 +1,6 @@
 # Jocul liniștii — Server de coduri unice (Cloudflare Worker)
 
-Acest folder conține partea de server (**Faza 1 din 2**) care emite și verifică câte un **cod unic de deblocare** pentru fiecare cumpărător al „Jocului liniștii”, fără să atingă jocul live din `jocul-linistii/`.
+Acest folder conține serverul (**Cloudflare Worker + D1**, Faza 1 + Faza 2 integrate și live la `https://jocul-linistii-licente.andifreelancer2.workers.dev`) care emite și verifică câte un **cod unic de deblocare** pentru fiecare cumpărător al „Jocului liniștii”. Secțiunile 1–7 de mai jos rămân ca ghid de operare și re-deploy.
 
 ## Ce conține
 

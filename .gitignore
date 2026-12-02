@@ -12,3 +12,7 @@ store/dist/
 # jocul-linistii: capturi din teste (regenerabile) și venv local
 jocul-linistii/tests/shots/
 jocul-linistii/.venv/
+
+# jocul-linistii-licente: stare/cache local wrangler și variabile locale
+jocul-linistii-licente/.wrangler/
+jocul-linistii-licente/.dev.vars

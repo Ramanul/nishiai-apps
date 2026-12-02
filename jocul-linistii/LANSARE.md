@@ -4,15 +4,15 @@ Ordinea: **P1 → P2 → P3 → P4**. Ce e marcat „Alexandru” ține de contu
 
 ---
 
-## P1 · Activează găzduirea (Alexandru, ~1 minut)
+## P1 · Activează găzduirea — ✅ activ pe GitHub Pages
 
 1. GitHub → repo `nishiai-apps` → **Settings → Pages → Build and deployment → Source: „GitHub Actions”**.
-2. Tab **Actions** → „Jocul liniștii — GitHub Pages” → **Run workflow** (sau orice push în `jocul-linistii/`).
+2. Tab **Actions** → „Jocul liniștii — GitHub Pages” → rulează automat la push în `jocul-linistii/`.
 
 **Criterii de acceptanță**
-- [ ] `https://ramanul.github.io/nishiai-apps/` deschide jocul.
+- [x] `https://ramanul.github.io/nishiai-apps/` deschide jocul (live HTTP 200).
 - [ ] Pe Huawei, la „Începe”, browserul cere voie pentru microfon; după acceptare, sus-dreapta apar „Nemișcat” și „Liniște”.
-- [ ] `…/confidentialitate.html` și `…/termeni.html` se deschid.
+- [x] `…/confidentialitate.html` și `…/termeni.html` se deschid (live HTTP 200).
 
 ---
 
@@ -31,11 +31,15 @@ Trimite linkul la 5–10 părinți cu copii de 3–8 ani (prieteni, familie, un 
 
 ---
 
-## P3 · Plata — ✅ refăcut 30 nov. 2026 pe contul nou
+## P3 · Plata — ✅ refăcut 30 nov. 2026 + Worker coduri unice (1 dec. 2026)
 
-**Actualizat 30 nov. 2026 — Stripe Managed Payments activ:** produs `prod_ViuKrdTPRsFmBG` (cod fiscal `txcd_10201003`), 3,99 EUR cu TVA inclus, link https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601. Vânzătorul înregistrat e Link (Stripe): calculează și virează TVA-ul, trimite chitanța/factura pe e-mail, gestionează disputele. Pe extras: `LINK.COM* NISHIAI`. Clienții își văd comenzile în contul Link (https://link.com); rambursări și prin https://support.link.com/topics/sold-through-link. Redirect după plată spre joc, cu codul de deblocare. Linkul vechi fără Managed Payments (`14A7sEdcu70E…`) se dezactivează după publicarea acestei versiuni.
+**Actualizat 2 dec. 2026 — Stripe Managed Payments + Worker coduri unice activi:** produs `prod_ViuKrdTPRsFmBG` (cod fiscal `txcd_10201003`), 3,99 EUR cu TVA inclus, link https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601 (`STRIPE_PAYMENT_LINK_ID = plink_1UhWqF3WLXNqpLDM3E1UI3nh`). Vânzătorul înregistrat e Link (Stripe): calculează și virează TVA-ul, trimite chitanța/factura pe e-mail, gestionează disputele. Pe extras: `LINK.COM* NISHIAI`. Clienții își văd comenzile în contul Link (https://link.com); rambursări și prin https://support.link.com/topics/sold-through-link. Redirect după plată spre `https://ramanul.github.io/nishiai-apps/?session_id={CHECKOUT_SESSION_ID}` (Worker-ul `jocul-linistii-licente` emite cod unic în Cloudflare D1; codul vechi `#cod-...` rămâne compatibil). Linkul vechi fără Managed Payments (`14A7sEdcu70E…`) se dezactivează dacă nu s-a dezactivat deja.
 
 Vechiul cont (închis): produs `prod_ViRXPmjOadtO43`, link `buy.stripe.com/3cI14…` — nu mai funcționează.
+
+De verificat de Alexandru în Stripe Dashboard înainte de publicare:
+- Webhook-ul `https://jocul-linistii-licente.andifreelancer2.workers.dev/stripe-webhook` este activ (`checkout.session.completed` + `checkout.session.async_payment_succeeded`) și Payment Link-ul face redirect la `?session_id={CHECKOUT_SESSION_ID}`.
+- O plată reală de test de 3,99 € confirmă emiterea codului unic și deblocarea pe al doilea telefon.
 
 Pașii de mai jos rămân ca referință.
 
@@ -90,7 +94,7 @@ Reguli pentru toate postările:
 >
 > No account, no ads, no tracking, runs in the browser: https://ramanul.github.io/nishiai-apps/
 >
-> Two constellations are free. I'd love honest feedback, especially on whether the difficulty feels right on your phone.
+> Two constellations and one sleepy animal are free. I'd love honest feedback, especially on whether the difficulty feels right on your phone.
 
 ### TikTok / Reels — clip de 15 s (fără voce)
 
@@ -105,8 +109,8 @@ Descriere: `Joc de seară pentru copii: luminița coboară doar când e liniște
 
 ---
 
-## Ce **nu** e inclus
+## Ce **nu** e inclus (sau e parțial)
 
 - Google Play (decis: amânat).
-- Verificarea plății pe server: deblocarea e în browser (vezi README, „Limită cunoscută”).
-- Clipul video propriu-zis: se filmează ecranul telefonului după P1.
+- Verificarea stării de deblocare în browser: deblocarea se reține local în `localStorage` (limită cunoscută, acceptată pentru v1), iar emiterea și verificarea codurilor unice rulează pe server prin Cloudflare Worker + D1 (`jocul-linistii-licente`).
+- Clipurile scurte animate (`media/jocul-linistii-short.mp4` și `media/the-quiet-game-short.mp4`) sunt generate; rămâne opțional un clip filmat direct pe ecranul telefonului după P2.

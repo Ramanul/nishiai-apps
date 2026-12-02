@@ -26,46 +26,56 @@ hr{border:0;border-top:1px solid rgba(185,166,255,.28);margin:40px 0}
 <main>
 <p><a href="index.html">← Jocul liniștii · The Quiet Game</a></p>
 <h1>Politica de confidențialitate</h1>
-<p class="meta">Ultima actualizare: 30 noiembrie 2026</p>
-<p>Jocul liniștii este făcut de Alexandru Stanciu (NISHIAI), Timișoara, România, și vândut prin Link (Stripe), vânzătorul înregistrat, care prelucrează datele de plată conform politicii sale de confidențialitate. Contact: <a href="mailto:andifreelancer2@gmail.com">andifreelancer2@gmail.com</a> (andifreelancer2@gmail.com).</p>
+<p class="meta">Ultima actualizare: 2 decembrie 2026</p>
+<p>Jocul liniștii este făcut de Alexandru Stanciu (NISHIAI), Timișoara, România, și vândut prin Link (Stripe), vânzătorul înregistrat, care prelucrează datele de plată conform politicii sale de confidențialitate. Contact: <a href="mailto:andifreelancer2@gmail.com">andifreelancer2@gmail.com</a> (andifreelancer2@gmail.com). Răspundem la solicitările privind datele personale în cel mult 1 lună (și la mesajele de suport în 2 zile lucrătoare).</p>
 <h2>Pe scurt</h2>
-<p>Jocul nu colectează date personale. Nu are cont, nu are reclame, nu are statistici de utilizare și nu trimite nimic către noi sau către altcineva.</p>
+<p>În timpul jocului, aplicația nu colectează date personale: nu are cont, nu are reclame, nu are statistici de utilizare și nu trimite sunet sau mișcare de pe telefon. Singurele cereri de rețea către serverul nostru au loc la deblocarea pachetului complet (preluarea codului unic după plată sau verificarea codului introdus la „Pentru părinți”).</p>
 <h2>Microfonul</h2>
 <p>Dacă îi dai voie, jocul folosește microfonul doar ca să măsoare cât de tare e sunetul din cameră, de mai multe ori pe secundă. Măsurarea se face pe telefon. Sunetul nu este înregistrat, nu este salvat și nu este trimis nicăieri. Microfonul se oprește când jocul se termină sau când apeși „Oprește”.</p>
 <h2>Senzorul de mișcare și atingerea</h2>
 <p>Jocul citește pe telefon senzorul de mișcare și atingerile pe ecran, ca să știe dacă telefonul sau degetul stau nemișcate. Nici aceste date nu sunt salvate și nu pleacă de pe telefon.</p>
 <h2>Ce rămâne salvat pe telefon</h2>
-<p>În memoria browserului rămân doar: limba aleasă, ultima constelație jucată, numărul de nopți liniștite și, dacă ai cumpărat pachetul complet, faptul că e deblocat și codul de deblocare. Le poți șterge oricând ștergând datele site-ului din browser.</p>
-<h2>Plata</h2>
-<p>Pachetul complet se plătește pe pagina de plată Stripe, iar vânzătorul înregistrat este Link (Stripe). Datele de plată le introduci direct la Stripe/Link, nu la noi. Ele sunt prelucrate conform politicilor proprii: <a href="https://stripe.com/privacy">stripe.com/privacy</a> și <a href="https://link.com/privacy">link.com/privacy</a>. Stripe/Link este operator independent pentru datele de plată. Noi primim de la Stripe doar informațiile necesare pentru evidența vânzării (de exemplu adresa de e-mail și suma), pe care le păstrăm cât cere legea contabilă.</p>
-<h2>Găzduirea</h2>
-<p>Paginile jocului sunt găzduite de GitHub Pages. Ca orice server web, acesta poate păstra temporar adresa IP a vizitatorilor, pentru securitate. Fonturile jocului sunt încărcate de pe același site, nu de la servicii externe.</p>
+<p>În memoria browserului rămân doar: limba aleasă, ultima constelație sau ultimul animal jucat, setările de joc, numărul de nopți liniștite și, dacă ai cumpărat pachetul complet, faptul că e deblocat și codul de deblocare. Le poți șterge oricând ștergând datele site-ului din browser.</p>
+<h2>Plata și verificarea codului unic</h2>
+<p>Pachetul complet se plătește pe pagina securizată Stripe, iar vânzătorul înregistrat este Link (Stripe). Datele de plată și de facturare le introduci direct la Stripe/Link, care este operator independent pentru aceste date conform politicilor proprii: <a href="https://stripe.com/privacy">stripe.com/privacy</a> și <a href="https://link.com/privacy">link.com/privacy</a>.</p>
+<p>Pentru livrarea și verificarea pachetului complet folosim propriul server de licențe (găzduit pe <b>Cloudflare Workers și Cloudflare D1</b> în regiunea Europa de Est — EEUR, <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>):</p>
+<ul>
+  <li><b>Date de licență (temei: art. 6 alin. (1) lit. b) GDPR — executarea contractului):</b> la confirmarea plății de la Stripe, salvăm în baza de date D1 codul unic de deblocare, identificatorul sesiunii de plată Stripe (<code>session_id</code>), data emiterii, starea licenței și doar amprenta criptografică SHA-256 a adresei de e-mail folosite la plată (dată pseudonimizată; nu stocăm adresa de e-mail în clar). Aceste date sunt păstrate pe durata de valabilitate a licenței, pentru verificarea codului pe dispozitivele tale și recuperarea lui în caz de pierdere.</li>
+  <li><b>Protecție împotriva abuzului (temei: art. 6 alin. (1) lit. f) GDPR — interes legitim):</b> la verificarea sau preluarea codului, serverul folosește temporar adresa IP pentru limitarea de rată (ferestre de 60 de secunde, fără logare permanentă a profilului utilizatorului).</li>
+</ul>
+<h2>Găzduirea și transferurile</h2>
+<p>Paginile jocului sunt găzduite de <b>GitHub Pages</b>, iar fonturile sunt încărcate de pe același site, nu de la servicii externe. Atât GitHub Pages, cât și Cloudflare și Stripe/Link pot prelucra date tehnice de rețea (cum ar fi adresa IP pentru securitate și rutare) și pot implica transferuri internaționale protejate prin mecanisme legale adecvate (EU-US Data Privacy Framework și Clauze Contractuale Standard).</p>
 <h2>Copiii</h2>
-<p>Jocul e făcut pentru a fi jucat de copii împreună cu un adult. Pentru că nu colectăm date, nu colectăm nici date despre copii. Cumpărarea se face doar de un adult.</p>
+<p>Jocul e făcut pentru a fi jucat de copii împreună cu un adult. Copiii nu pot accesa zona de cumpărare fără poarta pentru adulți, iar verificarea sau cumpărarea pachetului complet se face exclusiv de un adult.</p>
 <h2>Drepturile tale</h2>
-<p>Ai drepturile prevăzute de GDPR (acces, rectificare, ștergere, opoziție). Pentru orice întrebare, scrie-ne la adresa de mai sus. Poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP, dataprotection.ro).</p>
+<p>Ai drepturile prevăzute de GDPR: acces, rectificare, ștergere (cu mențiunea că ștergerea datelor de licență face imposibilă re-verificarea sau recuperarea codului unic), restricționarea prelucrării, opoziție la prelucrarea bazată pe interes legitim și portabilitate. Pentru identificare la recuperarea sau ștergerea unei licențe, ne scrii de pe adresa de e-mail folosită la plată (pe care o verificăm prin amprenta SHA-256). Poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP, dataprotection.ro) sau la autoritatea din țara ta.</p>
 
 <hr>
 
 <h1>Privacy policy</h1>
-<p class="meta">Last updated: 30 November 2026</p>
-<p>The Quiet Game is made by Alexandru Stanciu (NISHIAI), Timișoara, Romania, and sold through Link (Stripe), the merchant of record, which processes payment data under its own privacy policy. Contact: <a href="mailto:andifreelancer2@gmail.com">andifreelancer2@gmail.com</a> (andifreelancer2@gmail.com).</p>
+<p class="meta">Last updated: 2 December 2026</p>
+<p>The Quiet Game is made by Alexandru Stanciu (NISHIAI), Timișoara, Romania, and sold through Link (Stripe), the merchant of record, which processes payment data under its own privacy policy. Contact: <a href="mailto:andifreelancer2@gmail.com">andifreelancer2@gmail.com</a> (andifreelancer2@gmail.com). We respond to privacy requests within 1 month (and to support emails within 2 business days).</p>
 <h2>In short</h2>
-<p>The game does not collect personal data. It has no account, no ads, no usage analytics, and it sends nothing to us or to anyone else.</p>
+<p>During play, the game collects no personal data: it has no account, no ads, no usage analytics, and sends no audio or motion data anywhere. Network requests to our backend happen only when unlocking the full pack (retrieving your unique code after payment or verifying a code entered under “For parents”).</p>
 <h2>The microphone</h2>
 <p>If you allow it, the game uses the microphone only to measure how loud the room is, several times per second. The measurement happens on the phone. Sound is not recorded, not saved and not sent anywhere. The microphone is switched off when the game ends or when you press “Stop”.</p>
 <h2>Motion sensor and touch</h2>
 <p>The game reads the motion sensor and screen touches on the phone, to know whether the phone or a finger is keeping still. This data is not saved either and never leaves the phone.</p>
 <h2>What stays on the phone</h2>
-<p>The browser's storage keeps only: your language, the last constellation played, the number of quiet nights and, if you bought the full pack, the fact that it is unlocked and the unlock code. You can delete them at any time by clearing the site's data in your browser.</p>
-<h2>Payment</h2>
-<p>The full pack is paid for on Stripe's checkout page, and the merchant of record is Link (Stripe). You enter your payment details directly with Stripe/Link, not with us. They are processed under their own privacy policies: <a href="https://stripe.com/privacy">stripe.com/privacy</a> and <a href="https://link.com/privacy">link.com/privacy</a>. Stripe/Link is an independent controller of the payment data. We receive from Stripe only what we need to record the sale (for example your email address and the amount), kept for as long as accounting law requires.</p>
-<h2>Hosting</h2>
-<p>The game's pages are hosted on GitHub Pages. Like any web server, it may briefly keep visitors' IP addresses for security. The game's fonts are loaded from the same site, not from outside services.</p>
+<p>The browser's storage keeps only: your language, the last constellation or animal played, game settings, the number of quiet nights and, if you bought the full pack, the fact that it is unlocked and the unlock code. You can delete them at any time by clearing the site's data in your browser.</p>
+<h2>Payment and unique code verification</h2>
+<p>The full pack is paid for on Stripe's secure checkout page, and the merchant of record is Link (Stripe). You enter your payment and billing details directly with Stripe/Link, which acts as an independent controller under its own privacy policies: <a href="https://stripe.com/privacy">stripe.com/privacy</a> and <a href="https://link.com/privacy">link.com/privacy</a>.</p>
+<p>To issue and verify unlock codes, we run a dedicated license server on <b>Cloudflare Workers and Cloudflare D1</b> (Eastern Europe region — EEUR, <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>):</p>
+<ul>
+  <li><b>License records (legal basis: GDPR Art. 6(1)(b) — performance of a contract):</b> upon payment confirmation from Stripe, our D1 database stores the unique unlock code, the Stripe checkout <code>session_id</code>, issue timestamp, license status, and only a SHA-256 cryptographic hash of the buyer's email address (pseudonymised data; we do not store your email address in plaintext). Records are kept for the lifetime of the license so you can verify your code across your devices or recover it if lost.</li>
+  <li><b>Abuse prevention (legal basis: GDPR Art. 6(1)(f) — legitimate interest):</b> when checking or fetching a code, the server transiently uses your IP address for rate limiting (60-second windows, with no long-term user profiling).</li>
+</ul>
+<h2>Hosting and international transfers</h2>
+<p>The game's pages are hosted on <b>GitHub Pages</b>, and fonts are served from the same site, not from external font services. GitHub Pages, Cloudflare, and Stripe/Link may process network technical data (such as IP addresses for security and routing) and involve international transfers protected by appropriate safeguards (EU-US Data Privacy Framework and Standard Contractual Clauses).</p>
 <h2>Children</h2>
-<p>The game is designed to be played by children together with an adult. Because we collect no data, we collect no data about children. Purchases are made by an adult only.</p>
+<p>The game is designed to be played by children together with an adult. Children cannot open the purchase section without passing the adult gate, and purchases or code checks are made by an adult only.</p>
 <h2>Your rights</h2>
-<p>You have the rights set out in the GDPR (access, correction, deletion, objection). For any question, email us at the address above. You can also complain to the Romanian data protection authority (ANSPDCP, dataprotection.ro) or to the authority in your own country.</p>
+<p>You have the rights set out in the GDPR: access, correction, deletion (note that deleting your license record makes it impossible to re-verify or recover your unique code), restriction of processing, objection to legitimate-interest processing, and data portability. To verify your identity when recovering or deleting a license, email us from the address used at checkout (matched via its SHA-256 hash). You can also complain to the Romanian data protection authority (ANSPDCP, dataprotection.ro) or to the authority in your own country.</p>
 </main>
 </body>
 </html>
