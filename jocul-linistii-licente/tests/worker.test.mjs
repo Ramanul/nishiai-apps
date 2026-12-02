@@ -759,7 +759,91 @@ test('CORS allows only https://ramanul.github.io and blocks other origins', asyn
     );
     assert.equal(getBad.status, 403);
     assert.equal(getBad.headers.get('Access-Control-Allow-Origin'), null);
+    assert.equal(getBad.headers.get('Vary'), 'Origin');
   }
+});
+
+// 14. Multi-origin strict allowlist (Cloudflare Pages + GitHub Pages)
+test('CORS supports strict comma-separated allowlist and reflects exact validated origin', async () => {
+  const db = createInMemoryD1();
+  const handler = createHandler();
+  const allowlist = 'https://jocul-linistii.pages.dev, https://ramanul.github.io/';
+  const env = makeTestEnv(db, { ALLOWED_ORIGIN: allowlist });
+
+  assert.ok(
+    WRANGLER_TOML.includes('https://jocul-linistii.pages.dev') &&
+      WRANGLER_TOML.includes('https://ramanul.github.io'),
+    'wrangler.toml must allow both pages.dev and github.io origins'
+  );
+
+  for (const okOrigin of ['https://jocul-linistii.pages.dev', 'https://ramanul.github.io']) {
+    const pre = await handler.fetch(
+      new Request('https://worker.test/verifica', {
+        method: 'OPTIONS',
+        headers: { Origin: okOrigin },
+      }),
+      env
+    );
+    assert.equal(pre.status, 204);
+    assert.equal(pre.headers.get('Access-Control-Allow-Origin'), okOrigin);
+    assert.equal(pre.headers.get('Vary'), 'Origin');
+
+    const post = await handler.fetch(
+      new Request('https://worker.test/verifica', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: okOrigin },
+        body: JSON.stringify({ code: 'NONEXISTENT1' }),
+      }),
+      env
+    );
+    assert.equal(post.status, 200);
+    assert.equal(post.headers.get('Access-Control-Allow-Origin'), okOrigin);
+    assert.equal(post.headers.get('Vary'), 'Origin');
+  }
+
+  for (const badOrigin of [
+    'https://jocul-linistii.pages.dev.evil.example',
+    'https://evil.pages.dev',
+    'http://jocul-linistii.pages.dev',
+    'https://jocul-linistii.pages.dev:8443',
+    'https://jocul-linistii.pages.dev/',
+    'null',
+  ]) {
+    const preBad = await handler.fetch(
+      new Request('https://worker.test/verifica', {
+        method: 'OPTIONS',
+        headers: { Origin: badOrigin },
+      }),
+      env
+    );
+    assert.equal(preBad.status, 403);
+    assert.equal(preBad.headers.get('Access-Control-Allow-Origin'), null);
+    assert.equal(preBad.headers.get('Vary'), 'Origin');
+  }
+
+  // Requests without Origin header must not emit Access-Control-Allow-Origin but keep Vary: Origin
+  const noOrigin = await handler.fetch(
+    new Request('https://worker.test/verifica', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: 'NONEXISTENT1' }),
+    }),
+    env
+  );
+  assert.equal(noOrigin.status, 200);
+  assert.equal(noOrigin.headers.get('Access-Control-Allow-Origin'), null);
+  assert.equal(noOrigin.headers.get('Vary'), 'Origin');
+
+  // Empty ALLOWED_ORIGIN fails closed (never falls back to wildcard)
+  const emptyEnv = makeTestEnv(db, { ALLOWED_ORIGIN: '   , * , null ' });
+  const failClosed = await handler.fetch(
+    new Request('https://worker.test/verifica', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://jocul-linistii.pages.dev' },
+    }),
+    emptyEnv
+  );
+  assert.equal(failClosed.status, 403);
 });
 
 // Run all tests sequentially and print exact summary line `PASS n FAIL m`

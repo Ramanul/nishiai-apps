@@ -150,16 +150,17 @@ function bootClient({
   lang = 'ro-RO',
   fetchImpl,
   clipboard = { writeText: async (text) => { clipboard.copied = text; } },
+  shareFn = null,
   initialStorage = {},
   replaceCodeHash = null,
   fastTimers = true,
 } = {}) {
   const storage = new Map(Object.entries(initialStorage));
   const ids = [
-    'sky', 'sub', 'cMove', 'cSound', 'cTouch', 'start', 'secSel', 'lPick', 'prevC', 'cName',
-    'nextC', 'dur', 'lvl', 'modeSel', 'go', 'inst', 'storyAt', 'breathOn', 'waveOn', 'nights',
+    'sky', 'sub', 'cMove', 'cSound', 'cTouch', 'start', 'pnote', 'secSel', 'lPick', 'prevC', 'cName',
+    'nextC', 'dur', 'lvl', 'modeSel', 'micNote', 'go', 'inst', 'storyAt', 'breathOn', 'waveOn', 'nights',
     'pack', 'packMsg', 'packBtn', 'gate', 'gateQ', 'gateF', 'gateIn', 'gateMsg', 'buyBtn',
-    'unlockState', 'copyCode', 'codeF', 'codeIn', 'codeMsg', 'lost', 'bills', 'lang', 'hint',
+    'unlockState', 'copyCode', 'codeF', 'codeIn', 'codeMsg', 'lost', 'shareBtn', 'shareFoot', 'shareMsg', 'bills', 'lang', 'hint',
     'srSleep', 'bhud', 'bStop', 'skipB', 'hud', 'prog', 'stop', 'pre', 'preName', 'preT',
     'preF', 'preGo', 'preBack', 'end', 'endTxt', 'endStory', 'stT', 'stF', 'gnBtn',
   ];
@@ -173,6 +174,7 @@ function bootClient({
   elements.get('copyCode').hidden = true;
   elements.get('gate').hidden = true;
   elements.get('buyBtn').hidden = true;
+  elements.get('shareMsg').hidden = true;
 
   // Populate segmented button children expected by init code
   for (const [id, vals] of [
@@ -276,6 +278,7 @@ function bootClient({
     navigator: {
       language: lang,
       clipboard,
+      ...(shareFn ? { share: shareFn } : {}),
     },
     localStorage: {
       getItem: (k) => (storage.has(k) ? storage.get(k) : null),
@@ -680,6 +683,66 @@ test('end-to-end hermetic integration: real Worker webhook -> client ?session_id
   phone3.elements.get('codeIn').value = legacyCode;
   await phone3.elements.get('codeF').dispatch('submit');
   assert.equal(phone3.window.__jl.unlocked, true);
+});
+
+// 13. Share URL safety + multi-origin Pages.dev Worker integration
+test('shareGame uses clean pages.dev URL without leaking session/code and works with pages.dev CORS', async () => {
+  const db = createInMemoryD1();
+  const env = {
+    LICENSES_DB: db,
+    ALLOWED_ORIGIN: 'https://jocul-linistii.pages.dev,https://ramanul.github.io',
+    LEGACY_CODE_HASH: PROD_LEGACY_HASH,
+    STRIPE_WEBHOOK_SECRET: 'test_webhook_secret_0001',
+    STRIPE_SECRET_KEY: 'test_stripe_key_0001',
+    STRIPE_PAYMENT_LINK_ID: 'plink_test_jl',
+  };
+  const worker = createHandler();
+
+  const shared = [];
+  let lastCorsOrigin = null;
+  const clientShare = bootClient({
+    url: 'https://jocul-linistii.pages.dev/#cod-SECRET123',
+    shareFn: async (d) => { shared.push(d); },
+    fetchImpl: async (url, opts = {}) => {
+      const headers = new Headers(opts.headers || {});
+      headers.set('Origin', 'https://jocul-linistii.pages.dev');
+      headers.set('CF-Connecting-IP', '198.51.100.88');
+      const res = await worker.fetch(new Request(url, { ...opts, headers }), env);
+      lastCorsOrigin = res.headers.get('Access-Control-Allow-Origin');
+      return res;
+    },
+  });
+  await clientShare.waitIdle(60);
+  assert.equal(lastCorsOrigin, 'https://jocul-linistii.pages.dev');
+  await clientShare.elements.get('shareFoot').dispatch('click');
+  assert.equal(shared.length, 1);
+  assert.equal(shared[0].url, 'https://jocul-linistii.pages.dev/');
+  assert.ok(!JSON.stringify(shared[0]).includes('SECRET123'));
+
+  // AbortError must not fall back to clipboard copy
+  const clipAbort = { writeText: async (txt) => { clipAbort.copied = txt; } };
+  const clientAbort = bootClient({
+    url: 'https://jocul-linistii.pages.dev/',
+    clipboard: clipAbort,
+    shareFn: async () => { const e = new Error('cancelled'); e.name = 'AbortError'; throw e; },
+  });
+  await clientAbort.elements.get('shareBtn').dispatch('click');
+  assert.equal(clipAbort.copied, undefined);
+  assert.equal(clientAbort.elements.get('shareMsg').hidden, true);
+
+  // Clipboard fallback copies clean URL + message and updates #shareMsg
+  const clipFallback = { writeText: async (txt) => { clipFallback.copied = txt; } };
+  const clientClip = bootClient({
+    url: 'https://jocul-linistii.pages.dev/?session_id=cs_live_LeakCheck123',
+    clipboard: clipFallback,
+    fetchImpl: async () => new Response(JSON.stringify({ code: 'ABCD-2345-EFGH', status: 'active' }), { status: 200 }),
+  });
+  await clientClip.waitIdle(60);
+  await clientClip.elements.get('shareBtn').dispatch('click');
+  assert.ok(clipFallback.copied.includes('https://jocul-linistii.pages.dev/'));
+  assert.ok(!clipFallback.copied.includes('LeakCheck123'));
+  assert.equal(clientClip.elements.get('shareMsg').hidden, false);
+  assert.ok(clientClip.elements.get('shareMsg').textContent.includes('WhatsApp'));
 });
 
 let passed = 0;
