@@ -1,7 +1,7 @@
 {
-  "name": "Jocul liniștii",
-  "short_name": "Jocul liniștii",
-  "description": "Joc de culcare pentru copii: luminița coboară doar când e liniște. A bedtime game: the light comes down only when it is quiet.",
+  "name": "Luminița",
+  "short_name": "Luminița",
+  "description": "Stele și povești de seară pentru copii, în liniște: Luminița coboară doar când e liniște. Quiet stars and bedtime stories: Glimmer comes down only when it is quiet.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,7 @@
   "background_color": "#120a2e",
   "theme_color": "#120a2e",
   "lang": "ro",
-  "categories": ["kids", "games", "education"],
+  "categories": ["kids", "lifestyle", "education"],
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

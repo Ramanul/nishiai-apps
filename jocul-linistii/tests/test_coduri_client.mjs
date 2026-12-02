@@ -686,11 +686,11 @@ test('end-to-end hermetic integration: real Worker webhook -> client ?session_id
 });
 
 // 13. Share URL safety + multi-origin Pages.dev Worker integration
-test('shareGame uses clean pages.dev URL without leaking session/code and works with pages.dev CORS', async () => {
+test('shareGame uses clean luminita.pages.dev URL without leaking session/code and works with luminita.pages.dev CORS', async () => {
   const db = createInMemoryD1();
   const env = {
     LICENSES_DB: db,
-    ALLOWED_ORIGIN: 'https://jocul-linistii.pages.dev,https://ramanul.github.io',
+    ALLOWED_ORIGIN: 'https://luminita.pages.dev,https://jocul-linistii.pages.dev,https://ramanul.github.io',
     LEGACY_CODE_HASH: PROD_LEGACY_HASH,
     STRIPE_WEBHOOK_SECRET: 'test_webhook_secret_0001',
     STRIPE_SECRET_KEY: 'test_stripe_key_0001',
@@ -701,11 +701,11 @@ test('shareGame uses clean pages.dev URL without leaking session/code and works 
   const shared = [];
   let lastCorsOrigin = null;
   const clientShare = bootClient({
-    url: 'https://jocul-linistii.pages.dev/#cod-SECRET123',
+    url: 'https://luminita.pages.dev/#cod-SECRET123',
     shareFn: async (d) => { shared.push(d); },
     fetchImpl: async (url, opts = {}) => {
       const headers = new Headers(opts.headers || {});
-      headers.set('Origin', 'https://jocul-linistii.pages.dev');
+      headers.set('Origin', 'https://luminita.pages.dev');
       headers.set('CF-Connecting-IP', '198.51.100.88');
       const res = await worker.fetch(new Request(url, { ...opts, headers }), env);
       lastCorsOrigin = res.headers.get('Access-Control-Allow-Origin');
@@ -713,16 +713,16 @@ test('shareGame uses clean pages.dev URL without leaking session/code and works 
     },
   });
   await clientShare.waitIdle(60);
-  assert.equal(lastCorsOrigin, 'https://jocul-linistii.pages.dev');
+  assert.equal(lastCorsOrigin, 'https://luminita.pages.dev');
   await clientShare.elements.get('shareFoot').dispatch('click');
   assert.equal(shared.length, 1);
-  assert.equal(shared[0].url, 'https://jocul-linistii.pages.dev/');
+  assert.equal(shared[0].url, 'https://luminita.pages.dev/');
   assert.ok(!JSON.stringify(shared[0]).includes('SECRET123'));
 
   // AbortError must not fall back to clipboard copy
   const clipAbort = { writeText: async (txt) => { clipAbort.copied = txt; } };
   const clientAbort = bootClient({
-    url: 'https://jocul-linistii.pages.dev/',
+    url: 'https://luminita.pages.dev/',
     clipboard: clipAbort,
     shareFn: async () => { const e = new Error('cancelled'); e.name = 'AbortError'; throw e; },
   });
@@ -733,13 +733,13 @@ test('shareGame uses clean pages.dev URL without leaking session/code and works 
   // Clipboard fallback copies clean URL + message and updates #shareMsg
   const clipFallback = { writeText: async (txt) => { clipFallback.copied = txt; } };
   const clientClip = bootClient({
-    url: 'https://jocul-linistii.pages.dev/?session_id=cs_live_LeakCheck123',
+    url: 'https://luminita.pages.dev/?session_id=cs_live_LeakCheck123',
     clipboard: clipFallback,
     fetchImpl: async () => new Response(JSON.stringify({ code: 'ABCD-2345-EFGH', status: 'active' }), { status: 200 }),
   });
   await clientClip.waitIdle(60);
   await clientClip.elements.get('shareBtn').dispatch('click');
-  assert.ok(clipFallback.copied.includes('https://jocul-linistii.pages.dev/'));
+  assert.ok(clipFallback.copied.includes('https://luminita.pages.dev/'));
   assert.ok(!clipFallback.copied.includes('LeakCheck123'));
   assert.equal(clientClip.elements.get('shareMsg').hidden, false);
   assert.ok(clientClip.elements.get('shareMsg').textContent.includes('WhatsApp'));

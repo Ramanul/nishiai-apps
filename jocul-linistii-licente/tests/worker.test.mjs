@@ -763,20 +763,25 @@ test('CORS allows only https://ramanul.github.io and blocks other origins', asyn
   }
 });
 
-// 14. Multi-origin strict allowlist (Cloudflare Pages + GitHub Pages)
+// 14. Multi-origin strict allowlist (luminita.pages.dev + jocul-linistii.pages.dev + github.io)
 test('CORS supports strict comma-separated allowlist and reflects exact validated origin', async () => {
   const db = createInMemoryD1();
   const handler = createHandler();
-  const allowlist = 'https://jocul-linistii.pages.dev, https://ramanul.github.io/';
+  const allowlist = 'https://luminita.pages.dev, https://jocul-linistii.pages.dev, https://ramanul.github.io/';
   const env = makeTestEnv(db, { ALLOWED_ORIGIN: allowlist });
 
   assert.ok(
-    WRANGLER_TOML.includes('https://jocul-linistii.pages.dev') &&
+    WRANGLER_TOML.includes('https://luminita.pages.dev') &&
+      WRANGLER_TOML.includes('https://jocul-linistii.pages.dev') &&
       WRANGLER_TOML.includes('https://ramanul.github.io'),
-    'wrangler.toml must allow both pages.dev and github.io origins'
+    'wrangler.toml must allow luminita.pages.dev, jocul-linistii.pages.dev, and github.io origins'
   );
 
-  for (const okOrigin of ['https://jocul-linistii.pages.dev', 'https://ramanul.github.io']) {
+  for (const okOrigin of [
+    'https://luminita.pages.dev',
+    'https://jocul-linistii.pages.dev',
+    'https://ramanul.github.io',
+  ]) {
     const pre = await handler.fetch(
       new Request('https://worker.test/verifica', {
         method: 'OPTIONS',
@@ -802,11 +807,13 @@ test('CORS supports strict comma-separated allowlist and reflects exact validate
   }
 
   for (const badOrigin of [
+    'https://luminita.pages.dev.evil.example',
     'https://jocul-linistii.pages.dev.evil.example',
     'https://evil.pages.dev',
+    'http://luminita.pages.dev',
     'http://jocul-linistii.pages.dev',
-    'https://jocul-linistii.pages.dev:8443',
-    'https://jocul-linistii.pages.dev/',
+    'https://luminita.pages.dev:8443',
+    'https://luminita.pages.dev/',
     'null',
   ]) {
     const preBad = await handler.fetch(
