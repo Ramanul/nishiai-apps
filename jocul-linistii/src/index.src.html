@@ -22,7 +22,7 @@
 <meta property="og:locale" content="ro_RO">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#120a2e">
+<meta id="tc" name="theme-color" content="#120a2e">
 <style>
 @font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Nunito;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -241,11 +241,12 @@ const t = k => T[L][k];
 const cv = $('sky'), cx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
-const S = {gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,unlocked:st('jl-unlocked')==='1'};
+const S = {gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,doneGlow:.42,gnGlow:.16,unlocked:st('jl-unlocked')==='1'};
+const setTheme=c=>{const m=$('tc');if(m)m.content=c;};
 window.__jl = S;
 window.__jlCons = () => CONS;  // pentru testul de ordine a liniilor
 window.__jlTrack = () => track;
-let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0},track={segs:[],starLitP:[],first:0,last:0};
+let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0},track={segs:[],starLitP:[],first:0,last:0,tot:1};
 const name = c => c[L];
 /* C(zi, noapte): culoarea se amestecă după S.night (0 = ecranul de start, 1 = noapte, chihlimbar pe negru). */
 const C=(d,n,a)=>{const k=S.night,m=i=>Math.round(d[i]+(n[i]-d[i])*k);const al=a!=null?a:(d[3]+(n[3]-d[3])*k);return `rgba(${m(0)},${m(1)},${m(2)},${al})`;};
@@ -264,6 +265,7 @@ function layout(){
   cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const r=rnd(7);stars=Array.from({length:Math.round(W*H/2600)},()=>({x:r()*W,y:r()*H*.7,s:r()*1.3+.3,ph:r()*6.28}));
   placeCons();
+  if(S.blacked){cx.fillStyle='#000';cx.fillRect(0,0,W,H);}
 }
 function hill(y0,amp,f,ph,col){
   cx.fillStyle=col;cx.beginPath();cx.moveTo(0,H);
@@ -282,10 +284,12 @@ function winGeo(){
   const u=Math.min(W,H*.55),w=u*.36,h=w*1.3,cxw=W*.5,cyw=H*.68;
   return {w,h,x0:cxw-w/2,y0:cyw-h/2,cx:cxw,cy:cyw};
 }
-/* Lumina camerei: veghe caldă și constantă în joc (.38–.42); la final se stinge lin în 4,5 s, cu coadă foarte moale. */
+/* Lumina camerei: veghe caldă și constantă în joc (.38–.42); la final scade lin la .24 (poveste) și .16 (noapte bună),
+   fără să se stingă în negru înaintea întregii scene — ca să nu arate ca un „ochi” în întuneric. */
 function roomGlow(){
-  if(S.phase==='done'||S.phase==='gn'){const u=cl01((S.t-S.endT-2.5)/4.5);return .42*Math.pow(.5*(1+Math.cos(Math.PI*u)),1.4);}
-  if(S.phase==='sleep')return 0;
+  if(S.phase==='sleep')return S.gnGlow??.16;
+  if(S.phase==='gn'){const u=cl01((S.t-S.gnT)/16);return (S.doneGlow??.24)*(1-u)+.16*u;}
+  if(S.phase==='done'){const u=cl01((S.t-S.endT-2.5)/4.5);return .42-.18*easeIO(u);}
   return .38+.04*S.p;
 }
 function winBack(){
@@ -303,7 +307,7 @@ function winBack(){
   const hg=cx.createRadialGradient(g.cx,g.cy,2,g.cx,g.cy,w*1.15);                                          // lumina caldă pe perete
   hg.addColorStop(0,C([255,181,158,0],[210,110,38,0],.14*k));hg.addColorStop(1,C([255,181,158,0],[210,110,38,0],0));
   cx.fillStyle=hg;cx.fillRect(x0-w,y0-h*.6,w*3,h*2.2);
-  cx.fillStyle=C([200,190,255,0],[210,130,62,0],.045*(.3+.7*f));cx.beginPath();                            // luciul geamului
+  cx.fillStyle=C([200,190,255,0],[210,130,62,0],.03*(.3+.7*f));cx.beginPath();                             // luciul geamului
   cx.moveTo(x0+w*.62,y0);cx.lineTo(x0+w*.74,y0);cx.lineTo(x0+w*.56,y0+h*.4);cx.lineTo(x0+w*.48,y0+h*.4);cx.closePath();cx.fill();
   cx.fillStyle=C([60,40,100,1],[Math.round(22+66*f),Math.round(11+35*f),Math.round(5+15*f),1]);cx.beginPath();   // perdeaua, deschisă lateral
   cx.moveTo(x0,y0);cx.lineTo(x0+w*.48,y0);cx.bezierCurveTo(x0+w*.26,y0+h*.34,x0+w*.18,y0+h*.68,x0+w*.28,y0+h);
@@ -312,7 +316,7 @@ function winBack(){
   for(const q of [.08,.15]){cx.beginPath();cx.moveTo(x0+w*q,y0+3);cx.quadraticCurveTo(x0+w*(q+.02),y0+h*.5,x0+w*(q+.01),y0+h-3);cx.stroke();}
   if(k>0){cx.strokeStyle=C([255,190,150,0],[215,130,58,0],.28*k);cx.beginPath();cx.moveTo(x0+w*.48,y0);
     cx.bezierCurveTo(x0+w*.26,y0+h*.34,x0+w*.18,y0+h*.68,x0+w*.28,y0+h);cx.stroke();}
-  return {x:x0+w*.75,y:y0+h*.68,s:w*.27,g};  // centrul panoului liber de jos, departe de cruce (review Carbon)
+  return {x:x0+w*.62,y:y0+h*.78,s:w*.27,g};  // punctul cald al veiozei din cameră
 }
 function winFront(hh){
   const {w,h,x0,y0}=hh.g,k=roomGlow();
@@ -354,55 +358,43 @@ function edgeOrder(c){
   EO.set(c.id,out);return out;
 }
 /* Drumul continuu al Luminiței: coboară din cer la prima stea, trece prin fiecare stea și o aprinde când ajunge la ea,
-   apoi coboară lin de la ultima stea la fereastra camerei. */
-const P_ENTRY=.04,P_EXIT=.12,P_BODY=1-P_ENTRY-P_EXIT;
+   apoi coboară la viteză constantă până la veioza caldă din fereastră (o singură polilinie după lungimea reală în pixeli). */
 function buildTrack(){
   const c=CONS[S.ci],O=edgeOrder(c),segs=[],starLitP=cons.map(()=>Infinity);
-  if(!O.length){track={segs,starLitP,first:0,last:0};return;}
+  if(!O.length){track={segs,starLitP,first:0,last:0,tot:1};return;}
+  const gg=winGeo(),ex0=W*.5,ey0=H*.1,ex1=gg.x0+gg.w*.62,ey1=gg.y0+gg.h*.78;
   let cur=O[0][0];
+  segs.push({draw:false,from:-1,to:cur,len:Math.max(1,Math.hypot(cons[cur].x-ex0,cons[cur].y-ey0))});
   for(let m=0;m<O.length;m++){
     const [a,b]=O[m];
-    if(a!==cur){const d=Math.hypot(cons[a].x-cons[cur].x,cons[a].y-cons[cur].y);segs.push({draw:false,from:cur,to:a,len:Math.max(12,d*.55)});}
+    if(a!==cur){const d=Math.hypot(cons[a].x-cons[cur].x,cons[a].y-cons[cur].y);segs.push({draw:false,from:cur,to:a,len:Math.max(1,d)});}
     const d=Math.hypot(cons[b].x-cons[a].x,cons[b].y-cons[a].y);
-    segs.push({draw:true,from:a,to:b,len:Math.max(16,d)});
+    segs.push({draw:true,from:a,to:b,len:Math.max(1,d)});
     cur=b;
   }
+  segs.push({draw:false,from:cur,to:-2,len:Math.max(1,Math.hypot(ex1-cons[cur].x,ey1-cons[cur].y))});
   const tot=segs.reduce((s,g)=>s+g.len,0)||1;
   let acc=0;
-  starLitP[O[0][0]]=P_ENTRY;
   for(const g of segs){
-    g.p0=P_ENTRY+(acc/tot)*P_BODY;acc+=g.len;g.p1=P_ENTRY+(acc/tot)*P_BODY;
-    if(g.p0<starLitP[g.from])starLitP[g.from]=g.p0;
-    if(g.p1<starLitP[g.to])starLitP[g.to]=g.p1;
+    g.p0=acc/tot;acc+=g.len;g.p1=acc/tot;
+    if(g.from>=0&&g.p0<starLitP[g.from])starLitP[g.from]=g.p0;
+    if(g.to>=0&&g.p1<starLitP[g.to])starLitP[g.to]=g.p1;
   }
-  track={segs,starLitP,first:O[0][0],last:cur};
+  track={segs,starLitP,first:O[0][0],last:cur,tot,ex0,ey0,ex1,ey1};
 }
 function orbPos(h){
-  const p=cl01(S.p),e=p<.5?2*p*p:1-((-2*p+2)**2)/2;
-  const rEnd=Math.max(5,h.s*.25);  // diametrul încape în fereastră (0,56·s): cercul nu mai e mult mai mare decât ea
-  const rMid=6+(rEnd-6)*.35,sy=H*.1,sway=reduce?0:Math.sin(S.t*.35)*W*.18;
-  let x=W*.5+sway,y=sy,r=6;
+  const p=cl01(S.p),rEnd=Math.max(5,h.s*.25);
+  const ex0=track.ex0??W*.5,ey0=track.ey0??H*.1,ex1=track.ex1??h.x,ey1=track.ey1??h.y;
   const done=S.phase==='done'||S.phase==='gn'||S.phase==='sleep';
-  if(done||p>=1){x=h.x;y=h.y-h.s*1.6;r=rEnd;}
-  else if(track.segs.length&&p>0){
-    if(p<=P_ENTRY){
-      const u=easeIO(p/P_ENTRY),sx=W*.5+sway*(1-u),t0=cons[track.first];
-      x=sx+(t0.x-sx)*u;y=sy+(t0.y-sy)*u;
-    }else if(p<1-P_EXIT){
-      let seg=track.segs[track.segs.length-1];
-      for(const g of track.segs){if(p<=g.p1){seg=g;break;}}
-      const u=cl01((p-seg.p0)/Math.max(1e-6,seg.p1-seg.p0)),a=cons[seg.from],b=cons[seg.to];
-      x=a.x+(b.x-a.x)*u;y=a.y+(b.y-a.y)*u;
-      r=6+(rMid-6)*cl01((p-P_ENTRY)/P_BODY);
-    }else{
-      const u=easeIO(cl01((p-(1-P_EXIT))/P_EXIT)),lp=cons[track.last];
-      x=lp.x+(h.x-lp.x)*u;y=lp.y+(h.y-h.s*1.6-lp.y)*u;
-      r=rMid+(rEnd-rMid)*u;
-    }
-  }
-  if(done){const k=easeIO(cl01((S.t-S.endT)/2.5)),rRest=Math.min(rEnd,Math.max(6.5,h.s*.19));y+=(h.s*1.6)*k;r=rEnd+(rRest-rEnd)*k;
-    if(S.phase==='sleep'&&!reduce)y+=2.5*cl01((S.t-S.sleepT)/3);}
-  return {x,y,r,e};
+  if(done||p>=1)return {x:ex1,y:ey1,r:rEnd,e:1};
+  if(!track.segs.length||p<=0)return {x:ex0,y:ey0,r:6,e:0};
+  const dist=p*(track.tot||1);
+  let acc=0,seg=track.segs[track.segs.length-1],sAcc=0;
+  for(const g of track.segs){if(dist<=acc+g.len){seg=g;sAcc=acc;break;}acc+=g.len;}
+  const u=cl01((dist-sAcc)/Math.max(1e-6,seg.len));
+  const ax=seg.from===-1?ex0:cons[seg.from].x,ay=seg.from===-1?ey0:cons[seg.from].y;
+  const bx=seg.to===-2?ex1:seg.to===-1?ex0:cons[seg.to].x,by=seg.to===-2?ey1:seg.to===-1?ey0:cons[seg.to].y;
+  return {x:ax+(bx-ax)*u,y:ay+(by-ay)*u,r:6+(rEnd-6)*p,e:p};
 }
 function draw(){
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,C([11,6,36,1],[0,0,0,1]));g.addColorStop(.6,C([34,24,79,1],[4,2,0,1]));g.addColorStop(1,C([58,42,110,1],[15,7,3,1]));
@@ -420,7 +412,7 @@ function draw(){
   }
   cx.stroke();
   cons.forEach((q,i)=>{const lp=track.starLitP[i],on=done||S.p>=lp;
-    if(on){const just=done||reduce?0:cl01(1-(S.p-lp)/.04),sr=13+4*just;
+    if(on){const just=done||reduce?0:cl01(1-(S.p-lp)*(track.tot||1)/55),sr=13+4*just;
       const gl=cx.createRadialGradient(q.x,q.y,0,q.x,q.y,sr);gl.addColorStop(0,C([230,247,255,.45+.15*just],[240,160,90,.3+.14*just]));gl.addColorStop(1,C([230,247,255,0],[240,160,90,0]));cx.fillStyle=gl;cx.fillRect(q.x-sr,q.y-sr,sr*2,sr*2);}
     cx.fillStyle=on?C([243,248,255,1],[240,170,100,1]):C([185,166,255,.45],[170,100,50,.35]);cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
   hill(H*.66,H*.03,3,1,C([42,29,92,1],[13,7,3,1]));hill(H*.72,H*.025,4,2.4,C([28,18,67,1],[8,4,2,1]));
@@ -434,32 +426,34 @@ function draw(){
     cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();cx.globalAlpha=1;
     cx.fillStyle=C([246,252,255,1],[255,200,140,1]);cx.beginPath();cx.arc(o.x,o.y,S.phase==='breath'?o.r*.55+(reduce?0:S.bk*5):o.r*.55,0,7);cx.fill();
     winFront(h);
-  }else if(S.phase!=='sleep'){endOrb(o,1);winFront(h);}
-  else{endOrb(o,1);winFront(h);const ts=S.t-S.sleepT,v=(1-Math.cos(Math.PI*cl01(ts/3)))/2;
-    cx.fillStyle=`rgba(0,0,0,${v.toFixed(3)})`;cx.fillRect(0,0,W,H);   // întâi se stinge restul scenei
-    endOrb(o,v);}
+  }else if(S.phase!=='sleep'){endOrb(o,h);winFront(h);}
+  else{endOrb(o,h);winFront(h);const ts=S.t-S.sleepT,v=reduce?cl01(ts/3):(1-Math.cos(Math.PI*cl01(ts/9.5)))/2;
+    cx.fillStyle=`rgba(0,0,0,${v.toFixed(3)})`;cx.fillRect(0,0,W,H);}   // toată scena se stinge împreună, fără sferă izolată peste negru
   if(S.phase==='play'&&S.useTouch&&!S.held){cx.strokeStyle=C([230,247,255,.5],[230,150,80,.45]);cx.setLineDash([4,6]);cx.beginPath();cx.arc(o.x,o.y,o.r*1.6+10,0,7);cx.stroke();cx.setLineDash([]);}
   if(done&&S.phase!=='sleep'){const k=Math.min(1,(S.t-S.endT)/1.5);cx.globalAlpha=k;cx.fillStyle=C([217,208,255,1],[214,140,80,1]);cx.font='600 18px Nunito, system-ui, sans-serif';cx.textAlign='center';
     cx.fillText(name(c),W/2,Math.min(box.y+box.h+30,H*.56));cx.globalAlpha=1;cx.textAlign='start';}
-  if(S.phase==='sleep'){const ts=S.t-S.sleepT,a=cl01((ts-1.5)/2)*cl01(1-(ts-6)/2.5);
-    if(a>0){cx.globalAlpha=a*.55;cx.fillStyle='#b8743c';cx.font='500 18px Nunito, system-ui, sans-serif';cx.textAlign='center';wrapText(t('sleepTxt'),W/2,H*.36,Math.min(W*.82,360),26);cx.globalAlpha=1;cx.textAlign='start';}}
+  if(S.phase==='sleep'){const ts=S.t-S.sleepT,a=cl01((ts-1.2)/2)*cl01(1-(ts-6)/2.5);
+    if(a>0){cx.globalAlpha=a*.42;cx.fillStyle='#a86532';cx.font='500 18px Nunito, system-ui, sans-serif';cx.textAlign='center';wrapText(t('sleepTxt'),W/2,H*.36,Math.min(W*.82,360),26);cx.globalAlpha=1;cx.textAlign='start';}}
 }
-/* Sfera de la final: fără aprindere bruscă; intră blând în fereastră și se domolește odată cu stingerea camerei (2,5–7 s),
-   sugerând stingerea luminii înainte de culcare; în „sleep” se stinge complet în 10 s. */
-function endOrb(o,mul){
-  const td=S.t-S.endT,dim=easeIO(cl01((td-2.5)/4.5)),bw=cl01((td-3.5)/2.5);
-  const v=S.t%8,b=reduce?.5:(v<3.5?.5-.5*Math.cos(Math.PI*v/3.5):.5+.5*Math.cos(Math.PI*(v-3.5)/4.5));
-  let oa=1-.42*dim,sc=1-.15*dim,m=.25*dim;
-  if(S.phase==='sleep'){const u=cl01((S.t-S.sleepT-2)/10);oa*=Math.pow(1-u,2.2);sc*=(1-.4*u);m=Math.min(1,m+(1-m)*u);}
-  oa*=mul;if(oa<=.001)return;
-  const hr=o.r*(1.6-.25*dim+(.25*b-.05)*bw)*sc;
-  const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
-  q.addColorStop(0,C([230,247,255,0],[255,Math.round(190-35*dim),Math.round(115-45*dim),0],(.62-.14*dim+.06*b*bw)*oa));
-  q.addColorStop(.4,C([185,166,255,0],[230,125,42,0],(.22-.08*dim+.03*b*bw)*oa));
-  q.addColorStop(1,C([185,166,255,0],[180,75,15,0],0));
-  cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();
-  const cr=Math.round(255-75*m),cg=Math.round(200-124*m),cb=Math.round(140-90*m);
-  cx.fillStyle=C([246,252,255,0],[cr,cg,cb,0],oa);cx.beginPath();cx.arc(o.x,o.y,o.r*(.55+.04*b*bw)*sc,0,7);cx.fill();
+/* Final cald: Luminița se topește în lumina veiozei din fereastră (primele 2,5 s), fără disc luminos sau inele în întuneric;
+   strălucirea rămâne decupată în interiorul geamului și scade odată cu camera, apoi toată scena se stinge împreună. */
+function endOrb(o,h){
+  const g=h.g,k=cl01(roomGlow()/.42),td=S.t-S.endT,diss=cl01(td/2.5);
+  cx.save();cx.beginPath();cx.rect(g.x0,g.y0,g.w,g.h);cx.clip();
+  const hr=Math.max(o.r*3.8,g.w*.65),ga=.14*k;
+  if(ga>.002){
+    const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
+    q.addColorStop(0,C([255,190,150,0],[215,118,42,0],ga));
+    q.addColorStop(.55,C([255,181,158,0],[170,82,24,0],ga*.45));
+    q.addColorStop(1,C([255,181,158,0],[140,62,18,0],0));
+    cx.fillStyle=q;cx.beginPath();cx.arc(o.x,o.y,hr,0,7);cx.fill();
+  }
+  if(diss<1){
+    const ca=Math.pow(1-diss,1.6);
+    cx.fillStyle=C([246,252,255,0],[255,200,140,0],ca);
+    cx.beginPath();cx.arc(o.x,o.y,o.r*.55*(1-.2*diss),0,7);cx.fill();
+  }
+  cx.restore();
 }
 function wrapText(txt,x,y,maxW,lh){
   const words=txt.split(' ');let line='',lines=[];
@@ -741,7 +735,7 @@ $('preBack').addEventListener('click',()=>stop());
 function begin(){
   if(!isFree(CONS[S.ci]))return;
   lockPack();
-  document.body.classList.add('night');
+  document.body.classList.add('night');setTheme('#000000');startLoop();
   if(S.storyAt==='A'){const c=CONS[S.ci],sy=STORIES[c.id][L];$('start').hidden=true;S.phase='pre';
     $('preName').textContent=name(c);$('preT').textContent=sy.t;$('preF').textContent=sy.f;$('pre').hidden=false;$('pre').scrollTop=0;$('preGo').focus({preventScroll:true});return;}
   play();
@@ -793,12 +787,12 @@ function finish(){
     else{e.style.transition='none';e.style.opacity=0;e.hidden=false;void e.offsetHeight;e.style.transition='opacity 1.2s ease';e.style.opacity=1;}
     e.scrollTop=0;$('gnBtn').focus({preventScroll:true});},8200);
 }
-function stop(){run++;if(breathEnd)breathEnd();waveStop();document.querySelector('.top').classList.remove('gone');S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;$('start').hidden=false;document.body.classList.remove('night');hideChips();render();}
-/* Noapte bună: copilul atinge căsuța, lumina din fereastră se stinge, apoi tot ecranul. Fără „încă o dată”. */
+function stop(){run++;if(breathEnd)breathEnd();waveStop();document.querySelector('.top').classList.remove('gone');S.blacked=false;S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;$('start').hidden=false;document.body.classList.remove('night');setTheme('#120a2e');hideChips();render();startLoop();}
+/* Noapte bună: copilul atinge căsuța, lumina din fereastră și întreaga scenă se sting împreună. Fără „încă o dată”. */
 function endReset(){const e=$('end');e.style.transition='';e.style.opacity='';}
-function goodNight(){if(S.phase!=='done')return;$('end').hidden=true;endReset();S.phase='gn';S.gnT=S.t;$('hint').textContent=t('gnHint');$('hint').style.opacity=1;}
-function sleep(){if(S.phase!=='gn')return;S.phase='sleep';S.sleepT=S.t;$('srSleep').textContent=t('sleepTxt');document.querySelector('.top').classList.add('gone');$('hint').style.opacity=0;}
-function toStart(){endReset();$('srSleep').textContent='';document.querySelector('.top').classList.remove('gone');S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;document.body.classList.remove('night');$('hint').style.opacity=0;render();}
+function goodNight(){if(S.phase!=='done')return;S.doneGlow=roomGlow();$('end').hidden=true;endReset();S.phase='gn';S.gnT=S.t;$('hint').textContent=t('gnHint');$('hint').style.opacity=1;}
+function sleep(){if(S.phase!=='gn')return;S.gnGlow=roomGlow();S.phase='sleep';S.sleepT=S.t;$('srSleep').textContent=t('sleepTxt');document.querySelector('.top').classList.add('gone');$('hint').style.opacity=0;}
+function toStart(){endReset();$('srSleep').textContent='';document.querySelector('.top').classList.remove('gone');S.blacked=false;S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;document.body.classList.remove('night');setTheme('#120a2e');$('hint').style.opacity=0;render();startLoop();}
 window.__jlHome=toStart;
 $('gnBtn').addEventListener('click',goodNight);
 let lastTap=0;
@@ -810,8 +804,10 @@ $('stop').addEventListener('click',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(S.phase==='play'||S.phase==='calib'||S.phase==='breath'))stop();});
 addEventListener('resize',layout);
 
-let prev=performance.now();
+let prev=performance.now(),rafId=null;
+function startLoop(){if(rafId===null){prev=performance.now();rafId=requestAnimationFrame(frame);}}
 function frame(now){
+  rafId=null;
   const dt=Math.min(.1,(now-prev)/1000);prev=now;S.t+=dt;
   S.night+=((S.phase==='idle'?0:1)-S.night)*Math.min(1,dt*1.2);
   if(S.phase==='gn'&&S.t-S.gnT>25)sleep();
@@ -825,21 +821,23 @@ function frame(now){
     const ok=S.still&&S.quiet&&touchOk;
     if(!ok)S.lastBad=S.t;
     S.calm=ok&&S.t-S.lastBad>.25;
-    if(S.calm)S.p=Math.min(1,S.p+dt/S.dur);
-    else if(!ok&&(!S.useTouch||S.held))S.shake=Math.min(1,S.shake+dt*4);
+    const tot=track.tot||1,rem=(1-S.p)*tot,settle=Math.min(tot*.08,Math.min(W,H)*.08);
+    const sl=(!reduce&&rem<settle&&settle>1)?(.45+.55*(rem/settle)):1;
+    if(S.calm)S.p=Math.min(1,S.p+(dt/S.dur)*sl);
     S.playT+=dt;
-    /* Plafon blând: Luminița obosește și cere o atingere; fără răspuns, se duce singură acasă. */
+    /* Plafon blând: Luminița obosește și cere o atingere; fără răspuns, continuă la aceeași viteză calmă spre casă. */
     if(!S.tired&&S.p<1&&S.playT>=Math.min(2*S.dur,S.dur+90,240)){S.tired=true;S.tiredAt=S.t;$('hint').textContent=t('tired');$('hint').style.opacity=1;}
     if(S.tired&&!S.assist&&S.t-S.tiredAt>18)S.assist=true;
-    if(S.assist)S.p=Math.min(1,S.p+dt/4);
+    if(S.assist)S.p=Math.min(1,S.p+(dt/Math.max(S.dur,1))*sl);
     $('prog').style.width=(S.p*100).toFixed(1)+'%';
     chips();
     if(S.p>=1)finish();
   }
-  S.shake=Math.max(0,S.shake-dt*2);
-  /* Ecranul negru: după stingere nu mai desenăm nimic (baterie, telefon lăsat lângă copil — Neon). */
-  if(S.phase==='sleep'&&S.t-S.sleepT>12.5){if(!S.blacked){cx.fillStyle='#000';cx.fillRect(0,0,W,H);S.blacked=true;}}else{S.blacked=false;draw();}
-  requestAnimationFrame(frame);
+  S.shake=0;
+  /* Ecranul negru: după stingere nu mai desenăm nimic și oprim bucla RAF (baterie, telefon lăsat lângă copil). */
+  if(S.phase==='sleep'&&S.t-S.sleepT>12.5){if(!S.blacked){cx.fillStyle='#000';cx.fillRect(0,0,W,H);S.blacked=true;}return;}
+  S.blacked=false;draw();
+  rafId=requestAnimationFrame(frame);
 }
 
 const rawCi=+(st('jl-ci')??-1),lastCi=Number.isInteger(rawCi)&&rawCi>=0&&rawCi<CONS.length?rawCi:-1;
@@ -859,7 +857,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;});
 $('inst').addEventListener('click',async()=>{if(!instEv){const d=$('start').querySelector('details');d.open=true;document.querySelector('[data-t="p5"]').scrollIntoView({block:'center',behavior:'smooth'});return;}const ev=instEv;instEv=null;$('inst').hidden=true;try{await ev.prompt();await ev.userChoice;}catch(e){}});
 addEventListener('appinstalled',()=>{instEv=null;$('inst').hidden=true;});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-requestAnimationFrame(frame);
+startLoop();
 }
 </script>
 </body>

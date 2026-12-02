@@ -171,7 +171,7 @@ async def main():
         check(await pg.evaluate("window.__jl.phase") == "gn" and "fereastra" in await pg.text_content("#hint"), "„Noapte bună”: copilul e invitat să atingă fereastra")
         await pg.mouse.click(195, 560); await pg.wait_for_timeout(4000)
         shot_mid = await pg.screenshot(); pk_mid = peak(shot_mid)
-        check(await pg.evaluate("window.__jl.phase") == "sleep" and pk_mid > 40, f"după atingere rămâne doar sfera, care adoarme încet (cel mai luminos pixel {pk_mid})")
+        check(await pg.evaluate("window.__jl.phase") == "sleep" and pk_mid > 15, f"după atingere întreaga scenă se stinge lin împreună (cel mai luminos pixel {pk_mid})")
         await pg.wait_for_timeout(9200)
         shot = await pg.screenshot(); b_s, l_s = light(shot); pk = peak(shot)
         check(await pg.evaluate("window.__jl.phase") == "sleep" and l_s < 2 and b_s < 2 and pk < 12, f"după atingere ecranul se stinge complet, inclusiv titlul (luminanță {l_s:.2f}, cel mai luminos pixel {pk})")
@@ -233,6 +233,13 @@ async def main():
         bad = await pg4.evaluate("""(()=>{const bad=[];for(const c of window.__jlCons()){const O=edgeOrder(c),k=e=>[...e].sort((x,y)=>x-y).join('-');
           const want=new Set(c.e.map(k)),got=O.map(k);if(got.length!==want.size||new Set(got).size!==got.length||got.some(x=>!want.has(x)))bad.push(c.id+':muchii');}return bad;})()""")
         check(not bad, f"toate cele 24 de constelații și 8 animale: fiecare linie se desenează exact o dată ({bad})")
+        spd = await pg4.evaluate("""(()=>{const S=window.__jl,T=window.__jlTrack(),p=S.p,ph=S.phase;S.phase='play';const h=winBack();const rates=[];
+          for(const g of T.segs){if(g.len<8)continue;const pA=g.p0+.2*(g.p1-g.p0),pB=g.p0+.8*(g.p1-g.p0);
+            S.p=pA;const a=orbPos(h);S.p=pB;const b=orbPos(h);
+            rates.push(Math.hypot(b.x-a.x,b.y-a.y)/(pB-pA));}
+          S.p=p;S.phase=ph;const mn=Math.min(...rates),mx=Math.max(...rates);
+          return {n:rates.length,mn,mx,ratio:mx/Math.max(1e-6,mn)};})()""")
+        check(spd["n"] >= 5 and spd["ratio"] <= 1.05, f"viteză constantă pe tot traseul (intrare, stele, salturi, ieșire: ratio {spd['ratio']:.4f}, n={spd['n']})")
         # 3e. Animale care dorm (cerut de Alexandru, 30 nov): secțiune separată, Pisica gratuită, povestea de adormire
         n_anim = await pg4.evaluate("window.__jlCons().filter(c=>c.a).length")
         check(n_anim == 8, f"8 animale care dorm ({n_anim})")
