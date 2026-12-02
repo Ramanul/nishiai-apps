@@ -172,7 +172,7 @@ body.night .codebox{border-color:rgba(255,160,80,.45);background:rgba(255,150,70
 
 <div class="hint" id="hint" aria-live="polite"></div><div class="sr" id="srSleep" aria-live="polite"></div>
 <div class="hud" id="bhud" hidden><button class="stop" id="bStop" data-t="stop"></button><span style="flex:1"></span><button class="stop" id="skipB" data-t="skip"></button></div>
-<div class="hud" id="hud" hidden><div class="bar"><i id="prog"></i></div><button class="stop" id="stop" data-t="stop"></button></div>
+<div class="hud" id="hud" hidden><div class="bar"><i id="prog"></i></div><button class="stop" id="toFinger" data-t="toFinger" hidden></button><button class="stop" id="stop" data-t="stop"></button></div>
 
 <section class="panel" id="pre" hidden>
   <h2 id="preName"></h2>
@@ -211,7 +211,7 @@ p3:'Povestea constelației e de citit cu voce tare, la final sau înainte de joc
 p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final. Ecranul negru e intenționat: ca să revii la început, atinge-l de două ori.',install:'📲 Instalează jocul pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de deblocare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Toate cele 24 de constelații și cele 8 animale sunt deblocate.',codeNo:'Codul se poate verifica doar pe o pagină securizată (https).',codeWait:'Verificăm codul…',codeNet:'Nu am putut contacta serverul. Verifică internetul și încearcă din nou.',codeRate:'Prea multe încercări. Așteaptă un minut și încearcă din nou.',copyFail:'Nu am putut copia automat. Apasă lung pe cod și copiază-l manual.',sessWait:'Verificăm plata și pregătim codul tău unic…',sessOk:'Plata a fost confirmată! Notează codul, îți trebuie pe alt telefon.',sessFail:'Nu am putut prelua codul acum. Verifică internetul și reîncarcă pagina, sau scrie-ne mai jos.',
 unlocked:'Ai deblocat toate constelațiile și animalele. Notează codul, îți trebuie pe alt telefon: ',bills:'Comenzile și chitanțele mele (contul Link)',lost:'Ai plătit și nu ai primit codul? Scrie-ne la ',lost2:' de pe adresa folosită la plată și ți-l trimitem.',free:'Gratuit: Ursa Mare, Orion și Pisica. Ai un cod? Scrie-l mai jos.',
-privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',
+privacy:'Confidențialitate',terms:'Termeni și rambursări',langBtn:'English',stop:'Oprește',toFinger:'Cu degetul',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
 night:'Noapte bună',endTxt:n=>`Luminița a intrat pe fereastra camerei tale și s-a culcat lângă tine. Ai aprins constelația ${n}.`,endTxtA:n=>`Luminița a intrat pe fereastra camerei tale și s-a culcat lângă tine. Pe cer, din stele: ${n}, care doarme.`,zod:'Este una dintre cele 12 constelații ale zodiacului.',
@@ -226,7 +226,7 @@ p3:'The constellation’s story is for you to read aloud, at the end or before p
 p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end. The black screen is on purpose: to come back to the start, tap it twice.',install:'📲 Install the game on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Unlock code',codeBad:'That code is not correct.',codeOk:'Thank you! All 24 constellations and 8 animals are unlocked.',codeNo:'The code can only be checked on a secure page (https).',codeWait:'Checking the code…',codeNet:'Could not reach the server. Check your internet connection and try again.',codeRate:'Too many attempts. Wait a minute and try again.',copyFail:'Could not copy automatically. Long-press the code to copy it manually.',sessWait:'Confirming your payment and preparing your unique code…',sessOk:'Payment confirmed! Write down your code, you will need it on another phone.',sessFail:'Could not fetch your code right now. Check your connection and reload the page, or email us below.',
 unlocked:'You have unlocked all constellations and animals. Write down your code, you will need it on another phone: ',bills:'My orders and receipts (Link account)',lost:'Paid but did not get the code? Email ',lost2:' from the address you paid with and we will send it.',free:'Free: Ursa Major, Orion and the Cat. Have a code? Enter it below.',
-privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',
+privacy:'Privacy',terms:'Terms & refunds',langBtn:'Română',stop:'Stop',toFinger:'Use finger',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
 night:'Good night',endTxt:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. You lit up ${n}.`,endTxtA:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. In the sky, made of stars: ${n}, fast asleep.`,zod:'It is one of the 12 constellations of the zodiac.',
@@ -241,7 +241,7 @@ const t = k => T[L][k];
 const cv = $('sky'), cx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
-const S = {gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,t:0,endT:0,shake:0,doneGlow:.42,gnGlow:.16,unlocked:st('jl-unlocked')==='1'};
+const S = {gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,badSince:null,endAct:0,t:0,endT:0,shake:0,doneGlow:.42,gnGlow:.16,unlocked:st('jl-unlocked')==='1'};
 const setTheme=c=>{const m=$('tc');if(m)m.content=c;};
 window.__jl = S;
 window.__jlCons = () => CONS;  // pentru testul de ordine a liniilor
@@ -683,8 +683,9 @@ $('codeF').addEventListener('submit',async e=>{e.preventDefault();if(codeBusy)re
 function chips(){
   const Lv=LV[S.lvl];
   const set=(el,show,ok,txt)=>{if(el.hidden!==!show)el.hidden=!show;if(el.textContent!==txt)el.textContent=txt;el.classList.toggle('bad',!ok);};
-  set($('cMove'),S.useMove,S.still,t(S.still?'still':'moving'));
-  set($('cSound'),S.useSound,S.quiet,t(S.quiet?'quiet':'noise'));
+  const grace=!S.useTouch&&S.badSince!==null&&S.t-S.badSince<.38;
+  set($('cMove'),S.useMove,S.still||grace,t(S.still||grace?'still':'moving'));
+  set($('cSound'),S.useSound,S.quiet||grace,t(S.quiet||grace?'quiet':'noise'));
   const fOk=S.held&&S.touchAmt<Lv.px;
   set($('cTouch'),S.useTouch,fOk,t(S.held?(fOk?'fStill':'fMove'):'fPlace'));
 }
@@ -735,6 +736,7 @@ $('preBack').addEventListener('click',()=>stop());
 function begin(){
   if(!isFree(CONS[S.ci]))return;
   lockPack();
+  const stEl=$('start');stEl.style.transition='';stEl.style.opacity='';stEl.style.pointerEvents='';
   document.body.classList.add('night');setTheme('#000000');startLoop();
   if(S.storyAt==='A'){const c=CONS[S.ci],sy=STORIES[c.id][L];$('start').hidden=true;S.phase='pre';
     $('preName').textContent=name(c);$('preT').textContent=sy.t;$('preF').textContent=sy.f;$('pre').hidden=false;$('pre').scrollTop=0;$('preGo').focus({preventScroll:true});return;}
@@ -752,7 +754,7 @@ async function play(){
   if(S.breath){const ok=await breathe(my);if(!ok||my!==run)return;}
   if(S.finger)waveStop();  // fără microfon: valurile se sting în fundal, fără pauză (review Carbon)
   else if(await waveStop()){await new Promise(r=>setTimeout(r,800));if(my!==run)return;}
-  S.phase='calib';S.db=-100;S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;motionSeen=0;lastG=null;
+  S.phase='calib';S.db=-100;S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;S.badSince=null;motionSeen=0;lastG=null;
   S.sensAt=performance.now();$('hint').style.opacity=1;
   if(S.finger){S.useSound=false;S.useMove=false;S.useTouch=true;}
   else{
@@ -768,13 +770,23 @@ async function play(){
     S.useTouch=!S.useMove&&!S.useSound;
   }
   if(!S.useSound)stopMic();  // microfonul nu rămâne pornit dacă jocul nu-l folosește (Neon)
+  if($('toFinger'))$('toFinger').hidden=S.useTouch;
   $('hint').textContent=t(S.useTouch?'hTouch':'hStill');
   setTimeout(()=>{if(my===run&&S.phase==='play')$('hint').style.opacity=S.useTouch?.85:0;},4000);
   $('sub').textContent=t(CONS[S.ci].a?'consA':'cons')(name(CONS[S.ci]));
   $('hud').hidden=false;S.phase='play';
 }
+function switchToFinger(){
+  if(S.phase!=='play'||S.useTouch)return;
+  stopSensors();
+  S.still=true;S.quiet=true;S.useSound=false;S.useMove=false;S.useTouch=true;
+  S.held=false;pid=null;S.touchAmt=0;S.moveAmt=0;S.badSince=null;S.lastBad=S.t;
+  if($('toFinger'))$('toFinger').hidden=true;
+  $('hint').textContent=t('hTouch');$('hint').style.opacity=.85;
+  chips();
+}
 function finish(){
-  S.phase='done';S.endT=S.t;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;hideChips();
+  S.phase='done';S.endT=S.t;S.endAct=S.t;S.calm=false;S.badSince=null;stopSensors();releaseWake();if($('toFinger'))$('toFinger').hidden=true;$('hud').hidden=true;$('hint').style.opacity=0;hideChips();
   const n=nights()+1;sv('jl-nopti',n);sv('jl-ci',S.ci);
   const c=CONS[S.ci],sy=STORIES[c.id][L];
   $('endTxt').textContent=t(c.a?'endTxtA':'endTxt')(name(c))+(c.z?' '+t('zod'):'');
@@ -782,19 +794,26 @@ function finish(){
   $('endStory').hidden=S.storyAt==='A';
   render();
   const my=run;
-  setTimeout(()=>{if(my!==run||S.phase!=='done')return;const e=$('end');
+  setTimeout(()=>{if(my!==run||S.phase!=='done')return;const e=$('end');S.endAct=S.t;
     if(reduce){e.style.transition='';e.style.opacity='';e.hidden=false;}
     else{e.style.transition='none';e.style.opacity=0;e.hidden=false;void e.offsetHeight;e.style.transition='opacity 1.2s ease';e.style.opacity=1;}
     e.scrollTop=0;$('gnBtn').focus({preventScroll:true});},8200);
 }
-function stop(){run++;if(breathEnd)breathEnd();waveStop();document.querySelector('.top').classList.remove('gone');S.blacked=false;S.phase='idle';S.p=0;S.calm=false;stopSensors();releaseWake();$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;$('start').hidden=false;document.body.classList.remove('night');setTheme('#120a2e');hideChips();render();startLoop();}
+function stop(){run++;if(breathEnd)breathEnd();waveStop();document.querySelector('.top').classList.remove('gone');S.blacked=false;S.phase='idle';S.p=0;S.calm=false;S.badSince=null;stopSensors();releaseWake();if($('toFinger'))$('toFinger').hidden=true;$('hud').hidden=true;$('hint').style.opacity=0;$('pre').hidden=true;const stEl=$('start');stEl.style.transition='';stEl.style.opacity='';stEl.style.pointerEvents='';stEl.hidden=false;document.body.classList.remove('night');setTheme('#120a2e');hideChips();render();startLoop();}
 /* Noapte bună: copilul atinge căsuța, lumina din fereastră și întreaga scenă se sting împreună. Fără „încă o dată”. */
 function endReset(){const e=$('end');e.style.transition='';e.style.opacity='';}
 function goodNight(){if(S.phase!=='done')return;S.doneGlow=roomGlow();$('end').hidden=true;endReset();S.phase='gn';S.gnT=S.t;$('hint').textContent=t('gnHint');$('hint').style.opacity=1;}
 function sleep(){if(S.phase!=='gn')return;S.gnGlow=roomGlow();S.phase='sleep';S.sleepT=S.t;$('srSleep').textContent=t('sleepTxt');document.querySelector('.top').classList.add('gone');$('hint').style.opacity=0;}
-function toStart(){endReset();$('srSleep').textContent='';document.querySelector('.top').classList.remove('gone');S.blacked=false;S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;$('start').hidden=false;document.body.classList.remove('night');setTheme('#120a2e');$('hint').style.opacity=0;render();startLoop();}
+function toStart(){endReset();$('srSleep').textContent='';document.querySelector('.top').classList.remove('gone');S.blacked=false;S.phase='idle';S.p=0;setCons(nextPlayable(S.ci));$('end').hidden=true;
+  const stEl=$('start');
+  if(reduce){stEl.style.transition='';stEl.style.opacity='';stEl.style.pointerEvents='';stEl.hidden=false;}
+  else{stEl.style.transition='none';stEl.style.opacity=0;stEl.style.pointerEvents='none';stEl.hidden=false;void stEl.offsetWidth;stEl.style.transition='opacity .8s ease';stEl.style.opacity=1;setTimeout(()=>{if(S.phase==='idle'){stEl.style.pointerEvents='';stEl.style.transition='';stEl.style.opacity='';}},820);}
+  document.body.classList.remove('night');setTheme('#120a2e');$('hint').style.opacity=0;render();startLoop();}
 window.__jlHome=toStart;
 $('gnBtn').addEventListener('click',goodNight);
+for(const ev of ['pointerdown','scroll','wheel','keydown'])$('end').addEventListener(ev,()=>{if(S.phase==='done')S.endAct=S.t;},{passive:true});
+$('toFinger')?.addEventListener('pointerdown',e=>e.stopPropagation());
+$('toFinger')?.addEventListener('click',e=>{e.stopPropagation();switchToFinger();});
 let lastTap=0;
 cv.addEventListener('pointerdown',()=>{if(S.phase==='gn')sleep();else if(S.phase==='sleep'&&S.t-S.sleepT>12.5){const now=performance.now();if(now-lastTap<600)toStart();lastTap=now;}});
 addEventListener('keydown',e=>{if(S.phase==='gn'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sleep();}
@@ -811,6 +830,7 @@ function frame(now){
   const dt=Math.min(.1,(now-prev)/1000);prev=now;S.t+=dt;
   S.night+=((S.phase==='idle'?0:1)-S.night)*Math.min(1,dt*1.2);
   if(S.phase==='gn'&&S.t-S.gnT>25)sleep();
+  if(S.phase==='done'&&!$('end').hidden&&S.t-S.endAct>150)goodNight();
   if(S.phase==='breath')breathTick();
   if(S.phase==='play'){
     const Lv=LV[S.lvl];readDb();
@@ -819,8 +839,10 @@ function frame(now){
     const touchOk=!S.useTouch||(S.held&&S.touchAmt<Lv.px);
     S.touchAmt*=Math.pow(.02,dt);
     const ok=S.still&&S.quiet&&touchOk;
-    if(!ok)S.lastBad=S.t;
-    S.calm=ok&&S.t-S.lastBad>.25;
+    const hold=!ok&&!S.useTouch&&(S.badSince!==null?S.t-S.badSince<.38:(S.badSince=S.t,true));
+    if(ok)S.badSince=null;
+    if(!ok&&!hold)S.lastBad=S.t;
+    S.calm=(ok||hold)&&S.t-S.lastBad>.25;
     const tot=track.tot||1,rem=(1-S.p)*tot,settle=Math.min(tot*.08,Math.min(W,H)*.08);
     const sl=(!reduce&&rem<settle&&settle>1)?(.45+.55*(rem/settle)):1;
     if(S.calm)S.p=Math.min(1,S.p+(dt/S.dur)*sl);
