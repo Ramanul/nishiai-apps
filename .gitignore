@@ -9,5 +9,6 @@ chrome-extensions/test-downloads/
 
 store/dist/
 
-# jocul-linistii: capturi din teste (regenerabile)
+# jocul-linistii: capturi din teste (regenerabile) și venv local
 jocul-linistii/tests/shots/
+jocul-linistii/.venv/

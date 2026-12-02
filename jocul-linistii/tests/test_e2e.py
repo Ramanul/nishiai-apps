@@ -1,11 +1,37 @@
 """Test E2E pentru Jocul liniștii (Playwright + Chrome, telefon Android emulat).
 Rulare: python3 tests/test_e2e.py   (din folderul jocul-linistii; construiește întâi cu src/build.py)"""
-import asyncio, os, subprocess, sys, time, pathlib
+import asyncio, os, shutil, socket, subprocess, sys, time, pathlib
 from playwright.async_api import async_playwright
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
+def _find_chrome():
+    """Returnează calea către Chrome (CHROME env, Linux sau instalarea standard Windows) ori None."""
+    env = os.environ.get("CHROME", "").strip()
+    if env:
+        return env
+    for exe in ("google-chrome", "chrome"):
+        found = shutil.which(exe)
+        if found:
+            return found
+    linux_default = pathlib.Path("/usr/bin/google-chrome")
+    if linux_default.exists():
+        return str(linux_default)
+    if sys.platform == "win32":
+        for base in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)"), os.environ.get("LOCALAPPDATA")):
+            if not base:
+                continue
+            cand = pathlib.Path(base) / "Google" / "Chrome" / "Application" / "chrome.exe"
+            if cand.exists():
+                return str(cand)
+    return None
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8790
 URL = f"http://localhost:{PORT}/index.html"
-CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
+CHROME = _find_chrome()
 
 def _noise_wav():
     """Fake mic = steady room noise (~-60 dBFS). Chromium's default fake mic beeps with digital-silence gaps,
@@ -31,7 +57,7 @@ def light(png):
 
     from PIL import Image
     im = Image.open(io.BytesIO(png)).convert("RGB").resize((90, 195))
-    px = list(im.getdata()); n = len(px)
+    px = list(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()); n = len(px)
     return sum(q[2] for q in px) / n, sum(.2126 * q[0] + .7152 * q[1] + .0722 * q[2] for q in px) / n
 
 def peak(png):
@@ -40,7 +66,7 @@ def peak(png):
 
     from PIL import Image
     im = Image.open(io.BytesIO(png)).convert("L")
-    return max(im.getdata())
+    return max(im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata())
 
 def check(cond, msg):
     (notes if cond else fails).append(("OK  " if cond else "FAIL") + " " + msg)
@@ -64,7 +90,10 @@ async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OP
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path=CHROME, args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={NOISE}"])
+        launch_opts = {"args": ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", f"--use-file-for-fake-audio-capture={NOISE}"]}
+        if CHROME:
+            launch_opts["executable_path"] = CHROME
+        b = await p.chromium.launch(**launch_opts)
         dev = p.devices["Pixel 7"]
         # 1. Start în română, Ursa Mare gratuită, nicio cerere externă
         ctx, pg = await new_page(b, dev, block_mic=True)
@@ -112,9 +141,9 @@ async def main():
         check(s["useTouch"] and not s["useMove"] and not s["useSound"], "fără senzori -> mod deget")
         await pg.evaluate("window.__jl.dur=5")
         await pg.mouse.move(195, 420); await pg.mouse.down(); await pg.wait_for_timeout(2000)
-        p1 = await pg.evaluate("window.__jl.p")
         b_play, l_play = light(await pg.screenshot())
         check(b_play < 20 and l_play < 30, f"în timpul jocului: chihlimbar pe negru (albastru {b_play:.1f}, luminanță {l_play:.1f})")
+        p1 = await pg.evaluate("window.__jl.p")
         for i in range(8):
             await pg.mouse.move(195 + (i % 2) * 40, 420); await pg.wait_for_timeout(50)
         await pg.wait_for_timeout(300)
@@ -454,11 +483,25 @@ async def main():
 
 (ROOT / "tests/shots").mkdir(parents=True, exist_ok=True)
 srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-time.sleep(1)
 try:
+    for _ in range(50):
+        if srv.poll() is not None:
+            sys.exit(f"http.server s-a oprit prematur pe portul {PORT}")
+        try:
+            with socket.create_connection(("localhost", PORT), 0.2):
+                break
+        except OSError:
+            time.sleep(0.2)
+    else:
+        sys.exit(f"http.server nu a răspuns pe portul {PORT}")
     asyncio.run(main())
 finally:
     srv.terminate()
+    try:
+        srv.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        srv.kill()
+        srv.wait(timeout=5)
 print("\n".join(notes + skips + fails))
 print(f"\n{len(notes)} trecute, {len(skips)} sărite, {len(fails)} picate")
 sys.exit(1 if fails else 0)
