@@ -240,6 +240,11 @@ async def main():
         bad = await pg4.evaluate("""(()=>{const bad=[];for(const c of window.__jlCons()){const O=edgeOrder(c),k=e=>[...e].sort((x,y)=>x-y).join('-');
           const want=new Set(c.e.map(k)),got=O.map(k);if(got.length!==want.size||new Set(got).size!==got.length||got.some(x=>!want.has(x)))bad.push(c.id+':muchii');}return bad;})()""")
         check(not bad, f"toate cele 24 de constelații și 8 animale: fiecare linie se desenează exact o dată ({bad})")
+        # Acoperișul nu acoperă stelele (4 dec: acoperișul în două ape intrase peste Orion)
+        roof = await pg4.evaluate("""(()=>{const S=window.__jl,ci=S.ci,rt=roofTop(winGeo()),bad=[];let low=0;
+          for(let i=0;i<window.__jlCons().length;i++){S.ci=i;placeCons();const m=Math.max(...window.__jlConsPos().map(q=>q.y));low=Math.max(low,m);if(m>rt-10)bad.push(window.__jlCons()[i].id);}
+          S.ci=ci;placeCons();return {bad,low:Math.round(low),rt:Math.round(rt)};})()""")
+        check(not roof["bad"], f"toate cele 32 de desene stau deasupra acoperișului (steaua cea mai de jos {roof['low']}, vârful acoperișului {roof['rt']}, {roof['bad']})")
         spd = await pg4.evaluate("""(()=>{const S=window.__jl,T=window.__jlTrack(),p=S.p,ph=S.phase;S.phase='play';const h=winBack();const rates=[];
           for(const g of T.segs){if(g.len<8)continue;const pA=g.p0+.2*(g.p1-g.p0),pB=g.p0+.8*(g.p1-g.p0);
             S.p=pA;const a=orbPos(h);S.p=pB;const b=orbPos(h);
