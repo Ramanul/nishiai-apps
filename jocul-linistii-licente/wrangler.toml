@@ -16,7 +16,7 @@ head_sampling_rate = 0.05
 
 [vars]
 # Strict CORS allowlist (comma-separated origins, no trailing slash).
-ALLOWED_ORIGIN = "https://luminita.pages.dev,https://jocul-linistii.pages.dev,https://ramanul.github.io"
+ALLOWED_ORIGIN = "https://luminita.publimag.ro,https://luminita.pages.dev,https://jocul-linistii.pages.dev,https://ramanul.github.io"
 # Public SHA-256 hash of the legacy shared unlock code (same as CODE_HASH in jocul-linistii).
 LEGACY_CODE_HASH = "b382ffd92cad5ef7ed8a2ce64da1c2b378091bab1a1d5f87dba9d93822584639"
 # Optional: set to the Stripe Payment Link ID (plink_...) to restrict issuance strictly to this product.
