@@ -406,7 +406,8 @@ function orbPos(h){
 function draw(){
   const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,C([11,6,36,1],[0,0,0,1]));g.addColorStop(.6,C([34,24,79,1],[4,2,0,1]));g.addColorStop(1,C([58,42,110,1],[15,7,3,1]));
   cx.fillStyle=g;cx.fillRect(0,0,W,H);
-  for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=C([230,240,255,0],[200,120,60,0],a*(1-.55*S.night));cx.fillRect(s.x,s.y,s.s,s.s);}
+  for(const s of stars){const a=reduce?.7:.45+.45*Math.sin(S.t*1.3+s.ph);cx.fillStyle=C([230,240,255,0],[200,120,60,0],a*(1-S.night));cx.fillRect(s.x,s.y,s.s,s.s);}
+  if(S.night<.98){const mr=14,mx=W-mr*2.6,my=mr*3+6;cx.save();cx.globalAlpha=.5*(1-S.night);cx.beginPath();cx.arc(mx,my,mr,0,7);cx.clip();cx.beginPath();cx.rect(0,0,W,H);cx.arc(mx+mr*.5,my-mr*.12,mr*.86,0,7);cx.fillStyle='#ffe3a8';cx.fill('evenodd');cx.restore();}   // lună mică, fără față și fără strălucire: doar pe ecranul de start, dispare odată cu stelele de fundal
   const c=CONS[S.ci],done=S.phase==='done'||S.phase==='gn'||S.phase==='sleep';
   cx.lineWidth=1;cx.strokeStyle=C([185,166,255,.14],[200,110,50,.12]);cx.beginPath();
   for(const [i,j] of c.e){cx.moveTo(cons[i].x,cons[i].y);cx.lineTo(cons[j].x,cons[j].y);}
@@ -857,7 +858,7 @@ function startLoop(){if(rafId===null){prev=performance.now();rafId=requestAnimat
 function frame(now){
   rafId=null;
   const dt=Math.min(.1,(now-prev)/1000);prev=now;S.t+=dt;
-  S.night+=((S.phase==='idle'?0:1)-S.night)*Math.min(1,dt*1.2);
+  S.night+=((S.phase==='idle'?0:1)-S.night)*Math.min(1,dt*.8);
   if(S.phase==='gn'&&S.t-S.gnT>25)sleep();
   if(S.phase==='done'&&!$('end').hidden&&S.t-S.endAct>150)goodNight();
   if(S.phase==='breath')breathTick();
