@@ -7,14 +7,14 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Luminița">
+<meta name="apple-mobile-web-app-title" content="Luminița adoarme">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luminița – stele și povești de seară, în liniște</title>
+<title>Luminița adoarme – povești liniștite și respirație, pentru somn ușor</title>
 <meta name="description" content="Stele și povești de seară, în liniște: Luminița coboară din stele doar cât copilul stă liniștit și aprinde o constelație adevărată. 3 povești gratuite, direct în browser.">
 <link rel="canonical" href="https://luminita.publimag.ro/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luminita.publimag.ro/">
-<meta property="og:title" content="Luminița – stele și povești de seară, în liniște">
+<meta property="og:title" content="Luminița adoarme – povești liniștite și respirație, pentru somn ușor">
 <meta property="og:description" content="Stele și povești de seară, în liniște: Luminița coboară din stele doar cât copilul stă liniștit și aprinde o constelație adevărată. 3 povești gratuite, direct în browser.">
 <meta property="og:image" content="https://luminita.publimag.ro/og.png">
 <meta property="og:image:width" content="1200">
@@ -150,7 +150,7 @@ body.night .codebox{border-color:rgba(255,160,80,.45);background:rgba(255,150,70
   <details><summary data-t="parents"></summary>
     <p data-t="p1"></p><p data-t="p2"></p><p data-t="p3"></p><p data-t="p4"></p><p data-t="p5"></p>
     <div class="row"><span class="lbl" data-t="lDur"></span>
-      <div class="seg" id="dur"><button data-v="60" aria-pressed="true">1 min</button><button data-v="120" aria-pressed="false">2 min</button><button data-v="180" aria-pressed="false">3 min</button></div></div>
+      <div class="seg" id="dur"><button data-v="60" aria-pressed="false">1 min</button><button data-v="120" aria-pressed="false">2 min</button><button data-v="180" aria-pressed="true">3 min</button></div></div>
     <div class="row"><span class="lbl" data-t="lLvl"></span>
       <div class="seg" id="lvl"><button data-v="0" aria-pressed="false" data-t="easy"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" aria-pressed="false" data-t="hard"></button></div></div>
     <div class="row"><span class="lbl" data-t="lStory"></span>
@@ -209,7 +209,7 @@ const FREE = ['UMa','Ori','Cat'];
 const SALE_START = Date.parse('2026-12-02T00:00:00+02:00');
 const saleOpen = () => Date.now() >= SALE_START;
 const T = {
-ro:{title:'Luminița',dimTip:'Pornește cu luminozitatea la minim.',lStory:'Povestea',lBreath:'Respirația de la început',lWave:'Sunet de valuri',yes:'Da',no:'Nu',skip:'Sari peste',back:'Înapoi',copy:'Copiază codul',copied:'Codul e copiat.',waveNote:'Pe iPhone, valurile nu se aud dacă telefonul e pe silențios.',bIn:'Trage aer ușor… Luminița crește',bOut:'Suflă încet… ca pe o lumânare',storyB:'La final',storyA:'Înainte să înceapă',preGo:'Am citit povestea, începe',gnBtn:'Noapte bună',gnHint:'Spune-i noapte bună Luminiței: atinge fereastra.',sleepTxt:'Când lumina se stinge încet, e cald, e bine și ești în siguranță. Luminița rămâne lângă tine.',packBtn:'Cumpără pachetul complet',gateOk:'OK',gateQ:(a,b)=>`Doar pentru adulți: cât fac ${a} ori ${b}?`,gateBad:'Nu e corect. Încearcă alt calcul.',iosKeep:' Păstrează codul. Dacă ai instalat Luminița ca aplicație, introdu-l și acolo, la „Pentru părinți”: aplicația și browserul nu își împart datele.',tired:'Luminița a obosit. Atinge-o blând ca s-o conduci acasă.',docTitle:'Luminița – stele și povești de seară, în liniște',pnote:'Pentru părinți: 1–3 minute de liniște seara, fără reclame și fără cont. 3 povești gratuite · 24 de constelații și 8 animale care dorm în total, jos la „Pentru părinți”.',pnoteUnlocked:'Pentru părinți: 1–3 minute de liniște seara, fără reclame și fără cont. Setările și codul tău sunt jos, la „Pentru părinți”.',micNote:'Microfonul măsoară doar volumul, 100% pe telefon: nimic nu se înregistrează.',inApp:'Pentru ca microfonul și salvarea să meargă, deschide linkul în Chrome sau Safari (din meniul cu trei puncte).',shareBtn:'Trimite unui părinte',shareTxt:'Luminița – stele și povești de seară pentru copii, 1–3 minute în liniște, fără reclame și fără cont. Încearcă gratuit în browser:',shareCopied:'Linkul e copiat — îl poți trimite pe WhatsApp sau mesaj.',shareFail:'Nu am putut copia automat. Trimite adresa: https://luminita.publimag.ro/',packOpen:p=>`Pachetul complet: toate cele 24 de constelații și cele 8 animale care dorm, cu poveștile lor. ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare, Orion și Pisica.`,packSoon:p=>`Pachetul complet, cu toate cele 24 de constelații, cele 8 animale care dorm și poveștile lor, se poate cumpăra de miercuri, 2 decembrie: ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare, Orion și Pisica.`,idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
+ro:{title:'Luminița adoarme',dimTip:'Pornește cu luminozitatea la minim.',lStory:'Povestea',lBreath:'Respirația de la început',lWave:'Sunet de valuri',yes:'Da',no:'Nu',skip:'Sari peste',back:'Înapoi',copy:'Copiază codul',copied:'Codul e copiat.',waveNote:'Pe iPhone, valurile nu se aud dacă telefonul e pe silențios.',bIn:'Trage aer ușor… Luminița crește',bOut:'Suflă încet… ca pe o lumânare',storyB:'La final',storyA:'Înainte să înceapă',preGo:'Am citit povestea, începe',gnBtn:'Noapte bună',gnHint:'Spune-i noapte bună Luminiței: atinge fereastra.',sleepTxt:'Când lumina se stinge încet, e cald, e bine și ești în siguranță. Luminița rămâne lângă tine.',packBtn:'Cumpără pachetul complet',gateOk:'OK',gateQ:(a,b)=>`Doar pentru adulți: cât fac ${a} ori ${b}?`,gateBad:'Nu e corect. Încearcă alt calcul.',iosKeep:' Păstrează codul. Dacă ai instalat Luminița ca aplicație, introdu-l și acolo, la „Pentru părinți”: aplicația și browserul nu își împart datele.',tired:'Luminița a obosit. Atinge-o blând ca s-o conduci acasă.',docTitle:'Luminița – stele și povești de seară, în liniște',pnote:'Pentru părinți: 1–3 minute de liniște seara, fără reclame și fără cont. 3 povești gratuite · 24 de constelații și 8 animale care dorm în total, jos la „Pentru părinți”.',pnoteUnlocked:'Pentru părinți: 1–3 minute de liniște seara, fără reclame și fără cont. Setările și codul tău sunt jos, la „Pentru părinți”.',micNote:'Microfonul măsoară doar volumul, 100% pe telefon: nimic nu se înregistrează.',inApp:'Pentru ca microfonul și salvarea să meargă, deschide linkul în Chrome sau Safari (din meniul cu trei puncte).',shareBtn:'Trimite unui părinte',shareTxt:'Luminița – stele și povești de seară pentru copii, 1–3 minute în liniște, fără reclame și fără cont. Încearcă gratuit în browser:',shareCopied:'Linkul e copiat — îl poți trimite pe WhatsApp sau mesaj.',shareFail:'Nu am putut copia automat. Trimite adresa: https://luminita.publimag.ro/',packOpen:p=>`Pachetul complet: toate cele 24 de constelații și cele 8 animale care dorm, cu poveștile lor. ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare, Orion și Pisica.`,packSoon:p=>`Pachetul complet, cu toate cele 24 de constelații, cele 8 animale care dorm și poveștile lor, se poate cumpăra de miercuri, 2 decembrie: ${p}, o singură plată, fără abonament. Gratuite: Ursa Mare, Orion și Pisica.`,idle:'Luminița coboară doar când e liniște',h2:'Ajut-o pe Luminița să ajungă acasă',
 intro:'Stai nemișcat și în liniște. La zgomot sau mișcare, Luminița se oprește și te așteaptă. Respiră încet, odată cu ea.',
 lCons:'Constelația',lAnim:'Animalul',lSec:'Ce desenează Luminița',secC:'Constelații',secA:'Animale care dorm',eyesTip:'Șoptește-i să închidă ochii. Apoi citește rar, pe un oftat:',lMode:'Cum funcționează',mQuiet:'În liniște',mFinger:'Cu degetul',lDur:'Cât durează',lLvl:'Cât de greu',easy:'Ușor',normal:'Normal',hard:'Greu',go:'Începe',prev:'Anteriorul',next:'Următorul',
 parents:'Pentru părinți',p1:'Telefonul ascultă doar cât de tare e sunetul și simte dacă e mișcat. Nimic nu se înregistrează și nimic nu pleacă de pe telefon.',
@@ -224,7 +224,7 @@ still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Dege
 night:'Noapte bună',endTxt:n=>`Luminița a intrat pe fereastra camerei tale și s-a culcat lângă tine. Ai aprins constelația ${n}.`,endTxtA:n=>`Luminița a intrat pe fereastra camerei tale și s-a culcat lângă tine. Pe cer, din stele: ${n}, care doarme.`,zod:'Este una dintre cele 12 constelații ale zodiacului.',
 story:'Povestea de azi',didyou:'Știai că?',nights:n=>`Nopți liniștite: ${n}`,cons:n=>`Constelația: ${n}`,consA:n=>`Din stele: ${n}`,
 buy:p=>`Plătește ${p} cu Stripe`},
-en:{title:'Glimmer',dimTip:'Start with the brightness at minimum.',lStory:'The story',lBreath:'Breathing at the start',lWave:'Wave sound',yes:'Yes',no:'No',skip:'Skip',back:'Back',copy:'Copy the code',copied:'Code copied.',waveNote:'On iPhone, the waves are silent if the phone is on silent mode.',bIn:'Breathe in gently… Glimmer grows',bOut:'Blow out slowly… like a candle',storyB:'At the end',storyA:'Before it starts',preGo:'We read the story, start',gnBtn:'Good night',gnHint:'Say good night to Glimmer: touch the window.',sleepTxt:'When the light fades softly, you are warm, cozy and safe. Glimmer stays right beside you.',packBtn:'Buy the full pack',gateOk:'OK',gateQ:(a,b)=>`Adults only: what is ${a} times ${b}?`,gateBad:'Not quite. Try another one.',iosKeep:' Keep the code. If Glimmer is installed as an app, enter it there too, under “For parents”: the app and the browser do not share data.',tired:'Glimmer is tired. Touch her gently to lead her home.',docTitle:'Glimmer – quiet stars & bedtime stories',pnote:'For parents: 1–3 quiet minutes at bedtime, no ads and no account. 3 free stories · 24 constellations and 8 sleepy animals in total, below under “For parents”.',pnoteUnlocked:'For parents: 1–3 quiet minutes at bedtime, no ads and no account. Settings and your unlock code are below, under “For parents”.',micNote:'The microphone only measures loudness, 100% on your phone: nothing is recorded.',inApp:'For the microphone and saving to work, open this link in Chrome or Safari (from the three-dot menu).',shareBtn:'Share with a parent',shareTxt:'Glimmer – quiet stars & bedtime stories for kids, 1–3 minutes at bedtime, no ads and no account. Try it free in your browser:',shareCopied:'Link copied — you can paste it in WhatsApp or a message.',shareFail:'Could not copy automatically. Share this link: https://luminita.publimag.ro/',packOpen:p=>`The full pack: all 24 constellations and the 8 sleepy animals, with their stories. ${p}, one payment, no subscription. Free: Ursa Major, Orion and the Cat.`,packSoon:p=>`The full pack, with all 24 constellations, the 8 sleepy animals and their stories, can be bought from Wednesday, 2 December: ${p}, one payment, no subscription. Free: Ursa Major, Orion and the Cat.`,idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
+en:{title:'Glimmer Falls Asleep',dimTip:'Start with the brightness at minimum.',lStory:'The story',lBreath:'Breathing at the start',lWave:'Wave sound',yes:'Yes',no:'No',skip:'Skip',back:'Back',copy:'Copy the code',copied:'Code copied.',waveNote:'On iPhone, the waves are silent if the phone is on silent mode.',bIn:'Breathe in gently… Glimmer grows',bOut:'Blow out slowly… like a candle',storyB:'At the end',storyA:'Before it starts',preGo:'We read the story, start',gnBtn:'Good night',gnHint:'Say good night to Glimmer: touch the window.',sleepTxt:'When the light fades softly, you are warm, cozy and safe. Glimmer stays right beside you.',packBtn:'Buy the full pack',gateOk:'OK',gateQ:(a,b)=>`Adults only: what is ${a} times ${b}?`,gateBad:'Not quite. Try another one.',iosKeep:' Keep the code. If Glimmer is installed as an app, enter it there too, under “For parents”: the app and the browser do not share data.',tired:'Glimmer is tired. Touch her gently to lead her home.',docTitle:'Glimmer – quiet stars & bedtime stories',pnote:'For parents: 1–3 quiet minutes at bedtime, no ads and no account. 3 free stories · 24 constellations and 8 sleepy animals in total, below under “For parents”.',pnoteUnlocked:'For parents: 1–3 quiet minutes at bedtime, no ads and no account. Settings and your unlock code are below, under “For parents”.',micNote:'The microphone only measures loudness, 100% on your phone: nothing is recorded.',inApp:'For the microphone and saving to work, open this link in Chrome or Safari (from the three-dot menu).',shareBtn:'Share with a parent',shareTxt:'Glimmer – quiet stars & bedtime stories for kids, 1–3 minutes at bedtime, no ads and no account. Try it free in your browser:',shareCopied:'Link copied — you can paste it in WhatsApp or a message.',shareFail:'Could not copy automatically. Share this link: https://luminita.publimag.ro/',packOpen:p=>`The full pack: all 24 constellations and the 8 sleepy animals, with their stories. ${p}, one payment, no subscription. Free: Ursa Major, Orion and the Cat.`,packSoon:p=>`The full pack, with all 24 constellations, the 8 sleepy animals and their stories, can be bought from Wednesday, 2 December: ${p}, one payment, no subscription. Free: Ursa Major, Orion and the Cat.`,idle:'Glimmer only comes down when it is quiet',h2:'Help Glimmer get home',
 intro:'Stay still and quiet. At a noise or a movement, Glimmer stops and waits for you. Breathe slowly, along with her.',
 lCons:'Constellation',lAnim:'Animal',lSec:'What Glimmer draws',secC:'Constellations',secA:'Sleepy animals',eyesTip:'Whisper: “close your eyes”. Then read slowly, on a soft breath:',lMode:'How it works',mQuiet:'Quietly',mFinger:'With a finger',lDur:'How long',lLvl:'How hard',easy:'Easy',normal:'Normal',hard:'Hard',go:'Start',prev:'Previous',next:'Next',
 parents:'For parents',p1:'The phone only measures how loud the room is and senses whether it is moved. Nothing is recorded and nothing leaves the phone.',
@@ -248,7 +248,7 @@ const t = k => T[L][k];
 const cv = $('sky'), cx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
-const S = {gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:60,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,badSince:null,endAct:0,t:0,endT:0,shake:0,doneGlow:.42,gnGlow:.16,unlocked:st('jl-unlocked')==='1'};
+const S = {v:0,cap:.03,gnT:0,sleepT:0,blacked:false,night:0,bk:0,breath:st('jl-breath')!=='0',wave:st('jl-wave')==='1',storyAt:'B',ci:0,dur:180,lvl:1,phase:'idle',p:0,calm:false,still:true,quiet:true,held:false,moveAmt:0,touchAmt:0,db:-100,base:-70,useMove:false,useSound:false,useTouch:false,lastBad:0,badSince:null,endAct:0,t:0,endT:0,shake:0,doneGlow:.42,gnGlow:.16,unlocked:st('jl-unlocked')==='1'};
 const setTheme=c=>{const m=$('tc');if(m)m.content=c;};
 window.__jl = S;
 window.__jlCons = () => CONS;  // pentru testul de ordine a liniilor
@@ -425,9 +425,9 @@ function draw(){
     cx.fillStyle=on?C([243,248,255,1],[240,170,100,1]):C([185,166,255,.45],[170,100,50,.35]);cx.beginPath();cx.arc(q.x,q.y,on?2.8:2,0,7);cx.fill();});
   hill(H*.66,H*.03,3,1,C([42,29,92,1],[13,7,3,1]));hill(H*.72,H*.025,4,2.4,C([28,18,67,1],[8,4,2,1]));
   const h=winBack();
-  const o=orbPos(h), breath=reduce?0:Math.sin(S.t*Math.PI/4);
+  const o=orbPos(h), breath=reduce?0:Math.sin(S.t*Math.PI/3.5);
   if(!done){
-    const hr=S.phase==='breath'?Math.max(o.r,14)*(2+(reduce?2:S.bk*4.5)):o.r*(3.2-1.6*o.e+(S.calm?breath*.8*(1-.6*o.e):0))*(1-S.shake*.25);
+    const hr=S.phase==='breath'?Math.max(o.r,14)*(2+(reduce?2:S.bk*4.5)):o.r*(3.2-1.6*o.e+(S.calm?breath*.45*(1-.6*o.e):0))*(1-S.shake*.25);
     if(S.phase==='breath'&&reduce)cx.globalAlpha=.45+.55*S.bk;
     const q=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,hr);
     q.addColorStop(0,C([230,247,255,.9],[255,190,110,.8]));q.addColorStop(.25,C([185,166,255,.35],[230,120,40,.28]));q.addColorStop(1,C([185,166,255,0],[230,120,40,0]));
@@ -784,7 +784,7 @@ async function play(){
   if(S.breath){const ok=await breathe(my);if(!ok||my!==run)return;}
   if(S.finger)waveStop();  // fără microfon: valurile se sting în fundal, fără pauză (review Carbon)
   else if(await waveStop()){await new Promise(r=>setTimeout(r,800));if(my!==run)return;}
-  S.phase='calib';S.db=-100;S.p=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;S.badSince=null;motionSeen=0;lastG=null;
+  S.phase='calib';S.db=-100;S.p=0;S.v=0;S.playT=0;S.tired=false;S.assist=false;S.held=false;S.touchAmt=0;S.moveAmt=0;S.badSince=null;motionSeen=0;lastG=null;
   S.sensAt=performance.now();$('hint').style.opacity=1;
   if(S.finger){S.useSound=false;S.useMove=false;S.useTouch=true;}
   else{
@@ -875,12 +875,14 @@ function frame(now){
     S.calm=(ok||hold)&&S.t-S.lastBad>.25;
     const tot=track.tot||1,rem=(1-S.p)*tot,settle=Math.min(tot*.08,Math.min(W,H)*.08);
     const sl=(!reduce&&rem<settle&&settle>1)?(.45+.55*(rem/settle)):1;
-    if(S.calm)S.p=Math.min(1,S.p+(dt/S.dur)*sl);
+    const eff=Math.max(S.dur,tot/(W*S.cap));   // viteză maximă ~3% din lățime pe secundă (≈11 px/s pe telefon): calm, nu urmărire activă
+    S.v+=((S.calm?1:0)-S.v)*(1-Math.exp(-dt/(S.calm?1.2:.6)));   // pornire și oprire line, nu bruscă
+    S.p=Math.min(1,S.p+(dt/eff)*sl*S.v);
     S.playT+=dt;
     /* Plafon blând: Luminița obosește și cere o atingere; fără răspuns, continuă la aceeași viteză calmă spre casă. */
-    if(!S.tired&&S.p<1&&S.playT>=Math.min(2*S.dur,S.dur+90,240)){S.tired=true;S.tiredAt=S.t;$('hint').textContent=t('tired');$('hint').style.opacity=1;}
+    if(!S.tired&&S.p<1&&S.playT>=Math.min(2*eff,eff+90,300)){S.tired=true;S.tiredAt=S.t;$('hint').textContent=t('tired');$('hint').style.opacity=1;}
     if(S.tired&&!S.assist&&S.t-S.tiredAt>18)S.assist=true;
-    if(S.assist)S.p=Math.min(1,S.p+(dt/Math.max(S.dur,1))*sl);
+    if(S.assist)S.p=Math.min(1,S.p+(dt/Math.max(eff,1))*sl);
     $('prog').style.width=(S.p*100).toFixed(1)+'%';
     chips();
     if(S.p>=1)finish();
