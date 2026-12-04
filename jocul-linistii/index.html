@@ -723,7 +723,7 @@ const hideChips=()=>{for(const el of ['cMove','cSound','cTouch'])$(el).hidden=tr
 const B_IN=3,B_OUT=4,B_CYC=3;
 let breathEnd=null,wave=null,actx=null;
 /* Un singur AudioContext, creat și deblocat sincron în atingerea „Începe”: pe iOS, unul creat după respirație (21 s) pornește „suspended” și microfonul ar citi doar zerouri (Neon). */
-const IN_APP=/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|ByteLocale|Line\//i.test(navigator.userAgent);
+const IN_APP=/FBAN|FBAV|FBIOS|Instagram|TikTok|musical_ly|BytedanceWebview|ByteLocale|Line\/|Snapchat|LinkedInApp|; wv\)/i.test(navigator.userAgent);
 function audioCtx(){try{if(!actx||actx.state==='closed')actx=new (window.AudioContext||window.webkitAudioContext)();actx.resume?.().catch(()=>{});}catch(e){actx=null;}return actx;}
 function closeAudio(){const a=actx;actx=null;try{a?.close().catch(()=>{});}catch(e){}}
 function waveStart(){
