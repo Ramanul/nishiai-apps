@@ -302,12 +302,12 @@ function roomGlow(){
 function winBack(){
   const g=winGeo(),{w,h,x0,y0}=g,k=roomGlow(),f=cl01(k/.42);
   const wl=x0-w*.75,wr=x0+w*1.75,wt=y0-h*.18;
-  cx.fillStyle=C([24,15,52,1],[22,12,6,1]);cx.fillRect(wl,wt,wr-wl,H-wt);                                    // peretele, mai cald decât dealul
-  cx.fillStyle=C([26,16,56,1],[24,13,7,1]);cx.fillRect(x0-w*.4,y0-h*.36,w*.14,h*.16);                       // hornul, sub vârful acoperișului
-  cx.fillStyle=C([30,19,60,1],[28,15,8,1]);cx.beginPath();cx.moveTo(wl-w*.15,wt);                          // acoperișul în două ape, turtit
+  cx.fillStyle=C([42,28,74,1],[70,40,22,1]);cx.fillRect(wl,wt,wr-wl,H-wt);                                    // peretele, mai cald decât dealul
+  cx.fillStyle=C([60,36,82,1],[104,54,30,1]);cx.fillRect(x0-w*.4,y0-h*.36,w*.14,h*.16);                       // hornul, sub vârful acoperișului
+  cx.fillStyle=C([70,42,100,1],[128,58,32,1]);cx.beginPath();cx.moveTo(wl-w*.15,wt);                          // acoperișul în două ape, turtit
   cx.lineTo(g.cx-w*.07,y0-h*.385);cx.quadraticCurveTo(g.cx,y0-h*.405,g.cx+w*.07,y0-h*.385);cx.lineTo(wr+w*.15,wt);cx.closePath();cx.fill();
-  cx.strokeStyle=C([90,70,150,0],[120,62,24,0],.3*(.4+.6*f));cx.lineWidth=1.5;cx.beginPath();cx.moveTo(wl-w*.15,wt);cx.lineTo(wr+w*.15,wt);cx.stroke();
-  cx.fillStyle=C([44,28,76,1],[Math.round(10+28*f),Math.round(5+14*f),Math.round(2+6*f),1]);cx.fillRect(x0,y0,w,h);   // camera
+  cx.strokeStyle=C([150,120,210,0],[220,130,60,0],.5*(.4+.6*f));cx.lineWidth=1.5;cx.beginPath();cx.moveTo(wl-w*.15,wt);cx.lineTo(wr+w*.15,wt);cx.stroke();
+  cx.fillStyle=C([44,28,76,1],[Math.round(50+80*f),Math.round(28+46*f),Math.round(10+14*f),1]);cx.fillRect(x0,y0,w,h);   // camera
   const rg=cx.createRadialGradient(x0+w*.62,y0+h*.78,2,x0+w*.62,y0+h*.78,w*.95);                          // veioza joasă
   rg.addColorStop(0,C([255,190,150,0],[215,118,42,0],.52*k));rg.addColorStop(.65,C([180,120,140,0],[140,62,18,0],.28*k));rg.addColorStop(1,C([180,120,140,0],[60,26,8,0],0));
   cx.fillStyle=rg;cx.fillRect(x0,y0,w,h);
@@ -316,22 +316,34 @@ function winBack(){
   cx.fillStyle=hg;cx.fillRect(x0-w,y0-h*.6,w*3,h*2.2);
   cx.fillStyle=C([200,190,255,0],[210,130,62,0],.03*(.3+.7*f));cx.beginPath();                             // luciul geamului
   cx.moveTo(x0+w*.62,y0);cx.lineTo(x0+w*.74,y0);cx.lineTo(x0+w*.56,y0+h*.4);cx.lineTo(x0+w*.48,y0+h*.4);cx.closePath();cx.fill();
-  cx.fillStyle=C([60,40,100,1],[Math.round(22+66*f),Math.round(11+35*f),Math.round(5+15*f),1]);cx.beginPath();   // perdeaua, deschisă lateral
+  cx.fillStyle=C([60,40,100,1],[Math.round(62+88*f),Math.round(32+50*f),Math.round(14+22*f),1]);cx.beginPath();   // perdeaua, deschisă lateral
   cx.moveTo(x0,y0);cx.lineTo(x0+w*.48,y0);cx.bezierCurveTo(x0+w*.26,y0+h*.34,x0+w*.18,y0+h*.68,x0+w*.28,y0+h);
   cx.lineTo(x0,y0+h);cx.closePath();cx.fill();
   cx.strokeStyle=C([40,26,80,.3],[56,28,12,.3]);cx.lineWidth=1.5;
   for(const q of [.08,.15]){cx.beginPath();cx.moveTo(x0+w*q,y0+3);cx.quadraticCurveTo(x0+w*(q+.02),y0+h*.5,x0+w*(q+.01),y0+h-3);cx.stroke();}
   if(k>0){cx.strokeStyle=C([255,190,150,0],[215,130,58,0],.28*k);cx.beginPath();cx.moveTo(x0+w*.48,y0);
     cx.bezierCurveTo(x0+w*.26,y0+h*.34,x0+w*.18,y0+h*.68,x0+w*.28,y0+h);cx.stroke();}
+  /* Lucarnă rotundă sub vârful acoperișului, aprinsă cald: casa pare zâmbitoare și veghează, fără să lumineze scena. */
+  const dx=g.cx,dy=y0-h*.28,dr=w*.055,dk=.55+.45*f;
+  const dg=cx.createRadialGradient(dx,dy,1,dx,dy,dr*3);dg.addColorStop(0,C([255,220,170,0],[255,190,100,0],.35*dk));dg.addColorStop(1,C([255,220,170,0],[255,190,100,0],0));
+  cx.fillStyle=dg;cx.fillRect(dx-dr*3,dy-dr*3,dr*6,dr*6);
+  cx.fillStyle=C([255,226,176,1],[Math.round(150+80*dk),Math.round(96+70*dk),Math.round(40+30*dk),1]);cx.beginPath();cx.arc(dx,dy,dr,0,7);cx.fill();
+  cx.strokeStyle=C([120,86,150,1],[150,84,40,1]);cx.lineWidth=2;cx.stroke();
   return {x:x0+w*.62,y:y0+h*.78,s:w*.27,g};  // punctul cald al veiozei din cameră
 }
 function winFront(hh){
   const {w,h,x0,y0}=hh.g,k=roomGlow();
-  cx.strokeStyle=C([38,24,72,1],[48,24,10,1]);cx.lineWidth=3.5;cx.strokeRect(x0,y0,w,h);
+  cx.strokeStyle=C([96,70,140,1],[132,72,34,1]);cx.lineWidth=3.5;cx.strokeRect(x0,y0,w,h);
   cx.strokeStyle=C([150,130,230,0],[185,105,42,0],.12+.34*k);cx.lineWidth=1;cx.strokeRect(x0+2.5,y0+2.5,w-5,h-5);
-  cx.strokeStyle=C([38,24,72,.85],[58,30,12,.85]);cx.lineWidth=2;cx.beginPath();cx.moveTo(x0+w/2,y0);cx.lineTo(x0+w/2,y0+h);cx.moveTo(x0,y0+h*.4);cx.lineTo(x0+w,y0+h*.4);cx.stroke();
-  cx.fillStyle=C([30,20,60,1],[54,28,12,1]);cx.fillRect(x0-w*.12,y0+h,w*1.24,10);                         // pervazul
+  cx.strokeStyle=C([100,74,144,.85],[140,78,38,.85]);cx.lineWidth=2;cx.beginPath();cx.moveTo(x0+w/2,y0);cx.lineTo(x0+w/2,y0+h);cx.moveTo(x0,y0+h*.4);cx.lineTo(x0+w,y0+h*.4);cx.stroke();
+  cx.fillStyle=C([84,60,124,1],[136,76,36,1]);cx.fillRect(x0-w*.12,y0+h,w*1.24,10);                         // pervazul
   cx.fillStyle=C([255,190,150,0],[210,125,52,0],.1+.4*k);cx.fillRect(x0-w*.12,y0+h,w*1.24,1.5);
+  /* Ghiveci cu flori pe pervaz: casa arată primitoare, nu goală (culori calde, fără chipuri sau forme-siluetă). */
+  const fb=x0+w*.1,fy=y0+h,fr=Math.max(2.5,w*.035);
+  cx.fillStyle=C([110,80,140,1],[150,80,44,1]);cx.fillRect(fb-fr*.4,fy-fr*1.6,fr*7.2,fr*1.6);
+  [[0,0,[255,170,190],[240,120,120]],[2.6,-.5,[255,225,150],[250,200,90]],[5.2,0,[255,190,150],[245,150,100]]].forEach(([dx,dy,c1,c2])=>{
+    cx.fillStyle=C([60,130,100,1],[90,140,70,1]);cx.fillRect(fb+fr*(dx+.45),fy-fr*3.2+fr*dy,fr*.3,fr*1.7);
+    cx.fillStyle=C([c1[0],c1[1],c1[2],1],[c2[0],c2[1],c2[2],1]);cx.beginPath();cx.arc(fb+fr*(dx+.6),fy-fr*3.4+fr*dy,fr*.95,0,7);cx.fill();});
 }
 /* Ordinea liniilor: la animale (buclă închisă), un singur drum continuu de la steaua cea mai de sus, fără salturi;
    la constelații, de sus spre fereastra căsuței, ca privirea copilului să coboare odată cu Luminița. */
