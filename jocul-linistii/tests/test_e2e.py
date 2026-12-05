@@ -73,7 +73,9 @@ def check(cond, msg):
 
 SALE_OPEN = "2026-12-03T10:00:00+02:00"  # după deschiderea vânzării; testele de flux complet rulează aici
 
-async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OPEN, breath=False):
+async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=SALE_OPEN, breath=False, ua=None):
+    if ua:
+        dev = {**dev, "user_agent": ua}
     ctx = await b.new_context(**dev, locale=lang, permissions=["microphone"] if mic else [])
     if not breath:  # respirația (21 s) e testată separat, la secțiunea 7b
         await ctx.add_init_script("try{if(!localStorage.getItem('jl-breath'))localStorage.setItem('jl-breath','0')}catch(e){}")
@@ -110,6 +112,35 @@ async def main():
         check(await pg.is_visible("#micNote") and "100% pe telefon" in mic_txt and "nimic nu se înregistrează" in mic_txt, "explicația microfonului local e vizibilă înainte de permisiune")
         check(await pg.is_visible("#shareFoot") and "Trimite unui părinte" in (await pg.text_content("#shareFoot") or ""), "butonul „Trimite unui părinte” e vizibil în subsol")
         await pg.screenshot(path=str(ROOT / "tests/shots/ro_start.png"))
+        check(await pg.is_hidden("#inApp"), "în Chrome normal nu apare avertismentul pentru browserul din aplicații")
+        await ctx.close()
+        # 1b. Browserul din Facebook (Android): avertisment + „Deschide în Chrome” (intent://) + „Copiază linkul”; Start rămâne activ
+        se = {**dev, "viewport": {"width": 375, "height": 667}}
+        go_top = {}
+        for label, ua in (("normal", dev["user_agent"]), ("fb", dev["user_agent"] + " [FB_IAB/FB4A;FBAV/450.0.0.0;]")):
+            ctx, pg = await new_page(b, se, block_mic=True, ua=ua)
+            await pg.goto(URL + "?fbclid=abc123"); await pg.wait_for_timeout(800)
+            go_top[label] = (await pg.locator("#go").bounding_box())["y"]
+            if label == "fb":
+                href = await pg.get_attribute("#inAppChrome", "href") or ""
+                check(await pg.is_visible("#inApp") and await pg.is_visible("#inAppChrome") and href.startswith("intent://") and "package=" not in href and "browser_fallback_url" in href, "în Facebook pe Android: link „Deschide în browser” cu intent:// (browser implicit) și adresă de rezervă")
+                check("fbclid" not in href, "linkul spre Chrome nu duce parametrul de urmărire fbclid")
+                check(await pg.is_visible("#go") and await pg.is_enabled("#go"), "avertismentul nu blochează Start")
+                await pg.screenshot(path=str(ROOT / "tests/shots/ro_inapp_fb.png"))
+                await pg.click("#inAppCopy"); await pg.wait_for_timeout(200)
+                check(bool((await pg.text_content("#inAppMsg") or "").strip()) and "#" not in pg.url.split("?")[0][-1:], "„Copiază linkul” dă un mesaj și nu schimbă pagina")
+                await pg.click("#lang"); await pg.wait_for_timeout(200)
+                check((await pg.text_content("#inAppChrome") or "").strip() == "Open in browser" and await pg.is_visible("#inApp"), "avertismentul trece în engleză și rămâne vizibil")
+                check(not pg.errs, f"fără erori JS în browserul din Facebook: {pg.errs[:2]}")
+            await ctx.close()
+        check(go_top["fb"] - go_top["normal"] <= 80, f"pe ecran de 375x667, avertismentul coboară Start cu cel mult 80 px (3 rânduri) ({go_top['fb'] - go_top['normal']:.0f} px)")
+        # 1c. Instagram pe iPhone: avertisment text + „Copiază linkul”, fără intent://
+        ctx, pg = await new_page(b, dev, block_mic=True, ua="Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 360.0.0.0.0")
+        await pg.goto(URL); await pg.wait_for_timeout(800)
+        check(await pg.is_visible("#inApp") and await pg.is_hidden("#inAppChrome") and await pg.is_visible("#inAppCopy"), "în Instagram pe iPhone: text + „Copiază linkul”, fără intent://")
+        await ctx.close()
+        ctx, pg = await new_page(b, dev, block_mic=True)
+        await pg.goto(URL); await pg.wait_for_timeout(800)
         # 2. Copilul vede doar constelațiile jucabile; cumpărarea e doar la părinți, după poarta pentru adulți
         seen = set()
         for btn in ("#prevC", "#prevC", "#nextC", "#nextC", "#nextC"):
