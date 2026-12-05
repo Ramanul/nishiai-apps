@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Cloudflare Worker pentru emiterea și verificarea codurilor unice de deblocare ale Jocului liniștii.",
   "scripts": {
-    "test": "node tests/worker.test.mjs"
+    "test": "node tests/worker.test.mjs && node --test tests/raport.test.mjs",
+    "raport": "node scripts/raport_testare.mjs"
   },
   "engines": {
     "node": ">=22.5.0"

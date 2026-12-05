@@ -47,6 +47,15 @@ namespace_id = "1002"
   limit = 20
   period = 60
 
+# Parent answers from the family beta test (POST /feedback, tester codes only).
+[[ratelimits]]
+name = "FEEDBACK_RATE_LIMITER"
+namespace_id = "1003"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
 # Secrets MUST NEVER be placed here. Configure them with:
 #   npx wrangler secret put STRIPE_WEBHOOK_SECRET
 #   npx wrangler secret put STRIPE_SECRET_KEY

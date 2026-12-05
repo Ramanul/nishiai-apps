@@ -14,7 +14,9 @@ import {
 import { createHandler } from '../src/index.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const MIGRATION_SQL = readFileSync(join(__dirname, '..', 'migrations', '0001_init.sql'), 'utf8');
+const MIGRATION_SQL = ['0001_init.sql', '0002_feedback.sql']
+  .map((f) => readFileSync(join(__dirname, '..', 'migrations', f), 'utf8'))
+  .join('\n');
 const WRANGLER_TOML = readFileSync(join(__dirname, '..', 'wrangler.toml'), 'utf8');
 
 /**
@@ -851,6 +853,147 @@ test('CORS supports strict comma-separated allowlist and reflects exact validate
     emptyEnv
   );
   assert.equal(failClosed.status, 403);
+});
+
+// 12. Family beta test: tester codes and POST /feedback
+const TESTER_CODE = 'TSTR2345ABCD';
+function seedTester(db, code = TESTER_CODE, status = 'active') {
+  db.sqlite
+    .prepare("INSERT INTO licenses (code, session_id, created_at, status, payment_link) VALUES (?, ?, '2026-12-05T00:00:00Z', ?, 'tester')")
+    .run(code, `tester:${code.slice(0, 6)}`, status);
+}
+function postFeedback(handler, env, body, origin = ALLOWED_ORIGIN) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (origin) headers.Origin = origin;
+  return handler.fetch(
+    new Request('https://worker.test/feedback', { method: 'POST', headers, body: JSON.stringify(body) }),
+    env
+  );
+}
+const NIGHT_OK = {
+  code: 'tstr-2345-abcd',
+  kind: 'night',
+  night: 3,
+  answers: { calm: 'partly', ease: 4, problem: 'Microfonul a pornit greu', completed: true, started: 1, mode: 'quiet', sec: 'c' },
+  meta: { platform: 'android', inApp: true, device: 'dev0000aaaa' },
+};
+
+test('POST /verifica marks tester codes with tester:true and leaves buyer codes unchanged', async () => {
+  const db = createInMemoryD1();
+  seedTester(db);
+  db.sqlite
+    .prepare("INSERT INTO licenses (code, session_id, created_at, status, payment_link) VALUES ('BUYR2345ABCD', 'cs_live_buyer_00000001', '2026-12-05T00:00:00Z', 'active', 'plink_x')")
+    .run();
+  const handler = createHandler({ nowSec: () => 1764576000 });
+  const env = makeTestEnv(db);
+  const verify = async (code) =>
+    (await handler.fetch(
+      new Request('https://worker.test/verifica', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: ALLOWED_ORIGIN },
+        body: JSON.stringify({ code }),
+      }),
+      env
+    )).json();
+  assert.deepEqual(await verify('TSTR-2345-ABCD'), { valid: true, tester: true });
+  assert.deepEqual(await verify('BUYR-2345-ABCD'), { valid: true });
+});
+
+test('POST /feedback stores a hashed tester id, never the code, and only for active tester codes', async () => {
+  const db = createInMemoryD1();
+  seedTester(db);
+  seedTester(db, 'REVK2345ABCD', 'revoked');
+  db.sqlite
+    .prepare("INSERT INTO licenses (code, session_id, created_at, status, payment_link) VALUES ('BUYR2345ABCD', 'cs_live_buyer_00000002', '2026-12-05T00:00:00Z', 'active', 'plink_x')")
+    .run();
+  const handler = createHandler({ nowSec: () => 1764576000, nowIso: () => '2026-12-05T20:00:00.000Z' });
+  const env = makeTestEnv(db);
+
+  const ok = await postFeedback(handler, env, NIGHT_OK);
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), { ok: true });
+  const rows = db.sqlite.prepare('SELECT * FROM feedback').all();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].tester, (await sha256Hex(TESTER_CODE)).slice(0, 12));
+  assert.equal(JSON.stringify(rows[0]).includes(TESTER_CODE), false);
+  assert.equal(rows[0].in_app, 1);
+  assert.equal(rows[0].platform, 'android');
+  assert.equal(JSON.parse(rows[0].answers).problem, 'Microfonul a pornit greu');
+
+  for (const code of ['BUYR-2345-ABCD', 'REVK-2345-ABCD', 'NOPE-0000-0000', '']) {
+    const res = await postFeedback(handler, env, { ...NIGHT_OK, code });
+    assert.equal(res.status, 403, code);
+  }
+  const foreign = await postFeedback(handler, env, NIGHT_OK, 'https://evil.example');
+  assert.equal(foreign.status, 403);
+  assert.equal(db.sqlite.prepare('SELECT COUNT(*) AS n FROM feedback').get().n, 1);
+});
+
+test('POST /feedback validates answers strictly (enums, ranges, 500-char text, final night 0)', async () => {
+  const db = createInMemoryD1();
+  seedTester(db);
+  const handler = createHandler({ nowSec: () => 1764576000 });
+  const env = makeTestEnv(db);
+  const bad = [
+    { ...NIGHT_OK, kind: 'other' },
+    { ...NIGHT_OK, night: 0 },
+    { ...NIGHT_OK, night: 61 },
+    { ...NIGHT_OK, answers: { ...NIGHT_OK.answers, calm: 'maybe' } },
+    { ...NIGHT_OK, answers: { ...NIGHT_OK.answers, ease: 6 } },
+    { ...NIGHT_OK, answers: { ...NIGHT_OK.answers, problem: 'x'.repeat(501) } },
+    { ...NIGHT_OK, answers: { ...NIGHT_OK.answers, day: '05.12.2026' } },
+    { ...NIGHT_OK, answers: { ...NIGHT_OK.answers, day: 20261205 } },
+    { ...NIGHT_OK, meta: { ...NIGHT_OK.meta, device: 'BAD DEVICE' } },
+    { ...NIGHT_OK, meta: { ...NIGHT_OK.meta, platform: 'windows' } },
+    { ...NIGHT_OK, kind: 'final', night: 5, answers: { again: 'yes', pay: 'yes', recommend: 'yes', change: '' } },
+    { ...NIGHT_OK, kind: 'final', answers: { again: 'yes', pay: 'sure', recommend: 'yes', change: '' } },
+  ];
+  for (const body of bad) {
+    const res = await postFeedback(handler, env, body);
+    assert.equal(res.status, 400, JSON.stringify(body).slice(0, 120));
+  }
+  const fin = await postFeedback(handler, env, {
+    ...NIGHT_OK,
+    kind: 'final',
+    night: undefined,
+    answers: { again: 'yes', pay: 'maybe', recommend: 'yes', change: 'Mai multe animale', nights: 9 },
+  });
+  assert.equal(fin.status, 200);
+  const skip = await postFeedback(handler, env, {
+    ...NIGHT_OK,
+    night: 4,
+    answers: { skipped: true, completed: false, started: 2, mode: 'finger', sec: 'a', day: '2026-12-05', extra: 'dropped' },
+  });
+  assert.equal(skip.status, 200);
+  const rows = db.sqlite.prepare('SELECT kind, night, answers FROM feedback ORDER BY kind, night').all();
+  assert.deepEqual(rows.map((r) => `${r.kind}:${r.night}`), ['final:0', 'night:4']);
+  assert.deepEqual(JSON.parse(rows[1].answers), { skipped: true, completed: false, started: 2, mode: 'finger', sec: 'a', day: '2026-12-05' });
+});
+
+test('POST /feedback keeps two devices apart and lets the same device correct its answer', async () => {
+  const db = createInMemoryD1();
+  seedTester(db);
+  const handler = createHandler({ nowSec: () => 1764576000 });
+  const env = makeTestEnv(db);
+  await postFeedback(handler, env, NIGHT_OK);
+  await postFeedback(handler, env, { ...NIGHT_OK, meta: { ...NIGHT_OK.meta, device: 'dev0000bbbb' } });
+  await postFeedback(handler, env, { ...NIGHT_OK, answers: { ...NIGHT_OK.answers, calm: 'yes' } });
+  const rows = db.sqlite.prepare('SELECT device, answers FROM feedback ORDER BY device').all();
+  assert.equal(rows.length, 2);
+  assert.equal(JSON.parse(rows[0].answers).calm, 'yes');
+});
+
+test('POST /feedback is rate limited per IP and rejects oversized bodies', async () => {
+  const db = createInMemoryD1();
+  seedTester(db);
+  const handler = createHandler({ nowSec: () => 1764576000 });
+  const env = makeTestEnv(db, { FEEDBACK_RATE_LIMITER: createFakeRateLimiter(2) });
+  assert.equal((await postFeedback(handler, env, NIGHT_OK)).status, 200);
+  assert.equal((await postFeedback(handler, env, NIGHT_OK)).status, 200);
+  assert.equal((await postFeedback(handler, env, NIGHT_OK)).status, 429);
+  const env2 = makeTestEnv(createInMemoryD1());
+  const big = await postFeedback(handler, env2, { ...NIGHT_OK, pad: 'x'.repeat(5000) });
+  assert.equal(big.status, 413);
 });
 
 // Run all tests sequentially and print exact summary line `PASS n FAIL m`

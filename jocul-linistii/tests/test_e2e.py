@@ -1,6 +1,6 @@
 """Test E2E pentru Jocul liniștii (Playwright + Chrome, telefon Android emulat).
 Rulare: python3 tests/test_e2e.py   (din folderul jocul-linistii; construiește întâi cu src/build.py)"""
-import asyncio, os, shutil, socket, subprocess, sys, time, pathlib
+import asyncio, os, re, shutil, socket, subprocess, sys, time, pathlib
 from playwright.async_api import async_playwright
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -370,6 +370,85 @@ async def main():
         check("https://luminita.publimag.ro/" in clip and "session_id" not in clip and await pg.is_visible("#shareMsg"), f"fallback clipboard copiază linkul curat și afișează confirmarea ({clip!r})")
         check(await pg.is_visible("#copyCode") and "session_id" not in pg.url, "session_id e scos din URL și butonul Copiază codul e vizibil")
         check(not pg.errs, f"fără erori în fluxul session_id ({pg.errs[:3]})")
+        await ctx.close()
+        # 6c. Testul cu familii: întrebările apar doar cu cod de tester, după ieșirea din ecranul negru (Worker simulat)
+        ctx, pg = await new_page(b, dev, block_mic=True, lang="ro-RO")
+        fb_sent, fb_state = [], {"status": 503}
+        async def mock_fb(route):
+            fb_sent.append(route.request.post_data_json)
+            await route.fulfill(status=fb_state["status"], content_type="application/json", body='{"ok":true}' if fb_state["status"] == 200 else '{"error":"x"}')
+        await pg.route(f"{worker_api}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":true,"tester":true}'))
+        await pg.route(f"{worker_api}/feedback", mock_fb)
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        check(await pg.is_hidden("#fb"), "fără cod de tester, cardul de testare nu există pentru părinte")
+        await pg.click("summary"); await pg.fill("#codeIn", "TSTR-2345-ABCD"); await pg.click("#codeF button"); await pg.wait_for_timeout(400)
+        check(await pg.evaluate("localStorage.getItem('jl-tester')") == "1" and await pg.is_visible("#fb") and await pg.is_hidden("#fbNight") and "nimic de completat" in (await pg.text_content("#fbH") or ""), "cod de tester: cardul apare la părinți, fără nimic de completat încă")
+        check("numele sau vârsta copilului" in (await pg.text_content("#fb") or ""), "sub întrebări: avertismentul să nu scrie numele sau vârsta copilului")
+        await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        check(await pg.evaluate("document.querySelector('#start details').open") is False, "la culcare, secțiunea părinților (cu întrebările) se închide")
+        await pg.evaluate("finish()"); await pg.wait_for_timeout(200)
+        check(await pg.is_hidden("#fb") or not await pg.evaluate("document.getElementById('start').offsetParent"), "pe panoul de final copilul nu vede întrebările")
+        await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(900)
+        check(await pg.evaluate("document.querySelector('#start details').open") and await pg.is_visible("#fbNight") and "seara 1" in (await pg.text_content("#fbH") or ""), "după dubla atingere pe negru: secțiunea părinților se deschide la „seara 1”")
+        await pg.screenshot(path=str(ROOT / "tests/shots/ro_tester_fb.png"))
+        await pg.click("#fbSend"); await pg.wait_for_timeout(150)
+        check("Alege un răspuns" in (await pg.text_content("#fbMsg") or "") and not fb_sent, "fără răspunsuri: nu trimite nimic și cere alegerea")
+        await pg.click("#fbCalm [data-v=partly]"); await pg.click("#fbEase [data-v='4']"); await pg.fill("#fbProb", "a vrut încă o dată")
+        await pg.click("#fbSend"); await pg.wait_for_timeout(400)
+        check(len(fb_sent) == 1 and "Nu s-a putut trimite" in (await pg.text_content("#fbMsg") or "") and await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq')).length") == 1, "Worker căzut: răspunsul rămâne în telefon, cu mesaj clar")
+        fb_state["status"] = 200
+        await pg.click("#fbSend"); await pg.wait_for_timeout(400)
+        body = fb_sent[-1] or {}
+        ans, meta = body.get("answers", {}), body.get("meta", {})
+        check(body.get("code") == "TSTR-2345-ABCD" and body.get("kind") == "night" and body.get("night") == 1 and ans.get("calm") == "partly" and ans.get("ease") == 4 and ans.get("problem") == "a vrut încă o dată" and ans.get("completed") is True and ans.get("started") == 1 and ans.get("mode") in ("quiet", "finger") and ans.get("sec") == "c", f"seara 1 trimisă cu răspunsurile și seara terminată ({body})")
+        check(meta.get("platform") == "android" and re.fullmatch(r"[a-z0-9]{8,32}", meta.get("device", "")) and meta.get("inApp") is False and set(body) == {"code", "kind", "night", "answers", "meta"}, f"meta: doar platforma, id aleator de telefon, fără alte date ({meta})")
+        check(await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq')).length") == 0 and "Mulțumim" in (await pg.text_content("#fbMsg") or "") and await pg.is_hidden("#fbNight"), "după trimitere: coada e goală și apare mulțumirea")
+        check(re.fullmatch(r"\d{4}-\d{2}-\d{2}", ans.get("day", "")) is not None, f"seara poartă ziua logică, ca două telefoane să nu se amestece ({ans.get('day')})")
+        # seara 2 (altă zi logică): pornită de două ori, apoi „Sari peste”
+        old_day = "{const l=JSON.parse(localStorage.getItem('jl-fb-last'));l.day='2000-01-01';localStorage.setItem('jl-fb-last',JSON.stringify(l));}"
+        await pg.evaluate(old_day + "0")
+        await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(300)
+        await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(900)
+        check("seara 2" in (await pg.text_content("#fbH") or ""), "seara următoare (altă zi, tăiere la prânz) devine „seara 2”; a doua pornire în aceeași zi nu face seară nouă")
+        await pg.click("#fbSkip"); await pg.wait_for_timeout(400)
+        a2 = (fb_sent[-1] or {}).get("answers", {})
+        check((fb_sent[-1] or {}).get("night") == 2 and a2.get("skipped") is True and a2.get("completed") is False and a2.get("started") == 2 and "calm" not in a2, f"„Sari peste” trimite doar că seara a fost începută de 2 ori și neterminată ({a2})")
+        # seara 3: „Sari peste” fără rețea -> dispare din ecran, se retrimite în liniște la următoarea întoarcere
+        fb_state["status"] = 503
+        await pg.evaluate(old_day + "fbStart();render();0")
+        n_before = len(fb_sent)
+        await pg.click("#fbSkip"); await pg.wait_for_timeout(400)
+        bg = await pg.evaluate("[JSON.parse(localStorage.getItem('jl-fb-bg')||'[]').length, JSON.parse(localStorage.getItem('jl-fbq')).length]")
+        check(bg == [1, 0] and len(fb_sent) == n_before + 1, f"„Sari peste” fără rețea: seara iese din ecran și așteaptă ascunsă ({bg})")
+        fb_state["status"] = 200
+        await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(600)
+        check(await pg.evaluate("JSON.parse(localStorage.getItem('jl-fb-bg')||'[]').length") == 0 and (fb_sent[-1] or {}).get("night") == 3, "la întoarcere, seara sărită se retrimite singură")
+        q_len = await pg.evaluate("for(let i=0;i<5;i++){" + old_day + "fbStart();} JSON.parse(localStorage.getItem('jl-fbq')).length")
+        check(q_len == 3, f"coada păstrează cel mult 3 seri necompletate ({q_len})")
+        await pg.evaluate("localStorage.setItem('jl-fbq','[]');localStorage.setItem('jl-nopti','14');render()")
+        check(await pg.is_visible("#fbFinal") and await pg.is_hidden("#fbFinalOpen"), "după 14 seri apare chestionarul final")
+        await pg.click("#fbAgain [data-v=yes]"); await pg.click("#fbPay [data-v=maybe]"); await pg.click("#fbRec [data-v=yes]"); await pg.fill("#fbChange", "mai multe animale")
+        await pg.click("#fbFSend"); await pg.wait_for_timeout(400)
+        fin = fb_sent[-1] or {}
+        check(fin.get("kind") == "final" and fin.get("night") == 0 and fin.get("answers") == {"again": "yes", "pay": "maybe", "recommend": "yes", "change": "mai multe animale", "nights": 14}, f"chestionarul final trimite cele 3 răspunsuri, ce ar schimba și numărul de seri ({fin})")
+        check(await pg.evaluate("localStorage.getItem('jl-fb-final')") == "1" and await pg.is_hidden("#fbFinal") and await pg.is_hidden("#fbFinalOpen"), "după chestionarul final, cardul nu mai cere nimic")
+        other_ext = [u for u in pg.ext if not u.startswith(worker_api)]
+        errs = [e for e in pg.errs if "503" not in e]  # 503 e provocat intenționat mai sus (Worker căzut)
+        check(not other_ext and not errs, f"testarea: doar cereri spre Worker-ul de licențe și fără erori ({other_ext[:2]} {errs[:2]})")
+        await ctx.close()
+        # 6d. Cumpărător obișnuit: fără card și fără nicio cerere de feedback
+        ctx, pg = await new_page(b, dev, block_mic=True, lang="ro-RO")
+        fb_buyer = []
+        await pg.route(f"{worker_api}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":true}'))
+        await pg.route(f"{worker_api}/feedback", lambda route: (fb_buyer.append(1), route.fulfill(status=200, body="{}"))[1])
+        await pg.goto(URL); await pg.wait_for_timeout(600)
+        await pg.click("summary"); await pg.fill("#codeIn", "BUYR-2345-ABCD"); await pg.click("#codeF button"); await pg.wait_for_timeout(400)
+        await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+        await pg.evaluate("finish();window.__jlHome()"); await pg.wait_for_timeout(900)
+        check(await pg.evaluate("window.__jl.unlocked") and await pg.is_hidden("#fb") and not fb_buyer and await pg.evaluate("localStorage.getItem('jl-fbq')") is None, "cumpărător obișnuit: fără întrebări de testare și fără nicio cerere /feedback")
+        check(not pg.errs, f"fără erori pentru cumpărător ({pg.errs[:2]})")
         await ctx.close()
         # 7. Senzori: mișcare + microfon (fals)
         ctx, pg = await new_page(b, dev, mic=True)

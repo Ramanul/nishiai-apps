@@ -26,11 +26,14 @@ import {
   isSessionPaid,
   isValidSessionId,
 } from './stripe.js';
+import { validateFeedback } from './feedback.js';
 
 const MAX_WEBHOOK_BYTES = 256 * 1024;
 const MAX_VERIFY_BYTES = 4 * 1024;
 const VERIFY_FALLBACK_LIMIT = 15;
 const CODE_FETCH_FALLBACK_LIMIT = 20;
+const FEEDBACK_FALLBACK_LIMIT = 20;
+const TESTER_LINK = 'tester';
 const RATE_LIMIT_WINDOW_SEC = 60;
 
 async function readBoundedText(request, maxBytes) {
@@ -326,10 +329,74 @@ async function handleVerifyCode(request, env, deps, allowedOrigin) {
 
   const row = await getLicenseByCode(env.LICENSES_DB, normalized);
   if (row && row.status === 'active') {
-    return jsonResponse({ valid: true }, { status: 200, headers: corsHeaders });
+    const body = row.payment_link === TESTER_LINK ? { valid: true, tester: true } : { valid: true };
+    return jsonResponse(body, { status: 200, headers: corsHeaders });
   }
 
   return jsonResponse({ valid: false }, { status: 200, headers: corsHeaders });
+}
+
+async function handleFeedback(request, env, deps, allowedOrigin) {
+  if (request.method === 'OPTIONS') {
+    return handlePreflight(request, allowedOrigin, 'POST, OPTIONS');
+  }
+  const originRejection = rejectDisallowedOrigin(request, allowedOrigin);
+  if (originRejection) return originRejection;
+
+  const corsHeaders = buildCorsHeaders(request, allowedOrigin);
+  if (request.method !== 'POST') {
+    return jsonResponse({ ok: false, error: 'method_not_allowed' }, { status: 405, headers: corsHeaders });
+  }
+
+  const rl = await enforceRateLimit(request, env, {
+    bindingName: 'FEEDBACK_RATE_LIMITER',
+    routeTag: 'feedback',
+    fallbackLimit: FEEDBACK_FALLBACK_LIMIT,
+    nowSec: deps.nowSec(),
+  });
+  if (!rl.success) {
+    return jsonResponse(
+      { ok: false, error: 'rate_limited' },
+      { status: 429, headers: { ...corsHeaders, 'Retry-After': String(rl.retryAfterSec) } }
+    );
+  }
+
+  const bodyResult = await readBoundedText(request, MAX_VERIFY_BYTES);
+  if (!bodyResult.ok) {
+    return jsonResponse({ ok: false, error: 'payload_too_large' }, { status: 413, headers: corsHeaders });
+  }
+  let payload;
+  try {
+    payload = JSON.parse(bodyResult.text);
+  } catch {
+    return jsonResponse({ ok: false, error: 'invalid_json' }, { status: 400, headers: corsHeaders });
+  }
+  if (!env?.LICENSES_DB) {
+    return jsonResponse({ ok: false, error: 'server_misconfigured' }, { status: 500, headers: corsHeaders });
+  }
+
+  // Only active tester codes may send feedback; the code itself is never stored.
+  const normalized = normalizeCode(typeof payload?.code === 'string' ? payload.code : '');
+  const license = normalized && normalized.length <= 64 ? await getLicenseByCode(env.LICENSES_DB, normalized) : null;
+  if (!license || license.status !== 'active' || license.payment_link !== TESTER_LINK) {
+    return jsonResponse({ ok: false, error: 'not_a_tester' }, { status: 403, headers: corsHeaders });
+  }
+
+  const checked = validateFeedback(payload);
+  if (!checked.ok) {
+    return jsonResponse({ ok: false, error: checked.error }, { status: 400, headers: corsHeaders });
+  }
+  const { row } = checked;
+  const tester = (await sha256Hex(license.code)).slice(0, 12);
+  await env.LICENSES_DB
+    .prepare(
+      `INSERT OR REPLACE INTO feedback (tester, device, kind, night, created_at, answers, platform, in_app)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+    .bind(tester, row.device, row.kind, row.night, deps.nowIso(), JSON.stringify(row.answers), row.platform, row.inApp)
+    .run();
+
+  return jsonResponse({ ok: true }, { status: 200, headers: corsHeaders });
 }
 
 export function createHandler(overrides = {}) {
@@ -357,6 +424,9 @@ export function createHandler(overrides = {}) {
         }
         if (url.pathname === '/verifica') {
           return await handleVerifyCode(request, env, deps, allowedOrigin);
+        }
+        if (url.pathname === '/feedback') {
+          return await handleFeedback(request, env, deps, allowedOrigin);
         }
         return jsonResponse({ error: 'not_found' }, { status: 404 });
       } catch (err) {
