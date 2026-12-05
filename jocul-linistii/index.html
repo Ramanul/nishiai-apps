@@ -729,11 +729,11 @@ const IN_APP=/FBAN|FBAV|FBIOS|Instagram|TikTok|musical_ly|BytedanceWebview|ByteL
 /* Browserul din Facebook/Instagram/TikTok: pe Android un link intent:// (fără pachet fix) deschide pagina în browserul implicit; peste tot, „Copiază linkul”. */
 function inAppUrl(){const u=new URL(location.href);for(const k of ['fbclid','ttclid','igshid'])u.searchParams.delete(k);return u;}
 if(IN_APP&&!isApp){
-  if(/Android/i.test(navigator.userAgent)){const u=inAppUrl(),a=$('inAppChrome');a.href='intent://'+u.host+u.pathname+u.search+u.hash+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(u.href)+';end';a.hidden=false;}
+  if(/Android/i.test(navigator.userAgent)){const u=inAppUrl(),a=$('inAppChrome');a.href='intent://'+u.host+u.pathname+u.search+u.hash.replace(/;/g,'%3B')+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(u.href)+';end';a.hidden=false;}
   $('inAppCopy').addEventListener('click',async e=>{
-    e.preventDefault();const u=inAppUrl().href;let ok=false;
-    try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(u);ok=true;}else ok=legacyCopy(u);}
-    catch(err){ok=legacyCopy(u);}
+    /* În WebView, copierea sincronă întâi: după un await, unele WebView-uri pierd gestul utilizatorului și execCommand eșuează. */
+    e.preventDefault();const u=inAppUrl().href;let ok=legacyCopy(u);
+    if(!ok){try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(u);ok=true;}}catch(err){}}
     $('inAppMsg').textContent=ok?t('inAppCopied'):t('inAppFail')+' '+u;
   });
 }
