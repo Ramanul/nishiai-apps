@@ -383,7 +383,7 @@ async def main():
         check(await pg.is_hidden("#fb"), "fără cod de tester, cardul de testare nu există pentru părinte")
         await pg.click("summary"); await pg.fill("#codeIn", "TSTR-2345-ABCD"); await pg.click("#codeF button"); await pg.wait_for_timeout(400)
         check(await pg.evaluate("localStorage.getItem('jl-tester')") == "1" and await pg.is_visible("#fb") and await pg.is_hidden("#fbNight") and "nimic de completat" in (await pg.text_content("#fbH") or ""), "cod de tester: cardul apare la părinți, fără nimic de completat încă")
-        check("numele sau vârsta copilului" in (await pg.text_content("#fb") or ""), "sub întrebări: avertismentul să nu scrie numele sau vârsta copilului")
+        check("numele, vârsta sau detalii despre sănătatea copilului" in (await pg.text_content("#fb") or "") and "„Sari peste” nu trimite nimic" in (await pg.text_content("#fb") or ""), "sub întrebări: fără nume, vârstă sau sănătate; „Sari peste” nu trimite nimic")
         await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
         check(await pg.evaluate("document.querySelector('#start details').open") is False, "la culcare, secțiunea părinților (cu întrebările) se închide")
         await pg.evaluate("finish()"); await pg.wait_for_timeout(200)
@@ -412,19 +412,11 @@ async def main():
         await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
         await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(900)
         check("seara 2" in (await pg.text_content("#fbH") or ""), "seara următoare (altă zi, tăiere la prânz) devine „seara 2”; a doua pornire în aceeași zi nu face seară nouă")
-        await pg.click("#fbSkip"); await pg.wait_for_timeout(400)
-        a2 = (fb_sent[-1] or {}).get("answers", {})
-        check((fb_sent[-1] or {}).get("night") == 2 and a2.get("skipped") is True and a2.get("completed") is False and a2.get("started") == 2 and "calm" not in a2, f"„Sari peste” trimite doar că seara a fost începută de 2 ori și neterminată ({a2})")
-        # seara 3: „Sari peste” fără rețea -> dispare din ecran, se retrimite în liniște la următoarea întoarcere
-        fb_state["status"] = 503
-        await pg.evaluate(old_day + "fbStart();render();0")
+        q2 = await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq'))")
+        check(len(q2) == 1 and q2[0].get("started") == 2 and q2[0].get("completed") is False, f"seara 2, pornită de 2 ori, e în coadă ca neterminată ({q2})")
         n_before = len(fb_sent)
         await pg.click("#fbSkip"); await pg.wait_for_timeout(400)
-        bg = await pg.evaluate("[JSON.parse(localStorage.getItem('jl-fb-bg')||'[]').length, JSON.parse(localStorage.getItem('jl-fbq')).length]")
-        check(bg == [1, 0] and len(fb_sent) == n_before + 1, f"„Sari peste” fără rețea: seara iese din ecran și așteaptă ascunsă ({bg})")
-        fb_state["status"] = 200
-        await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(600)
-        check(await pg.evaluate("JSON.parse(localStorage.getItem('jl-fb-bg')||'[]').length") == 0 and (fb_sent[-1] or {}).get("night") == 3, "la întoarcere, seara sărită se retrimite singură")
+        check(len(fb_sent) == n_before and await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq')).length") == 0 and await pg.is_hidden("#fbNight"), "„Sari peste” nu trimite nimic (refuzul nu e consimțământ) și scoate seara din coadă")
         q_len = await pg.evaluate("for(let i=0;i<5;i++){" + old_day + "fbStart();} JSON.parse(localStorage.getItem('jl-fbq')).length")
         check(q_len == 3, f"coada păstrează cel mult 3 seri necompletate ({q_len})")
         await pg.evaluate("localStorage.setItem('jl-fbq','[]');localStorage.setItem('jl-nopti','14');render()")
@@ -589,6 +581,9 @@ async def main():
         for page in ("confidentialitate.html", "termeni.html"):
             r = await pg.goto(f"http://localhost:{PORT}/{page}")
             check(r.ok and "andifreelancer2@gmail.com" in await pg.content(), f"{page} se deschide și are contact")
+        await pg.goto(f"http://localhost:{PORT}/confidentialitate.html")
+        priv = await pg.content()
+        check("lit. a) GDPR — consimțământ" in priv and "Art. 6(1)(a) — consent" in priv and "cel mult la 6 luni" in priv and "not the code itself" in priv, "politica descrie răspunsurile din test (consimțământ, amprenta codului, ștergere în 6 luni), RO + EN")
         check(not pg.ext, "paginile legale nu încarcă nimic din exterior")
         await ctx.close()
         # 9b. Înainte de deschiderea vânzării (2 decembrie): fără buton de plată, cu data
