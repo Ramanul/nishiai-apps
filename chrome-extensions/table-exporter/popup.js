@@ -47,12 +47,26 @@ async function scan() {
     target: { tabId },
     func: () => {
       const tables = [...document.querySelectorAll("table")];
-      return {
-        host: location.hostname,
-        tables: tables.map((t) =>
-          [...t.rows].map((tr) => [...tr.cells].map((td) => (td.innerText ?? "").replace(/\s+/g, " ").trim()))
-        ),
+      const text = (cell) => (cell.innerText ?? "").replace(/\s+/g, " ").trim();
+      // Merged cells: the value stays in the first covered position and the others are empty,
+      // so every value keeps its own column (same result as unmerging in Excel).
+      const toGrid = (table) => {
+        const grid = [...table.rows].map(() => []);
+        [...table.rows].forEach((tr, r) => {
+          const rowsLeft = tr.parentElement.rows.length - tr.sectionRowIndex;
+          let c = 0;
+          for (const cell of tr.cells) {
+            while (grid[r][c] !== undefined) c++;
+            const height = Math.min(cell.rowSpan || rowsLeft, rowsLeft);
+            for (let dr = 0; dr < height; dr++) {
+              for (let dc = 0; dc < cell.colSpan; dc++) grid[r + dr][c + dc] = dr || dc ? "" : text(cell);
+            }
+            c += cell.colSpan;
+          }
+        });
+        return grid.map((row) => Array.from(row, (value) => value ?? ""));
       };
+      return { host: location.hostname, tables: tables.map(toGrid) };
     },
   });
   pageTables = res.result.tables;
