@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browser groovebox: 7 synthesized instruments, 16-step sequencer, chord progressions, swing, mixer, effects, five styles and WAV recording.">
+<title>Sixteen Lamps — browser groovebox</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, Segoe UI, Arial, sans-serif; margin: 0; background: #0a0812; color: #f5f0ff; }
+  header, main { max-width: 1240px; margin: 0 auto; padding: 16px; }
+  header { padding-bottom: 2px; }
+  h1 { margin: 2px 0 4px; font-size: 30px; }
+  h1 .neon { color: #e879f9; }
+  .sub { color: #b7a6d8; margin: 0 0 8px; line-height: 1.5; max-width: 980px; }
+  .panel { background: #16102a; border: 1px solid #3a2a66; border-radius: 16px; padding: 14px; margin-bottom: 13px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #c9b8f2; text-transform: uppercase; letter-spacing: .5px; }
+  input[type=range] { width: 150px; }
+  select { padding: 10px 12px; border-radius: 10px; border: 1px solid #4c368f; background: #120c26; color: #fff; }
+  button { padding: 11px 18px; border-radius: 999px; border: 1px solid #4c368f; background: #2b1d5c; color: #fff; cursor: pointer; font-weight: 800; }
+  button.primary { background: #22d3ee; border-color: #22d3ee; color: #03222e; font-size: 16px; }
+  button.rec { background: #dc2626; border-color: #dc2626; }
+  button.rec.on { background: #fff; color: #dc2626; }
+  button.small { padding: 7px 12px; font-size: 13px; }
+  .val { color: #7dd3fc; }
+  #viz { width: 100%; height: 92px; background: #0a0716; border: 1px solid #3a2a66; border-radius: 12px; }
+  .gridwrap { overflow-x: auto; }
+  #gridEl { min-width: 860px; }
+  .trow { display: grid; grid-template-columns: 118px repeat(16, 1fr); gap: 4px; align-items: center; margin-bottom: 5px; }
+  .tlabel { font-size: 12px; font-weight: 800; letter-spacing: .5px; text-align: right; padding-right: 8px; }
+  .cell { height: 34px; border-radius: 7px; border: 1px solid #2e2060; background: #1a1238; cursor: pointer; padding: 0; font-size: 10px; color: #8f83c4; }
+  .cell.beat { background: #221650; }
+  .cell.on { background: var(--c, #8b5cf6); color: #fff; border-color: transparent; box-shadow: 0 0 8px var(--c, #8b5cf6); }
+  .cell.playing { outline: 2px solid #fff; }
+  .mixrow { display: grid; grid-template-columns: 90px 1fr 74px 64px; gap: 8px; align-items: center; margin-bottom: 7px; }
+  .mixrow input[type=range] { width: 100%; }
+  .beatdot { width: 14px; height: 14px; border-radius: 50%; background: #33205e; display: inline-block; vertical-align: -2px; }
+  .beatdot.lit { background: #e879f9; box-shadow: 0 0 10px #e879f9; }
+  #keysEl { display: flex; gap: 3px; flex-wrap: wrap; }
+  .key { flex: 1; min-width: 38px; height: 64px; padding: 0; border-radius: 0 0 8px 8px; border: 1px solid #4c368f; background: #221650; color: #cbbffc; cursor: pointer; font-weight: 700; }
+  .key.black { background: #0d0820; color: #7dd3fc; flex: 0 0 30px; }
+  .key.hit { background: #e879f9; color: #fff; }
+  #msgEl { color: #7dd3fc; min-height: 20px; margin: 10px 0 0; } #msgEl a { color: inherit; }
+  .note { color: #a78bfa; font-size: 13px; }
+  .chk { display: flex; gap: 6px; align-items: center; font-weight: 700; text-transform: none; letter-spacing: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SIXTEEN <span class="neon">LAMPS</span></h1>
+  <p class="sub">Light a lamp, hear a beat. Every sound is synthesized live in your browser: nothing to install, no account. Pick a style, press PLAY, change the pattern, play the keyboard on top and record the result as a WAV file.</p>
+  <p class="note">Something off or missing? Please say so in the comments on the itch.io page.</p>
+</header>
+<main>
+  <div class="panel">
+    <div class="row">
+      <button id="btnPlay" class="primary">▶ PLAY</button>
+      <button id="btnStop">■ STOP</button>
+      <button id="btnRec" class="rec">● REC</button>
+      <span><span class="beatdot" id="beatDot"></span> <b id="barInfo">Bar 1</b></span>
+      <div><label for="bpmInput">Tempo: <span class="val" id="vBpm">124</span> BPM</label><input type="range" id="bpmInput" min="60" max="200" value="124"></div>
+      <div><label for="swingInput">Swing: <span class="val" id="vSwing">8%</span></label><input type="range" id="swingInput" min="0" max="40" value="8"></div>
+      <div><label for="masterInput">Master</label><input type="range" id="masterInput" min="0" max="100" value="80"></div>
+      <div><label for="rootSel">Key</label>
+        <select id="rootSel"><option value="33" selected>A minor</option><option value="36">C minor</option><option value="38">D minor</option><option value="40">E minor</option><option value="31">G minor</option></select></div>
+    </div>
+    <canvas id="viz" width="1100" height="92" style="margin-top:12px"></canvas>
+    <p id="msgEl" aria-live="polite">Press PLAY to hear the first style.</p>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="margin-bottom:12px">
+      <div><label for="presetSel">Style</label>
+        <select id="presetSel">
+          <option value="house">Deep House</option>
+          <option value="techno">Techno</option>
+          <option value="lofi">Lo-Fi Hip-Hop</option>
+          <option value="dnb">Drum &amp; Bass</option>
+          <option value="trap">Trap</option>
+        </select></div>
+      <button id="btnRandomLead">Generate melody</button>
+      <button id="btnClear">Clear pattern</button>
+      <div><label for="slotSel">Pattern slot</label>
+        <select id="slotSel"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+      <button id="btnSaveSlot">Save to slot</button>
+      <button id="btnLoadSlot">Load slot</button>
+    </div>
+    <div class="gridwrap"><div id="gridEl"></div></div>
+    <p class="note">Click a lamp to switch it on or off. BASS, LEAD and PAD follow the chords of the style, in the key you choose.</p>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <div><label for="delayMix">Delay (echo)</label><input type="range" id="delayMix" min="0" max="100" value="25"></div>
+      <div><label for="reverbMix">Reverb (space)</label><input type="range" id="reverbMix" min="0" max="100" value="20"></div>
+      <label class="chk"><input type="checkbox" id="distToggle"> Bass distortion</label>
+      <div><label for="filterInput">Master filter: <span class="val" id="vFilter">open</span></label><input type="range" id="filterInput" min="400" max="18000" value="18000" step="100"></div>
+    </div>
+    <h3 style="margin:16px 0 8px">Mixer</h3>
+    <div id="mixerEl"></div>
+  </div>
+
+  <div class="panel">
+    <h3 style="margin-top:2px">Keyboard — play over the beat</h3>
+    <p class="note">Click the keys, or use A W S E D F T G Y H U J K O L P ; on your computer keyboard.</p>
+    <div id="keysEl"></div>
+  </div>
+</main>
+<script>
+var TRACKS = [
+  {k:"kick", label:"KICK", col:"#22d3ee"},
+  {k:"snare", label:"SNARE", col:"#f472b6"},
+  {k:"hat", label:"HI-HAT", col:"#fbbf24"},
+  {k:"clap", label:"CLAP", col:"#fb7185"},
+  {k:"bass", label:"BASS", col:"#a78bfa"},
+  {k:"lead", label:"LEAD", col:"#4ade80"},
+  {k:"pad", label:"PAD", col:"#7dd3fc"}
+];
+// Pentatonic scale of each chord, so the melody never fights the chord underneath.
+var PENTA = {min:[0,3,5,7,10,12,15,17,19,22,24], maj:[0,2,4,7,9,12,14,16,19,21,24]};
+var BASSMAP = {"0":0,"3":3,"5":5,"7":7,"8":8,"a":12,"b":14,"c":15};
+var PRESETS = {
+  house:{name:"Deep House", bpm:124, swing:0.08,
+    prog:[{r:0,q:"min"},{r:-4,q:"maj"},{r:3,q:"maj"},{r:-2,q:"maj"}],
+    kick:"1000100010001000", snare:"0000100000001000", hat:"0010001000100011", clap:"0000100000001000",
+    bass:"..0...0...0...0.", lead:"6...3...5...3...", pad:"1000000010000000"},
+  techno:{name:"Techno", bpm:132, swing:0,
+    prog:[{r:0,q:"min"},{r:0,q:"min"},{r:-4,q:"maj"},{r:-2,q:"min"}],
+    kick:"1000100010001000", snare:"0000000000000000", hat:"1111111111111111", clap:"0000100000001000",
+    bass:"0000000000000a00", lead:"................", pad:"1000000010000000"},
+  lofi:{name:"Lo-Fi Hip-Hop", bpm:78, swing:0.22,
+    prog:[{r:0,q:"min"},{r:5,q:"maj"},{r:-2,q:"maj"},{r:-4,q:"maj"}],
+    kick:"1000001000100000", snare:"0000100000001000", hat:"1010101010101010", clap:"0000000000000000",
+    bass:"0.....0...3.....", lead:"4.......2.......", pad:"1000100010001000"},
+  dnb:{name:"Drum & Bass", bpm:174, swing:0,
+    prog:[{r:0,q:"min"},{r:8,q:"maj"},{r:-4,q:"maj"},{r:5,q:"min"}],
+    kick:"1000000000100000", snare:"0000100000001000", hat:"1010101010101010", clap:"0000000000000000",
+    bass:"0.....a...0.....", lead:"2.4.5.4.2.4.5.4.", pad:"1000000000000000"},
+  trap:{name:"Trap", bpm:140, swing:0.12,
+    prog:[{r:0,q:"min"},{r:0,q:"min"},{r:3,q:"maj"},{r:8,q:"min"}],
+    kick:"1000000100010000", snare:"0000000010000000", hat:"1110111011101111", clap:"0000000010000000",
+    bass:"0......0..0.....", lead:"7...6...7...6...", pad:"1000000010000000"}
+};
+function parsePat(s){ var a=[]; for (var i=0;i<16;i++) a.push(s.charAt(i)==="1"); return a; }
+var S = {
+  preset:"house", bpm:124, swing:0.08, rootMidi:33, master:0.8,
+  pattern:{kick:parsePat(PRESETS.house.kick), snare:parsePat(PRESETS.house.snare),
+    hat:parsePat(PRESETS.house.hat), clap:parsePat(PRESETS.house.clap)},
+  bassStr:PRESETS.house.bass, leadStr:PRESETS.house.lead, padPat:parsePat(PRESETS.house.pad),
+  vols:{kick:0.9,snare:0.8,hat:0.7,clap:0.7,bass:0.85,lead:0.7,pad:0.55},
+  mutes:{}, solos:{}
+};
+var AC=null, nodes={}, noiseBuf=null, playing=false, cur16=0, barCount=0, nextTime=0, schedTimer=null, rafId=null;
+var recorder=null, recChunks=[];
+function msg(t){ document.getElementById("msgEl").textContent=t; }
+function control(id){ return +document.getElementById(id).value; }
+function midiFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function ensureCtx(){
+  if (AC) { if (AC.state==="suspended") AC.resume(); return; }
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  if (navigator.audioSession) navigator.audioSession.type="playback"; // iPhone on silent: Web Audio is muted otherwise
+  AC = new Ctx();
+  var len = AC.sampleRate;
+  noiseBuf = AC.createBuffer(1, len, AC.sampleRate);
+  var data = noiseBuf.getChannelData(0);
+  for (var i=0;i<len;i++) data[i]=Math.random()*2-1;
+  nodes.master = AC.createGain(); nodes.master.gain.value=S.master;
+  nodes.filter = AC.createBiquadFilter(); nodes.filter.type="lowpass"; nodes.filter.frequency.value=control("filterInput");
+  nodes.comp = AC.createDynamicsCompressor();
+  nodes.comp.threshold.value=-14; nodes.comp.ratio.value=6;
+  nodes.analyser = AC.createAnalyser(); nodes.analyser.fftSize=256;
+  nodes.master.connect(nodes.filter); nodes.filter.connect(nodes.comp);
+  nodes.comp.connect(nodes.analyser); nodes.analyser.connect(AC.destination);
+  nodes.mediaDest = AC.createMediaStreamDestination(); nodes.comp.connect(nodes.mediaDest);
+  nodes.gains={};
+  TRACKS.forEach(function(tr){
+    var g=AC.createGain(); g.gain.value=S.vols[tr.k]; g.connect(nodes.master); nodes.gains[tr.k]=g;
+  });
+  var dly=AC.createDelay(2); dly.delayTime.value=60/S.bpm*0.75;
+  var fb=AC.createGain(); fb.gain.value=0.35;
+  var dFil=AC.createBiquadFilter(); dFil.type="lowpass"; dFil.frequency.value=2200;
+  dly.connect(dFil); dFil.connect(fb); fb.connect(dly);
+  nodes.delayGain=AC.createGain(); nodes.delayGain.gain.value=control("delayMix")/100*0.9;
+  dly.connect(nodes.delayGain); nodes.delayGain.connect(nodes.master);
+  nodes.delayIn=dly;
+  var conv=AC.createConvolver();
+  var irLen=Math.floor(AC.sampleRate*1.8), ir=AC.createBuffer(2, irLen, AC.sampleRate);
+  for (var ch=0;ch<2;ch++){ var d=ir.getChannelData(ch); for (var j=0;j<irLen;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/irLen,2.4); }
+  conv.buffer=ir;
+  nodes.reverbGain=AC.createGain(); nodes.reverbGain.gain.value=control("reverbMix")/100*0.9;
+  conv.connect(nodes.reverbGain); nodes.reverbGain.connect(nodes.master);
+  nodes.reverbIn=conv;
+  nodes.dist=AC.createWaveShaper();
+  var curve=new Float32Array(256);
+  for (var k=0;k<256;k++){ var x=k*2/255-1; curve[k]=Math.tanh(2.2*x); }
+  nodes.dist.curve=curve; nodes.dist.connect(nodes.gains.bass);
+  drawViz();
+}
+function noiseSrc(t, dur){
+  var src=AC.createBufferSource(); src.buffer=noiseBuf;
+  src.loop=true; src.start(t, Math.random()*0.5); src.stop(t+dur+0.05);
+  return src;
+}
+function envGain(t, peak, dur){
+  var g=AC.createGain();
+  g.gain.setValueAtTime(peak, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  return g;
+}
+function playKick(t){
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.type="sine";
+  o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+  g.gain.setValueAtTime(1,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+  o.connect(g); g.connect(nodes.gains.kick); o.start(t); o.stop(t+0.32);
+}
+function playSnare(t){
+  var n=noiseSrc(t,0.2), bp=AC.createBiquadFilter(), g=envGain(t,0.85,0.18);
+  bp.type="bandpass"; bp.frequency.value=1800; bp.Q.value=0.8;
+  n.connect(bp); bp.connect(g); g.connect(nodes.gains.snare);
+  var o=AC.createOscillator(), og=envGain(t,0.5,0.09);
+  o.type="triangle"; o.frequency.value=190; o.connect(og); og.connect(nodes.gains.snare);
+  o.start(t); o.stop(t+0.1);
+}
+function playHat(t, open){
+  var n=noiseSrc(t, open?0.35:0.06), hp=AC.createBiquadFilter(), g=envGain(t, open?0.5:0.42, open?0.32:0.05);
+  hp.type="highpass"; hp.frequency.value=7500;
+  n.connect(hp); hp.connect(g); g.connect(nodes.gains.hat);
+}
+function playClap(t){
+  for (var i=0;i<3;i++){
+    var tt=t+i*0.012, n=noiseSrc(tt,0.09), bp=AC.createBiquadFilter(), g=envGain(tt,0.6,0.09);
+    bp.type="bandpass"; bp.frequency.value=1200; bp.Q.value=1.6;
+    n.connect(bp); bp.connect(g); g.connect(nodes.gains.clap);
+  }
+}
+function playBass(t, freq, dur){
+  var o=AC.createOscillator(), sub=AC.createOscillator(), f=AC.createBiquadFilter(), g=AC.createGain();
+  o.type="sawtooth"; o.frequency.value=freq;
+  sub.type="sine"; sub.frequency.value=freq;
+  f.type="lowpass"; f.Q.value=6;
+  f.frequency.setValueAtTime(900,t); f.frequency.exponentialRampToValueAtTime(140,t+Math.max(0.1,dur*0.8));
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.85,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(f); sub.connect(f); f.connect(g);
+  if (document.getElementById("distToggle").checked) g.connect(nodes.dist);
+  else g.connect(nodes.gains.bass);
+  o.start(t); sub.start(t); o.stop(t+dur+0.05); sub.stop(t+dur+0.05);
+}
+function playLead(t, freq){
+  var o=AC.createOscillator(), g=envGain(t,0.5,0.34);
+  o.type="triangle"; o.frequency.value=freq;
+  o.connect(g); g.connect(nodes.gains.lead); g.connect(nodes.delayIn); g.connect(nodes.reverbIn);
+  o.start(t); o.stop(t+0.4);
+}
+function playPad(t, freqs, dur){
+  var f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=1400;
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.16,t+dur*0.3);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  f.connect(g); g.connect(nodes.gains.pad); g.connect(nodes.reverbIn);
+  freqs.forEach(function(fr){
+    [-6,0,6].forEach(function(det){
+      var o=AC.createOscillator(); o.type="sawtooth"; o.frequency.value=fr; o.detune.value=det;
+      o.connect(f); o.start(t); o.stop(t+dur+0.05);
+    });
+  });
+}
+function audible(track){
+  var anySolo=Object.keys(S.solos).some(function(k){return S.solos[k];});
+  if (anySolo) return !!S.solos[track];
+  return !S.mutes[track];
+}
+function chordNow(){
+  var pr=PRESETS[S.preset].prog;
+  return pr[barCount % pr.length];
+}
+function scheduleStep(step, t){
+  var ch=chordNow();
+  var rootMidi = S.rootMidi + ch.r;
+  var stepDur = 60/S.bpm/4;
+  if (S.pattern.kick[step] && audible("kick")) playKick(t);
+  if (S.pattern.snare[step] && audible("snare")) playSnare(t);
+  if (S.pattern.hat[step] && audible("hat")) playHat(t, step%8===7);
+  if (S.pattern.clap[step] && audible("clap")) playClap(t);
+  var bch = S.bassStr.charAt(step);
+  if (bch!=="." && audible("bass")){
+    var off = (BASSMAP[bch]!==undefined?BASSMAP[bch]:0);
+    if (off===3 && ch.q==="maj") off=4;
+    playBass(t, midiFreq(rootMidi+off), stepDur*1.8);
+  }
+  var lch = S.leadStr.charAt(step);
+  if (lch!=="." && audible("lead")){
+    var deg = PENTA[ch.q][parseInt(lch,10)];
+    playLead(t, midiFreq(rootMidi+24+deg));
+  }
+  if (S.padPat[step] && audible("pad")){
+    var tones = ch.q==="min" ? [0,3,7,12] : [0,4,7,12];
+    playPad(t, tones.map(function(iv){ return midiFreq(rootMidi+12+iv); }), stepDur*6);
+  }
+  var delayMs=Math.max(0,(t-AC.currentTime)*1000);
+  setTimeout(function(){ highlightStep(step); }, delayMs);
+}
+function schedulerTick(){
+  while (nextTime < AC.currentTime + 0.12){
+    var stepDur=60/S.bpm/4;
+    var tt=nextTime + (cur16%2===1 ? S.swing*stepDur : 0);
+    scheduleStep(cur16, tt);
+    nextTime += stepDur;
+    cur16++;
+    if (cur16===16){ cur16=0; barCount++; }
+  }
+}
+function highlightStep(step){
+  if (!playing) return; // steps already scheduled when STOP was pressed
+  var cells=document.querySelectorAll(".cell.playing");
+  cells.forEach(function(c){ c.classList.remove("playing"); });
+  var cur=document.querySelectorAll('.cell[data-step="'+step+'"]');
+  cur.forEach(function(c){ c.classList.add("playing"); });
+  var dot=document.getElementById("beatDot");
+  if (dot) dot.className = "beatdot" + (step%4===0 ? " lit" : "");
+  var bi=document.getElementById("barInfo");
+  if (bi) bi.textContent="Bar "+(barCount+1)+" · "+PRESETS[S.preset].name;
+}
+function drawViz(){
+  var c=document.getElementById("viz"), ctx=c.getContext("2d");
+  function frame(){
+    rafId=requestAnimationFrame(frame);
+    var W=c.width,H=c.height;
+    ctx.fillStyle="#0a0716"; ctx.fillRect(0,0,W,H);
+    if (!nodes.analyser) return;
+    var data=new Uint8Array(nodes.analyser.frequencyBinCount);
+    nodes.analyser.getByteFrequencyData(data);
+    var bars=56, bw=W/bars;
+    for (var i=0;i<bars;i++){
+      var v=data[Math.floor(i*data.length/bars*0.72)]/255;
+      var h=Math.max(2, v*(H-8));
+      var hue=280-i*3.4;
+      ctx.fillStyle="hsl("+hue+",85%,"+(45+v*25)+"%)";
+      ctx.fillRect(i*bw+1, H-h, bw-2, h);
+    }
+  }
+  frame();
+}
+function buildGrid(){
+  var grid=document.getElementById("gridEl"); grid.innerHTML="";
+  TRACKS.forEach(function(tr){
+    var row=document.createElement("div"); row.className="trow";
+    var lab=document.createElement("div"); lab.className="tlabel"; lab.textContent=tr.label;
+    row.appendChild(lab);
+    for (var s=0;s<16;s++){
+      var b=document.createElement("button");
+      b.className="cell"+(s%4===0?" beat":"");
+      b.style.setProperty("--c", tr.col);
+      b.setAttribute("data-track", tr.k); b.setAttribute("data-step", s);
+      b.textContent=(s%4===0)?(s/4+1):"·";
+      if (cellOn(tr.k,s)) b.classList.add("on");
+      row.appendChild(b);
+    }
+    grid.appendChild(row);
+  });
+}
+function cellOn(track, step){
+  if (track==="bass") return S.bassStr.charAt(step)!==".";
+  if (track==="lead") return S.leadStr.charAt(step)!==".";
+  if (track==="pad") return S.padPat[step];
+  return S.pattern[track][step];
+}
+function toggleCell(track, step){
+  if (track==="bass"){
+    var arr=S.bassStr.split(""); arr[step]= arr[step]==="." ? "0" : ".";
+    S.bassStr=arr.join("");
+  } else if (track==="lead"){
+    var arr2=S.leadStr.split(""); arr2[step]= arr2[step]==="." ? "0" : ".";
+    S.leadStr=arr2.join("");
+  } else if (track==="pad"){
+    S.padPat[step]=!S.padPat[step];
+  } else {
+    S.pattern[track][step]=!S.pattern[track][step];
+  }
+  buildGrid();
+}
+document.getElementById("gridEl").addEventListener("click", function(e){
+  var t=e.target;
+  if (!t.getAttribute || !t.getAttribute("data-track")) return;
+  toggleCell(t.getAttribute("data-track"), parseInt(t.getAttribute("data-step"),10));
+});
+function buildMixer(){
+  var box=document.getElementById("mixerEl"); box.innerHTML="";
+  TRACKS.forEach(function(tr){
+    var row=document.createElement("div"); row.className="mixrow";
+    row.innerHTML='<div style="font-weight:800;font-size:13px"></div><input type="range" min="0" max="100" ><button class="small muteBtn">Mute</button><button class="small soloBtn">Solo</button>';
+    row.firstElementChild.textContent=tr.label;
+    var slider=row.querySelector("input");
+    slider.setAttribute("aria-label", tr.label+" volume");
+    slider.value=Math.round(S.vols[tr.k]*100);
+    slider.addEventListener("input", function(){
+      S.vols[tr.k]=slider.value/100;
+      if (nodes.gains && nodes.gains[tr.k]) nodes.gains[tr.k].gain.value=S.vols[tr.k];
+    });
+    var muteBtn=row.querySelector(".muteBtn"), soloBtn=row.querySelector(".soloBtn");
+    if (S.mutes[tr.k]) muteBtn.style.background="#dc2626";
+    if (S.solos[tr.k]) soloBtn.style.background="#f59e0b";
+    muteBtn.onclick=function(){ S.mutes[tr.k]=!S.mutes[tr.k]; buildMixer(); };
+    soloBtn.onclick=function(){ S.solos[tr.k]=!S.solos[tr.k]; buildMixer(); };
+    box.appendChild(row);
+  });
+}
+function showControls(){
+  document.getElementById("bpmInput").value=S.bpm;
+  document.getElementById("vBpm").textContent=S.bpm;
+  document.getElementById("swingInput").value=Math.round(S.swing*100);
+  document.getElementById("vSwing").textContent=Math.round(S.swing*100)+"%";
+  document.getElementById("presetSel").value=S.preset;
+  document.getElementById("rootSel").value=S.rootMidi;
+  if (nodes.delayIn) nodes.delayIn.delayTime.value=60/S.bpm*0.75;
+}
+function loadPreset(key){
+  var p=PRESETS[key]; if(!p) return;
+  S.preset=key; S.bpm=p.bpm; S.swing=p.swing;
+  S.pattern={kick:parsePat(p.kick),snare:parsePat(p.snare),hat:parsePat(p.hat),clap:parsePat(p.clap)};
+  S.bassStr=p.bass; S.leadStr=p.lead; S.padPat=parsePat(p.pad);
+  showControls();
+  buildGrid();
+  msg("Style loaded: "+p.name+", "+p.bpm+" BPM.");
+}
+document.getElementById("presetSel").addEventListener("change", function(){ loadPreset(this.value); });
+document.getElementById("btnPlay").onclick=function(){
+  ensureCtx();
+  if (playing) return;
+  playing=true;
+  cur16=0; barCount=0; nextTime=AC.currentTime+0.06;
+  schedTimer=setInterval(schedulerTick,25);
+  document.getElementById("btnPlay").textContent="▶ PLAYING";
+  msg("Playing "+PRESETS[S.preset].name+".");
+};
+document.getElementById("btnStop").onclick=function(){
+  playing=false;
+  if (schedTimer) clearInterval(schedTimer);
+  schedTimer=null; cur16=0; barCount=0;
+  document.querySelectorAll(".cell.playing").forEach(function(c){c.classList.remove("playing");});
+  var dot=document.getElementById("beatDot"); if(dot) dot.className="beatdot";
+  document.getElementById("btnPlay").textContent="▶ PLAY";
+};
+// 16-bit WAV opens in every music program; the WebM or MP4 a browser records does not.
+function toWav(sound){
+  var channels=[], size=sound.length*sound.numberOfChannels*2, v=new DataView(new ArrayBuffer(44+size)), p=44;
+  for (var c=0;c<sound.numberOfChannels;c++) channels.push(sound.getChannelData(c));
+  function text(at, s){ for (var i=0;i<s.length;i++) v.setUint8(at+i, s.charCodeAt(i)); }
+  text(0,"RIFF"); v.setUint32(4,36+size,true); text(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true);
+  v.setUint16(22,channels.length,true); v.setUint32(24,sound.sampleRate,true);
+  v.setUint32(28,sound.sampleRate*channels.length*2,true); v.setUint16(32,channels.length*2,true); v.setUint16(34,16,true);
+  text(36,"data"); v.setUint32(40,size,true);
+  for (var i=0;i<sound.length;i++) channels.forEach(function(ch){
+    v.setInt16(p, Math.max(-1,Math.min(1,ch[i]))*32767, true); p+=2;
+  });
+  return new Blob([v],{type:"audio/wav"});
+}
+function saveRecording(blob, ext){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="sixteen-lamps-"+Date.now()+"."+ext; a.click();
+  a.textContent="Download it again";
+  msg("Recording ready. ");
+  document.getElementById("msgEl").appendChild(a); // stays clickable if the browser blocked the download
+}
+document.getElementById("btnRec").onclick=function(){
+  ensureCtx();
+  var btn=document.getElementById("btnRec");
+  if (recorder && recorder.state==="recording"){
+    recorder.stop(); return;
+  }
+  if (!window.MediaRecorder){ msg("This browser cannot record audio."); return; }
+  recChunks=[];
+  recorder=new MediaRecorder(nodes.mediaDest.stream);
+  recorder.ondataavailable=function(e){ if(e.data.size) recChunks.push(e.data); };
+  recorder.onstop=function(){
+    btn.classList.remove("on"); btn.textContent="● REC";
+    var raw=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+    raw.arrayBuffer().then(function(data){ return AC.decodeAudioData(data); })
+      .then(function(sound){ saveRecording(toWav(sound), "wav"); })
+      .catch(function(){
+        if (raw.size<1000) msg("Too short, nothing was recorded.");
+        else saveRecording(raw, raw.type.split(/[\/;]/)[1]);
+      });
+  };
+  recorder.start();
+  btn.classList.add("on"); btn.textContent="■ STOP REC";
+  if (!playing) document.getElementById("btnPlay").click();
+  msg("Recording… press STOP REC to save the file.");
+};
+document.getElementById("bpmInput").addEventListener("input", function(){
+  S.bpm=parseInt(this.value,10);
+  document.getElementById("vBpm").textContent=S.bpm;
+  if (nodes.delayIn) nodes.delayIn.delayTime.value=60/S.bpm*0.75;
+});
+document.getElementById("swingInput").addEventListener("input", function(){
+  S.swing=parseInt(this.value,10)/100;
+  document.getElementById("vSwing").textContent=this.value+"%";
+});
+document.getElementById("masterInput").addEventListener("input", function(){
+  S.master=this.value/100;
+  if (nodes.master) nodes.master.gain.value=S.master;
+});
+document.getElementById("rootSel").addEventListener("change", function(){ S.rootMidi=parseInt(this.value,10); buildKeys(); });
+document.getElementById("delayMix").addEventListener("input", function(){
+  if (nodes.delayGain) nodes.delayGain.gain.value=this.value/100*0.9;
+});
+document.getElementById("reverbMix").addEventListener("input", function(){
+  if (nodes.reverbGain) nodes.reverbGain.gain.value=this.value/100*0.9;
+});
+document.getElementById("filterInput").addEventListener("input", function(){
+  var v=parseInt(this.value,10);
+  document.getElementById("vFilter").textContent = v>=17000 ? "open" : (v/1000).toFixed(1)+" kHz";
+  if (nodes.filter) nodes.filter.frequency.value=v;
+});
+document.getElementById("btnClear").onclick=function(){
+  ["kick","snare","hat","clap"].forEach(function(k){ S.pattern[k]=parsePat("0000000000000000"); });
+  S.padPat=parsePat("0000000000000000");
+  S.bassStr="................"; S.leadStr="................";
+  buildGrid(); msg("Pattern cleared. Click lamps to build a new one.");
+};
+document.getElementById("btnRandomLead").onclick=function(){
+  var arr=S.leadStr.split("");
+  for (var i=0;i<16;i++){
+    arr[i] = Math.random()<0.42 ? String(Math.floor(Math.random()*8)) : ".";
+  }
+  S.leadStr=arr.join("");
+  buildGrid(); msg("New melody. It follows the chords, so it fits every bar.");
+};
+function slotName(){ return "sixteen-lamps-slot-"+document.getElementById("slotSel").value; }
+document.getElementById("btnSaveSlot").onclick=function(){
+  var data={pattern:S.pattern,bassStr:S.bassStr,leadStr:S.leadStr,padPat:S.padPat,
+    bpm:S.bpm,swing:S.swing,rootMidi:S.rootMidi,preset:S.preset};
+  try {
+    localStorage.setItem(slotName(), JSON.stringify(data));
+    msg("Pattern saved in slot "+document.getElementById("slotSel").value+".");
+  } catch(e){ msg("Not saved: this browser blocks storage on this page."); }
+};
+document.getElementById("btnLoadSlot").onclick=function(){
+  try {
+    var raw=localStorage.getItem(slotName());
+    if(!raw){ msg("Slot "+document.getElementById("slotSel").value+" is empty."); return; }
+    var d=JSON.parse(raw);
+    S.pattern=d.pattern; S.bassStr=d.bassStr; S.leadStr=d.leadStr; S.padPat=d.padPat;
+    S.bpm=d.bpm; S.swing=d.swing; S.rootMidi=d.rootMidi||33;
+    if (d.preset && PRESETS[d.preset]) S.preset=d.preset;
+    showControls();
+    buildGrid(); buildKeys();
+    msg("Slot "+document.getElementById("slotSel").value+" loaded.");
+  } catch(e){ msg("This slot could not be loaded: "+e.message); }
+};
+var NOTE_NAMES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function buildKeys(){
+  var box=document.getElementById("keysEl"); box.innerHTML="";
+  var base=S.rootMidi+24;
+  for (var i=0;i<24;i++){
+    var midi=base+i, pc=midi%12;
+    var isBlack=[1,3,6,8,10].indexOf(pc)>-1;
+    var b=document.createElement("button");
+    b.className="key"+(isBlack?" black":"");
+    b.textContent=NOTE_NAMES[pc];
+    b.setAttribute("data-midi", midi);
+    (function(m, btn){ btn.onclick=function(){ playKey(m, btn); }; })(midi, b);
+    box.appendChild(b);
+  }
+}
+function playKey(midi, el){
+  ensureCtx();
+  playLead(AC.currentTime, midiFreq(midi));
+  if (el){ el.classList.add("hit"); setTimeout(function(){el.classList.remove("hit");},160); }
+}
+var KEYMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15,";":16};
+document.addEventListener("keydown", function(e){
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  var off=KEYMAP[(e.key||"").toLowerCase()];
+  if (off===undefined) off=KEYMAP[e.code==="Semicolon" ? ";" : (e.code||"").slice(3).toLowerCase()]; // other layouts: by position
+  if (off===undefined) return;
+  e.preventDefault(); // otherwise a letter jumps to another style while the list has focus
+  var midi=S.rootMidi+24+off;
+  playKey(midi, document.querySelector('.key[data-midi="'+midi+'"]'));
+});
+buildGrid(); buildMixer(); buildKeys();
+</script>
+</body>
+</html>

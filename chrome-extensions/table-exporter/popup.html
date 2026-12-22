@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <style>
@@ -10,15 +10,27 @@
              background: #2f6fed; color: #fff; font-weight: 600; cursor: pointer; }
     button:disabled { background: #3a4350; cursor: default; }
     button.copy { background: #24466b; }
-    .pro { font-size: 11px; color: #66788c; margin-top: 8px; }
+    select { width: 100%; padding: 6px; border: 1px solid #3a4350; border-radius: 8px; background: #1a222d;
+             color: inherit; font: inherit; }
+    label { display: block; margin: 10px 0 4px; color: #9fb3c8; }
+    .small { font-size: 11px; color: #8496a9; margin-top: 6px; }
+    #feedback { font-size: 12px; color: #8ab4ff; }
   </style>
 </head>
 <body>
-  <h1>Table Exporter</h1>
+  <h1>TrueColumns</h1>
   <div id="status">Scanning page…</div>
-  <button id="download" disabled>Download CSV</button>
-  <button id="copy" class="copy" disabled>Copy to clipboard</button>
-  <div class="pro">v1.0 free — runs 100% locally, no data leaves your browser.</div>
+  <select id="which" aria-label="Table to export" hidden></select>
+  <button id="copy" disabled>Copy for Excel or Sheets</button>
+  <button id="download" class="copy" disabled>Download CSV</button>
+  <label for="separator">CSV columns separated by</label>
+  <select id="separator">
+    <option value=",">comma ,</option>
+    <option value=";">semicolon ;</option>
+  </select>
+  <div class="small">The file opens in one single column in Excel? Switch this.</div>
+  <div class="small">Free. Runs 100% locally, no data leaves your browser.</div>
+  <a id="feedback" target="_blank" rel="noopener" hidden>Something wrong or missing? Tell us</a>
   <script src="popup.js"></script>
 </body>
 </html>

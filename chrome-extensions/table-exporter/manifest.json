@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Table Exporter \u2014 tables to CSV",
-  "version": "1.0.2",
-  "description": "Export every table on the current page to CSV in one click. Local only, no tracking.",
+  "name": "TrueColumns \u2014 web tables to CSV",
+  "version": "1.1.0",
+  "description": "Copy or export the tables on a web page, every value in its own column in Excel or Google Sheets. Local only, no tracking.",
   "permissions": [
     "activeTab",
     "scripting"
   ],
   "action": {
-    "default_title": "Export tables to CSV",
+    "default_title": "Copy or export the tables on this page",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -14,7 +14,7 @@ We reply within 2 business days.
 ## What we sell
 
 Small local-first software products (see the [product list](README.md)):
-Chrome extensions such as Table Exporter, the CSV Viewer app and the PDF batch-to-Excel tool.
+Browser extensions such as TrueColumns, the CSV Viewer app and the PDF batch-to-Excel tool.
 Each product has a free version. Where a **Pro license** is offered, it unlocks extra features
 and is sold as a digital license (one-time purchase or subscription, as shown at checkout).
 No physical goods are shipped.
@@ -44,7 +44,7 @@ within a day.
 ## Privacy
 
 The products do not collect personal data; processing happens locally on your device.
-See each product's privacy policy, e.g. [Table Exporter](store/table-exporter/PRIVACY.md).
+See each product's privacy policy, e.g. [TrueColumns](store/table-exporter/PRIVACY.md).
 
 ---
 
