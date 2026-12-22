@@ -623,7 +623,7 @@ function loadPreset(key){
   S.pattern={kick:parsePat(p.kick),snare:parsePat(p.snare),hat:parsePat(p.hat),clap:parsePat(p.clap)};
   S.bassStr=p.bass; S.leadStr=p.lead; S.padPat=parsePat(p.pad);
   showControls(); showPattern();
-  msg("Style loaded: "+p.name+", "+p.bpm+" BPM."); say(p.name);
+  msg("Style loaded: "+p.name+"."); say(p.name);
 }
 function playState(on){ playing=on; $("btnPlay").setAttribute("aria-pressed",on); cur16=0; barCount=0; }
 $("btnPlay").onclick=function(){

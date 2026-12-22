@@ -202,6 +202,15 @@ const checks = {
     return !document.querySelector(".key.hit");
   }).join(", ")),
 
+  "the message never contradicts the tempo knob": onPage(() => {
+    loadPreset("techno");
+    const knob = document.getElementById("bpmInput");
+    knob.value = 99;
+    knob.dispatchEvent(new Event("input"));
+    const text = document.getElementById("msgEl").textContent;
+    return S.bpm === 99 && !/132/.test(text) ? "" : `${S.bpm} BPM, but the message says: ${text}`;
+  }),
+
   "messages appear next to the buttons that cause them": onPage(() => {
     const distance = (id) => Math.abs(document.getElementById(id).getBoundingClientRect().top
       - document.getElementById("msgEl").getBoundingClientRect().top);
