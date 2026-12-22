@@ -22,10 +22,10 @@ th,td{padding:11px 16px;border:1px solid #d9dee5;text-align:left}th{background:#
 
 const server = createServer((req, res) => res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(DEMO));
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const browser = await launch({ args: ["--lang=en-US", "--autoplay-policy=no-user-gesture-required"] });
+const browser = await launch({ args: ["--lang=en-US", "--window-size=1500,1300", "--autoplay-policy=no-user-gesture-required"] });
 
-const size = (page, width, height, mobile = false) =>
-  page.call("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
+const size = (page, width, height, mobile = false, deviceScaleFactor = 1) =>
+  page.call("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor, mobile });
 const shot = async (page, clip) => Buffer.from(
   (await page.call("Page.captureScreenshot", { format: "png", ...(clip && { clip: { ...clip, scale: 1 } }) })).data, "base64");
 const uri = (png) => `data:image/png;base64,${png.toString("base64")}`;
@@ -85,27 +85,46 @@ try {
   await render(`${CARD}<style>body{padding:44px 36px}h1{font-size:40px;margin:16px 0 8px}p{font-size:19px;margin:0}</style>${icon(76)}
     <h1>TrueColumns</h1><p>Web tables, straight into your spreadsheet</p>`, 440, 280, path.join(columns, "promo-440x280.png"));
 
-  // Sixteen Lamps: three views of the running app and a cover drawn from its default pattern.
-  const app = await browser.open(pathToFileURL(path.join(root, "sixteen-lamps/index.html")).href);
-  await size(app, 1280, 800);
-  await app.run(() => document.getElementById("btnPlay").click());
-  await waitFor(() => app.run(() => document.getElementById("barInfo").textContent.startsWith("Bar 2")), "the second bar");
-  writeFileSync(path.join(lamps, "screenshot-1.png"), await shot(app));
-  await app.run(() => document.getElementById("delayMix").closest(".panel").scrollIntoView());
-  writeFileSync(path.join(lamps, "screenshot-2.png"), await shot(app));
-  await app.run(() => window.scrollTo(0, document.body.scrollHeight));
-  writeFileSync(path.join(lamps, "screenshot-3.png"), await shot(app));
-  const tracks = await app.run(() => TRACKS.map(({ k, col }) => ({ col, on: [...Array(16).keys()].map((i) => cellOn(k, i)) })));
-  const info = await app.run(() => ({ page: document.documentElement.scrollHeight }));
-  await app.close();
-  await render(`<style>*{box-sizing:border-box;margin:0}body{background:radial-gradient(circle at 50% 25%,#241447,#0a0812 70%);color:#f5f0ff;
-    font-family:system-ui;padding:44px 40px;overflow:hidden}h1{font-size:68px;letter-spacing:1px;line-height:1;white-space:nowrap}b{color:#e879f9}
-    p{font-size:30px;color:#c9b8f2;margin:14px 0 34px}.r{display:grid;grid-template-columns:repeat(16,1fr);gap:7px;margin-bottom:8px}
-    i{height:30px;border-radius:7px;background:#1a1238;border:1px solid #33246b}</style>
-    <h1>SIXTEEN <b>LAMPS</b></h1><p>make beats in your browser</p>${tracks.map(({ col, on }) => `<div class="r">${on
-    .map((lit) => (lit ? `<i style="background:${col};border-color:${col};box-shadow:0 0 14px ${col}"></i>` : "<i></i>")).join("")}</div>`).join("")}`,
-  630, 500, path.join(lamps, "cover-630x500.png"));
-  console.log(`OK  page height at 1280 px: ${info.page}`);
+  // Sixteen Lamps: pictures of the running instrument, each one stopped in the middle of a beat.
+  const play = async (style, step, width, height, { mobile = false, scale = 1, css = "", clip } = {}) => {
+    const page = await browser.open(pathToFileURL(path.join(root, "sixteen-lamps/index.html")).href);
+    await size(page, width, height, mobile, scale);
+    await page.call("Emulation.setScrollbarsHidden", { hidden: true });
+    await page.call("Runtime.evaluate", { awaitPromise: true, expression: `new Promise((done) => {
+      document.head.insertAdjacentHTML("beforeend", ${JSON.stringify(`<style>${css}</style>`)});
+      loadPreset("${style}");
+      btnPlay.click();
+      wordsUntil = 0; // the board shows the sound, not the name of the style
+      glow.fill(0);
+      const light = highlightStep;
+      highlightStep = (step, bar) => {
+        light(step, bar);
+        if (bar < 1 || step !== ${step}) return;
+        for (const pulse of [...logo.getAnimations(), ...room.getAnimations()]) { pulse.pause(); pulse.currentTime = 0; }
+        clearInterval(schedTimer);
+        highlightStep = () => {};
+        setTimeout(() => { // by now the beat has filled the board
+          for (let i = 0; i < 8; i++) frame(performance.now());
+          frame = () => {};
+          done();
+        }, 70);
+      };
+    })` });
+    const png = await shot(page, clip);
+    await page.close();
+    return png;
+  };
+  writeFileSync(path.join(lamps, "screenshot-1.png"), await play("house", 4, 1280, 960));
+  writeFileSync(path.join(lamps, "screenshot-2.png"), await play("trap", 8, 1280, 960, { scale: 2, clip: { x: 70, y: 20, width: 640, height: 470 } }));
+  const phones = [await play("house", 4, 375, 812, { mobile: true, scale: 2 }),
+    await play("dnb", 8, 375, 812, { mobile: true, scale: 2, css: "body{margin-top:-1500px}" })];
+  await render(`<style>*{margin:0}body{display:flex;gap:70px;justify-content:center;align-items:center;height:940px;background:radial-gradient(60% 70% at 50% 40%,#3a2818,#0c0a09)}
+    img{height:860px;border-radius:34px;border:9px solid #060505;box-shadow:0 30px 60px #000c}</style>${phones.map((png) => `<img src="${uri(png)}">`).join("")}`,
+  1280, 940, path.join(lamps, "screenshot-3.png"));
+  writeFileSync(path.join(lamps, "cover-630x500.png"), await play("house", 4, 630, 500, { css: `body{padding:0}.cabinet,.plate{height:500px;border-radius:0}
+    .cabinet{padding:0;background:none}.cabinet::before,.cabinet::after,.screw,.strip,.keybed,footer,.transport,.top>div,.end,.ruler,.trow>b{display:none!important}
+    .plate{padding:34px 42px}.top{display:block}.brand span{font-size:29px;margin:0 0 16px 5px}.brand svg{width:416px}#logo{opacity:1}.grid{margin-top:32px}
+    .trow{grid-template-columns:repeat(4,minmax(0,1fr));height:35px;padding:0;column-gap:14px}.four{height:auto}.cell{width:28px}` }));
 } finally {
   await browser.close();
   server.close();
