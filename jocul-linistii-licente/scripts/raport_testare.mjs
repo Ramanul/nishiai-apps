@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 export const THRESHOLDS = {
   activeNights: 5,          // a family is "active" with at least this many evenings answered
   active: { go: 9, fix: 5 },   // families active (of 15): >=9 go, 5-8 fix, <5 stop
-  pay: { go: 6, fix: 3 },      // "would pay" = yes: >=6 go, 3-5 fix, <3 stop
+  pay: { go: 6, fix: 3 },      // "would support voluntarily" = yes: >=6 go, 3-5 fix, <3 stop
   problem: { go: 0.15, stop: 0.30 }, // (calm "no" + half of "partly") / answered evenings: <15% go, 15-30% fix, >30% stop
 };
 
@@ -127,7 +127,7 @@ export function renderMarkdown(r, { date }) {
   L.push(`**Decizie: ${meaning[r.decision]}**`, '');
   L.push('| Măsură | Rezultat | Prag GO | Nivel |', '|---|---|---|---|');
   L.push(`| Familii cu ≥${THRESHOLDS.activeNights} seri răspunse | ${r.active} din ${r.families} | ≥${THRESHOLDS.active.go} | ${r.levels.active} |`);
-  L.push(`| „Ați plăti 3,99 €?” = Da | ${r.pay.yes} | ≥${THRESHOLDS.pay.go} | ${r.levels.pay} |`);
+  L.push(`| „Ați susține cu o sumă mică, de bunăvoie?” = Da | ${r.pay.yes} | ≥${THRESHOLDS.pay.go} | ${r.levels.pay} |`);
   L.push(`| Seri cu probleme (copil neliniștit = 1, „Parțial” = ½) | ${r.problems} din ${r.answered} răspunsuri (${pct(r.problemRate)}) | <${pct(THRESHOLDS.problem.go)} | ${r.levels.problem} |`);
   L.push('');
   L.push('## Detalii', '');
@@ -136,11 +136,11 @@ export function renderMarkdown(r, { date }) {
   L.push(`- Copilul a stat liniștit: Da ${r.calm.yes} · Parțial ${r.calm.partly} · Nu ${r.calm.no}`);
   L.push(`- Cât de ușor pentru părinte (1–5): ${r.easeAvg == null ? '—' : r.easeAvg.toFixed(1)}`);
   L.push(`- Final — ar folosi în continuare: Da ${r.again.yes} · Poate ${r.again.maybe} · Nu ${r.again.no}`);
-  L.push(`- Final — ar plăti: Da ${r.pay.yes} · Poate ${r.pay.maybe} · Nu ${r.pay.no}`);
+  L.push(`- Final — ar susține de bunăvoie: Da ${r.pay.yes} · Poate ${r.pay.maybe} · Nu ${r.pay.no}`);
   L.push(`- Final — ar recomanda: Da ${r.recommend.yes} · Poate ${r.recommend.maybe} · Nu ${r.recommend.no}`);
   L.push(`- Telefoane: Android ${r.platforms.android} · iPhone ${r.platforms.ios} · altele ${r.platforms.other} · deschis din Facebook/Instagram etc.: ${r.inAppFamilies} familii`);
   L.push('');
-  L.push('## Pe familie (fără nume: doar un cod scurt)', '', '| Familie | Seri | Probleme | Final (folosește/plătește/recomandă) |', '|---|---|---|---|');
+  L.push('## Pe familie (fără nume: doar un cod scurt)', '', '| Familie | Seri | Probleme | Final (folosește/susține/recomandă) |', '|---|---|---|---|');
   for (const p of r.perTester) L.push(`| ${p.tester} | ${p.evenings} | ${p.problems} | ${p.final} |`);
   L.push('', '## Ce a mers prost (scris de părinți)', '');
   L.push(...(r.problemTexts.length ? r.problemTexts.map((x) => `- ${x}`) : ['- nimic scris']));

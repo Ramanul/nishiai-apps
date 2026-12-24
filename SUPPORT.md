@@ -1,8 +1,8 @@
-# Support, refunds & terms — NISHIAI
+# Support & terms — NISHIAI
 
-Last updated: 16 October 2026
+Last updated: 24 December 2026
 
-NISHIAI products are made and sold by **Alexandru Stanciu (NISHIAI)**, Timișoara, Romania.
+NISHIAI products are made by **Alexandru Stanciu (NISHIAI)**, Timișoara, Romania.
 
 ## Customer support
 
@@ -11,46 +11,22 @@ NISHIAI products are made and sold by **Alexandru Stanciu (NISHIAI)**, Timișoar
 
 We reply within 2 business days.
 
-## What we sell
+## Everything is free
 
-Small local-first software products (see the [product list](README.md)):
-Chrome extensions such as Table Exporter, the CSV Viewer app and the PDF batch-to-Excel tool.
-Each product has a free version. Where a **Pro license** is offered, it unlocks extra features
-and is sold as a digital license (one-time purchase or subscription, as shown at checkout).
-No physical goods are shipped.
-
-Payments are processed securely by Stripe. Your card statement shows **NISHIAI**.
-
-## Refund policy
-
-- **14-day money-back guarantee.** If a Pro license does not work for you, email us within
-  14 days of purchase and we refund the full amount — no questions asked.
-- Refunds go back to the original payment method, usually within 5–10 business days
-  (depending on your bank).
-- After 14 days, refunds are at our discretion, for example if a product stops working
-  because of a defect we cannot fix.
-
-## Cancellation (subscriptions)
-
-You can cancel a subscription at any time from the link in your purchase email, or by
-emailing us. Cancellation stops future charges; you keep Pro access until the end of the
-period already paid.
-
-## Disputes
-
-Please contact us before opening a dispute with your bank — most issues are solved
-within a day.
+All products in this repository (see the [product list](README.md)) are free to use.
+There is no paid version, no license key and no subscription, and nothing here asks for
+card details. If you ever see one of these products asking for money, please tell us.
 
 ## Privacy
 
 The products do not collect personal data; processing happens locally on your device.
-See each product's privacy policy, e.g. [Table Exporter](store/table-exporter/PRIVACY.md).
+The one exception is the optional family test of the bedtime web app, described in its
+[privacy policy](https://luminita.publimag.ro/confidentialitate.html).
+See also each product's privacy policy, e.g. [Table Exporter](store/table-exporter/PRIVACY.md).
 
 ---
 
-## Suport, rambursări și termeni (RO)
+## Suport și termeni (RO)
 
-Contact: **andifreelancer2@gmail.com**. Licențele Pro au **garanție de rambursare 14 zile**,
-fără întrebări: scrie-ne în 14 zile de la cumpărare și returnăm integral suma, pe metoda de
-plată folosită. Abonamentele se pot anula oricând; accesul Pro rămâne până la finalul
-perioadei plătite. Plățile sunt procesate de Stripe; pe extras apare **NISHIAI**.
+Contact: **andifreelancer2@gmail.com**. Toate produsele sunt gratuite: nu există versiune cu
+plată, licență sau abonament. Dacă vezi vreodată că unul dintre ele cere bani, scrie-ne.
