@@ -311,7 +311,7 @@ async def part_3_traseu_animale(b, dev):
     await pg4.wait_for_function("window.__jl.phase==='gn'", timeout=2000)
     check(await pg4.evaluate("window.__jl.phase==='gn'"), "după inactivitate pe poveste, trece automat la Noapte bună")
     await pg4.reload(); await pg4.wait_for_timeout(600)
-    check(await pg4.evaluate("document.querySelector('#secSel [data-v=\"a\"]').getAttribute('aria-pressed')") == "true" and "Pisica" in await pg4.text_content("#cName"), "secțiunea aleasă rămâne salvată")
+    check(await pg4.evaluate("document.querySelector('#secSel [data-v=\"a\"]').getAttribute('aria-pressed')") == "true" and await pg4.text_content("#cName") in seen_a - {"Pisica"}, "secțiunea aleasă rămâne salvată, iar în seara următoare vine alt animal")
     check(not pg4.errs, f"fără erori în modul deget ales ({pg4.errs[:3]})")
     await ctx4.close()
 
