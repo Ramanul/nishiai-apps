@@ -1,11 +1,11 @@
 # Testul cu 15 familii — cum se face
 
-Scopul: înainte de reclame, aflăm de la părinți reali dacă Luminița e folosită seară de seară, dacă merge fără probleme și dacă ar plăti pentru ea.
+Scopul: înainte de reclame, aflăm de la părinți reali dacă Luminița e folosită seară de seară, dacă merge fără probleme și dacă ar susține-o de bunăvoie. Aplicația e gratuită pentru toată lumea (din 24.12.2026).
 Nu promitem nimic despre somn: întrebăm doar cum a decurs seara.
 
 ## 1. Pregătire (o dată)
 
-1. Creezi codurile (deblochează tot jocul și pornesc întrebările pentru părinți):
+1. Creezi codurile (pornesc doar întrebările pentru părinți; jocul e oricum gratuit):
    `cd jocul-linistii-licente` → `node scripts/coduri_testeri.mjs --count 15`
    Lista ajunge DOAR în `Documente\Luminita-testare\coduri-testeri-<data>.txt`. Nu o publica și nu o pune în repo.
 2. Dai fiecărei familii un cod, cu mesajul de mai jos. Nu nota cine ce cod a primit și, după ce familia confirmă că a intrat, șterge mesajul cu codul din WhatsApp: altfel istoricul leagă numele de răspunsuri.
@@ -15,7 +15,7 @@ Nu promitem nimic despre somn: întrebăm doar cum a decurs seara.
 - Deschide luminita.publimag.ro în Chrome sau Safari, apoi „Pentru părinți” → introduce codul.
 - Seara joacă normal cu copilul. Întrebările NU apar la culcare.
 - După ce copilul a adormit (dublă atingere pe ecranul negru) sau a doua zi, la „Pentru părinți” apare cardul „Testare · seara N”: 3 întrebări, sub 30 de secunde, sau „Sari peste” (care nu trimite nimic).
-- După 14 seri (sau 13 zile de la prima) apare chestionarul final: ar mai folosi, ar plăti 3,99 €, ar recomanda, ce ar schimba.
+- După 14 seri (sau 13 zile de la prima) apare chestionarul final: ar mai folosi, ar susține cu o sumă mică de bunăvoie, ar recomanda, ce ar schimba.
 
 ## 3. Unde ajung răspunsurile
 
@@ -32,7 +32,7 @@ Raportul se salvează în `Documente\Luminita-testare\raport-<data>.md` și dă 
 | Măsură | GO | Repară și retestează | STOP |
 |---|---|---|---|
 | Familii cu ≥5 seri răspunse | ≥9 din 15 | 5–8 | <5 |
-| „Ați plăti 3,99 €?” = Da | ≥6 | 3–5 | <3 |
+| „Ați susține cu o sumă mică, de bunăvoie?” = Da | ≥6 | 3–5 | <3 |
 | Seri cu probleme („Nu” = 1, „Parțial” = ½, din serile cu răspuns) | <15% | 15–30% | >30% |
 
 Serile neterminate apar separat („abandon”): copilul poate adormi înainte de final, deci nu intră în decizie.
@@ -54,7 +54,7 @@ Dacă o familie cere ștergerea mai devreme: amprenta codului ei e în lista de 
 
 > Bună! Fac un joc de seară pentru copii, „Luminița adoarme”: 1–3 minute liniștite înainte de culcare, fără reclame și fără cont. Caut 15 familii care să-l folosească 2 săptămâni și să-mi spună sincer cum a fost.
 >
-> Ce primești: tot jocul deblocat, gratuit (24 de constelații și 8 animale care dorm, cu poveștile lor).
+> Jocul e gratuit pentru toată lumea: 24 de constelații și 8 animale care dorm, cu poveștile lor.
 > Ce te rog: după fiecare seară, la „Pentru părinți” apar 3 întrebări scurte (sub 30 de secunde, poți și sări peste). La final, încă 4 întrebări.
 >
 > Cum începi:

@@ -23,45 +23,20 @@ Trimite linkul la 5–10 părinți cu copii de 3–8 ani (prieteni, familie, un 
 2. A ajuns Luminița acasă? Din câte încercări?
 3. Nivelul „Normal” a fost prea ușor, bun sau prea greu?
 4. Ați citit povestea la final? I-a plăcut copilului?
-5. Ați plăti 3,99 € pentru toate cele 24? De ce da / de ce nu?
+5. Ați susține jocul cu o sumă mică, de bunăvoie? De ce da / de ce nu?
 
 **Poarta de decizie (stabilită înainte, nu după):**
-- ≥ 3 din 10 familii revin în seara a 3-a **și** ≥ 2 ar plăti → treci la P3.
+- ≥ 3 din 10 familii revin în seara a 3-a **și** ≥ 2 l-ar susține de bunăvoie → treci la P4.
 - Altfel: ajustăm pragurile / ideea sau ne oprim, fără cheltuieli.
 
 ---
 
-## P3 · Plata — ✅ refăcut 30 nov. 2026 + Worker coduri unice (1 dec. 2026)
+## P3 · Plata — ❌ scoasă pe 24 decembrie 2026
 
-**Actualizat 2 dec. 2026 — Stripe Managed Payments + Worker coduri unice activi:** produs `prod_ViuKrdTPRsFmBG` (cod fiscal `txcd_10201003`), 3,99 EUR cu TVA inclus, link https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601 (`STRIPE_PAYMENT_LINK_ID = plink_1UhWqF3WLXNqpLDM3E1UI3nh`). Vânzătorul înregistrat e Link (Stripe): calculează și virează TVA-ul, trimite chitanța/factura pe e-mail, gestionează disputele. Pe extras: `LINK.COM* NISHIAI`. Clienții își văd comenzile în contul Link (https://link.com); rambursări și prin https://support.link.com/topics/sold-through-link. Redirect după plată spre `https://ramanul.github.io/nishiai-apps/?session_id={CHECKOUT_SESSION_ID}` (Worker-ul `jocul-linistii-licente` emite cod unic în Cloudflare D1; codul vechi `#cod-...` rămâne compatibil). Linkul vechi fără Managed Payments (`14A7sEdcu70E…`) se dezactivează dacă nu s-a dezactivat deja.
+Decizia lui Alexandru: Luminița e gratuită pentru toată lumea. Din aplicație au fost scoase prețul, butonul de cumpărare, poarta de cumpărare și revenirea de după plată. Istoricul configurării Stripe rămâne în git.
 
-Vechiul cont (închis): produs `prod_ViRXPmjOadtO43`, link `buy.stripe.com/3cI14…` — nu mai funcționează.
-
-De verificat de Alexandru în Stripe Dashboard înainte de publicare:
-- Webhook-ul `https://jocul-linistii-licente.andifreelancer2.workers.dev/stripe-webhook` este activ (`checkout.session.completed` + `checkout.session.async_payment_succeeded`) și Payment Link-ul face redirect la `?session_id={CHECKOUT_SESSION_ID}`.
-- O plată reală de test de 3,99 € confirmă emiterea codului unic și deblocarea pe al doilea telefon.
-
-Pașii de mai jos rămân ca referință.
-
-### Referință: cum s-a configurat
-
-Contul tău Stripe e deja activ (persoană fizică, EUR).
-
-1. **Varianta recomandată — Stripe Managed Payments** (Stripe devine vânzătorul legal și se ocupă de TVA în UE). Dashboard → caută „Managed Payments” → cere acces. România și categoria „video games / software” sunt acceptate; aprobarea e o verificare a Stripe.
-   Fără Managed Payments: ești tu vânzătorul și TVA-ul pentru conținut digital vândut în UE e responsabilitatea ta — întreabă un contabil înainte.
-2. **Product catalog → Add product**: „Jocul liniștii — pachetul complet / The Quiet Game — full pack”, plată unică, preț **3,99 EUR** (decizia de preț e a ta).
-3. **Payment Links → New** pentru produsul de mai sus:
-   - colectează e-mailul clientului;
-   - **After payment → Don't show confirmation page → Redirect to your website**:
-     `https://ramanul.github.io/nishiai-apps/#cod-` + codul de deblocare (codul e doar în conversația cu Claude, **nu în repo** — repo-ul e public)
-4. Trimite-mi linkul de plată (`https://buy.stripe.com/…`). Eu îl pun în `PAY.url`, reconstruiesc, rulez testele și public.
-
-**Criterii de acceptanță**
-- [ ] O constelație blocată arată butonul „Deblochează toate cele 24 · 3,99 €”, care deschide pagina Stripe.
-- [ ] O plată de test (modul test Stripe) întoarce în joc cu toate constelațiile deblocate.
-- [ ] La „Pentru părinți” apare codul, ca să poată fi folosit și pe alt telefon.
-
-Codul de deblocare nu se scrie în repo și nu se pune în postări. Dacă se răspândește, schimbăm codul și `CODE_HASH`.
+De făcut de Alexandru, în contul lui Stripe:
+- [ ] dezactivează linkul de plată „Jocul liniștii — pachetul complet” (aplicația nu mai trimite pe nimeni acolo).
 
 ---
 
@@ -94,7 +69,7 @@ Reguli pentru toate postările:
 >
 > No account, no ads, no tracking, runs in the browser: https://ramanul.github.io/nishiai-apps/
 >
-> Two constellations and one sleepy animal are free. I'd love honest feedback, especially on whether the difficulty feels right on your phone.
+> All 24 constellations and 8 sleepy animals are free. I'd love honest feedback, especially on whether the difficulty feels right on your phone.
 
 ### TikTok / Reels — clip de 15 s (fără voce)
 
@@ -112,5 +87,4 @@ Descriere: `Joc de seară pentru copii: luminița coboară doar când e liniște
 ## Ce **nu** e inclus (sau e parțial)
 
 - Google Play (decis: amânat).
-- Verificarea stării de deblocare în browser: deblocarea se reține local în `localStorage` (limită cunoscută, acceptată pentru v1), iar emiterea și verificarea codurilor unice rulează pe server prin Cloudflare Worker + D1 (`jocul-linistii-licente`).
 - Clipurile scurte animate (`media/jocul-linistii-short.mp4` și `media/the-quiet-game-short.mp4`) sunt generate; rămâne opțional un clip filmat direct pe ecranul telefonului după P2.

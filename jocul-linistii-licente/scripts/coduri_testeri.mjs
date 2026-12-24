@@ -41,7 +41,7 @@ writeFileSync(sqlFile, `INSERT INTO licenses (code, session_id, created_at, stat
 const lines = [
   `Coduri de tester Luminița — ${now.slice(0, 10)} (${count} bucăți). NU le publica și nu le pune în repo.`,
   'Fiecare familie primește un cod. Nu nota lângă cod cine l-a primit și șterge mesajul cu codul din WhatsApp după ce familia a intrat: așa răspunsurile rămân fără nume.',
-  'Codul deblochează tot jocul și pornește întrebările scurte pentru părinți.',
+  'Jocul e gratuit pentru toți; codul doar pornește întrebările scurte pentru părinți.',
   'Coloana din dreapta = familia din raport (aceeași amprentă), utilă doar dacă o familie îți scrie despre o problemă.',
   '',
   // Same as the Worker: sha256Hex(code).slice(0, 12).

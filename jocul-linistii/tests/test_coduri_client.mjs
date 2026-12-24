@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import { webcrypto } from 'node:crypto';
 
 import { createHandler } from '../../jocul-linistii-licente/src/index.js';
-import { computeStripeHmacHex, sha256Hex } from '../../jocul-linistii-licente/src/crypto.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -152,15 +151,13 @@ function bootClient({
   clipboard = { writeText: async (text) => { clipboard.copied = text; } },
   shareFn = null,
   initialStorage = {},
-  replaceCodeHash = null,
   fastTimers = true,
 } = {}) {
   const storage = new Map(Object.entries(initialStorage));
   const ids = [
     'sky', 'sub', 'cMove', 'cSound', 'cTouch', 'start', 'pnote', 'secSel', 'lPick', 'prevC', 'cName',
     'nextC', 'dur', 'lvl', 'modeSel', 'micNote', 'go', 'inst', 'storyAt', 'breathOn', 'waveOn', 'nights',
-    'pack', 'packMsg', 'packBtn', 'gate', 'gateQ', 'gateF', 'gateIn', 'gateMsg', 'buyBtn',
-    'unlockState', 'copyCode', 'codeF', 'codeIn', 'codeMsg', 'lost', 'shareBtn', 'shareFoot', 'shareMsg', 'bills', 'lang', 'hint',
+    'unlockState', 'copyCode', 'codeF', 'codeIn', 'codeMsg', 'shareBtn', 'shareFoot', 'shareMsg', 'lang', 'hint',
     'srSleep', 'bhud', 'bStop', 'skipB', 'hud', 'prog', 'stop', 'pre', 'preName', 'preT',
     'preF', 'preGo', 'preBack', 'end', 'endTxt', 'endStory', 'stT', 'stF', 'gnBtn',
   ];
@@ -172,8 +169,6 @@ function bootClient({
   const detailsEl = new FakeElement('details');
   elements.get('start')._details = detailsEl;
   elements.get('copyCode').hidden = true;
-  elements.get('gate').hidden = true;
-  elements.get('buyBtn').hidden = true;
   elements.get('shareMsg').hidden = true;
 
   // Populate segmented button children expected by init code
@@ -198,8 +193,6 @@ function bootClient({
   const dataTElements = [];
   elements.get('copyCode').dataset.t = 'copy';
   dataTElements.push(elements.get('copyCode'));
-  elements.get('bills').dataset.t = 'bills';
-  dataTElements.push(elements.get('bills'));
 
   const currentUrl = new URL(url);
   const locationObj = {
@@ -247,13 +240,7 @@ function bootClient({
     addEventListener() {},
   };
 
-  let scriptCode = extractScript(BUILT_HTML);
-  if (replaceCodeHash) {
-    scriptCode = scriptCode.replace(
-      `const CODE_HASH = '${PROD_LEGACY_HASH}';`,
-      `const CODE_HASH = '${replaceCodeHash}';`
-    );
-  }
+  const scriptCode = extractScript(BUILT_HTML);
 
   const sandbox = {
     URL,
@@ -352,12 +339,22 @@ function test(name, fn) {
   tests.push({ name, fn });
 }
 
+/** Every figure the arrows can reach in one section, starting from the current one. */
+async function playableNames(client) {
+  const seen = new Set();
+  for (let i = 0; i < 40; i += 1) {
+    seen.add(client.elements.get('cName').textContent);
+    assert.equal(client.elements.get('go').hidden, false, 'Start must stay available on every figure');
+    await client.elements.get('nextC').dispatch('click');
+  }
+  return seen;
+}
+
 // 1. Build & config integrity
-test('built index.html has single Worker URL constant, preserves CODE_HASH, and wrangler.toml has D1 UUID', () => {
+test('built index.html has a single Worker URL constant and wrangler.toml has D1 UUID', () => {
   const matches = BUILT_HTML.match(/jocul-linistii-licente\.andifreelancer2\.workers\.dev/g) || [];
   assert.equal(matches.length, 1, `Expected Worker URL in ONE constant, found ${matches.length}`);
   assert.ok(BUILT_HTML.includes(`const LICENSE_API = '${EXPECTED_API}';`));
-  assert.ok(BUILT_HTML.includes(`const CODE_HASH = '${PROD_LEGACY_HASH}';`));
   assert.ok(!/sk_live_|rk_live_|whsec_/.test(BUILT_HTML), 'No Stripe secrets in built HTML');
 
   const wranglerToml = fs.readFileSync(WRANGLER_TOML_PATH, 'utf8');
@@ -369,135 +366,69 @@ test('built index.html has single Worker URL constant, preserves CODE_HASH, and 
   );
 });
 
-// 2. Normal load makes zero external requests
-test('normal page load without session_id or #cod- makes zero fetch calls', async () => {
+// 2. No trace of selling is left in anything the visitor can open
+test('published pages contain no price, checkout link or purchase wording', () => {
+  const root = path.resolve(__dirname, '..');
+  for (const page of ['index.html', 'termeni.html', 'confidentialitate.html', 'sw.js']) {
+    const txt = fs.readFileSync(path.join(root, page), 'utf8');
+    const hit = txt.match(/stripe|link\.com|3[.,]99|€|ramburs|refund|factur|invoice|deblocheaz|jl-unlocked|session_id|packBtn|buyBtn/i);
+    assert.equal(hit, null, `${page} still mentions "${hit && hit[0]}"`);
+  }
+});
+
+// 3. Empty storage: everything is playable, no network
+test('fresh phone: all 24 constellations and 8 animals are playable without a code or a request', async () => {
   const calls = [];
   const client = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/',
-    fetchImpl: async (url) => {
-      calls.push(url);
-      throw new Error('should not be called');
-    },
+    url: 'https://luminita.publimag.ro/',
+    fetchImpl: async (url) => { calls.push(url); throw new Error('should not be called'); },
   });
   await client.waitIdle();
+  assert.equal((await playableNames(client)).size, 24);
+  const animals = bootClient({ url: 'https://luminita.publimag.ro/', initialStorage: { 'jl-sec': 'a' } });
+  assert.equal((await playableNames(animals)).size, 8);
   assert.equal(calls.length, 0);
-  assert.equal(client.window.__jl.unlocked, false);
   assert.equal(client.details.open, false);
+  assert.ok(client.elements.get('unlockState').textContent.includes('Totul e gratuit'));
+  assert.equal(client.elements.get('codeF').hidden, false);
+  assert.equal(client.elements.get('copyCode').hidden, true);
 });
 
-// 3. ?session_id=cs_... flow fetches unique code, shows prominently, copies, unlocks, strips URL
-test('session_id flow calls GET /cod, shows unique code prominently with copy + RO text, unlocks and strips URL', async () => {
-  const calls = [];
-  const client = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/?utm=ok&session_id=cs_live_paidSession123456',
-    lang: 'ro-RO',
-    fetchImpl: async (url, opts) => {
-      calls.push({ url, opts });
-      return new Response(JSON.stringify({ code: 'K7M9-P3Q2-W8X4', status: 'active' }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    },
-  });
-  await client.waitIdle(80);
-
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, `${EXPECTED_API}/cod?session_id=cs_live_paidSession123456`);
-  assert.equal(calls[0].opts.method, 'GET');
-
-  assert.equal(client.window.__jl.unlocked, true);
-  assert.equal(client.storage.get('jl-unlocked'), '1');
-  assert.equal(client.storage.get('jl-code'), 'K7M9-P3Q2-W8X4');
-  assert.equal(client.details.open, true);
-
-  const unlockText = client.elements.get('unlockState').textContent;
-  assert.ok(unlockText.includes('Notează codul, îți trebuie pe alt telefon'), `Got: ${unlockText}`);
-  assert.ok(unlockText.includes('K7M9-P3Q2-W8X4'), `Got: ${unlockText}`);
-  const codeBox = client.elements.get('unlockState').children.find((el) => el.id === 'codeVal');
-  assert.ok(codeBox && codeBox.className === 'codebox' && codeBox.textContent === 'K7M9-P3Q2-W8X4');
-
-  assert.equal(client.elements.get('copyCode').hidden, false);
-  assert.equal(client.elements.get('copyCode').textContent, 'Copiază codul');
-  assert.equal(client.elements.get('pack').hidden, true);
-  assert.equal(client.elements.get('codeF').hidden, true);
-  assert.equal(client.elements.get('lost').hidden, true);
-
-  // URL has session_id stripped while keeping utm=ok
-  assert.ok(!client.location.search.includes('session_id'), `URL still has session_id: ${client.location.href}`);
-  assert.equal(client.location.search, '?utm=ok');
-
-  // Clicking "Copiază codul" copies the unique code
-  await client.elements.get('copyCode').dispatch('click');
-  assert.equal(client.clipboard.copied, 'K7M9-P3Q2-W8X4');
-  assert.ok(client.elements.get('codeMsg').textContent.includes('Codul e copiat.'));
+// 4. Phones that unlocked the old pack keep working and see no test wording
+test('old jl-unlocked / non-tester jl-code storage is harmless', async () => {
+  const client = bootClient({ initialStorage: { 'jl-unlocked': '1', 'jl-code': 'OLD-CODE-1234' } });
+  await client.waitIdle();
+  assert.equal((await playableNames(client)).size, 24);
+  assert.ok(!client.elements.get('unlockState').textContent.includes('OLD-CODE-1234'));
 });
 
-// 4. ?session_id retries transient 502 once and succeeds
-test('session_id flow retries transient 502 and unlocks on retry', async () => {
-  let tries = 0;
-  const client = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/?session_id=cs_live_retrySession9999',
-    fetchImpl: async () => {
-      tries += 1;
-      if (tries === 1) return new Response(JSON.stringify({ error: 'upstream_error' }), { status: 502 });
-      return new Response(JSON.stringify({ code: 'Q4R8-T2V6-Y9Z3', status: 'active' }), { status: 200 });
-    },
-  });
-  await client.waitIdle(120);
-  assert.equal(tries, 2);
-  assert.equal(client.window.__jl.unlocked, true);
-  assert.equal(client.storage.get('jl-code'), 'Q4R8-T2V6-Y9Z3');
-  assert.ok(!client.location.search.includes('session_id'));
-});
-
-// 5. ?session_id keeps URL intact on failure so reload can retry
-test('session_id flow keeps session_id in URL and shows error when Worker is down', async () => {
-  let tries = 0;
-  const client = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/?session_id=cs_live_downSession1234',
-    fetchImpl: async () => {
-      tries += 1;
-      throw new Error('network down');
-    },
-  });
-  await client.waitIdle(150);
-  assert.equal(tries, 3);
-  assert.equal(client.window.__jl.unlocked, false);
-  assert.equal(client.details.open, true);
-  assert.ok(client.location.search.includes('session_id=cs_live_downSession1234'));
-  assert.ok(client.elements.get('codeMsg').textContent.includes('Nu am putut prelua codul'));
-});
-
-// 6. Invalid session_id format does not call Worker
-test('invalid session_id query param is ignored without calling Worker', async () => {
+// 5. Old return-from-payment links just open the app
+test('old ?session_id= links open the app without calling the server', async () => {
   let called = 0;
   const client = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/?session_id=bogus_123',
-    fetchImpl: async () => {
-      called += 1;
-      return new Response('{}', { status: 200 });
-    },
+    url: 'https://luminita.publimag.ro/?session_id=cs_live_oldPaidSession1234',
+    fetchImpl: async () => { called += 1; return new Response('{}', { status: 200 }); },
   });
   await client.waitIdle();
   assert.equal(called, 0);
-  assert.equal(client.window.__jl.unlocked, false);
+  assert.equal(client.elements.get('go').hidden, false);
 });
 
 // 7. Manual unique code entry via POST /verifica
-test('manual code entry verifies via Worker POST /verifica and unlocks on valid=true', async () => {
+test('manual test code is checked via POST /verifica and starts the family test', async () => {
   const calls = [];
   const client = bootClient({
     fetchImpl: async (url, opts) => {
       calls.push({ url, opts });
       const body = JSON.parse(opts.body);
-      return new Response(JSON.stringify({ valid: body.code === 'K7M9-P3Q2-W8X4' }), { status: 200 });
+      return new Response(JSON.stringify(body.code === 'K7M9-P3Q2-W8X4' ? { valid: true, tester: true } : { valid: false }), { status: 200 });
     },
   });
 
   // Wrong code first
   client.elements.get('codeIn').value = 'gresit-1234';
   await client.elements.get('codeF').dispatch('submit');
-  assert.equal(client.window.__jl.unlocked, false);
+  assert.equal(client.storage.has('jl-code'), false);
   assert.equal(client.elements.get('codeMsg').textContent, 'Codul nu e corect.');
 
   // Valid unique code
@@ -506,9 +437,13 @@ test('manual code entry verifies via Worker POST /verifica and unlocks on valid=
   assert.equal(calls.length, 2);
   assert.equal(calls[1].url, `${EXPECTED_API}/verifica`);
   assert.equal(calls[1].opts.method, 'POST');
-  assert.equal(client.window.__jl.unlocked, true);
+  assert.equal(client.storage.get('jl-tester'), '1');
   assert.equal(client.storage.get('jl-code'), 'K7M9-P3Q2-W8X4');
+  assert.ok(client.elements.get('unlockState').textContent.includes('K7M9-P3Q2-W8X4'));
+  assert.equal(client.elements.get('codeF').hidden, true);
   assert.equal(client.elements.get('copyCode').hidden, false);
+  await client.elements.get('copyCode').dispatch('click');
+  assert.equal(client.clipboard.copied, 'K7M9-P3Q2-W8X4');
 });
 
 // 8. Manual entry handles 429 rate limiting clearly
@@ -518,171 +453,60 @@ test('manual code entry shows rate-limit message on HTTP 429', async () => {
   });
   client.elements.get('codeIn').value = 'ABCD-EFGH-JKLM';
   await client.elements.get('codeF').dispatch('submit');
-  assert.equal(client.window.__jl.unlocked, false);
+  assert.equal(client.storage.has('jl-code'), false);
   assert.ok(client.elements.get('codeMsg').textContent.includes('Prea multe încercări'));
 });
 
-// 9. Worker DOWN (network error) -> falls back to local CODE_HASH so OLD common code works offline
-test('Worker down (network error) falls back to local CODE_HASH so old common code works offline', async () => {
-  const oldCode = 'LINISTE-VECHI-2026';
-  const oldHash = await sha256Hex(oldCode.replace(/[^A-Z0-9]/g, ''));
-
-  const client = bootClient({
-    replaceCodeHash: oldHash,
-    fetchImpl: async () => {
-      throw new TypeError('Failed to fetch');
-    },
-  });
-
-  // Non-matching code while Worker is down shows server-unreachable message
-  client.elements.get('codeIn').value = 'ALT-COD-9999';
-  await client.elements.get('codeF').dispatch('submit');
-  assert.equal(client.window.__jl.unlocked, false);
-  assert.ok(client.elements.get('codeMsg').textContent.includes('Nu am putut contacta serverul'));
-
-  // Old common code unlocks offline via local SHA-256 CODE_HASH fallback
-  client.elements.get('codeIn').value = oldCode.toLowerCase();
-  await client.elements.get('codeF').dispatch('submit');
-  assert.equal(client.window.__jl.unlocked, true);
-  assert.equal(client.storage.get('jl-unlocked'), '1');
-  assert.equal(client.storage.get('jl-code'), oldCode);
+// 9. Server down: clear message, nothing saved, the app itself is unaffected
+test('server down (network error or HTTP 503): clear message, no code saved, everything still playable', async () => {
+  for (const fetchImpl of [
+    async () => { throw new TypeError('Failed to fetch'); },
+    async () => new Response('Service Unavailable', { status: 503 }),
+  ]) {
+    const client = bootClient({ fetchImpl });
+    client.elements.get('codeIn').value = 'ALT-COD-9999';
+    await client.elements.get('codeF').dispatch('submit');
+    assert.ok(client.elements.get('codeMsg').textContent.includes('Nu am putut contacta serverul'));
+    assert.equal(client.storage.has('jl-code'), false);
+    assert.equal((await playableNames(client)).size, 24);
+  }
 });
 
-// 10. Worker DOWN (HTTP 503) -> local CODE_HASH fallback unlocks old code
-test('Worker down (HTTP 503) falls back to local CODE_HASH for old common code', async () => {
-  const oldCode = 'VECHI-503-OK';
-  const oldHash = await sha256Hex(oldCode.replace(/[^A-Z0-9]/g, ''));
-
-  const client = bootClient({
-    replaceCodeHash: oldHash,
-    fetchImpl: async () => new Response('Service Unavailable', { status: 503 }),
-  });
-
-  client.elements.get('codeIn').value = oldCode;
+// 10. A valid code that is not a test code is no longer needed
+test('valid non-test code: says it is no longer needed and stores nothing', async () => {
+  const client = bootClient({ fetchImpl: async () => new Response(JSON.stringify({ valid: true }), { status: 200 }) });
+  client.elements.get('codeIn').value = 'VECHI-1234';
   await client.elements.get('codeF').dispatch('submit');
-  assert.equal(client.window.__jl.unlocked, true);
-  assert.equal(client.storage.get('jl-code'), oldCode);
+  assert.equal(client.elements.get('codeMsg').textContent, 'Nu mai ai nevoie de cod: totul e gratuit.');
+  assert.equal(client.storage.has('jl-code'), false);
+  assert.equal(client.storage.has('jl-tester'), false);
 });
 
-// 11. Legacy #cod-<COD> redirect path works both online and offline (Worker down)
-test('legacy #cod-<COD> redirect path works with Worker up, Worker down, and rejects wrong code', async () => {
-  const oldCode = 'VECHI-HASH-REDIRECT';
-  const oldHash = await sha256Hex(oldCode.replace(/[^A-Z0-9]/g, ''));
-
-  // 11a. Worker UP
-  const cUp = bootClient({
-    url: `https://ramanul.github.io/nishiai-apps/#cod-${oldCode}`,
-    replaceCodeHash: oldHash,
-    fetchImpl: async () => new Response(JSON.stringify({ valid: true }), { status: 200 }),
-  });
-  await cUp.waitIdle(60);
-  assert.equal(cUp.window.__jl.unlocked, true);
-  assert.equal(cUp.details.open, true);
-  assert.equal(cUp.location.hash, '');
-
-  // 11b. Worker DOWN (offline fallback)
-  const cDown = bootClient({
-    url: `https://ramanul.github.io/nishiai-apps/#cod-${oldCode}`,
-    replaceCodeHash: oldHash,
-    fetchImpl: async () => { throw new Error('offline'); },
-  });
-  await cDown.waitIdle(60);
-  assert.equal(cDown.window.__jl.unlocked, true);
-  assert.equal(cDown.details.open, true);
-  assert.equal(cDown.location.hash, '');
-
-  // 11c. Wrong code in #cod- stays locked and preserves hash
-  const cBad = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/#cod-GRESIT-1',
-    replaceCodeHash: oldHash,
-    fetchImpl: async () => new Response(JSON.stringify({ valid: false }), { status: 200 }),
-  });
-  await cBad.waitIdle(60);
-  assert.equal(cBad.window.__jl.unlocked, false);
-  assert.equal(cBad.location.hash, '#cod-GRESIT-1');
-});
-
-// 12. Full hermetic client <-> real Worker integration (webhook -> ?session_id -> second phone POST /verifica)
-test('end-to-end hermetic integration: real Worker webhook -> client ?session_id -> second phone manual verify', async () => {
+// 11. #cod-<COD> link for test families, against the real Worker code
+test('#cod- link with a real test code starts the family test; a wrong code stays in the address', async () => {
   const db = createInMemoryD1();
-  const webhookSecret = 'whsec_test_faza2_integration';
-  const legacyCode = 'OLD-BUYER-LEGACY';
-  const legacyHash = await sha256Hex(legacyCode.replace(/[^A-Z0-9]/g, ''));
-  const nowSec = 1796100000;
-  const worker = createHandler({ nowSec: () => nowSec });
-  const env = {
-    LICENSES_DB: db,
-    ALLOWED_ORIGIN,
-    LEGACY_CODE_HASH: legacyHash,
-    STRIPE_WEBHOOK_SECRET: webhookSecret,
-    STRIPE_SECRET_KEY: 'rk_test_unused',
-  };
-
-  // Step A: Stripe sends signed webhook for completed checkout session
-  const sessionId = 'cs_live_faza2EndToEnd001';
-  const payload = JSON.stringify({
-    id: 'evt_faza2_001',
-    type: 'checkout.session.completed',
-    data: {
-      object: {
-        id: sessionId,
-        payment_status: 'paid',
-        customer_details: { email: 'parinte@example.ro' },
-      },
-    },
-  });
-  const sigHex = await computeStripeHmacHex(webhookSecret, `${nowSec}.${payload}`);
-  const whRes = await worker.fetch(
-    new Request(`${EXPECTED_API}/stripe-webhook`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Stripe-Signature': `t=${nowSec},v1=${sigHex}`,
-      },
-      body: payload,
-    }),
-    env
-  );
-  assert.equal(whRes.status, 200);
-
-  // Wire client fetch directly to the real Worker handler with GitHub Pages Origin
+  await db.prepare("INSERT INTO licenses (code, session_id, created_at, status, customer_email_hash, payment_link) VALUES (?, ?, ?, 'active', NULL, 'tester')")
+    .bind('TSTR2345ABCD', 'tester:0001', '2026-12-05T00:00:00.000Z').run();
+  const worker = createHandler();
+  const env = { LICENSES_DB: db, ALLOWED_ORIGIN, LEGACY_CODE_HASH: PROD_LEGACY_HASH };
   const wiredFetch = (url, opts = {}) => {
     const headers = new Headers(opts.headers || {});
     headers.set('Origin', ALLOWED_ORIGIN);
     headers.set('CF-Connecting-IP', '198.51.100.77');
     return worker.fetch(new Request(url, { ...opts, headers }), env);
   };
+  const good = bootClient({ url: 'https://luminita.publimag.ro/#cod-TSTR-2345-ABCD', fetchImpl: wiredFetch });
+  await good.waitIdle(80);
+  assert.equal(good.storage.get('jl-tester'), '1');
+  assert.equal(good.storage.get('jl-code'), 'TSTR-2345-ABCD');
+  assert.equal(good.details.open, true);
+  assert.equal(good.location.hash, '');
 
-  // Step B: Phone 1 returns from Stripe with ?session_id=...
-  const phone1 = bootClient({
-    url: `https://ramanul.github.io/nishiai-apps/?session_id=${sessionId}`,
-    fetchImpl: wiredFetch,
-  });
-  await phone1.waitIdle(80);
-  assert.equal(phone1.window.__jl.unlocked, true);
-  const issuedCode = phone1.storage.get('jl-code');
-  assert.match(issuedCode, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
-  assert.ok(!phone1.location.search.includes('session_id'));
-  assert.ok(phone1.elements.get('unlockState').textContent.includes(issuedCode));
-
-  // Step C: Phone 2 (fresh storage) enters the unique code manually
-  const phone2 = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/',
-    fetchImpl: wiredFetch,
-  });
-  phone2.elements.get('codeIn').value = issuedCode.toLowerCase();
-  await phone2.elements.get('codeF').dispatch('submit');
-  assert.equal(phone2.window.__jl.unlocked, true);
-  assert.equal(phone2.storage.get('jl-code'), issuedCode);
-
-  // Step D: Phone 3 (old buyer) enters legacy shared code via real Worker
-  const phone3 = bootClient({
-    url: 'https://ramanul.github.io/nishiai-apps/',
-    fetchImpl: wiredFetch,
-  });
-  phone3.elements.get('codeIn').value = legacyCode;
-  await phone3.elements.get('codeF').dispatch('submit');
-  assert.equal(phone3.window.__jl.unlocked, true);
+  const bad = bootClient({ url: 'https://luminita.publimag.ro/#cod-GRESIT-1', fetchImpl: wiredFetch });
+  await bad.waitIdle(80);
+  assert.equal(bad.storage.has('jl-tester'), false);
+  assert.equal(bad.location.hash, '#cod-GRESIT-1');
+  assert.equal(bad.elements.get('go').hidden, false);
 });
 
 // 13. Share URL safety + multi-origin Pages.dev Worker integration
@@ -735,7 +559,6 @@ test('shareGame uses clean luminita.publimag.ro URL without leaking session/code
   const clientClip = bootClient({
     url: 'https://luminita.publimag.ro/?session_id=cs_live_LeakCheck123',
     clipboard: clipFallback,
-    fetchImpl: async () => new Response(JSON.stringify({ code: 'ABCD-2345-EFGH', status: 'active' }), { status: 200 }),
   });
   await clientClip.waitIdle(60);
   await clientClip.elements.get('shareBtn').dispatch('click');
