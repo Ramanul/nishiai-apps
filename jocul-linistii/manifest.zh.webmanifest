@@ -1,0 +1,38 @@
+{
+  "name": "小微光要睡啦",
+  "short_name": "小微光",
+  "description": "睡前安静小游戏：只有静悄悄的时候，小微光才会从星星上落下来，点亮一个真实的星座。免费、无广告、不用注册。",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2e",
+  "theme_color": "#120a2e",
+  "lang": "zh-Hans",
+  "categories": [
+    "kids",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

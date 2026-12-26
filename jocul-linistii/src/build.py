@@ -1,6 +1,7 @@
-"""Construiește index.html, lang/*.json și sw.js din surse (fără dependențe)."""
-import hashlib, json, pathlib, sys
+"""Construiește index.html, lang/*.json, <limbă>/index.html, manifest.*.webmanifest și sw.js din surse (fără dependențe)."""
+import hashlib, html, json, pathlib, sys
 
+SITE = "https://luminita.publimag.ro/"
 EXTRA_LANGS = ("es", "pt", "zh", "hi", "fr", "de")
 TEMPLATE_KEYS = {"fbH", "endTxt", "endTxtA", "nights", "cons", "consA"}
 FORBIDDEN_TERMS = ("stripe", "ko-fi", "kofi", "patreon", "paypal", "link.com")
@@ -83,6 +84,46 @@ print(
     f"index.html: {len(out)} bytes, {sum(1 for c in cons if not c.get('a'))} constelații, "
     f"{sum(1 for c in cons if c.get('a'))} animale, {2 + len(EXTRA_LANGS)} limbi"
 )
+
+# Pagina scurtă a fiecărei limbi (/es/, /zh/…): WhatsApp și Facebook citesc de aici titlul și descrierea în limba linkului
+# (nu rulează JavaScript), iar omul ajunge imediat în joc. Tot de aici vine numele aplicației instalate pe telefon.
+landing = json.loads((here / "landing.json").read_text(encoding="utf-8"))
+if tuple(landing) != ("ro", "en") + EXTRA_LANGS or any(not str(v).strip() for d in landing.values() for v in d.values()):
+    sys.exit("landing.json: limbi sau texte lipsă")
+base_manifest = json.loads((here.parent / "manifest.webmanifest").read_text(encoding="utf-8"))
+for code, d in landing.items():
+    tag = ui_extra[code]["meta"]["htmlLang"] if code in ui_extra else code
+    e = {k: html.escape(v, quote=True) for k, v in d.items()}
+    page = f"""<!DOCTYPE html>
+<html lang="{tag}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e['title']}</title>
+<meta name="description" content="{e['desc']}">
+<link rel="canonical" href="{SITE}{code}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}{code}/">
+<meta property="og:title" content="{e['title']}">
+<meta property="og:description" content="{e['desc']}">
+<meta property="og:image" content="{SITE}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{d['locale']}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#120a2e;font:20px system-ui,sans-serif}}a{{color:#e6f7ff;padding:24px}}</style>
+<script>location.replace('../?lang={code}'+location.hash)</script>
+</head>
+<body><a href="../?lang={code}">{e['title']}</a></body>
+</html>
+"""
+    (here.parent / code).mkdir(exist_ok=True)
+    (here.parent / code / "index.html").write_text(page, encoding="utf-8")
+    if code != "ro":  # româna rămâne în manifest.webmanifest, cel al aplicațiilor deja instalate
+        man = {**base_manifest, "name": d["name"], "short_name": d["short"], "description": d["desc"], "lang": tag}
+        (here.parent / f"manifest.{code}.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f"{len(landing)} pagini de limbă, {len(landing) - 1} manifeste")
 
 h = hashlib.sha256(out.encode("utf-8"))
 for chunk in generated_lang_bytes:

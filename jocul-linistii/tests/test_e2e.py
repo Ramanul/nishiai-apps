@@ -1,6 +1,6 @@
 """Test E2E pentru Jocul liniștii (Playwright + Chrome, telefon Android emulat).
 Rulare: python3 tests/test_e2e.py   (din folderul jocul-linistii; construiește întâi cu src/build.py)"""
-import asyncio, os, re, shutil, socket, subprocess, sys, tempfile, time, pathlib
+import asyncio, json, os, re, shutil, socket, subprocess, sys, tempfile, time, pathlib
 from concurrent.futures import ThreadPoolExecutor
 from playwright.async_api import async_playwright
 if hasattr(sys.stdout, "reconfigure"):
@@ -55,6 +55,7 @@ def _noise_wav():
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
             w.writeframes(b"".join(struct.pack("<h", int(rnd.gauss(0, 33))) for _ in range(16000 * 3)))
     return path
+LANGS = {"ro": "ro", "en": "en", "es": "es", "pt": "pt-BR", "zh": "zh-Hans", "hi": "hi", "fr": "fr", "de": "de"}  # codul nostru -> eticheta din <html lang>
 fails, notes = [], []
 def light(png):
     """(media canalului albastru, luminanța medie) a unei capturi, 0–255."""
@@ -128,7 +129,7 @@ async def part_1_start(b, dev):
             await pg.screenshot(path=str(ROOT / "tests/shots/ro_inapp_fb.png"))
             await pg.click("#inAppCopy"); await pg.wait_for_timeout(200)
             check(bool((await pg.text_content("#inAppMsg") or "").strip()) and "#" not in pg.url.split("?")[0][-1:], "„Copiază linkul” dă un mesaj și nu schimbă pagina")
-            await pg.click("#lang"); await pg.wait_for_timeout(200)
+            await pg.select_option("#langSel", "en"); await pg.wait_for_timeout(200)
             check((await pg.text_content("#inAppChrome") or "").strip() == "Open in browser" and await pg.is_visible("#inApp"), "avertismentul trece în engleză și rămâne vizibil")
             check(not pg.errs, f"fără erori JS în browserul din Facebook: {pg.errs[:2]}")
         await ctx.close()
@@ -211,7 +212,8 @@ async def part_1_start(b, dev):
     intro = await pg.evaluate("document.querySelector('[data-t=intro]').textContent")
     check("sperie" not in intro and "așteaptă" in intro, "textul nu mai spune că Luminița se sperie")
     # 4. Comutare în engleză
-    await pg.click("#lang")
+    await pg.select_option("#langSel", "en")
+    await pg.wait_for_function("document.documentElement.lang==='en'", timeout=8000)
     check(await pg.text_content("h1") == "Glimmer Falls Asleep", "comutare în engleză")
     en_txt = await pg.inner_text("#start")
     check("the quiet game" not in en_txt.lower() and "ritual" not in en_txt.lower(), "în engleză nu apar vechiul nume sau cuvântul ritual")
@@ -338,11 +340,11 @@ async def part_4_coduri_test(b, dev):
     await pg.evaluate("window.__shared=[];Object.defineProperty(navigator,'share',{configurable:true,value:d=>{window.__shared.push(d);return Promise.resolve();}});0")
     await pg.click("#shareBtn"); await pg.wait_for_timeout(100)
     sh = await pg.evaluate("window.__shared")
-    check(len(sh) == 1 and sh[0].get("url") == "https://luminita.publimag.ro/", f"shareBtn trimite URL-ul curat luminita.publimag.ro ({sh})")
+    check(len(sh) == 1 and sh[0].get("url") == "https://luminita.publimag.ro/ro/", f"shareBtn trimite adresa curată, în limba familiei ({sh})")
     await pg.evaluate("Object.defineProperty(navigator,'share',{configurable:true,value:undefined});window.__clip='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.__clip=t;return Promise.resolve();}}});0")
     await pg.click("#shareFoot"); await pg.wait_for_timeout(100)
     clip = await pg.evaluate("window.__clip")
-    check("https://luminita.publimag.ro/" in clip and "session_id" not in clip and await pg.is_visible("#shareMsg"), f"fallback clipboard copiază linkul curat și afișează confirmarea ({clip!r})")
+    check("https://luminita.publimag.ro/ro/" in clip and "session_id" not in clip and await pg.is_visible("#shareMsg"), f"fallback clipboard copiază linkul curat și afișează confirmarea ({clip!r})")
     check(not pg.errs, f"fără erori pe telefonul cu date vechi ({pg.errs[:3]})")
     await ctx.close()
     # 6c. Testul cu familii: întrebările apar doar cu cod de tester, după ieșirea din ecranul negru (Worker simulat)
@@ -598,6 +600,73 @@ async def part_7_pagini_instalare(b, dev):
     check(await pg.evaluate("window.__jl.phase") != "idle", "fără internet, jocul pornește")
     await ctx.set_offline(False)
     check(not pg.errs, f"fără erori în consolă în modul aplicație ({pg.errs[:3]})")
+    await ctx.close()
+
+async def part_8_limbi(b, dev):
+    # 11. Cele 8 limbi: linkul /xx/ duce în joc, în limba lui; nimic nu iese din telefonul îngust; povestea e în limba aleasă
+    names = {c: json.loads((ROOT / f"{'manifest' if c == 'ro' else 'manifest.' + c}.webmanifest").read_text(encoding="utf-8"))["name"] for c in LANGS}
+    small = {**dev, "viewport": {"width": 320, "height": 640}}
+    for code, tag in LANGS.items():
+        beta = code not in ("ro", "en")
+        ctx, pg = await new_page(b, small, block_mic=True, lang="en-US")
+        await pg.goto(f"http://localhost:{PORT}/{code}/")
+        await pg.wait_for_function(f"document.documentElement.lang==='{tag}' && window.__jl", timeout=8000)
+        await pg.wait_for_function(f"localStorage.getItem('jl-lang')==='{code}'", timeout=8000)
+        h1 = await pg.text_content("h1")
+        man = await pg.evaluate("fetch(document.querySelector('link[rel=manifest]').href).then(r=>r.json())")
+        check(h1 == names[code] == man["name"] and await pg.input_value("#langSel") == code, f"{code}: linkul /{code}/ deschide jocul în limba lui, iar aplicația instalată poartă același nume ({h1} / {man['name']})")
+        await pg.screenshot(path=str(ROOT / f"tests/shots/{code}_start.png"))
+        await pg.click("summary")
+        over = await pg.evaluate("[document.documentElement,document.getElementById('start')].map(e=>e.scrollWidth-e.clientWidth)")
+        clip = await pg.evaluate("[...document.querySelectorAll('#start button')].filter(x=>x.offsetParent&&x.scrollWidth>x.clientWidth+1).map(x=>x.textContent.trim())")
+        check(max(over) <= 1 and not clip, f"{code}: pe un telefon îngust (320 px) nimic nu iese din ecran ({over}, {clip})")
+        check(await pg.is_visible("#langNote") == beta and (not beta or (await pg.get_attribute("#langNote a", "href")) == "confidentialitate.html#contact"), f"{code}: nota „traducere nouă, scrie-ne” apare doar la limbile neverificate de vorbitori")
+        await pg.screenshot(path=str(ROOT / f"tests/shots/{code}_parinti.png"), full_page=True)
+        await pg.click('#storyAt button[data-v="A"]'); await pg.click("summary")
+        await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='pre'", timeout=8000)
+        want = json.loads((ROOT / f"lang/{code}.json").read_text(encoding="utf-8"))["stories"]["UMa"]["t"] if beta else ""
+        txt = await pg.text_content("#preT") or ""
+        check(len(txt) > 40 and (not beta or txt == want), f"{code}: povestea e în limba aleasă ({txt[:40]}…)")
+        await pg.screenshot(path=str(ROOT / f"tests/shots/{code}_poveste.png"))
+        check(not pg.errs and not pg.ext, f"{code}: fără erori și fără cereri în afară ({pg.errs[:2]} {pg.ext[:2]})")
+        await ctx.close()
+    # 12. Limba telefonului, fără link: hindi; prima vizită ajunge ca limba să meargă apoi și fără internet
+    ctx, pg = await new_page(b, dev, block_mic=True, lang="hi-IN")
+    await pg.goto(URL)
+    await pg.wait_for_function("caches.open('glimmer-lang').then(c=>c.match('lang/hi.json')).then(r=>!!r)", timeout=8000)
+    check(await pg.evaluate("document.documentElement.lang") == "hi" and await pg.evaluate("localStorage.getItem('jl-lang')") is None, "telefon în hindi: jocul pornește în hindi, fără să fixeze limba")
+    check(await pg.evaluate("navigator.serviceWorker.ready.then(r=>!!r.active)"), "service worker-ul e gata după prima vizită")
+    await ctx.set_offline(True); await pg.reload()
+    await pg.wait_for_function("window.__jl && document.documentElement.lang==='hi'", timeout=8000)
+    await pg.click("summary"); await pg.click('#storyAt button[data-v="A"]'); await pg.click("summary")
+    await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='pre'", timeout=8000)
+    hi = json.loads((ROOT / "lang/hi.json").read_text(encoding="utf-8"))["stories"]["UMa"]["t"]
+    check(await pg.text_content("#preT") == hi, "după o singură vizită, povestea în hindi se deschide și fără internet")
+    # 13. Fără internet, o limbă nedescărcată: rămâne limba de acum, cu mesaj clar
+    await pg.click("#preBack"); await pg.select_option("#langSel", "fr")
+    await pg.wait_for_function("!document.getElementById('shareMsg').hidden", timeout=8000)
+    check(await pg.input_value("#langSel") == "hi" and "इंटरनेट" in (await pg.text_content("#shareMsg") or ""), "limbă nedescărcată, fără internet: rămâne hindi și spune de ce")
+    await ctx.close()
+    # 14. Găzduirea răspunde 200 cu pagina în loc de pachet: nu se salvează și jocul trece în engleză
+    ctx, pg = await new_page(b, dev, block_mic=True, lang="es-ES")
+    await pg.route("**/lang/es.json", lambda r: r.fulfill(status=200, content_type="text/html", body="<!DOCTYPE html><title>x</title>"))
+    await pg.goto(URL); await pg.wait_for_function("document.documentElement.lang==='en'", timeout=8000)
+    check(await pg.evaluate("caches.open('glimmer-lang').then(c=>c.match('lang/es.json')).then(r=>!r)") and await pg.is_visible("#go") and not pg.errs, f"pachet înlocuit cu o pagină: nu se salvează, jocul merge în engleză ({pg.errs[:2]})")
+    await ctx.close()
+    # 15. Limba aleasă de familie e mai tare decât limba telefonului; două alegeri rapide: rămâne ultima
+    ctx, pg = await new_page(b, dev, block_mic=True, lang="de-DE")
+    gate, zh_done = asyncio.Event(), asyncio.Event()
+    async def held(route):
+        await gate.wait(); await route.continue_(); zh_done.set()
+    await pg.route("**/lang/zh.json", held)
+    await pg.goto(URL); await pg.wait_for_function("document.documentElement.lang==='de'", timeout=8000)
+    await pg.select_option("#langSel", "zh"); await pg.select_option("#langSel", "pt")
+    await pg.wait_for_function("document.documentElement.lang==='pt-BR'", timeout=8000)
+    gate.set(); await asyncio.wait_for(zh_done.wait(), 8)
+    await pg.wait_for_function("caches.open('glimmer-lang').then(c=>c.match('lang/zh.json')).then(r=>!!r)", timeout=8000)
+    check(await pg.evaluate("document.documentElement.lang") == "pt-BR" and await pg.input_value("#langSel") == "pt", "două alegeri rapide: rămâne ultima, chiar dacă prima se descarcă mai târziu")
+    await pg.reload(); await pg.wait_for_function("document.documentElement.lang==='pt-BR'", timeout=8000)
+    check(await pg.input_value("#langSel") == "pt", "limba aleasă rămâne și la deschiderea următoare")
     await ctx.close()
 
 PARTS = {name[5:]: fn for name, fn in sorted(globals().items()) if name.startswith("part_")}

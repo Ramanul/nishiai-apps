@@ -157,7 +157,7 @@ function bootClient({
   const ids = [
     'sky', 'sub', 'cMove', 'cSound', 'cTouch', 'start', 'pnote', 'secSel', 'lPick', 'prevC', 'cName',
     'nextC', 'dur', 'lvl', 'modeSel', 'micNote', 'go', 'inst', 'storyAt', 'breathOn', 'waveOn', 'nights',
-    'unlockState', 'copyCode', 'codeF', 'codeIn', 'codeMsg', 'shareBtn', 'shareFoot', 'shareMsg', 'lang', 'hint',
+    'unlockState', 'copyCode', 'codeF', 'codeIn', 'codeMsg', 'shareBtn', 'shareFoot', 'shareMsg', 'langSel', 'langNote', 'langNoteT', 'mf', 'hint',
     'srSleep', 'bhud', 'bStop', 'skipB', 'hud', 'prog', 'stop', 'pre', 'preName', 'preT',
     'preF', 'preGo', 'preBack', 'end', 'endTxt', 'endStory', 'stT', 'stF', 'gnBtn',
   ];
@@ -540,7 +540,7 @@ test('shareGame uses clean luminita.publimag.ro URL without leaking session/code
   assert.equal(lastCorsOrigin, 'https://luminita.publimag.ro');
   await clientShare.elements.get('shareFoot').dispatch('click');
   assert.equal(shared.length, 1);
-  assert.equal(shared[0].url, 'https://luminita.publimag.ro/');
+  assert.equal(shared[0].url, 'https://luminita.publimag.ro/ro/');
   assert.ok(!JSON.stringify(shared[0]).includes('SECRET123'));
 
   // AbortError must not fall back to clipboard copy
@@ -562,7 +562,7 @@ test('shareGame uses clean luminita.publimag.ro URL without leaking session/code
   });
   await clientClip.waitIdle(60);
   await clientClip.elements.get('shareBtn').dispatch('click');
-  assert.ok(clipFallback.copied.includes('https://luminita.publimag.ro/'));
+  assert.ok(clipFallback.copied.includes('https://luminita.publimag.ro/ro/'));
   assert.ok(!clipFallback.copied.includes('LeakCheck123'));
   assert.equal(clientClip.elements.get('shareMsg').hidden, false);
   assert.ok(clientClip.elements.get('shareMsg').textContent.includes('WhatsApp'));
