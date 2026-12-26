@@ -1,8 +1,8 @@
 /* Service worker pentru Jocul liniștii: jocul merge și fără internet după prima deschidere.
-   Pagina: rețea întâi (ca actualizările să ajungă), cache dacă nu e rețea.
-   Restul (fonturi, iconițe, pagini legale): cache întâi.
-   Versiunea e amprenta lui index.html, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
-const VER = 'jl-6a90dc3ef969-2';
+   Pagina: rețea întâi, cache dacă nu e rețea. Fișierele de limbă (lang/*.json) le ține pagina însăși (memoria „glimmer-lang”),
+   ca să rămână și după o versiune nouă. Restul (fonturi, iconițe, pagini legale): cache întâi.
+   Versiunea e amprenta lui index.html + lang/*.json, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
+const VER = 'jl-3de75e228d3e-2';
 const SHELL = ['./', 'index.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.origin !== location.origin || u.pathname.includes('/media/')) return;
+  if (u.origin !== location.origin || u.pathname.includes('/media/') || u.pathname.includes('/lang/')) return;
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(res => {
       if (res.ok && !res.redirected) {

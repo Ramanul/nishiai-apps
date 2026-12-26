@@ -1,0 +1,38 @@
+{
+  "name": "नन्ही रोशनी सो रही है",
+  "short_name": "नन्ही रोशनी",
+  "description": "सोने से पहले का एक शांत खेल: नन्ही रोशनी तारों से तभी नीचे आती है जब शांति हो, और एक असली तारामंडल जगमगा उठता है। मुफ़्त, बिना विज्ञापन, बिना अकाउंट।",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2e",
+  "theme_color": "#120a2e",
+  "lang": "hi",
+  "categories": [
+    "kids",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

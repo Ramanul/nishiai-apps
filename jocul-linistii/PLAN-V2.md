@@ -1,5 +1,7 @@
 # Jocul liniștii v2: plan de dezvoltare (ciornă pentru consultare)
 
+> **[ARHIVAT — 24 decembrie 2026]** Decizie finală: *Jocul liniștii / Glimmer* este **100% gratuit pentru toată lumea, fără reclame, fără plăți și fără donații**. Fluxul de plată Stripe menționat mai jos a fost eliminat definitiv din aplicație (vezi [`README.md`](README.md) și [`LANSARE.md`](LANSARE.md)).
+
 > Stare: versiunea 3, 29 nov 2026 — **F1, F2, F3 construite** (PR #18 și #19 în `main`, #20 în revizie). Integrează critica lui Neon (ritmul respirației, plafonul de timp, poarta prin înmulțire, riscurile iOS, protocolul încrucișat) și un **test simulat cu părinți** (secțiunea 7b). Consultări: Gemini (`gemini-flash-lite-latest`, izz-ro#613; Hydrogen fără cotă azi) și Codex (doar verificare de cod: 4 constatări P2 pe #18–#20, toate reparate cu test).
 > Etichete: [FAPT] = din sursă sau din cod · [INTERPRETARE] = dedus · [OPINIE] = judecată de design.
 

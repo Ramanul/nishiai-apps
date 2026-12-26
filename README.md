@@ -12,7 +12,7 @@ Small, local-first products by NISHIAI (Alexandru Stanciu). No cloud, no telemet
 
 ## Verification before release
 
-All four products go through the frozen acceptance matrix in
+All five products go through the frozen acceptance matrix in
 [`docs/VERIFICARE-PLAN.md`](docs/VERIFICARE-PLAN.md) before any store publication.
 "100%" means: every case in the declared, frozen matrix passes — not "every website/invoice
 in the world". Residual risks are written down per product in the same document.
