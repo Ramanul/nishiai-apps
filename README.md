@@ -22,3 +22,5 @@ Private (never committed here): real invoices, credentials, store-account paperw
 ## Support & terms
 
 Contact: **andifreelancer2@gmail.com** · all products are free; nothing is sold. Full details: [`SUPPORT.md`](SUPPORT.md).
+
+If one of them is useful to you, you can support the work here: <https://ko-fi.com/ramanul>. A bug report helps just as much.
