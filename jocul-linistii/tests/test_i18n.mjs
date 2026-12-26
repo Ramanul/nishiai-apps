@@ -96,10 +96,14 @@ check('every language has a share page in its own language that opens the game, 
     assert.equal(get(/property="og:url" content="([^"]+)"/), `https://luminita.publimag.ro/${code}/`);
     // the game itself is at this address: a redirect would hide the language from search engines
     assert.ok(!page.includes('location.replace(') && page.includes('id="sky"') && page.includes("const SHARE_URL"), `the game itself ${code}`);
-    assert.ok(page.indexOf('<base href="../">') > 0 && page.indexOf('<base href="../">') < page.indexOf('href="manifest.webmanifest"'), `base ${code}`);
+    assert.ok(page.indexOf('<base href="../">') > 0 && page.indexOf('<base href="../">') < page.indexOf('id="mf"'), `base ${code}`);
+    // a phone may read the name and the manifest before the script runs
+    const file = code === 'ro' ? 'manifest.webmanifest' : `manifest.${code}.webmanifest`;
+    assert.equal(get(/id="mf" href="([^"]+)"/), file);
+    assert.equal(get(/name="apple-mobile-web-app-title" content="([^"]+)"/), JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')).short_name);
     assert.equal(get(/rel="canonical" href="([^"]+)"/), `https://luminita.publimag.ro/${code}/`);
     assert.equal((page.match(/rel="canonical"/g) || []).length, 1, `one canonical ${code}`);
-    for (const other of ALL) assert.ok(page.includes(`hreflang="${HTML_LANG[other] || other}" href="https://luminita.publimag.ro/${other}/"`), `hreflang ${code} -> ${other}`);
+    for (const other of ALL) assert.ok(page.includes(`hreflang="${other}" href="https://luminita.publimag.ro/${other}/"`), `hreflang ${code} -> ${other}`);
     assert.ok(page.includes('hreflang="x-default" href="https://luminita.publimag.ro/"'), `x-default ${code}`);
     const ld = JSON.parse(get(/<script type="application\/ld\+json">(.+?)<\/script>/));
     assert.ok(ld.url === `https://luminita.publimag.ro/${code}/` && ld.inLanguage === (HTML_LANG[code] || code) && ld.isAccessibleForFree === true, `structured data ${code}`);

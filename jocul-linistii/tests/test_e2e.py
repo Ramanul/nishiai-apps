@@ -642,6 +642,13 @@ async def part_8_limbi(b, dev):
     await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='pre'", timeout=8000)
     hi = json.loads((ROOT / "lang/hi.json").read_text(encoding="utf-8"))["stories"]["UMa"]["t"]
     check(await pg.text_content("#preT") == hi, "după o singură vizită, povestea în hindi se deschide și fără internet")
+    # 12b. Fără internet, un link într-o limbă nedeschisă până acum: jocul pornește întreg, nu o pagină fără fișiere
+    await pg.goto(f"http://localhost:{PORT}/es/"); await pg.wait_for_function("window.__jl", timeout=8000)
+    font_ok = await pg.evaluate("fetch('fonts/nunito-latin-400-normal.woff2').then(r=>r.ok).catch(()=>false)")
+    check(pg.url == f"http://localhost:{PORT}/?lang=es" and font_ok and await pg.is_visible("#go"), f"fără internet, linkul /es/ nedeschis până acum duce în jocul salvat ({pg.url})")
+    await pg.goto(URL); await pg.wait_for_function("window.__jl && document.documentElement.lang==='hi'", timeout=8000)
+    await pg.click("summary"); await pg.click('#storyAt button[data-v="A"]'); await pg.click("summary")
+    await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='pre'", timeout=8000)
     # 13. Fără internet, o limbă nedescărcată: rămâne limba de acum, cu mesaj clar
     await pg.click("#preBack"); await pg.select_option("#langSel", "fr")
     await pg.wait_for_function("!document.getElementById('shareMsg').hidden", timeout=8000)

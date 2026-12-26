@@ -95,7 +95,8 @@ if tuple(landing) != ("ro", "en") + EXTRA_LANGS or any(not str(v).strip() for d 
     sys.exit("landing.json: limbi sau texte lipsă")
 esc = lambda v: html.escape(v, quote=True)
 tag_of = lambda code: ui_extra[code]["meta"]["htmlLang"] if code in ui_extra else code
-ALTERNATES = "".join(f'<link rel="alternate" hreflang="{tag_of(k)}" href="{SITE}{k}/">\n' for k in landing) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
+# hreflang takes the bare language: "pt-BR" would leave out Portugal, and there is only one version of each
+ALTERNATES = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{k}/">\n' for k in landing) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
 
 
 def structured(url, code=None):
@@ -105,18 +106,17 @@ def structured(url, code=None):
         "@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": d["name"], "alternateName": d["short"], "description": d["desc"],
         "url": url, "image": SITE + "og.png", "inLanguage": tag_of(code) if code else [tag_of(k) for k in landing],
         "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": "Web browser", "isAccessibleForFree": True,
-        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 8},
     }
     return '<script type="application/ld+json">' + dump(data).replace("<", "\\u003c") + "</script>\n"
 
 
-def static_text(code, prefix):
-    links = " · ".join(f'<a href="{prefix}{k}/" hreflang="{tag_of(k)}" lang="{tag_of(k)}">{esc(v["short"])}</a>' for k, v in landing.items())
+def static_text(code):
+    links = " · ".join(f'<a href="{k}/" hreflang="{k}" lang="{tag_of(k)}">{esc(v["short"])}</a>' for k, v in landing.items())
     return f'<noscript><p>{esc(landing[code]["desc"])}</p><p>{links}</p></noscript>'
 
 
 assert out.count("<!--SEO-->\n") == 1 and out.count("<!--NOSCRIPT-->") == 1
-root = out.replace("<!--SEO-->\n", ALTERNATES + structured(SITE)).replace("<!--NOSCRIPT-->", static_text("en", ""))
+root = out.replace("<!--SEO-->\n", ALTERNATES + structured(SITE)).replace("<!--NOSCRIPT-->", static_text("en"))
 (here.parent / "index.html").write_text(root, encoding="utf-8")
 print(ROOT_STATS)
 HEAD_START, HEAD_END = "<!--SEO-->\n<title>", '<meta name="twitter:card"'
@@ -135,13 +135,21 @@ for code, d in landing.items():
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{d['locale']}">
-<script>window.__jlPage={dump({"lang": code, "title": d["title"]})}</script>
+<script>window.__jlPage={dump({"lang": code, "title": d["title"]}).replace("<", chr(92) + "u003c")}</script>
 """
     before, rest = out.split(HEAD_START)
     page = before + head + rest[rest.index(HEAD_END):]
     # files live one level up; <base> comes first, so that every relative address in the page obeys it
-    page = page.replace('<html lang="ro">', f'<html lang="{tag}">', 1).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
-    page = page.replace("<!--NOSCRIPT-->", static_text(code, ""))
+    # The name and the manifest are written here too, not only by the script: a phone may read them before the script runs.
+    for old, new in (
+        ('<html lang="ro">', f'<html lang="{tag}">'),
+        ('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">'),
+        ('id="mf" href="manifest.webmanifest"', 'id="mf" href="manifest.webmanifest"' if code == "ro" else f'id="mf" href="manifest.{code}.webmanifest"'),
+        ('name="apple-mobile-web-app-title" content="Luminița · Glimmer"', f'name="apple-mobile-web-app-title" content="{e["short"]}"'),
+        ("<!--NOSCRIPT-->", static_text(code)),
+    ):
+        assert page.count(old) == 1, f"{code}: {old}"
+        page = page.replace(old, new)
     (here.parent / code).mkdir(exist_ok=True)
     (here.parent / code / "index.html").write_text(page, encoding="utf-8")
     if code != "ro":  # româna rămâne în manifest.webmanifest, cel al aplicațiilor deja instalate
@@ -150,7 +158,7 @@ for code, d in landing.items():
 print(f"{len(landing)} pagini de limbă, {len(landing) - 1} manifeste")
 
 urls = [SITE] + [f"{SITE}{k}/" for k in landing]
-alt = "".join(f'<xhtml:link rel="alternate" hreflang="{tag_of(k)}" href="{SITE}{k}/"/>' for k in landing) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
+alt = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{k}/"/>' for k in landing) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
 (here.parent / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f"<url><loc>{u}</loc>{alt}</url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
