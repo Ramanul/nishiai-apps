@@ -21,6 +21,10 @@ const PAGES = {
     <tfoot><tr><td colspan="2">Total</td><td>46</td></tr></tfoot></table><table><tr><td></td></tr></table>`,
   "/amounts": `<!doctype html><meta charset="utf-8"><table><tr><td>-$50</td><td>-€1,200</td><td>-5 lei</td><td>+6.7%</td>
     <td>-</td></tr><tr><td>-2+3+cmd|' /C calc'!A0</td><td>-A1</td><td>+SUM(1)</td><td>@SUM(1)</td><td>=1+1</td></tr></table>`,
+  "/nested": `<!doctype html><meta charset="utf-8"><table><tr><td>Menu</td><td><table><tr><th>City</th><th>Code</th></tr>
+    <tr><td>Arad<span style="display:none">0099</span></td><td>00310</td></tr></table></td></tr></table>`,
+  "/long": `<!doctype html><meta charset="utf-8"><table>${Array.from({ length: 5000 },
+    (_, i) => `<tr><td>${i}</td><td>row ${i}</td><td>${i * 2}</td></tr>`).join("")}</table>`,
   "/empty": "<!doctype html><p>No tables here.</p>",
 };
 const csv = (sep) => [
@@ -103,6 +107,16 @@ try {
     "amounts stay numbers and formulas become text": afterClick(`${origin}/amounts`, async (popup) =>
       same(await copied(popup), ["-$50\t-€1,200\t-5 lei\t+6.7%\t-",
         "'-2+3+cmd|' /C calc'!A0\t'-A1\t'+SUM(1)\t'@SUM(1)\t'=1+1"].join("\r\n"))),
+
+    "a table inside a table can be picked alone, without its hidden text": afterClick(`${origin}/nested`, async (popup) => {
+      await popup.run(() => { document.getElementById("which").value = "1"; });
+      return same(await copied(popup), "City\tCode\r\nArad\t00310");
+    }),
+
+    "all the rows of a long table are copied": afterClick(`${origin}/long`, async (popup) => {
+      const rows = (await copied(popup)).split("\r\n");
+      return same(`${rows.length} ${rows[0]} ${rows.at(-1)}`, "5000 0\trow 0\t0 4999\trow 4999\t9998");
+    }),
 
     "blocked copying is reported": afterClick(`${origin}/cells`, (popup) => popup.run(async () => {
       navigator.clipboard.writeText = () => Promise.reject(new Error("blocked"));

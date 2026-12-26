@@ -2,6 +2,7 @@
 
 Fields in the order Partner Center (Microsoft Edge Add-ons) asks for them. Registration is free of charge.
 Package: `store/dist/table-exporter-<version>.zip`, built with `python store/build_packages.py`.
+Firefox takes `store/dist/table-exporter-firefox-<version>.zip`, see the end of this file.
 Images: `store/assets/truecolumns/`, built with `node store/make_images.mjs`.
 The same texts fit the Chrome Web Store, which costs 5 USD once.
 
@@ -54,6 +55,7 @@ Privacy
 Limits
 - It reads real HTML tables. Grids built from other elements, tables inside embedded frames and tables in PDF files are not found.
 - Browsers do not let extensions read their own built-in pages or the add-ons store.
+- Excel itself shortens codes such as 00123 to 123. Set the column to Text before you paste and they stay whole.
 
 **Extension logo:** `logo-300x300.png`
 **Small promotional tile:** `promo-440x280.png`
@@ -67,3 +69,14 @@ No account or settings are needed.
 1. Open https://en.wikipedia.org/wiki/List_of_largest_cities and click the TrueColumns icon. It reports the number of tables.
 2. Choose the second table, click "Copy for Excel or Sheets" and paste into a spreadsheet: 87 rows, 13 columns.
 3. On a built-in browser page the popup explains that the page cannot be read. This is expected.
+
+## Firefox (addons.mozilla.org)
+
+Needs a Mozilla account. Same texts and images as above, with these differences.
+
+- **Distribution:** on this site. **Package:** `table-exporter-firefox-<version>.zip`. Source code: not needed, nothing is minified.
+- **Summary** (at most 250 characters): Copy or export the tables on a web page, every value in its own column in Excel or Google Sheets. Merged cells are unfolded. Works only after you click, sends nothing anywhere.
+- **Android:** leave it off, the popup is made for a computer.
+- **Notes to reviewer:** the text under "Notes for certification". The Wikipedia page is a good test.
+- The id `truecolumns@ramanul.github.io` in the package is permanent: never change it after the first upload.
+- Not tried in a real Firefox yet. Before the upload: `about:debugging` → This Firefox → Load Temporary Add-on → the zip, then copy one table and download one CSV.
