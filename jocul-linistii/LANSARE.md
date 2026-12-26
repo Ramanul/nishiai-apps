@@ -22,9 +22,9 @@ Adresa principală `https://luminita.publimag.ro/` stă pe Cloudflare Pages și 
 
 1. `python src/build.py`, apoi `node tests/<fiecare>.mjs` și `python tests/test_e2e.py` (bibliotecile: `tests/requirements.txt`).
 2. Ramura intră în `main` → GitHub Pages se actualizează singur.
-3. Cloudflare, dintr-o copie curată a lui `main` (nu din folderul de lucru, unde sunt și capturile din teste):
-   `wrangler pages deploy jocul-linistii --project-name luminita --branch main`, apoi la fel cu `--project-name jocul-linistii`.
-4. Verificare pe ambele adrese: `/lang/es.json` începe cu `{` (Cloudflare răspunde 200 cu pagina jocului și când fișierul lipsește), `/zh/` arată titlul în chineză, iar `sw.js` are aceeași versiune ca în `main`.
+3. Cloudflare, dintr-o copie curată a lui `main`: se face folderul `_site` cu exact pașii din `.github/workflows/jocul-linistii-pages.yml` (numai fișierele publice), apoi
+   `wrangler pages deploy _site --project-name luminita --branch main`. Adresa veche (`--project-name jocul-linistii`) se urcă numai cu acordul lui Alexandru.
+4. Verificare pe ambele adrese: `/lang/es.json` începe cu `{` (fără `404.html`, Cloudflare răspunde 200 cu pagina jocului și când fișierul lipsește), `/zh/` arată titlul în chineză, iar `sw.js` are aceeași versiune ca în `main`.
 
 Limbile noi (es, pt, zh, hi, fr, de) sunt marcate „beta” până le citește cineva a cărui limbă maternă este. După verificare, se scoate „(beta)” din lista de limbi și nota `langNote`.
 
