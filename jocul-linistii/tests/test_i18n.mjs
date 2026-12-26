@@ -124,7 +124,7 @@ check('o adresă greșită primește 404.html, iar pagina ajunge în fișierele 
 });
 check('confidențialitatea spune, în ambele limbi, ce totaluri citim', () => {
   const p = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
-  assert.ok(p.includes('câte deschideri au fost într-o zi') && p.includes('how many times the game was opened in a day'));
+  assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the game was opened, by day and by hour'));
   assert.ok(!/nu are statistici de utilizare|no usage analytics/.test(p));
 });
 
