@@ -30,7 +30,7 @@ jobs:
       - name: Pregătește doar fișierele publice
         run: |
           mkdir -p _site/fonts
-          cp jocul-linistii/index.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
+          cp jocul-linistii/index.html jocul-linistii/404.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
           cp jocul-linistii/fonts/* _site/fonts/
           mkdir -p _site/media && cp jocul-linistii/media/* _site/media/
           mkdir -p _site/lang && cp jocul-linistii/lang/*.json _site/lang/

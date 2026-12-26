@@ -114,5 +114,19 @@ check('the installed app has its name in each language, on the same app identity
   assert.ok(wf.includes('jocul-linistii/manifest*.webmanifest'));
 });
 
+check('numele de pe iPhone e același cu numele scurt din manifest', () => {
+  const short = new Function(`return ${/const SHORT = (\{[^}]+\})/.exec(html)[1]}`)();
+  for (const code of ALL) assert.equal(short[code], JSON.parse(fs.readFileSync(path.join(ROOT, code === 'ro' ? 'manifest.webmanifest' : `manifest.${code}.webmanifest`), 'utf8')).short_name, code);
+});
+check('o adresă greșită primește 404.html, iar pagina ajunge în fișierele publice', () => {
+  assert.match(fs.readFileSync(path.join(ROOT, '404.html'), 'utf8'), /noindex/);
+  assert.ok(fs.readFileSync(path.join(ROOT, '../.github/workflows/jocul-linistii-pages.yml'), 'utf8').includes('jocul-linistii/404.html'));
+});
+check('confidențialitatea spune, în ambele limbi, ce totaluri citim', () => {
+  const p = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
+  assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the game was opened, by day and by hour'));
+  assert.ok(!/nu are statistici de utilizare|no usage analytics/.test(p));
+});
+
 console.log(`PASS ${pass} FAIL ${fail}`);
 if (fail > 0) process.exit(1);

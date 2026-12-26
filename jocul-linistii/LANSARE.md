@@ -22,9 +22,9 @@ Adresa principală `https://luminita.publimag.ro/` stă pe Cloudflare Pages și 
 
 1. `python src/build.py`, apoi `node tests/<fiecare>.mjs` și `python tests/test_e2e.py` (bibliotecile: `tests/requirements.txt`).
 2. Ramura intră în `main` → GitHub Pages se actualizează singur.
-3. Cloudflare, dintr-o copie curată a lui `main` (nu din folderul de lucru, unde sunt și capturile din teste):
-   `wrangler pages deploy jocul-linistii --project-name luminita --branch main`, apoi la fel cu `--project-name jocul-linistii`.
-4. Verificare pe ambele adrese: `/lang/es.json` începe cu `{` (Cloudflare răspunde 200 cu pagina jocului și când fișierul lipsește), `/zh/` arată titlul în chineză, iar `sw.js` are aceeași versiune ca în `main`.
+3. Cloudflare, dintr-o copie curată a lui `main`: se face folderul `_site` cu exact pașii din `.github/workflows/jocul-linistii-pages.yml` (numai fișierele publice), apoi
+   `wrangler pages deploy _site --project-name luminita --branch main`. Adresa veche (`--project-name jocul-linistii`) se urcă numai cu acordul lui Alexandru.
+4. Verificare pe ambele adrese: `/lang/es.json` începe cu `{` (fără `404.html`, Cloudflare răspunde 200 cu pagina jocului și când fișierul lipsește), `/zh/` arată titlul în chineză, iar `sw.js` are aceeași versiune ca în `main`.
 
 Limbile noi (es, pt, zh, hi, fr, de) sunt marcate „beta” până le citește cineva a cărui limbă maternă este. După verificare, se scoate „(beta)” din lista de limbi și nota `langNote`.
 
@@ -105,6 +105,54 @@ Reguli pentru toate postările:
 
 **Deutsch** — https://luminita.publimag.ro/de/
 > Ich habe ein leises Spiel für den Abend gemacht. Ein kleines Licht kommt nur von den Sternen herab, solange es still ist und sich niemand bewegt, und unterwegs leuchtet ein echtes Sternbild auf. Am Ende gibt es eine kurze Geschichte zum Vorlesen. Kostenlos, ohne Werbung, ohne Konto. Die Übersetzung ist neu: Wenn ein Satz holpert, sagt mir bitte, welcher.
+
+### Site-uri de jocuri și cataloage (câmpurile din formulare)
+
+Nu se trimite nimic fără acordul lui Alexandru. Adresa de contact o alege el. Lista site-urilor și starea fiecăruia stau în evidența publicărilor.
+
+| Câmp | Ce se pune |
+|---|---|
+| Link | `https://luminita.publimag.ro/<limba>/` |
+| Preț | gratuit, fără reclame, fără cont |
+| Vârstă | 3–8 ani, împreună cu un părinte |
+| Categorie | relaxare · educativ · astronomie · povești |
+| Imagini | `icons/icon-512.png` (512×512) · `og.png` (1200×630) · `tests/shots/<limba>_start.png` și `<limba>_poveste.png` |
+| Comenzi | telefon: stai nemișcat și în liniște; fără microfon se joacă cu degetul ținut pe ecran |
+| Cine l-a făcut | o singură persoană, cu ajutorul unor asistenți AI (se spune când e întrebat) |
+
+**English** — Glimmer Falls Asleep
+- One line: `A calm bedtime game: the light comes down only while you keep still and quiet.`
+- Description:
+> A small night-sky game for children aged 3 to 8 and a parent. A light drifts down towards a little house only while the phone stays still and the room stays quiet. On the way a real constellation lights up star by star, and at the end there is a short story about it to read aloud. 24 constellations and 8 sleepy animals. Free, no ads, no account; sound and movement are read on the device and never sent. Runs in the browser, in 8 languages.
+
+**Deutsch** (fragFINN, Suchpanda, Seitenstark)
+- Eine Zeile: `Ein leises Abendspiel: Das Licht kommt nur herab, solange alle still sind.`
+- Beschreibung:
+> Ein kleines Spiel unter dem Nachthimmel für Kinder von 3 bis 8 Jahren, gemeinsam mit einem Elternteil. Ein Licht schwebt nur dann zum Häuschen herab, wenn das Handy ruhig liegt und es im Zimmer still ist. Unterwegs leuchtet Stern für Stern ein echtes Sternbild auf, am Ende gibt es eine kurze Geschichte dazu zum Vorlesen. 24 Sternbilder und 8 schläfrige Tiere. Kostenlos, ohne Werbung, ohne Konto; Geräusche und Bewegung werden nur auf dem Gerät ausgewertet und nie gesendet. Läuft im Browser.
+
+**Français** (Tête à classe, Les Outils Tice, Stepfan, BDD TICE, fun to play, JeuIA)
+- Une ligne : `Un jeu calme du soir : la lueur descend seulement quand tout est silencieux.`
+- Description :
+> Un petit jeu sous le ciel de nuit, pour les enfants de 3 à 8 ans avec un parent. Une lueur descend vers une maisonnette seulement quand le téléphone ne bouge pas et que la pièce est silencieuse. En chemin, une vraie constellation s’allume étoile par étoile ; à la fin, une courte histoire à lire à voix haute. 24 constellations et 8 animaux endormis. Gratuit, sans publicité, sans compte ; le son et le mouvement sont analysés sur l’appareil et ne sont jamais envoyés. Fonctionne dans le navigateur.
+
+**Español** (ElenaGames, Questiónate, kekplay)
+- Una línea: `Un juego tranquilo para la noche: la lucecita baja solo cuando hay silencio.`
+- Descripción:
+> Un pequeño juego bajo el cielo nocturno para niños de 3 a 8 años con un adulto. Una lucecita baja hacia una casita solo mientras el teléfono está quieto y hay silencio. Por el camino se enciende, estrella a estrella, una constelación de verdad, y al final hay un cuento corto sobre ella para leer en voz alta. 24 constelaciones y 8 animales dormilones. Gratis, sin anuncios y sin cuenta; el sonido y el movimiento se analizan en el propio aparato y nunca se envían. Funciona en el navegador.
+
+**Português (Brasil)** (Jogar Online Grátis)
+- Uma linha: `Um jogo calmo para a noite: a luzinha só desce quando há silêncio.`
+- Descrição:
+> Um joguinho sob o céu da noite para crianças de 3 a 8 anos com um adulto. Uma luzinha desce até uma casinha só enquanto o celular está parado e o quarto está em silêncio. No caminho, uma constelação de verdade se acende estrela por estrela, e no fim há uma historinha sobre ela para ler em voz alta. 24 constelações e 8 bichinhos sonolentos. Grátis, sem anúncios e sem conta; o som e o movimento são analisados no próprio aparelho e nunca são enviados. Funciona no navegador.
+
+**Română** (Istețel, didactic.ro)
+- Un rând: `Un joc liniștit de seară: luminița coboară doar când e liniște.`
+- Descriere:
+> Un joc mic, sub cerul nopții, pentru copii de 3–8 ani împreună cu un părinte. O luminiță coboară spre o căsuță doar cât timp telefonul stă nemișcat și în cameră e liniște. Pe drum se aprinde, stea cu stea, o constelație adevărată, iar la final e o poveste scurtă despre ea, de citit cu voce tare. 24 de constelații și 8 animale somnoroase. Gratuit, fără reclame, fără cont; sunetul și mișcarea se citesc numai pe telefon și nu se trimit nicăieri. Merge în browser.
+
+**简体中文** (Appinn 小众软件、独立开发者列表、科技爱好者周刊)
+- 一句话：`睡前安静小游戏：只有安安静静的时候，小微光才会落下来。`
+- 介绍：用上面“简体中文”的短文，再加一句：`共有 24 个星座和 8 只瞌睡的小动物；声音和动作只在手机上判断，不会上传。`
 
 ### TikTok / Reels — clip de 15 s (fără voce)
 
