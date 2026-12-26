@@ -294,6 +294,7 @@ const storyOf = id => (EXTRA_PACKS[L] && EXTRA_PACKS[L].stories && EXTRA_PACKS[L
 /* Pachetul de limbă îl ține pagina, nu service worker-ul: la prima vizită worker-ul încă nu controlează pagina, iar la fiecare
    versiune nouă își golește memoria. Găzduirea poate răspunde 200 cu index.html la un fișier lipsă, deci se verifică și conținutul. */
 const LANG_CACHE = 'glimmer-lang';
+const SHORT = {ro:'Luminița',en:'Glimmer',es:'Lucecita',pt:'Luzinha',zh:'小微光',hi:'नन्ही रोशनी',fr:'Lueur',de:'Lichtlein'};  // numele de sub iconiță pe iPhone; pe Android vine din manifest
 const goodPack = d => !!(d && d.names && d.stories && CONS.every(c => d.names[c.id] && d.stories[c.id] && d.stories[c.id].t && d.stories[c.id].f));
 async function loadLang(code){
   if (code === 'ro' || code === 'en' || EXTRA_PACKS[code]) return true;
@@ -606,7 +607,7 @@ function setCons(i){
 function nextPlayable(i,dir=1){for(let k=1;k<=CONS.length;k++){const j=((i+dir*k)%CONS.length+CONS.length)%CONS.length;if(secOf(CONS[j])===S.sec)return j;}return i;}
 const firstOf = sec => Math.max(0,CONS.findIndex(c=>secOf(c)===sec));
 function render(){
-  document.documentElement.lang=HTML_LANG[L]||L;document.title=t('docTitle');
+  document.documentElement.lang=HTML_LANG[L]||L;document.title=t('docTitle');document.querySelector('meta[name="apple-mobile-web-app-title"]').content=SHORT[L]||SHORT.en;
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
   $('langSel').value=L;$('mf').href=L==='ro'?'manifest.webmanifest':`manifest.${L}.webmanifest`;$('codeIn').placeholder=t('codePh');

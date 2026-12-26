@@ -231,6 +231,7 @@ function bootClient({
     querySelector(sel) {
       if (sel === '.top') return new FakeElement('div');
       if (sel === '[data-t="p5"]') return new FakeElement('p');
+      if (sel === 'meta[name="apple-mobile-web-app-title"]') return new FakeElement('meta');
       return null;
     },
     querySelectorAll(sel) {
