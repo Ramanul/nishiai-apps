@@ -29,9 +29,9 @@ const BUILT_HTML = fs.readFileSync(INDEX_HTML_PATH, 'utf8');
 const MIGRATION_SQL = fs.readFileSync(MIGRATION_PATH, 'utf8');
 
 function extractScript(html) {
-  const m = html.match(/<script>([\s\S]*?)<\/script>/);
-  assert.ok(m, 'Built index.html must contain an inline <script> block');
-  return m[1];
+  const matches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  assert.ok(matches.length > 0, 'Built index.html must contain an inline <script> block');
+  return matches.sort((a, b) => b.length - a.length)[0];
 }
 
 // Minimal deterministic DOM implementation sufficient to boot the built index.html script in Node vm.

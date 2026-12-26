@@ -1,7 +1,7 @@
 /* Service worker pentru Jocul liniștii: jocul merge și fără internet după prima deschidere.
-   Pagina: rețea întâi (ca actualizările să ajungă), cache dacă nu e rețea.
+   Pagina și fișierele de limbă (lang/*.json): rețea întâi, cache dacă nu e rețea (nu intră în SHELL atomic).
    Restul (fonturi, iconițe, pagini legale): cache întâi.
-   Versiunea e amprenta lui index.html, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
+   Versiunea e amprenta lui index.html + lang/*.json, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
 const VER = 'jl-__VER__-2';
 const SHELL = ['./', 'index.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
@@ -37,6 +37,16 @@ self.addEventListener('fetch', e => {
       }
       return res;
     }).catch(() => caches.match(r, {ignoreSearch: true}).then(m => m || caches.match('index.html'))));
+    return;
+  }
+  if (u.pathname.includes('/lang/')) {
+    e.respondWith(fetch(r).then(res => {
+      if (res.ok) {
+        const copy = res.clone();
+        e.waitUntil(caches.open(VER).then(c => c.put(r, copy)).catch(() => {}));
+      }
+      return res;
+    }).catch(() => caches.match(r, {ignoreSearch: true})));
     return;
   }
   e.respondWith(caches.match(r, {ignoreSearch: true}).then(m => m || fetch(r)));

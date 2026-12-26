@@ -7,15 +7,15 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Luminița adoarme">
+<meta name="apple-mobile-web-app-title" content="Luminița · Glimmer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luminița adoarme – povești liniștite și respirație, pentru somn ușor</title>
-<meta name="description" content="Stele și povești de seară, în liniște: Luminița coboară din stele doar cât copilul stă liniștit și aprinde o constelație adevărată. 3 povești gratuite, direct în browser.">
+<title>Luminița · Glimmer – quiet bedtime constellations &amp; stories</title>
+<meta name="description" content="Luminița · Glimmer — a quiet bedtime game for kids (RO, EN, ES, PT, ZH, HI, FR, DE): real constellations light up in stillness and silence, with 24 stories and 8 sleepy animals. 100% free, no ads, no account.">
 <link rel="canonical" href="https://luminita.publimag.ro/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luminita.publimag.ro/">
-<meta property="og:title" content="Luminița adoarme – povești liniștite și respirație, pentru somn ușor">
-<meta property="og:description" content="Stele și povești de seară, în liniște: Luminița coboară din stele doar cât copilul stă liniștit și aprinde o constelație adevărată. 3 povești gratuite, direct în browser.">
+<meta property="og:title" content="Luminița · Glimmer – quiet bedtime constellations &amp; stories">
+<meta property="og:description" content="A quiet bedtime game for kids in 8 languages: real constellations light up in stillness and silence, with 24 stories and 8 sleepy animals. 100% free, no ads, no account.">
 <meta property="og:image" content="https://luminita.publimag.ro/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -120,7 +120,27 @@ body.night button:focus-visible,body.night summary:focus-visible,body.night a:fo
 body.night .inst{color:#c88a50;border-color:rgba(255,150,70,.3)}
 body.night .codebox{border-color:rgba(255,160,80,.45);background:rgba(255,150,70,.08);color:#e0a060}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.langsel{background:rgba(22,14,54,.85);color:var(--soft);border:1px solid var(--edge);border-radius:10px;padding:4px 8px;font:inherit;font-size:13px;cursor:pointer;max-width:190px}
+.langsel:focus-visible{outline:2px solid var(--halo);outline-offset:2px}
+body.night .langsel{background:rgba(0,0,0,.6);color:#c88a50;border-color:rgba(255,150,70,.3)}
+html[lang="hi"] body{line-height:1.72;letter-spacing:0}
+html[lang="hi"] em,html[lang="hi"] i{font-style:normal}
+html[lang="zh-Hans"] body{line-height:1.65}
 </style>
+<script>
+(function(){
+  var ok=['ro','en','es','pt','zh','hi','fr','de'], map={ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de'};
+  var norm=function(x){var p=String(x||'').toLowerCase().split(/[-_]/)[0];return ok.indexOf(p)>=0?p:'';};
+  var q='', s='';
+  try{q=norm(new URLSearchParams(location.search).get('lang'));}catch(e){}
+  try{s=norm(localStorage.getItem('jl-lang'));}catch(e){}
+  var n='';
+  try{var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length&&!n;i++)n=norm(ls[i]);}catch(e){}
+  var l=q||s||n||'en';
+  document.documentElement.lang=map[l]||l;
+  window.__jlInitLang=l;
+})();
+</script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -186,8 +206,9 @@ body.night .codebox{border-color:rgba(255,160,80,.45);background:rgba(255,150,70
     <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
     <p id="codeMsg" aria-live="polite"></p>
     <button type="button" class="inst" id="shareBtn" data-t="shareBtn"></button>
+    <p class="pnote" id="langNote" hidden></p>
   </details>
-  <div class="foot"><button id="lang"></button><button type="button" id="shareFoot" data-t="shareBtn"></button><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
+  <div class="foot"><button id="lang"></button><select id="langSel" class="langsel" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="es">Español (beta)</option><option value="pt">Português · Brasil (beta)</option><option value="zh">中文 · 简体 (beta)</option><option value="hi">हिन्दी (beta)</option><option value="fr">Français (beta)</option><option value="de">Deutsch (beta)</option></select><button type="button" id="shareFoot" data-t="shareBtn"></button><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
   <p class="pnote" id="shareMsg" aria-live="polite" hidden></p>
 </section>
 
@@ -245,14 +266,42 @@ privacy:'Privacy',terms:'Terms',langBtn:'Română',stop:'Stop',toFinger:'Use fin
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
 night:'Good night',endTxt:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. You lit up ${n}.`,endTxtA:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. In the sky, made of stars: ${n}, fast asleep.`,zod:'It is one of the 12 constellations of the zodiac.',
-story:'Tonight’s story',didyou:'Did you know?',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,consA:n=>`From the stars: ${n}`,
+story:'Tonight’s story',didyou:'Did you know?',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,consA:n=>`From the stars: ${n}`,langNote:'',
 }};
+const EXTRA_LANGS = ['es','pt','zh','hi','fr','de'];
+const HTML_LANG = {ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de'};
+const UI_EXTRA = __UI_EXTRA__;
+const EXTRA_PACKS = {};
+const tplFn = s => n => String(s).replace(/\{n\}/g, n);
+for (const code of EXTRA_LANGS) {
+  const pack = UI_EXTRA[code];
+  if (!pack || !pack.ui) continue;
+  const u = Object.assign({}, pack.ui);
+  for (const k of ['fbH','endTxt','endTxtA','nights','cons','consA']) u[k] = tplFn(u[k]);
+  T[code] = u;
+}
+T.ro.langNote = '';
 
 const $ = id => document.getElementById(id);
 const st = k => {try{return localStorage.getItem(k);}catch(e){return null;}};
 const sv = (k,v) => {try{localStorage.setItem(k,v);}catch(e){}};
-let L = st('jl-lang') || ((navigator.language||'').toLowerCase().startsWith('ro') ? 'ro' : 'en');
-const t = k => T[L][k];
+const normLang = x => {const p=String(x||'').toLowerCase().split(/[-_]/)[0];return T[p]?p:'';};
+let L = window.__jlInitLang || normLang(st('jl-lang')) || normLang(navigator.language) || 'en';
+if (!T[L]) L = 'en';
+const t = k => T[L][k] !== undefined ? T[L][k] : T.en[k];
+const storyOf = id => (EXTRA_PACKS[L] && EXTRA_PACKS[L].stories && EXTRA_PACKS[L].stories[id]) || STORIES[id][L] || STORIES[id].en;
+async function loadLang(code){
+  if (code === 'ro' || code === 'en') return true;
+  if (EXTRA_PACKS[code]) return true;
+  try {
+    const res = await fetch(`lang/${code}.json`);
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (!data || !data.names || !data.stories) return false;
+    EXTRA_PACKS[code] = data;
+    return true;
+  } catch (e) { return false; }
+}
 const cv = $('sky'), cx = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LV = [{move:.9,db:18,px:16,floor:-45},{move:.5,db:12,px:9,floor:-55},{move:.28,db:8,px:5,floor:-62}];
@@ -262,7 +311,7 @@ window.__jl = S;
 window.__jlCons = () => CONS;  // pentru testul de ordine a liniilor
 window.__jlTrack = () => track;
 let W=0,H=0,dpr=1,stars=[],cons=[],box={x:0,y:0,w:0,h:0},track={segs:[],starLitP:[],first:0,last:0,tot:1};
-const name = c => c[L];
+const name = c => (EXTRA_PACKS[L] && EXTRA_PACKS[L].names && EXTRA_PACKS[L].names[c.id]) || c[L] || c.en;
 /* C(zi, noapte): culoarea se amestecă după S.night (0 = ecranul de start, 1 = noapte, chihlimbar pe negru). */
 const C=(d,n,a)=>{const k=S.night,m=i=>Math.round(d[i]+(n[i]-d[i])*k);const al=a!=null?a:(d[3]+(n[3]-d[3])*k);return `rgba(${m(0)},${m(1)},${m(2)},${al})`;};
 const isApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -546,10 +595,11 @@ function setCons(i){
 function nextPlayable(i,dir=1){for(let k=1;k<=CONS.length;k++){const j=((i+dir*k)%CONS.length+CONS.length)%CONS.length;if(secOf(CONS[j])===S.sec)return j;}return i;}
 const firstOf = sec => Math.max(0,CONS.findIndex(c=>secOf(c)===sec));
 function render(){
-  document.documentElement.lang=L;document.title=t('docTitle');
+  document.documentElement.lang=HTML_LANG[L]||L;document.title=t('docTitle');
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
-  $('lang').textContent=t('langBtn');$('codeIn').placeholder=t('codePh');
+  $('lang').textContent=t('langBtn');if($('langSel'))$('langSel').value=L;$('codeIn').placeholder=t('codePh');
+  if($('langNote')){const ln=t('langNote')||'';$('langNote').textContent=ln;$('langNote').hidden=!ln;}
   if(S.phase==='idle')$('sub').textContent=t('idle');
   $('nights').textContent=nights()?t('nights')(nights()):'';
   const savedCode=fbOn()?st('jl-code'):'',us=$('unlockState');us.textContent=t(savedCode?'unlocked':'free');
@@ -565,6 +615,17 @@ function render(){
   setCons(S.ci);
 }
 $('lang').addEventListener('click',()=>{L=L==='ro'?'en':'ro';sv('jl-lang',L);if($('inAppMsg'))$('inAppMsg').textContent='';if($('shareMsg')){$('shareMsg').hidden=true;$('shareMsg').textContent='';}render();});
+if($('langSel'))$('langSel').addEventListener('change',async e=>{
+  const next=normLang(e.target.value)||'en';
+  if(next===L)return;
+  const ok=await loadLang(next);
+  if(!ok){e.target.value=L;return;}
+  L=next;sv('jl-lang',L);
+  if($('inAppMsg'))$('inAppMsg').textContent='';
+  if($('shareMsg')){$('shareMsg').hidden=true;$('shareMsg').textContent='';}
+  render();
+});
+if(EXTRA_LANGS.includes(L))loadLang(L).then(ok=>{if(ok)render();else{L='en';render();}});
 $('prevC').addEventListener('click',()=>setCons(nextPlayable(S.ci,-1)));$('nextC').addEventListener('click',()=>setCons(nextPlayable(S.ci,1)));
 let codeBusy=false,lastCopyMsg='';
 async function fetchWithTimeout(url,opts,ms=7000){
@@ -692,11 +753,12 @@ $('copyCode').addEventListener('click',async()=>{
 });
 let lastShareMsg='';
 async function shareGame(){
+  const shareUrl=(L==='ro'||L==='en')?SHARE_URL:`${SHARE_URL}?lang=${L}`;
   if(typeof navigator!=='undefined'&&typeof navigator.share==='function'){
-    try{await navigator.share({title:t('title'),text:t('shareTxt'),url:SHARE_URL});return;}
+    try{await navigator.share({title:t('title'),text:t('shareTxt'),url:shareUrl});return;}
     catch(e){if(e&&e.name==='AbortError')return;}
   }
-  const payload=t('shareTxt')+' '+SHARE_URL;
+  const payload=t('shareTxt')+' '+shareUrl;
   let ok=false;
   try{if(typeof navigator!=='undefined'&&navigator.clipboard?.writeText){await navigator.clipboard.writeText(payload);ok=true;}else ok=legacyCopy(payload);}
   catch(e){ok=legacyCopy(payload);}
@@ -780,7 +842,7 @@ function begin(){
   if($('shareMsg')){$('shareMsg').hidden=true;$('shareMsg').textContent='';}
   const stEl=$('start');stEl.style.transition='';stEl.style.opacity='';stEl.style.pointerEvents='';
   document.body.classList.add('night');setTheme('#000000');startLoop();
-  if(S.storyAt==='A'){const c=CONS[S.ci],sy=STORIES[c.id][L];$('start').hidden=true;S.phase='pre';
+  if(S.storyAt==='A'){const c=CONS[S.ci],sy=storyOf(c.id);$('start').hidden=true;S.phase='pre';
     $('preName').textContent=name(c);$('preT').textContent=sy.t;$('preF').textContent=sy.f;$('pre').hidden=false;$('pre').scrollTop=0;$('preGo').focus({preventScroll:true});return;}
   play();
 }
@@ -830,7 +892,7 @@ function switchToFinger(){
 function finish(){
   S.phase='done';S.endT=S.t;S.endAct=S.t;S.calm=false;S.badSince=null;stopSensors();releaseWake();if($('toFinger'))$('toFinger').hidden=true;$('hud').hidden=true;$('hint').style.opacity=0;hideChips();
   const n=nights()+1;sv('jl-nopti',n);sv('jl-ci',S.ci);fbDone();
-  const c=CONS[S.ci],sy=STORIES[c.id][L];
+  const c=CONS[S.ci],sy=storyOf(c.id);
   $('endTxt').textContent=t(c.a?'endTxtA':'endTxt')(name(c))+(c.z?' '+t('zod'):'');
   $('stT').textContent=sy.t;$('stF').textContent=sy.f;
   $('endStory').hidden=S.storyAt==='A';
