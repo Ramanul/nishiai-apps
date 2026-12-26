@@ -26,6 +26,8 @@ Adresa principală `https://luminita.publimag.ro/` stă pe Cloudflare Pages și 
    `wrangler pages deploy _site --project-name luminita --branch main`. Adresa veche (`--project-name jocul-linistii`) se urcă numai cu acordul lui Alexandru.
 4. Verificare pe ambele adrese: `/lang/es.json` începe cu `{` (fără `404.html`, Cloudflare răspunde 200 cu pagina jocului și când fișierul lipsește), `/zh/` arată titlul în chineză, iar `sw.js` are aceeași versiune ca în `main`.
 
+5. Căutări: fiecare limbă are adresa ei (`/es/`, `/zh/`…) cu jocul întreg, nu o trimitere spre pagina principală; `sitemap.xml`, `robots.txt` și legăturile dintre limbi le scrie `build.py`. După o publicare cu texte noi, Bing și Yandex se anunță prin IndexNow (cheia este fișierul public `<cheie>.txt` din rădăcină). Google citește `sitemap.xml` singur sau din Search Console.
+
 Limbile noi (es, pt, zh, hi, fr, de) sunt marcate „beta” până le citește cineva a cărui limbă maternă este. După verificare, se scoate „(beta)” din lista de limbi și nota `langNote`.
 
 ---

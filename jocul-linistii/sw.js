@@ -2,7 +2,7 @@
    Pagina: rețea întâi, cache dacă nu e rețea. Fișierele de limbă (lang/*.json) le ține pagina însăși (memoria „glimmer-lang”),
    ca să rămână și după o versiune nouă. Restul (fonturi, iconițe, pagini legale): cache întâi.
    Versiunea e amprenta lui index.html + lang/*.json, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
-const VER = 'jl-ba2a44f86790-2';
+const VER = 'jl-c61cd0dcd71a-2';
 const SHELL = ['./', 'index.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
@@ -21,6 +21,14 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
+// No network and a page that is not saved. The home page cannot stand in for /es/ at that address (its files would be looked for
+// under /es/), so the visitor is sent to the home page itself, in the language of the link.
+const offlinePage = u => {
+  const home = new URL('./', location.href), lang = (u.pathname.match(/\/([a-z]{2})\/(?:index\.html)?$/) || [])[1];
+  if (u.pathname === home.pathname || u.pathname === home.pathname + 'index.html') return caches.match('index.html');
+  return Response.redirect(home.href + (lang ? '?lang=' + lang : ''), 302);
+};
+
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
@@ -36,7 +44,7 @@ self.addEventListener('fetch', e => {
         e.waitUntil(caches.open(VER).then(c => c.put(clean.href, copy)).catch(() => {}));
       }
       return res;
-    }).catch(() => caches.match(r, {ignoreSearch: true}).then(m => m || caches.match('index.html'))));
+    }).catch(() => caches.match(r, {ignoreSearch: true}).then(m => m || offlinePage(u))));
     return;
   }
   e.respondWith(caches.match(r, {ignoreSearch: true}).then(m => m || fetch(r)));
