@@ -1,6 +1,8 @@
 """Construiește index.html, lang/*.json, <limbă>/index.html, manifest.*.webmanifest și sw.js din surse (fără dependențe)."""
 import hashlib, html, json, pathlib, sys
 
+sys.stdout.reconfigure(encoding="utf-8")  # a Windows console set to cp1252 cannot print "ț" and stopped the build half way
+
 SITE = "https://luminita.publimag.ro/"
 EXTRA_LANGS = ("es", "pt", "zh", "hi", "fr", "de")
 TEMPLATE_KEYS = {"fbH", "endTxt", "endTxtA", "nights", "cons", "consA"}
