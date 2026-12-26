@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Luminița · Glimmer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--SEO-->
 <title>Luminița · Glimmer – stele liniștite și povești · quiet stars &amp; bedtime stories</title>
 <meta name="description" content="Joc de seară liniștit pentru copii: stele adevărate și povești scurte. Gratuit, fără reclame, fără cont. · A quiet bedtime game for kids: real constellations and short stories. Free, no ads, no account. 8 languages.">
 <link rel="canonical" href="https://luminita.publimag.ro/">
@@ -132,7 +133,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
   var ok=['ro','en','es','pt','zh','hi','fr','de'], map={ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de'};
   var norm=function(x){var p=String(x||'').toLowerCase().split(/[-_]/)[0];return ok.indexOf(p)>=0?p:'';};
   var q='', s='';
-  try{q=norm(new URLSearchParams(location.search).get('lang'));}catch(e){}
+  try{q=norm(new URLSearchParams(location.search).get('lang'))||norm((location.pathname.match(/\/([a-z]{2})\/(?:index\.html)?$/)||[])[1]);}catch(e){}
   try{s=norm(localStorage.getItem('jl-lang'));}catch(e){}
   var n='';
   try{var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length&&!n;i++)n=norm(ls[i]);}catch(e){}
@@ -144,6 +145,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
 </script>
 </head>
 <body>
+<!--NOSCRIPT-->
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <div class="top">
@@ -607,7 +609,7 @@ function setCons(i){
 function nextPlayable(i,dir=1){for(let k=1;k<=CONS.length;k++){const j=((i+dir*k)%CONS.length+CONS.length)%CONS.length;if(secOf(CONS[j])===S.sec)return j;}return i;}
 const firstOf = sec => Math.max(0,CONS.findIndex(c=>secOf(c)===sec));
 function render(){
-  document.documentElement.lang=HTML_LANG[L]||L;document.title=t('docTitle');document.querySelector('meta[name="apple-mobile-web-app-title"]').content=SHORT[L]||SHORT.en;
+  document.documentElement.lang=HTML_LANG[L]||L;document.title=L===(window.__jlPage||{}).lang?window.__jlPage.title:t('docTitle');document.querySelector('meta[name="apple-mobile-web-app-title"]').content=SHORT[L]||SHORT.en;
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
   $('langSel').value=L;$('mf').href=L==='ro'?'manifest.webmanifest':`manifest.${L}.webmanifest`;$('codeIn').placeholder=t('codePh');

@@ -94,12 +94,33 @@ check('every language has a share page in its own language that opens the game, 
     titles.add(title);
     assert.ok(get(/property="og:description" content="([^"]+)"/).length > 20, `description ${code}`);
     assert.equal(get(/property="og:url" content="([^"]+)"/), `https://luminita.publimag.ro/${code}/`);
-    assert.ok(page.includes(`location.replace('../?lang=${code}'`) && page.includes(`<a href="../?lang=${code}">`), `redirect ${code}`);
+    // the game itself is at this address: a redirect would hide the language from search engines
+    assert.ok(!page.includes('location.replace(') && page.includes('id="sky"') && page.includes("const SHARE_URL"), `the game itself ${code}`);
+    assert.ok(page.indexOf('<base href="../">') > 0 && page.indexOf('<base href="../">') < page.indexOf('href="manifest.webmanifest"'), `base ${code}`);
+    assert.equal(get(/rel="canonical" href="([^"]+)"/), `https://luminita.publimag.ro/${code}/`);
+    assert.equal((page.match(/rel="canonical"/g) || []).length, 1, `one canonical ${code}`);
+    for (const other of ALL) assert.ok(page.includes(`hreflang="${HTML_LANG[other] || other}" href="https://luminita.publimag.ro/${other}/"`), `hreflang ${code} -> ${other}`);
+    assert.ok(page.includes('hreflang="x-default" href="https://luminita.publimag.ro/"'), `x-default ${code}`);
+    const ld = JSON.parse(get(/<script type="application\/ld\+json">(.+?)<\/script>/));
+    assert.ok(ld.url === `https://luminita.publimag.ro/${code}/` && ld.inLanguage === (HTML_LANG[code] || code) && ld.isAccessibleForFree === true, `structured data ${code}`);
+    assert.ok(!/<!--(SEO|NOSCRIPT)-->/.test(page), `placeholder left in ${code}`);
     assert.ok(!FORBIDDEN.test(page), `forbidden payment word in ${code}/index.html`);
   }
   assert.equal(titles.size, ALL.length, 'two languages share a title');
   const loop = (wf.match(/for l in ([a-z ]+); do/) || [])[1] || '';
   assert.deepEqual(loop.split(' ').sort(), [...ALL].sort(), 'workflow must publish every share page');
+});
+
+check('search engines get a sitemap with every language, and the workflow publishes it', () => {
+  const map = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const locs = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`)]);
+  assert.equal((map.match(/hreflang=/g) || []).length, locs.length * (ALL.length + 1));
+  assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
+  const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+  assert.equal(key.length, 1, 'one IndexNow key file');
+  assert.equal(fs.readFileSync(path.join(ROOT, key[0]), 'utf8'), key[0].slice(0, 32));
+  for (const f of ['robots.txt', 'sitemap.xml', key[0]]) assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
 });
 
 check('the installed app has its name in each language, on the same app identity', () => {
