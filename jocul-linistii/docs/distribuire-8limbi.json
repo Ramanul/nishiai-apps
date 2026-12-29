@@ -21,7 +21,7 @@
       "url": "https://www.commonsensemedia.org/",
       "tara": "SUA / Internațional (engleză)",
       "pentru": "părinți, copii, educatori",
-      "cere": "Propunere editorială pentru recenzie de joc/aplicație educațională fără reclame",
+      "cere": "Propunere editorială pentru recenzie de aplicație educațională fără reclame",
       "stare": "de trimis",
       "produs": "luminita",
       "verificat": "2026-12-29",
@@ -62,7 +62,7 @@
     },
     {
       "id": "archive-org-kids",
-      "nume": "Internet Archive (Educație / Jocuri Web)",
+      "nume": "Internet Archive (Educație / Aplicații Web)",
       "url": "https://archive.org/details/softwarelibrary_flash_games",
       "tara": "Internațional (engleză)",
       "pentru": "biblioteci, părinți, arhivare digitală",
@@ -71,7 +71,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame terțe. Arhivarea unei copii HTML5 necesită cont și decizie de licență publică.",
-      "propunere": "Alexandru decide dacă arhivează jocul gratuit pe Internet Archive (fără reclame, acces permanent).",
+      "propunere": "Alexandru decide dacă arhivează aplicația gratuită pe Internet Archive (fără reclame, acces permanent).",
       "cine": "Alexandru",
       "termen": "2027-01-07"
     },
@@ -115,8 +115,8 @@
       "stare": "decide Alexandru",
       "produs": "luminita",
       "verificat": "2026-12-29",
-      "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame terțe. Cere cont gratuit pentru a publica o fișă cu link către joc.",
-      "propunere": "Alexandru decide dacă creează cont gratuit pentru o fișă de prezentare a jocului Luminița (https://luminita.publimag.ro/ro/).",
+      "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame terțe. Cere cont gratuit pentru a publica o fișă cu link către aplicație.",
+      "propunere": "Alexandru decide dacă creează cont gratuit pentru o fișă de prezentare a aplicației Luminița (https://luminita.publimag.ro/ro/).",
       "cine": "Alexandru",
       "termen": "2027-01-07"
     },
@@ -131,7 +131,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame. Instituție publică românească de astronomie; potrivire excelentă tematic (24 constelații reale).",
-      "propunere": "Trimite mesaj scurt către Observator cu linkul https://luminita.publimag.ro/ro/ ca joc gratuit, fără reclame, pentru copii care învață constelațiile.",
+      "propunere": "Trimite mesaj scurt către Observator cu linkul https://luminita.publimag.ro/ro/ ca aplicație gratuită, fără reclame, pentru copii care învață constelațiile.",
       "cine": "Claude",
       "termen": "2027-01-07"
     },
@@ -176,7 +176,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame. Inițiativa UE pentru siguranța copiilor online în Germania.",
-      "propunere": "Propune Lichtlein (https://luminita.publimag.ro/de/) ca exemplu de joc browser sigur pentru copii (zero tracking, procesare locală, fără reclame).",
+      "propunere": "Propune Lichtlein (https://luminita.publimag.ro/de/) ca exemplu de aplicație web sigură pentru copii (zero tracking, procesare locală, fără reclame).",
       "cine": "Claude",
       "termen": "2027-01-07"
     },
@@ -191,7 +191,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame. Portal public german fără reclame.",
-      "propunere": "Trimite o notă editorială către Planet Schule cu https://luminita.publimag.ro/de/ ca joc educațional gratuit despre constelații.",
+      "propunere": "Trimite o notă editorială către Planet Schule cu https://luminita.publimag.ro/de/ ca aplicație educațională gratuită despre constelații.",
       "cine": "Claude",
       "termen": "2027-01-07"
     },
@@ -236,7 +236,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame. Asociație franceză orientată spre software liber — cere licență deschisă pentru promovare.",
-      "propunere": "Decide Alexandru dacă publică și codul jocului sub licență deschisă pentru listare în ecosistemul Framasoft.",
+      "propunere": "Decide Alexandru dacă publică și codul aplicației sub licență deschisă pentru listare în ecosistemul Framasoft.",
       "cine": "Alexandru",
       "termen": "2027-01-07"
     },
@@ -246,7 +246,7 @@
       "url": "https://monecole.fr/",
       "tara": "Franța (franceză)",
       "pentru": "profesori maternelle/primar, părinți",
-      "cere": "Contact autor/redacție pentru recomandarea unui joc gratuit fără reclame",
+      "cere": "Contact autor/redacție pentru recomandarea unei aplicații gratuite fără reclame",
       "stare": "de trimis",
       "produs": "luminita",
       "verificat": "2026-12-29",
@@ -266,7 +266,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame. Portal educațional public major din America Latină.",
-      "propunere": "Trimite Lucecita (https://luminita.publimag.ro/es/) drept joc gratuit, offline și fără reclame pentru educație timpurie.",
+      "propunere": "Trimite Lucecita (https://luminita.publimag.ro/es/) drept aplicație gratuită, offline și fără reclame pentru educație timpurie.",
       "cine": "Claude",
       "termen": "2027-01-07"
     },
