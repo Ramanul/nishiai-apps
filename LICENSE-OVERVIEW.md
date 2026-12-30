@@ -8,8 +8,8 @@ This monorepo intentionally has **no single root `LICENSE`** because its folders
 | `pdf-batch-excel/` | **PolyForm Shield 1.0.0** ([`pdf-batch-excel/LICENSE`](pdf-batch-excel/LICENSE)) | Free for personal and internal business use; no competing products or resale. Source-available (not OSI open source). Dependencies: `pdfplumber` (MIT), `openpyxl` (MIT). |
 | `chrome-extensions/` (`table-exporter/`, `cookie-decliner/`) | **PolyForm Shield 1.0.0** ([`chrome-extensions/LICENSE`](chrome-extensions/LICENSE)) | Free for personal and internal business use; no competing products or resale. Source-available (not OSI open source). Pure vanilla JS (no third-party libraries). |
 | `csv-viewer/` | **PolyForm Shield 1.0.0** ([`csv-viewer/LICENSE`](csv-viewer/LICENSE)) | Free for personal and internal business use; no competing products or resale. Source-available (not OSI open source). Dependencies: AndroidX / Jetpack Compose / Material3 (Apache-2.0). Note: F-Droid requires an OSI-approved license; Google Play does not. |
-| `jocul-linistii-licente/` | **All Rights Reserved** ([`jocul-linistii-licente/LICENSE`](jocul-linistii-licente/LICENSE)) | Proprietary Cloudflare Worker + D1 backend. Staged for migration to a private repository. |
-| `servicii/` | **All Rights Reserved** ([`servicii/LICENSE`](servicii/LICENSE)) | Proprietary commercial service offers/templates and synthetic demo. Staged for migration to a private repository. |
+| `jocul-linistii-licente/` | **Moved to private repo** (`Ramanul/nishiai-internal`) | Proprietary Cloudflare Worker + D1 backend (All Rights Reserved). |
+| `servicii/` | **Moved to private repo** (`Ramanul/nishiai-internal`) | Proprietary commercial service offers/templates (All Rights Reserved). |
 
 ## Important Notes
 
