@@ -1,6 +1,6 @@
-# nishiai-apps
+# NISHIAI local-first products
 
-Small, local-first products by NISHIAI (Alexandru Stanciu). No cloud, no telemetry, no uploads.
+Small, local-first software products by NISHIAI (Alexandru Stanciu), including Luminița (interactive bedtime experience), a Windows PDF-to-Excel tool, Chrome extensions, and an Android CSV viewer. No cloud, no telemetry, no uploads.
 
 | Product | What it does | Status |
 |---|---|---|
@@ -8,7 +8,7 @@ Small, local-first products by NISHIAI (Alexandru Stanciu). No cloud, no telemet
 | [`chrome-extensions/table-exporter/`](chrome-extensions/table-exporter/) | Chrome MV3 extension: export page tables to CSV. | tested E2E |
 | [`chrome-extensions/cookie-decliner/`](chrome-extensions/cookie-decliner/) | Chrome MV3 extension: clicks "Reject all" on consent banners. | tested E2E |
 | [`csv-viewer/`](csv-viewer/) | Android (Kotlin/Compose) CSV viewer: open from SAF, search/filter. | v1.0, tested on emulator |
-| [`jocul-linistii/`](jocul-linistii/) | Web bedtime experience for children (RO/EN): a light comes down only when the child keeps still and quiet; lights up 24 real constellations or 8 sleepy animals with a story each. Mic/motion processed on-device only. Live: https://luminita.publimag.ro/ (free; test-code server in [`jocul-linistii-licente/`](jocul-linistii-licente/)) | live, tested (E2E 112+ checks + Node 25/25) |
+| [Luminița · Glimmer](jocul-linistii/) | Interactive bedtime experience for children (RO/EN): the light descends only while the child stays still and quiet; it illuminates 24 real constellations or 8 sleepy animals, each with a story. Microphone and motion are processed on-device only. Live: https://luminita.publimag.ro/ (free; test-code server in [`jocul-linistii-licente/`](jocul-linistii-licente/)) | live, tested (E2E 112+ checks + Node 25/25) |
 
 The original materials in [`jocul-linistii/`](jocul-linistii/) are licensed under MIT ([license text](jocul-linistii/LICENSE)); that license is scoped to that app folder. Third-party assets keep their own licenses. The repository as a whole contains products with different licensing scopes.
 
