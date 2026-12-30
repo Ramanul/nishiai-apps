@@ -39,6 +39,7 @@ def _free_port():
         return s.getsockname()[1]
 PORT = _free_port()
 WORKER_API = "https://jocul-linistii-licente.andifreelancer2.workers.dev"
+CF_BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
 URL = f"http://localhost:{PORT}/index.html"
 CHROME = _find_chrome()
 
@@ -90,10 +91,11 @@ async def new_page(b, dev, mic=False, block_mic=False, lang="ro-RO", now=TEST_NO
     if block_mic:
         await ctx.add_init_script("navigator.mediaDevices.getUserMedia=()=>Promise.reject(new Error('blocked'))")
     pg = await ctx.new_page()
+    await pg.route(CF_BEACON, lambda route: route.fulfill(status=200, content_type="application/javascript", body=""))
     pg.errs, pg.ext = [], []
     pg.on("pageerror", lambda e: pg.errs.append(str(e)))
     pg.on("console", lambda m: m.type == "error" and pg.errs.append(m.text))
-    pg.on("request", lambda r: (not r.url.startswith(f"http://localhost:{PORT}") and not r.url.startswith("data:")) and pg.ext.append(r.url))
+    pg.on("request", lambda r: (not r.url.startswith(f"http://localhost:{PORT}") and not r.url.startswith("data:") and r.url != CF_BEACON) and pg.ext.append(r.url))
     return ctx, pg
 
 async def part_1_start(b, dev):

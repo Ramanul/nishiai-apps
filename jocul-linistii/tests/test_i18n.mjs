@@ -179,6 +179,14 @@ check('privacy explains Cloudflare Web Analytics aggregate visit totals in RO, E
   }
   assert.ok(!/nu are statistici de utilizare|no usage analytics|nu are cod de urmărire|no tracking code/.test(p));
 });
+check('Cloudflare Web Analytics beacon snippet is present in every public page', () => {
+  const snippet = `<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24e1e5ada9eb49d3aff4d2c3a12881db"}'></script>`;
+  const pages = ['index.html', 'despre.html', 'about.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`)];
+  for (const rel of pages) {
+    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    assert.ok(content.includes(snippet), `missing CF beacon snippet in ${rel}`);
+  }
+});
 check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {
   const rootLd = JSON.parse((html.match(/<script type="application\/ld\+json">(.+?)<\/script>/) || [])[1] || '{}');
   assert.equal(rootLd.license, 'https://opensource.org/licenses/MIT');
