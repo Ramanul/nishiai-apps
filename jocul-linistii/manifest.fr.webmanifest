@@ -1,7 +1,7 @@
 {
   "name": "Lueur s’endort",
   "short_name": "Lueur",
-  "description": "Une expérience paisible au coucher pour les enfants : Lueur descend des étoiles seulement quand tout est silencieux et illumine une vraie constellation. Gratuit, sans pub, sans compte.",
+  "description": "Du calme, une vraie constellation et une courte histoire, puis l’écran devient tout noir — sans bouton « rejouer ». Gratuit, sans pub, sans compte, hors ligne.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

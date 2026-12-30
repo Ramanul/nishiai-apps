@@ -1,7 +1,7 @@
 {
   "name": "Lucecita se duerme",
   "short_name": "Lucecita",
-  "description": "Una experiencia tranquila para antes de dormir: Lucecita baja de las estrellas solo cuando hay silencio y enciende una constelación real. Gratis, sin anuncios y sin cuenta.",
+  "description": "Calma, una constelación real y un cuento corto; después la pantalla pasa a negro puro, sin botón de repetir. Gratis, sin anuncios, sin cuenta y sin conexión.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

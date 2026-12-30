@@ -1,7 +1,7 @@
 {
   "name": "Lichtlein schläft ein",
   "short_name": "Lichtlein",
-  "description": "Ein ruhiges Gute-Nacht-Erlebnis für Kinder: Lichtlein kommt nur dann von den Sternen herab, wenn es still ist, und lässt ein echtes Sternbild leuchten. Kostenlos, ohne Werbung und ohne Konto.",
+  "description": "Stille, ein echtes Sternbild und eine kurze Geschichte – danach wird der Bildschirm tiefschwarz, ohne „Nochmal“-Knopf. Kostenlos, ohne Werbung, ohne Konto, offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

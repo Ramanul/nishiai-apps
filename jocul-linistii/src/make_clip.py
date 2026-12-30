@@ -1,7 +1,7 @@
 """Clipul de prezentare (Short vertical 1080x1920), în română sau engleză.
 
 Rulare: python3 make_clip.py ro|en OUT.mp4
-Filmează jocul real în Chrome (mod deget, fără senzori), pune textele sus, apoi
+Filmează aplicația reală în Chrome (mod deget, fără senzori), pune textele sus, apoi
 lipește cadrul final despre instalare (make_endcard.py). Necesită ffmpeg și Playwright.
 """
 import asyncio
@@ -22,9 +22,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8799
 FPS = 14
 CAPS = {  # (început ca fracție din înregistrare, rând 1, rând 2)
-    "ro": [(0.0, "Un joc în care câștigi", "stând liniștit"), (0.15, "Fiecare stea se aprinde", "doar în liniște"),
+    "ro": [(0.0, "O aplicație liniștită", "pentru culcare"), (0.15, "Fiecare stea se aprinde", "doar în liniște"),
            (0.45, "Constelații adevărate.", "24 de povești."), (0.68, "Încearcă gratuit", "link în bio")],
-    "en": [(0.0, "A game you win", "by staying still"), (0.15, "Each star lights up", "only in the quiet"),
+    "en": [(0.0, "A quiet bedtime app", "for kids"), (0.15, "Each star lights up", "only in the quiet"),
            (0.45, "Real constellations.", "24 stories."), (0.68, "Try it free", "link in bio")],
 }
 LOCALE = {"ro": "ro-RO", "en": "en-US"}

@@ -51,7 +51,7 @@ La culcare, nimic nu cere atenție, nu poate fi ratat și nu creează dorință 
 - „Încă o dată?” evidențiat la final; butonul de reluare dispare în modul de noapte.
 - Oferte de cumpărare văzute de copil; numărători inverse; „ofertă limitată”.
 - Promisiuni medicale („îl adoarme”, „tratează insomnia”). Spunem ce face jocul, nu ce garantează.
-- Analiză/tracking prin terți.
+- Analiză/tracking cu cookie-uri, amprentare sau date personale (folosim doar statistici anonime agregate de vizitare prin Cloudflare Web Analytics, fără cookie-uri).
 
 ## 6. Felii verticale (fiecare livrabilă și verificabilă separat)
 **Ordinea, după Neon:** F1–F3 înainte de testul cu familii; F4–F5 doar după test, dacă ritualul calmează și părinții cer continuitate.

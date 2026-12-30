@@ -676,6 +676,40 @@ async def part_8_limbi(b, dev):
     check(await pg.input_value("#langSel") == "pt", "limba aleasă rămâne și la deschiderea următoare")
     await ctx.close()
 
+async def part_9_presentation(b, dev):
+    # 16. #go above the fold on mobile viewports + despre.html / about.html load cleanly with zero external requests
+    for code in ("ro", "en"):
+        for w, h in ((375, 667), (360, 640), (412, 915)):
+            vp = {**dev, "viewport": {"width": w, "height": h}}
+            ctx, pg = await new_page(b, vp, block_mic=True, lang="ro-RO" if code == "ro" else "en-US")
+            await pg.goto(f"http://localhost:{PORT}/{code}/")
+            await pg.wait_for_function("window.__jl", timeout=8000)
+            await pg.wait_for_timeout(400)
+            box = await pg.locator("#go").bounding_box()
+            sbox = await pg.locator("#start").bounding_box()
+            check(bool(box) and box["y"] >= 0 and box["y"] + box["height"] <= h - 8, f"{code} {w}x{h}: butonul #go e complet deasupra pliului ({box})")
+            check(bool(sbox) and sbox["y"] >= h * 0.25, f"{code} {w}x{h}: cerul de sus e vizibil peste panoul #start (top={sbox['y'] if sbox else -1:.0f}, h={h})")
+            await ctx.close()
+    # With FB in-app banner visible on 375x667
+    fb_vp = {**dev, "viewport": {"width": 375, "height": 667}}
+    ctx, pg = await new_page(b, fb_vp, block_mic=True, ua=dev["user_agent"] + " [FB_IAB/FB4A;FBAV/450.0.0.0;]")
+    await pg.goto(f"http://localhost:{PORT}/ro/?fbclid=xyz")
+    await pg.wait_for_function("window.__jl", timeout=8000)
+    await pg.wait_for_timeout(400)
+    box = await pg.locator("#go").bounding_box()
+    check(await pg.is_visible("#inApp") and bool(box) and box["y"] + box["height"] <= 667 - 8, f"ro 375x667 (FB IAB): #go rămâne deasupra pliului chiar și cu bannerul in-app ({box})")
+    await ctx.close()
+    # Showcase pages despre.html and about.html
+    for fn, expected_h1 in (("despre.html", "Aplicația de seară care se stinge singură."), ("about.html", "The bedtime app that turns itself off.")):
+        ctx, pg = await new_page(b, dev, block_mic=True)
+        resp = await pg.goto(f"http://localhost:{PORT}/{fn}")
+        await pg.wait_for_timeout(400)
+        h1 = (await pg.text_content("h1") or "").strip()
+        broken_imgs = await pg.evaluate("[...document.querySelectorAll('img')].filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src)")
+        check(resp and resp.status == 200 and h1 == expected_h1, f"{fn}: HTTP 200 și H1 corect ({h1})")
+        check(not broken_imgs and not pg.errs and not pg.ext, f"{fn}: toate imaginile se încarcă, fără erori/cereri externe ({broken_imgs} {pg.errs[:2]} {pg.ext[:2]})")
+        await ctx.close()
+
 PARTS = {name[5:]: fn for name, fn in sorted(globals().items()) if name.startswith("part_")}
 
 async def run_part(noise):

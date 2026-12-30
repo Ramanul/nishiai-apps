@@ -1,4 +1,4 @@
-"""Cadrul final (1080x1920) lipit la sfârșitul clipului de prezentare: cum se instalează jocul.
+"""Cadrul final (1080x1920) lipit la sfârșitul clipului de prezentare: cum se instalează aplicația.
 
 Rulare: python3 make_endcard.py OUT.png [ro|en]
 """
@@ -11,11 +11,11 @@ from make_og import font_for, text
 
 W, H = 1080, 1920
 TXT = {
-    "ro": ["Jocul liniștii", "Se instalează pe telefon", "ca o aplicație, gratis", "merge și fără internet",
-           "apasă „Instalează jocul pe telefon”", "sau din meniul browserului: „Adaugă pe ecranul",
+    "ro": ["Luminița adoarme", "Se instalează pe telefon", "ca aplicație, gratis", "merge și fără internet",
+           "apasă „Instalează Luminița pe telefon”", "sau din meniul browserului: „Adaugă pe ecranul",
            "de pornire” / „Instalează aplicația”"],
-    "en": ["The Quiet Game", "Installs on your phone", "like an app, for free", "works offline too",
-           "tap “Install the game on this phone”", "or in the browser menu:",
+    "en": ["Glimmer Falls Asleep", "Installs on your phone", "as an app, for free", "works offline too",
+           "tap “Install Glimmer on this phone”", "or in the browser menu:",
            "“Add to Home screen” / “Install app”"],
 }
 URL = "ramanul.github.io/nishiai-apps"

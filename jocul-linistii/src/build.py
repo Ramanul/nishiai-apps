@@ -1,5 +1,5 @@
-"""Construiește index.html, lang/*.json, <limbă>/index.html, manifest.*.webmanifest și sw.js din surse (fără dependențe)."""
-import hashlib, html, json, pathlib, sys
+"""Construiește index.html, lang/*.json, <limbă>/index.html, despre.html, about.html, manifest.*.webmanifest, sitemap.xml, robots.txt și sw.js din surse (fără dependențe)."""
+import hashlib, html, json, pathlib, re, sys
 
 sys.stdout.reconfigure(encoding="utf-8")  # a Windows console set to cp1252 cannot print "ț" and stopped the build half way
 
@@ -7,6 +7,10 @@ SITE = "https://luminita.publimag.ro/"
 EXTRA_LANGS = ("es", "pt", "zh", "hi", "fr", "de")
 TEMPLATE_KEYS = {"fbH", "endTxt", "endTxtA", "nights", "cons", "consA"}
 FORBIDDEN_TERMS = ("stripe", "ko-fi", "kofi", "patreon", "paypal", "link.com")
+BUILD_FORBIDDEN_RE = re.compile(
+    r"VideoGame|GameApplication|3[.,]99|buy\.stripe|pages\.dev|aplicatieul|un aplicatie",
+    re.IGNORECASE,
+)
 
 here = pathlib.Path(__file__).parent
 cons = json.loads((here / "constellations.json").read_text(encoding="utf-8"))
@@ -81,38 +85,73 @@ out = (
     .replace("__UI_EXTRA__", dump(ui_extra))
 )
 assert "__CONS__" not in out and "__STORIES__" not in out and "__UI_EXTRA__" not in out
-# "print" waits until the head is complete, below
 ROOT_STATS = (
     f"index.html: {len(out)} bytes, {sum(1 for c in cons if not c.get('a'))} constelații, "
     f"{sum(1 for c in cons if c.get('a'))} animale, {2 + len(EXTRA_LANGS)} limbi"
 )
 
-# Every language has its own address (/es/, /zh/…) with the game itself, not a redirect: search engines index the page they
-# end up on, so a redirect to the home page left seven languages out of every search. WhatsApp and Facebook read the title and
-# the description from the same head (they run no JavaScript). The installed app takes its name from here too.
 landing = json.loads((here / "landing.json").read_text(encoding="utf-8"))
 if tuple(landing) != ("ro", "en") + EXTRA_LANGS or any(not str(v).strip() for d in landing.values() for v in d.values()):
     sys.exit("landing.json: limbi sau texte lipsă")
 esc = lambda v: html.escape(v, quote=True)
 tag_of = lambda code: ui_extra[code]["meta"]["htmlLang"] if code in ui_extra else code
-# hreflang takes the bare language: "pt-BR" would leave out Portugal, and there is only one version of each
 ALTERNATES = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{k}/">\n' for k in landing) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
+
+OG_MAP = {
+    "ro": ("og-ro.png", "Luminița — constelația Ursa Mare și o fereastră luminată cald pe fond negru pur #000"),
+    "en": ("og-en.png", "Glimmer — Ursa Major constellation and a warm amber bedroom window on pure #000 black"),
+}
+OG_DEFAULT = ("og.png", "Luminița / Glimmer — warm amber constellation and lit bedroom window on pure #000 black")
+
+NOSCRIPT_EXTRA = {
+    "ro": (
+        "1–3 minute de liniște cu un părinte, o constelație adevărată din 24 și o poveste scurtă, apoi ecranul devine negru pur fără buton de «încă o dată». "
+        "Gratuită, fără reclame, fără cont și fără înregistrare audio; microfonul măsoară doar volumul pe telefon. "
+        "Nu adoarme copii și nu face promisiuni medicale.",
+        "despre.html",
+        "Despre Luminița și arhitectura de confidențialitate",
+    ),
+    "en": (
+        "1–3 quiet minutes with a parent, one of 24 real constellations and a short story, then the screen fades to pure black with no play-again button. "
+        "Free, no ads, no account and no audio recording; microphone loudness stays on the device. "
+        "It does not put children to sleep and makes no medical claims.",
+        "about.html",
+        "About Glimmer and privacy architecture",
+    ),
+}
 
 
 def structured(url, code=None):
     """schema.org description for search engines: facts only, the same ones the page shows."""
     d = landing[code or "en"]
+    og_file, _ = OG_MAP.get(code, OG_DEFAULT)
     data = {
-        "@context": "https://schema.org", "@type": "WebApplication", "name": d["name"], "alternateName": d["short"], "description": d["desc"],
-        "url": url, "image": SITE + "og.png", "inLanguage": tag_of(code) if code else [tag_of(k) for k in landing],
-        "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": d["name"],
+        "alternateName": d["short"],
+        "description": d["desc"],
+        "url": url,
+        "image": SITE + og_file,
+        "inLanguage": tag_of(code) if code else [tag_of(k) for k in landing],
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+        "audience": {"@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 8},
+        "license": "https://opensource.org/licenses/MIT",
     }
     return '<script type="application/ld+json">' + dump(data).replace("<", "\\u003c") + "</script>\n"
 
 
 def static_text(code):
+    extra, about_href, about_lbl = NOSCRIPT_EXTRA["ro" if code == "ro" else "en"]
     links = " · ".join(f'<a href="{k}/" hreflang="{k}" lang="{tag_of(k)}">{esc(v["short"])}</a>' for k, v in landing.items())
-    return f'<noscript><p>{esc(landing[code]["desc"])}</p><p>{links}</p></noscript>'
+    return (
+        f'<noscript><p>{esc(landing[code]["desc"])}</p>'
+        f'<p>{esc(extra)}</p>'
+        f'<p><a href="{about_href}">{esc(about_lbl)}</a> · {links}</p></noscript>'
+    )
 
 
 assert out.count("<!--SEO-->\n") == 1 and out.count("<!--NOSCRIPT-->") == 1
@@ -121,9 +160,12 @@ root = out.replace("<!--SEO-->\n", ALTERNATES + structured(SITE)).replace("<!--N
 print(ROOT_STATS)
 HEAD_START, HEAD_END = "<!--SEO-->\n<title>", '<meta name="twitter:card"'
 base_manifest = json.loads((here.parent / "manifest.webmanifest").read_text(encoding="utf-8"))
+built_html_files = [here.parent / "index.html"]
+
 for code, d in landing.items():
     tag = tag_of(code)
     e = {k: esc(v) for k, v in d.items()}
+    og_file, og_alt = OG_MAP.get(code, OG_DEFAULT)
     head = f"""{ALTERNATES}{structured(f"{SITE}{code}/", code)}<title>{e['title']}</title>
 <meta name="description" content="{e['desc']}">
 <link rel="canonical" href="{SITE}{code}/">
@@ -131,16 +173,15 @@ for code, d in landing.items():
 <meta property="og:url" content="{SITE}{code}/">
 <meta property="og:title" content="{e['title']}">
 <meta property="og:description" content="{e['desc']}">
-<meta property="og:image" content="{SITE}og.png">
+<meta property="og:image" content="{SITE}{og_file}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_alt)}">
 <meta property="og:locale" content="{d['locale']}">
 <script>window.__jlPage={dump({"lang": code, "title": d["title"]}).replace("<", chr(92) + "u003c")}</script>
 """
     before, rest = out.split(HEAD_START)
     page = before + head + rest[rest.index(HEAD_END):]
-    # files live one level up; <base> comes first, so that every relative address in the page obeys it
-    # The name and the manifest are written here too, not only by the script: a phone may read them before the script runs.
     for old, new in (
         ('<html lang="ro">', f'<html lang="{tag}">'),
         ('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">'),
@@ -151,21 +192,346 @@ for code, d in landing.items():
         assert page.count(old) == 1, f"{code}: {old}"
         page = page.replace(old, new)
     (here.parent / code).mkdir(exist_ok=True)
-    (here.parent / code / "index.html").write_text(page, encoding="utf-8")
+    out_page = here.parent / code / "index.html"
+    out_page.write_text(page, encoding="utf-8")
+    built_html_files.append(out_page)
     if code != "ro":  # româna rămâne în manifest.webmanifest, cel al aplicațiilor deja instalate
         man = {**base_manifest, "name": d["name"], "short_name": d["short"], "description": d["desc"], "lang": tag}
         (here.parent / f"manifest.{code}.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"{len(landing)} pagini de limbă, {len(landing) - 1} manifeste")
 
+# Static daytime showcase pages (despre.html RO & about.html EN) — zero trackers, zero external requests
+despre_tpl = (here / "despre.src.html").read_text(encoding="utf-8")
+
+RO_BODY = """
+  <nav class="top">
+    <a class="brand" href="ro/">Luminița</a>
+    <div class="links">
+      <a href="#etape">Cum funcționează</a>
+      <a href="#privacy">Confidențialitate</a>
+      <a href="#surse">Cercetare</a>
+      <a href="about.html">English</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <h1>Aplicația de seară care se stinge singură.</h1>
+    <p class="lead">1–3 minute de liniște împreună cu copilul (3–8 ani), o constelație adevărată și o poveste scurtă de citit cu voce tare — apoi ecranul devine negru pur (#000), fără buton de «încă o dată».</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="ro/">Deschide Luminița</a>
+      <a class="btn btn-secondary" href="#privacy">Cum verifici confidențialitatea</a>
+    </div>
+    <div class="pills">
+      <span class="pill">100% gratuită</span>
+      <span class="pill">0 reclame · 0 conturi</span>
+      <span class="pill">Negru pur #000 + chihlimbar</span>
+      <span class="pill">Funcționează offline</span>
+      <span class="pill">Licență MIT</span>
+    </div>
+    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Ursa Mare și o fereastră luminată cald pe fond negru pur"></div>
+  </header>
+
+  <section id="etape">
+    <h2>Cum arată o seară de 1–3 minute (4 etape)</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="step-num">1</span>
+        <h3>3 respirații lente (3s / 4s)</h3>
+        <p>Opțional, la început: „miroase floarea” (3 s inspir) și „suflă lumânarea” (4 s expir), ritm potrivit preșcolarilor, cu sunet sintetic opțional de valuri care se stinge înainte de microfon. Se poate sări.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">2</span>
+        <h3>Liniște fără eșec și fără frică</h3>
+        <p>După „Începe”, totul trece în negru pur (#000) și chihlimbar cald (canalul albastru ~2/255 în testele automate). Luminița coboară doar cât e liniște și telefonul stă nemișcat; la zgomot doar așteaptă. Fără senzori, merge cu degetul.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">3</span>
+        <h3>24 de constelații reale + poveste</h3>
+        <p>Pe drum se aprind stelele unor constelații astronomice reale (date proiectate din <code>d3-celestial</code>, BSD-3-Clause) sau 8 animale somnoroase. Părintele alege dacă citește povestea și „Știai că?” înainte sau la final.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">4</span>
+        <h3>Regula serii: ecran negru pur</h3>
+        <p>Copilul atinge fereastra ca să spună „Noapte bună”. Întreaga scenă se stinge treptat până la negru pur (#000, luminozitate maximă 0 în teste). Nu există buton «încă o dată», puncte, insigne sau notificări. Dublă atingere readuce meniul pentru părinte.</p>
+      </article>
+    </div>
+    <div class="shots">
+      <figure><img src="media/preview-ro-start.png" alt="Ecranul de start Luminița pe mobil cu cerul înstelat și butonul Începe vizibil fără scroll"><figcaption>1. Start pe mobil: cerul vizibil și butonul „Începe” direct deasupra pliului.</figcaption></figure>
+      <figure><img src="media/preview-ro-poveste.png" alt="Povestea Ursa Mare în nuanțe calde de chihlimbar pe fundal întunecat"><figcaption>2. Poveste scurtă în lumină caldă, aleasă de părinte.</figcaption></figure>
+      <figure><img src="media/preview-ro-end.png" alt="Finalul serii: Ursa Mare aprinsă în chihlimbar și butonul Noapte bună"><figcaption>3. Final cald cu fereastra deschisă pentru „Noapte bună”.</figcaption></figure>
+      <figure><div class="black-demo"><span>Negru pur #000<br>Fără „încă o dată”<br>(dublă atingere pentru părinte)</span></div><figcaption>4. După „Noapte bună”, ecranul rămâne complet negru.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="onestitate">
+    <h2>Ce NU face Luminița</h2>
+    <div class="box">
+      <p><b>Nu adoarme copii și nu este un produs medical sau dovedit clinic.</b> Dacă seara voastră este deja fără ecrane, lăsați-o așa — este varianta cea mai bună.</p>
+      <p><b>„Negru pur #000” nu înseamnă „ecran oprit fizic” pe orice telefon:</b> pe ecranele OLED pixelii se sting, dar pe ecranele LCD lumina de fundal rămâne aprinsă. Reduceți luminozitatea telefonului la minim înainte de start.</p>
+      <p><b>Limbi:</b> româna și engleza sunt revizuite. Celelalte 6 limbi (es, pt, zh, hi, fr, de) sunt marcate „beta” până sunt citite de vorbitori nativi.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Confidențialitate verificabilă (în 30 de secunde)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Ce rămâne strict pe telefon</h3>
+        <ul class="clean">
+          <li><b>Microfonul</b> citește doar nivelul sonor (volumul), în memoria browserului. Nu se înregistrează și nu pleacă nimic.</li>
+          <li><b>Senzorul de mișcare</b> măsoară doar cât se mișcă telefonul, local.</li>
+          <li><b>Fără cookie-uri, fără cont, fără reclame;</b> folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale. Fonturile sunt găzduite local (OFL).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cum verifici singur</h3>
+        <ul class="clean">
+          <li><b>Mod avion:</b> deschide Luminița o dată, pornește Modul Avion și reîncarcă — funcționează integral offline (în modul „Cu degetul”).</li>
+          <li><b>DevTools → Network:</b> apasă „Începe” și urmărește cererile — niciun pachet audio sau de mișcare nu pleacă din telefon.</li>
+          <li><b>Transparență găzduire:</b> pagina de <a href="confidentialitate.html">confidențialitate</a> explică exact statisticile anonime agregate de vizitare (Cloudflare Web Analytics — pe zile și ore, fără cookie-uri și fără date personale).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="surse">
+    <h2>Principii și cercetare (sursă de inspirație, nu validare clinică)</h2>
+    <ul class="clean">
+      <li><b>Hartstein et al. (Journal of Pineal Research, 2022):</b> preșcolarii prezintă suprimare ridicată a melatoninei chiar la lumină slabă de seară (5–40 lux) → ne-a determinat să limităm paleta la negru pur și chihlimbar cald (nu face ecranul „inofensiv”, doar cât mai întunecat).</li>
+      <li><b>Radesky et al. (JAMA Network Open, 2022):</b> într-un eșantion de aplicații folosite de copii de 3–5 ani, aproximativ 4 din 5 conțineau elemente de design manipulativ („dark patterns”) → ne-a determinat să interzicem punctele, seriile zilnice, notificările și butonul «încă o dată».</li>
+      <li><b>Obradović et al. (Developmental Psychobiology, 2021):</b> exercițiile scurte de respirație lentă ghidată („miroase floarea / suflă lumânarea”) la copii → au inspirat cele 3 cicluri opționale de 3 s / 4 s de la început.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:14px;margin-top:10px">Aceste studii au ghidat constrângerile de design; Luminița în sine nu a fost testată clinic.</p>
+  </section>
+
+  <section id="educatori">
+    <h2>Pentru părinți, educatori și presă</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Salvează pentru diseară</h3>
+        <p>Pe <b>Android (Chrome):</b> meniul ⋮ → „Instalează aplicația” / „Adaugă pe ecranul de pornire”.<br>Pe <b>iPhone (Safari):</b> Partajare → „Adaugă pe ecranul principal”. Apoi merge și offline.</p>
+      </div>
+      <div class="card">
+        <h3>Fișă scurtă (pentru recenzii și școli)</h3>
+        <ul class="clean">
+          <li><b>Vârstă recomandată:</b> 3–8 ani, împreună cu un adult.</li>
+          <li><b>Preț / licență:</b> gratuită, cod MIT, 0 reclame, 0 colectare de date despre copii.</li>
+          <li><b>Contact:</b> vezi secțiunea de contact din <a href="confidentialitate.html#contact">confidențialitate.html</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+"""
+
+EN_BODY = """
+  <nav class="top">
+    <a class="brand" href="en/">Glimmer</a>
+    <div class="links">
+      <a href="#stages">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#research">Research</a>
+      <a href="despre.html">Română</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <h1>The bedtime app that turns itself off.</h1>
+    <p class="lead">1–3 quiet minutes with a parent (ages 3–8), one real constellation and a short read-aloud story — then the screen fades to pure black (#000) with no “play again” button.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="en/">Open Glimmer</a>
+      <a class="btn btn-secondary" href="#privacy">Verify privacy in 30s</a>
+    </div>
+    <div class="pills">
+      <span class="pill">100% free</span>
+      <span class="pill">0 ads · 0 accounts</span>
+      <span class="pill">Pure #000 + warm amber</span>
+      <span class="pill">Works offline</span>
+      <span class="pill">MIT license</span>
+    </div>
+    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Ursa Major constellation and a warm amber bedroom window on pure #000 black"></div>
+  </header>
+
+  <section id="stages">
+    <h2>How a 1–3 minute session works (4 stages)</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="step-num">1</span>
+        <h3>3 slow breaths (3s / 4s)</h3>
+        <p>Optional start calibrated for young children: “smell the flower” (3s inhale) and “blow out the candle” (4s exhale), with optional synthesized Web Audio ocean waves that fade cleanly before the microphone starts. Skippable.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">2</span>
+        <h3>Stillness without failure</h3>
+        <p>After Start, everything shifts to pure #000 black and warm amber (blue channel ~2/255 in automated tests). Glimmer drifts down only while the room is quiet and the phone is still; noise simply pauses it. Seamless finger-still fallback.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">3</span>
+        <h3>24 real constellations + story</h3>
+        <p>Star coordinates projected from <code>d3-celestial</code> (BSD-3-Clause) light up 24 real constellations, plus 8 sleepy star-animals. Parents choose whether to read the short story and “Did you know?” before or after the calm phase.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">4</span>
+        <h3>The Evening Rule: pure black ending</h3>
+        <p>Your child taps the window to say “Good night”. The entire scene fades to pure #000 black (peak luminance = 0 in automated tests). No “play again” button, no points, badges, streaks, or notifications. Double-tap black to return (parent gesture).</p>
+      </article>
+    </div>
+    <div class="shots">
+      <figure><img src="media/preview-en-start.png" alt="Glimmer mobile start screen with starry sky visible and Start button above the fold"><figcaption>1. Mobile start: starry sky visible and Start button above the fold.</figcaption></figure>
+      <figure><img src="media/preview-ro-poveste.png" alt="Warm amber constellation story view on dark background"><figcaption>2. Read-aloud story in warm amber on dark background (RO shown).</figcaption></figure>
+      <figure><img src="media/preview-ro-end.png" alt="Warm amber Ursa Major lit above the Good Night button"><figcaption>3. Warm ending with Ursa Major lit before tapping Good night.</figcaption></figure>
+      <figure><div class="black-demo"><span>Pure #000 black<br>No “play again”<br>(double-tap for parents)</span></div><figcaption>4. After “Good night”, the screen stays completely black.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="honesty">
+    <h2>What Glimmer will NOT do</h2>
+    <div class="box">
+      <p><b>It will not put your child to sleep, and makes no medical or clinical claims.</b> If your evenings are already screen-free, keep them that way — that is better.</p>
+      <p><b>Pure black (#000) is not “screen physically off” on every device:</b> OLED pixels turn off, while LCD backlights remain lit. Lower your phone brightness to minimum before pressing Start.</p>
+      <p><b>Languages:</b> Romanian and English are reviewed. The other 6 languages (es, pt, zh, hi, fr, de) are marked beta pending native speaker review.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <h2>Verifiable privacy (check it in 30 seconds)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>What stays strictly on-device</h3>
+        <ul class="clean">
+          <li><b>Microphone</b> reads only loudness in browser memory — never recorded, stored, or uploaded.</li>
+          <li><b>Motion sensor</b> detects device movement locally only.</li>
+          <li><b>No cookies, no account, no ads;</b> we use only anonymous aggregate visit statistics (Cloudflare Web Analytics), with no personal data. Fonts are self-hosted (OFL).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How to verify yourself</h3>
+        <ul class="clean">
+          <li><b>Airplane mode:</b> open Glimmer once, turn on Airplane Mode, reload — runs completely offline (in finger mode).</li>
+          <li><b>DevTools → Network:</b> press Start and watch — zero audio or motion payloads leave the browser.</li>
+          <li><b>Hosting transparency:</b> our <a href="confidentialitate.html">privacy page</a> discloses the anonymous aggregate visit statistics (Cloudflare Web Analytics — daily/hourly counts, no cookies and no personal data).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Design principles &amp; cited research (inspiration, not clinical proof)</h2>
+    <ul class="clean">
+      <li><b>Hartstein et al. (Journal of Pineal Research, 2022):</b> preschoolers show strong melatonin suppression even under dim evening light (5–40 lux) → informed keeping the screen as dark and warm-amber as possible (screens are never “safe light”).</li>
+      <li><b>Radesky et al. (JAMA Network Open, 2022):</b> in one study of apps used by children ages 3–5, roughly 4 in 5 contained manipulative design (“dark patterns”) → informed banning points, streaks, notifications, upsells, and “play again”.</li>
+      <li><b>Obradović et al. (Developmental Psychobiology, 2021):</b> short slow-paced breathing with young children (“smell the flower / blow out the candle”) → informed the optional 3s/4s start.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:14px;margin-top:10px">These studies informed our design constraints; Glimmer itself has not been clinically tested.</p>
+  </section>
+
+  <section id="educators">
+    <h2>For parents, educators &amp; reviewers</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Save for tonight</h3>
+        <p><b>Android (Chrome):</b> ⋮ menu → “Install app” / “Add to Home screen”.<br><b>iPhone (Safari):</b> Share → “Add to Home Screen”. Works offline after first visit.</p>
+      </div>
+      <div class="card">
+        <h3>Fact sheet</h3>
+        <ul class="clean">
+          <li><b>Suggested ages:</b> 3–8, together with a parent/adult.</li>
+          <li><b>Price / license:</b> free, MIT license, 0 ads, 0 child data collected.</li>
+          <li><b>Contact:</b> see contact details on <a href="confidentialitate.html#contact">confidentialitate.html</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+"""
+
+SHOWCASE_PAGES = [
+    {
+        "file": "despre.html",
+        "lang": "ro",
+        "title": "Despre Luminița – aplicația de seară care se stinge singură",
+        "desc": "Cum funcționează Luminița (4 etape), ce NU face, dovada de confidențialitate verificabilă, cercetarea care a ghidat designul și fișa pentru părinți și educatori.",
+        "og": "og-ro.png",
+        "og_alt": OG_MAP["ro"][1],
+        "body": RO_BODY,
+        "footer_brand": "Luminița adoarme · gratuită, cod MIT",
+        "app_url": "ro/",
+        "footer_open": "Deschide aplicația",
+        "alt_page": "about.html",
+        "alt_label": "English",
+        "privacy_label": "Confidențialitate",
+        "terms_label": "Termeni",
+    },
+    {
+        "file": "about.html",
+        "lang": "en",
+        "title": "About Glimmer – the bedtime app that turns itself off",
+        "desc": "How Glimmer works (4 stages), what it will NOT do, verifiable privacy checks, research that informed the design, and fact sheet for parents and educators.",
+        "og": "og-en.png",
+        "og_alt": OG_MAP["en"][1],
+        "body": EN_BODY,
+        "footer_brand": "Glimmer Falls Asleep · free, MIT license",
+        "app_url": "en/",
+        "footer_open": "Open the app",
+        "alt_page": "despre.html",
+        "alt_label": "Română",
+        "privacy_label": "Privacy",
+        "terms_label": "Terms",
+    },
+]
+
+for sp in SHOWCASE_PAGES:
+    html_out = (
+        despre_tpl
+        .replace("__LANG__", sp["lang"])
+        .replace("__TITLE__", esc(sp["title"]))
+        .replace("__DESC__", esc(sp["desc"]))
+        .replace("__URL__", SITE + sp["file"])
+        .replace("__OG__", sp["og"])
+        .replace("__OG_ALT__", esc(sp["og_alt"]))
+        .replace("__BODY__", sp["body"].strip())
+        .replace("__FOOTER_BRAND__", esc(sp["footer_brand"]))
+        .replace("__APP_URL__", sp["app_url"])
+        .replace("__FOOTER_OPEN__", esc(sp["footer_open"]))
+        .replace("__ALT_PAGE__", sp["alt_page"])
+        .replace("__ALT_LABEL__", esc(sp["alt_label"]))
+        .replace("__PRIVACY_LABEL__", esc(sp["privacy_label"]))
+        .replace("__TERMS_LABEL__", esc(sp["terms_label"]))
+    )
+    assert not re.search(r"__[A-Z_]+__", html_out), f"Unreplaced placeholder in {sp['file']}"
+    p = here.parent / sp["file"]
+    p.write_text(html_out, encoding="utf-8")
+    built_html_files.append(p)
+print(f"showcase: despre.html, about.html")
+
+# Sitemap: main app URLs + despre.html / about.html
 urls = [SITE] + [f"{SITE}{k}/" for k in landing]
 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{k}/"/>' for k in landing) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
+about_alt = (
+    f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}despre.html"/>'
+    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}about.html"/>'
+    f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}about.html"/>'
+)
 (here.parent / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    + "".join(f"<url><loc>{u}</loc>{alt}</url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    + "".join(f"<url><loc>{u}</loc>{alt}</url>\n" for u in urls)
+    + f"<url><loc>{SITE}despre.html</loc>{about_alt}</url>\n"
+    + f"<url><loc>{SITE}about.html</loc>{about_alt}</url>\n"
+    + "</urlset>\n",
+    encoding="utf-8",
+)
 (here.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-print(f"sitemap.xml: {len(urls)} adrese")
+print(f"sitemap.xml: {len(urls) + 2} adrese")
 
-h = hashlib.sha256((root + dump(landing)).encode("utf-8"))
+# Forbidden-term build gate across all built HTML/XML outputs
+for fp in [*built_html_files, here.parent / "sitemap.xml"]:
+    txt = fp.read_text(encoding="utf-8")
+    m = BUILD_FORBIDDEN_RE.search(txt)
+    if m:
+        sys.exit(f"BUILD GATE FAILED: forbidden term {m.group(0)!r} in {fp.name}")
+    low = txt.lower()
+    for term in FORBIDDEN_TERMS:
+        if term in low:
+            sys.exit(f"BUILD GATE FAILED: forbidden payment word {term!r} in {fp.name}")
+print("build gate: 0 forbidden terms across generated HTML/XML")
+
+h = hashlib.sha256((root + dump(landing) + despre_tpl).encode("utf-8"))
 for chunk in generated_lang_bytes:
     h.update(chunk)
 ver = h.hexdigest()[:12]

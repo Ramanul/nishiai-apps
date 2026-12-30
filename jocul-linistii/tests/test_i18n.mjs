@@ -95,6 +95,7 @@ check('public metadata presents Luminița as a web app, not a game, in every lan
     const ld = JSON.parse(get(/<script type="application\/ld\+json">(.+?)<\/script>/));
     assert.equal(ld['@type'], 'WebApplication', `type ${code}`);
     assert.equal(ld.applicationCategory, 'LifestyleApplication', `category ${code}`);
+    assert.equal(ld.license, 'https://opensource.org/licenses/MIT', `license ${code}`);
     assert.ok(!Object.hasOwn(ld, 'gamePlatform'), `gamePlatform ${code}`);
   }
 });
@@ -134,13 +135,16 @@ check('every language has a share page in its own language that opens the app, p
 check('search engines get a sitemap with every language, and the workflow publishes it', () => {
   const map = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const locs = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`)]);
-  assert.equal((map.match(/hreflang=/g) || []).length, locs.length * (ALL.length + 1));
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre.html', 'https://luminita.publimag.ro/about.html']);
+  assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 2 * 3);
   assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.equal(key.length, 1, 'one IndexNow key file');
   assert.equal(fs.readFileSync(path.join(ROOT, key[0]), 'utf8'), key[0].slice(0, 32));
-  for (const f of ['robots.txt', 'sitemap.xml', key[0]]) assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
+  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'og.png', 'og-ro.png', 'og-en.png', key[0]]) {
+    assert.ok(fs.existsSync(path.join(ROOT, f)), `missing ${f}`);
+    assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
+  }
 });
 
 check('the installed app has its name in each language, on the same app identity', () => {
@@ -163,10 +167,26 @@ check('o adresă greșită primește 404.html, iar pagina ajunge în fișierele 
   assert.match(fs.readFileSync(path.join(ROOT, '404.html'), 'utf8'), /noindex/);
   assert.ok(fs.readFileSync(path.join(ROOT, '../.github/workflows/jocul-linistii-pages.yml'), 'utf8').includes('jocul-linistii/404.html'));
 });
-check('privacy explains the aggregate visit totals in both languages', () => {
+check('privacy explains Cloudflare Web Analytics aggregate visit totals in RO, EN and beta languages', () => {
   const p = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
   assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the app was opened, by day and by hour'));
-  assert.ok(!/nu are statistici de utilizare|no usage analytics/.test(p));
+  assert.ok(p.includes('fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare, fără date personale'));
+  assert.ok(p.includes('no cookies, no account, no ads; we use only anonymous aggregate visit statistics, with no personal data'));
+  assert.ok(p.includes('Cloudflare Web Analytics'));
+  assert.ok(p.includes('id="beta-privacy"'));
+  for (const code of EXTRA) {
+    assert.ok(p.includes(`lang="${HTML_LANG[code] || code}"`), `missing beta privacy summary ${code}`);
+  }
+  assert.ok(!/nu are statistici de utilizare|no usage analytics|nu are cod de urmărire|no tracking code/.test(p));
+});
+check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {
+  const rootLd = JSON.parse((html.match(/<script type="application\/ld\+json">(.+?)<\/script>/) || [])[1] || '{}');
+  assert.equal(rootLd.license, 'https://opensource.org/licenses/MIT');
+  const terms = fs.readFileSync(path.join(ROOT, 'termeni.html'), 'utf8');
+  const [roPart, enPart] = terms.split('<hr>');
+  for (const [label, part] of [['ro', roPart], ['en', enPart]]) {
+    assert.ok(part && part.includes('MIT') && part.includes('THIRD-PARTY-LICENSES.md') && part.includes('OFL-Nunito.txt'), `terms ${label} license refs`);
+  }
 });
 
 console.log(`PASS ${pass} FAIL ${fail}`);
