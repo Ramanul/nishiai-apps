@@ -94,9 +94,9 @@ def draw_night_scene(img: Image.Image, cx_const: float, cy_const: float, scale: 
         col = tuple(round(c * shade) for c in STAR_DIM)
         dot(d, sx, sy, sr, col)
 
-    # Real Ursa Major constellation from game data
+    # Real Orion constellation from game data
     cons = json.loads((HERE / "constellations.json").read_text(encoding="utf-8"))
-    uma = next(c for c in cons if c["id"] == "UMa")
+    uma = next(c for c in cons if c["id"] == "Ori")
     pts = [(cx_const + x * scale, cy_const + y * scale) for x, y in uma["p"]]
     for a, b in uma["e"]:
         d.line(px(*pts[a], *pts[b]), fill=LINE_AMBER, width=round(2.4 * K))

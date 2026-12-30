@@ -98,8 +98,8 @@ tag_of = lambda code: ui_extra[code]["meta"]["htmlLang"] if code in ui_extra els
 ALTERNATES = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{k}/">\n' for k in landing) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
 
 OG_MAP = {
-    "ro": ("og-ro.png", "Luminița — constelația Ursa Mare și o fereastră luminată cald pe fond negru pur #000"),
-    "en": ("og-en.png", "Glimmer — Ursa Major constellation and a warm amber bedroom window on pure #000 black"),
+    "ro": ("og-ro.png", "Luminița — constelația Orion și o fereastră luminată cald pe fond negru pur #000"),
+    "en": ("og-en.png", "Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"),
 }
 OG_DEFAULT = ("og.png", "Luminița / Glimmer — warm amber constellation and lit bedroom window on pure #000 black")
 
@@ -227,7 +227,7 @@ RO_BODY = """
       <span class="pill">Funcționează offline</span>
       <span class="pill">Licență MIT</span>
     </div>
-    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Ursa Mare și o fereastră luminată cald pe fond negru pur"></div>
+    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Orion și o fereastră luminată cald pe fond negru pur"></div>
   </header>
 
   <section id="etape">
@@ -256,8 +256,8 @@ RO_BODY = """
     </div>
     <div class="shots">
       <figure><img src="media/preview-ro-start.png" alt="Ecranul de start Luminița pe mobil cu cerul înstelat și butonul Începe vizibil fără scroll"><figcaption>1. Start pe mobil: cerul vizibil și butonul „Începe” direct deasupra pliului.</figcaption></figure>
-      <figure><img src="media/preview-ro-poveste.png" alt="Povestea Ursa Mare în nuanțe calde de chihlimbar pe fundal întunecat"><figcaption>2. Poveste scurtă în lumină caldă, aleasă de părinte.</figcaption></figure>
-      <figure><img src="media/preview-ro-end.png" alt="Finalul serii: Ursa Mare aprinsă în chihlimbar și butonul Noapte bună"><figcaption>3. Final cald cu fereastra deschisă pentru „Noapte bună”.</figcaption></figure>
+      <figure><img src="media/preview-ro-poveste.png" alt="Povestea Orion în nuanțe calde de chihlimbar pe fundal întunecat"><figcaption>2. Poveste scurtă în lumină caldă, aleasă de părinte.</figcaption></figure>
+      <figure><img src="media/preview-ro-end.png" alt="Finalul serii: Orion aprinsă în chihlimbar și butonul Noapte bună"><figcaption>3. Final cald cu fereastra deschisă pentru „Noapte bună”.</figcaption></figure>
       <figure><div class="black-demo"><span>Negru pur #000<br>Fără „încă o dată”<br>(dublă atingere pentru părinte)</span></div><figcaption>4. După „Noapte bună”, ecranul rămâne complet negru.</figcaption></figure>
     </div>
   </section>
@@ -346,7 +346,7 @@ EN_BODY = """
       <span class="pill">Works offline</span>
       <span class="pill">MIT license</span>
     </div>
-    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Ursa Major constellation and a warm amber bedroom window on pure #000 black"></div>
+    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"></div>
   </header>
 
   <section id="stages">
@@ -376,7 +376,7 @@ EN_BODY = """
     <div class="shots">
       <figure><img src="media/preview-en-start.png" alt="Glimmer mobile start screen with starry sky visible and Start button above the fold"><figcaption>1. Mobile start: starry sky visible and Start button above the fold.</figcaption></figure>
       <figure><img src="media/preview-ro-poveste.png" alt="Warm amber constellation story view on dark background"><figcaption>2. Read-aloud story in warm amber on dark background (RO shown).</figcaption></figure>
-      <figure><img src="media/preview-ro-end.png" alt="Warm amber Ursa Major lit above the Good Night button"><figcaption>3. Warm ending with Ursa Major lit before tapping Good night.</figcaption></figure>
+      <figure><img src="media/preview-ro-end.png" alt="Warm amber Orion lit above the Good Night button"><figcaption>3. Warm ending with Orion lit before tapping Good night.</figcaption></figure>
       <figure><div class="black-demo"><span>Pure #000 black<br>No “play again”<br>(double-tap for parents)</span></div><figcaption>4. After “Good night”, the screen stays completely black.</figcaption></figure>
     </div>
   </section>
