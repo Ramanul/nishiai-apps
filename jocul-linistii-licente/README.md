@@ -1,6 +1,6 @@
-# Jocul liniștii — Server de coduri unice (Cloudflare Worker)
+# Luminița — Server de coduri (Cloudflare Worker)
 
-Acest folder conține serverul (**Cloudflare Worker + D1**, Faza 1 + Faza 2 integrate și live la `https://jocul-linistii-licente.andifreelancer2.workers.dev`) care emite și verifică câte un **cod unic de deblocare** pentru fiecare cumpărător al „Jocului liniștii”. Secțiunile 1–7 de mai jos rămân ca ghid de operare și re-deploy.
+Acest folder conține serverul (**Cloudflare Worker + D1**, Faza 1 + Faza 2 integrate și live la `https://jocul-linistii-licente.andifreelancer2.workers.dev`) care emite și verifică câte un **cod unic** pentru aplicația „Luminița”. Secțiunile 1–7 de mai jos rămân ca ghid de operare și re-deploy.
 
 ## Ce conține
 
@@ -43,7 +43,7 @@ Apoi aplică schema SQL în baza de date D1 de producție:
 npx wrangler d1 migrations apply jocul-linistii-licente --remote
 ```
 
-### 2. (Opțional, recomandat) Restricționează emiterea la linkul de plată al jocului
+### 2. (Opțional, recomandat) Restricționează emiterea la linkul de plată al aplicației
 
 Dacă pe contul Stripe vei vinde și alte produse în viitor, pune ID-ul Payment Link-ului (`plink_...` din Stripe Dashboard → Payment Links) în `wrangler.toml` la `STRIPE_PAYMENT_LINK_ID = "plink_..."`.
 
@@ -87,9 +87,9 @@ curl https://jocul-linistii-licente.<subdomeniul-tau>.workers.dev/health
 
 Trebuie să răspundă `{"ok":true}`. Apoi poți trimite un eveniment de test din Stripe Dashboard (Webhooks → Send test webhook → `checkout.session.completed`).
 
-### 7. Schimbarea URL-ului de redirect în Stripe Payment Link (abía în Faza 2, DUPĂ actualizarea jocului!)
+### 7. Schimbarea URL-ului de redirect în Stripe Payment Link (abía în Faza 2, DUPĂ actualizarea aplicației!)
 
-**NU modifica încă** linkul live `https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601` până când jocul (`jocul-linistii/`) nu este actualizat în Faza 2 să citească `?session_id=...`!
+**NU modifica încă** linkul live `https://buy.stripe.com/5kQaEQ2xQdp241zbVG5J601` până când aplicația (`jocul-linistii/`) nu este actualizată în Faza 2 să citească `?session_id=...`!
 
 În Faza 2, în **Stripe Dashboard → Payment Links → After payment → Don't show confirmation page → Redirect**, adresa de întoarcere se va schimba din `#cod-<COD_VECHI>` în:
 

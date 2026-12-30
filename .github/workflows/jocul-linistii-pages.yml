@@ -31,11 +31,12 @@ jobs:
       - name: Construiește index.html din surse
         run: python3 jocul-linistii/src/build.py
       - name: Rulează testele de regresie
-        run: node --test jocul-linistii/tests/test_coduri_client.mjs jocul-linistii/tests/test_i18n.mjs
+        run: node --test jocul-linistii/tests/test_coduri_client.mjs jocul-linistii/tests/test_i18n.mjs jocul-linistii/tests/test_license.mjs
       - name: Pregătește doar fișierele publice
         run: |
           mkdir -p _site/fonts
           cp jocul-linistii/index.html jocul-linistii/404.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
+          cp jocul-linistii/LICENSE jocul-linistii/THIRD-PARTY-LICENSES.md _site/
           cp jocul-linistii/fonts/* _site/fonts/
           mkdir -p _site/media && cp jocul-linistii/media/* _site/media/
           mkdir -p _site/lang && cp jocul-linistii/lang/*.json _site/lang/

@@ -95,6 +95,7 @@ check('public metadata presents Luminița as a web app, not a game, in every lan
     const ld = JSON.parse(get(/<script type="application\/ld\+json">(.+?)<\/script>/));
     assert.equal(ld['@type'], 'WebApplication', `type ${code}`);
     assert.equal(ld.applicationCategory, 'LifestyleApplication', `category ${code}`);
+    assert.equal(ld.license, 'https://opensource.org/licenses/MIT', `license ${code}`);
     assert.ok(!Object.hasOwn(ld, 'gamePlatform'), `gamePlatform ${code}`);
   }
 });
@@ -167,6 +168,15 @@ check('privacy explains the aggregate visit totals in both languages', () => {
   const p = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
   assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the app was opened, by day and by hour'));
   assert.ok(!/nu are statistici de utilizare|no usage analytics/.test(p));
+});
+check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {
+  const rootLd = JSON.parse((html.match(/<script type="application\/ld\+json">(.+?)<\/script>/) || [])[1] || '{}');
+  assert.equal(rootLd.license, 'https://opensource.org/licenses/MIT');
+  const terms = fs.readFileSync(path.join(ROOT, 'termeni.html'), 'utf8');
+  const [roPart, enPart] = terms.split('<hr>');
+  for (const [label, part] of [['ro', roPart], ['en', enPart]]) {
+    assert.ok(part && part.includes('MIT') && part.includes('THIRD-PARTY-LICENSES.md') && part.includes('OFL-Nunito.txt'), `terms ${label} license refs`);
+  }
 });
 
 console.log(`PASS ${pass} FAIL ${fail}`);

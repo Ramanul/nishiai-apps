@@ -11,12 +11,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--SEO-->
 <title>Luminița · Glimmer – stele liniștite și povești · quiet stars &amp; bedtime stories</title>
-<meta name="description" content="O experiență de seară liniștită pentru copii: stele adevărate și povești scurte. Gratuită, fără reclame, fără cont. · A calm bedtime experience for children: real constellations and short stories. Free, no ads, no account. 8 languages.">
+<meta name="description" content="Aplicație de seară liniștită pentru copii: stele adevărate și povești scurte. Gratuită, fără reclame, fără cont. · A quiet bedtime app for kids: real constellations and short stories. Free, no ads, no account. 8 languages.">
 <link rel="canonical" href="https://luminita.publimag.ro/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luminita.publimag.ro/">
 <meta property="og:title" content="Luminița · Glimmer – stele liniștite și povești · quiet stars &amp; bedtime stories">
-<meta property="og:description" content="O experiență de seară liniștită pentru copii: stele adevărate și povești scurte. Gratuită, fără reclame, fără cont. · A calm bedtime experience for children: real constellations and short stories. Free, no ads, no account. 8 languages.">
+<meta property="og:description" content="Aplicație de seară liniștită pentru copii: stele adevărate și povești scurte. Gratuită, fără reclame, fără cont. · A quiet bedtime app for kids: real constellations and short stories. Free, no ads, no account. 8 languages.">
 <meta property="og:image" content="https://luminita.publimag.ro/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
 @font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
-/* VOICE occasion, hushed: un joc de culcare, liniștit, fără sunete și fără flash-uri
+/* VOICE occasion, hushed: o aplicație de culcare, liniștită, fără sunete și fără flash-uri
    IDEA o fereastră spre cerul de noapte: Luminița coboară din stele spre căsuța de pe deal doar când e liniște
    PICTURE scena de noapte pe tot ecranul (canvas): cer, constelație reală care se aprinde, dealuri, căsuță, globul de lumină
    COLOUR noapte violet-indigo #120a2e, lumină perlată #e6f7ff cu halou lila #b9a6ff, fereastră piersică #ffb59e
@@ -350,7 +350,7 @@ function hill(y0,amp,f,ph,col){
   cx.lineTo(W,H);cx.closePath();cx.fill();
 }
 /* Fereastra camerei copilului (cerut de Alexandru, 30 nov; rafinat 1 dec):
-   - în timpul jocului casa e caldă și locuită: acoperiș, horn (fără fum), lumină de veghe slabă în cameră, perdea deschisă fără clemă,
+   - în timpul sesiunii casa e caldă și locuită: acoperiș, horn (fără fum), lumină de veghe slabă în cameră, perdea deschisă fără clemă,
      ramă și cruce subțiri de lemn cald (fără „gratii” negre și fără siluete în care un copil de 3–8 ani să vadă figuri);
    - Luminița aprinde stelele constelației / animalului una câte una pe măsură ce ajunge la ele, fără să inunde camera cu lumină;
    - la final Luminița intră blând pe fereastră, lumina camerei se stinge lin și Luminița se domolește odată cu ea, apoi la „Noapte bună” adoarme de tot.
@@ -361,7 +361,7 @@ function winGeo(){
   const u=Math.min(W,H*.55),w=u*.36,h=w*1.3,cxw=W*.5,cyw=H*.68;
   return {w,h,x0:cxw-w/2,y0:cyw-h/2,cx:cxw,cy:cyw};
 }
-/* Lumina camerei: veghe caldă și constantă în joc (.38–.42); la final scade lin la .24 (poveste) și .16 (noapte bună),
+/* Lumina camerei: veghe caldă și constantă în sesiune (.38–.42); la final scade lin la .24 (poveste) și .16 (noapte bună),
    fără să se stingă în negru înaintea întregii scene — ca să nu arate ca un „ochi” în întuneric. */
 function roomGlow(){
   if(S.phase==='sleep')return S.gnGlow??.16;
@@ -874,7 +874,7 @@ async function play(){
   audioCtx();
   pid=null;
   const motionP=S.finger?null:askMotion();  // modul deget nu cere microfon sau mișcare
-  keepAwake(my);  // înainte de respirație: un ecran care se stinge în 15 s ar opri jocul (Codex P2, #20)
+  keepAwake(my);  // înainte de respirație: un ecran care se stinge în 15 s ar opri aplicația (Codex P2, #20)
   if(S.breath){const ok=await breathe(my);if(!ok||my!==run)return;}
   if(S.finger)waveStop();  // fără microfon: valurile se sting în fundal, fără pauză (review Carbon)
   else if(await waveStop()){await new Promise(r=>setTimeout(r,800));if(my!==run)return;}
@@ -893,7 +893,7 @@ async function play(){
     S.useMove=motionSeen>3;
     S.useTouch=!S.useMove&&!S.useSound;
   }
-  if(!S.useSound)stopMic();  // microfonul nu rămâne pornit dacă jocul nu-l folosește (Neon)
+  if(!S.useSound)stopMic();  // microfonul nu rămâne pornit dacă aplicația nu-l folosește (Neon)
   if($('toFinger'))$('toFinger').hidden=S.useTouch;
   $('hint').textContent=t(S.useTouch?'hTouch':'hStill');
   setTimeout(()=>{if(my===run&&S.phase==='play')$('hint').style.opacity=S.useTouch?.85:0;},4000);

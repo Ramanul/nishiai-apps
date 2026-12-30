@@ -87,7 +87,7 @@ ROOT_STATS = (
     f"{sum(1 for c in cons if c.get('a'))} animale, {2 + len(EXTRA_LANGS)} limbi"
 )
 
-# Every language has its own address (/es/, /zh/…) with the game itself, not a redirect: search engines index the page they
+# Every language has its own address (/es/, /zh/…) with the app itself, not a redirect: search engines index the page they
 # end up on, so a redirect to the home page left seven languages out of every search. WhatsApp and Facebook read the title and
 # the description from the same head (they run no JavaScript). The installed app takes its name from here too.
 landing = json.loads((here / "landing.json").read_text(encoding="utf-8"))
@@ -106,6 +106,7 @@ def structured(url, code=None):
         "@context": "https://schema.org", "@type": "WebApplication", "name": d["name"], "alternateName": d["short"], "description": d["desc"],
         "url": url, "image": SITE + "og.png", "inLanguage": tag_of(code) if code else [tag_of(k) for k in landing],
         "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+        "license": "https://opensource.org/licenses/MIT",
     }
     return '<script type="application/ld+json">' + dump(data).replace("<", "\\u003c") + "</script>\n"
 

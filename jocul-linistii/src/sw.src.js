@@ -1,4 +1,4 @@
-/* Service worker pentru Jocul liniștii: jocul merge și fără internet după prima deschidere.
+/* Service worker pentru Luminița: aplicația merge și fără internet după prima deschidere.
    Pagina: rețea întâi, cache dacă nu e rețea. Fișierele de limbă (lang/*.json) le ține pagina însăși (memoria „glimmer-lang”),
    ca să rămână și după o versiune nouă. Restul (fonturi, iconițe, pagini legale): cache întâi.
    Versiunea e amprenta lui index.html + lang/*.json, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */

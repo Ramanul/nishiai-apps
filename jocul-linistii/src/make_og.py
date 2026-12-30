@@ -1,4 +1,4 @@
-"""Imaginea de previzualizare (1200x630) afișată când linkul jocului e distribuit.
+"""Imaginea de previzualizare (1200x630) afișată când linkul aplicației e distribuit.
 
 Rulare: python3 make_og.py  ->  ../og.png   (are nevoie doar de Pillow)
 Fără niciun cuvânt: aceeași imagine merge la toate limbile, iar titlul și descrierea vin din pagina limbii (/es/, /zh/…).
@@ -54,7 +54,7 @@ def main():
     img.paste(Image.new("RGB", img.size, CREAM), (0, 0), ImageChops.subtract(moon, bite))
     d.arc(px(728, 158, 768, 186), 20, 160, fill=(190, 140, 80), width=5 * K)
     dot(d, 752, 206, 11, (246, 190, 165))
-    # Ursa Mare, din datele jocului
+    # Ursa Mare, din datele aplicației
     uma = next(c for c in json.loads((HERE / "constellations.json").read_text(encoding="utf-8")) if c["id"] == "UMa")
     s, ox, oy = 330, 318, 78
     pts = [(ox + x * s, oy + y * s) for x, y in uma["p"]]

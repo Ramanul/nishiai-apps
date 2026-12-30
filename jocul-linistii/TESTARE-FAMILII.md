@@ -5,7 +5,7 @@ Nu promitem nimic despre somn: întrebăm doar cum a decurs seara.
 
 ## 1. Pregătire (o dată)
 
-1. Creezi codurile (pornesc doar întrebările pentru părinți; jocul e oricum gratuit):
+1. Creezi codurile (pornesc doar întrebările pentru părinți; aplicația e oricum gratuită):
    `cd jocul-linistii-licente` → `node scripts/coduri_testeri.mjs --count 15`
    Lista ajunge DOAR în `Documente\Luminita-testare\coduri-testeri-<data>.txt`. Nu o publica și nu o pune în repo.
 2. Dai fiecărei familii un cod, cu mesajul de mai jos. Nu nota cine ce cod a primit și, după ce familia confirmă că a intrat, șterge mesajul cu codul din WhatsApp: altfel istoricul leagă numele de răspunsuri.
@@ -52,9 +52,9 @@ Dacă o familie cere ștergerea mai devreme: amprenta codului ei e în lista de 
 
 ## Mesaj de invitație (WhatsApp)
 
-> Bună! Fac un joc de seară pentru copii, „Luminița adoarme”: 1–3 minute liniștite înainte de culcare, fără reclame și fără cont. Caut 15 familii care să-l folosească 2 săptămâni și să-mi spună sincer cum a fost.
+> Bună! Fac o aplicație de seară pentru copii, „Luminița adoarme”: 1–3 minute liniștite înainte de culcare, fără reclame și fără cont. Caut 15 familii care să-l folosească 2 săptămâni și să-mi spună sincer cum a fost.
 >
-> Jocul e gratuit pentru toată lumea: 24 de constelații și 8 animale care dorm, cu poveștile lor.
+> Aplicația e gratuită pentru toată lumea: 24 de constelații și 8 animale care dorm, cu poveștile lor.
 > Ce te rog: după fiecare seară, la „Pentru părinți” apar 3 întrebări scurte (sub 30 de secunde, poți și sări peste). La final, încă 4 întrebări.
 >
 > Cum începi:
