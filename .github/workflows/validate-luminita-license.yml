@@ -1,0 +1,26 @@
+name: Validate Luminița license
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-license:
+    name: Check jocul-linistii/LICENSE
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Require the Luminița LICENSE file
+        shell: bash
+        run: |
+          if [[ ! -f jocul-linistii/LICENSE ]]; then
+            echo "::error file=jocul-linistii/LICENSE::Required license file jocul-linistii/LICENSE is missing."
+            exit 1
+          fi
+          echo "Found jocul-linistii/LICENSE."
