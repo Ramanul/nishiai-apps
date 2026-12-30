@@ -1,6 +1,6 @@
 # Lansare și prezentare — Luminița adoarme / Glimmer Falls Asleep
 
-Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire (rebuilt 30.12.2026 după auditul Arena + Fable). **Produsul este 100% gratuit pentru totdeauna: fără reclame, fără conturi, fără urmărire, fără plăți și fără donații.**
+Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire (rebuilt 30.12.2026 după auditul Arena + Fable). **Produsul este 100% gratuit pentru totdeauna: fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale; fără plăți și fără donații.**
 
 ---
 
@@ -15,7 +15,7 @@ Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire 
 **Cei 4 piloni de dovadă (mereu în ordinea aceasta):**
 1. **Se termină.** Ecran negru pur (`#000`), fără buton de reluare, fără puncte, serii zilnice, insigne sau notificări.
 2. **Cât de întunecat poate fi un ecran.** Negru + chihlimbar cald după „Începe” (canalul albastru ~2/255 în testele automate).
-3. **Nimic nu pleacă de pe telefon.** Fără cont, reclame, cookie-uri sau urmărire; microfonul și senzorul de mișcare se citesc exclusiv local, în memoria browserului.
+3. **Nimic nu pleacă de pe telefon.** Fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale; microfonul și senzorul de mișcare se citesc exclusiv local, în memoria browserului.
 4. **Cerul e adevărat.** 24 de constelații astronomice reale (`d3-celestial`, BSD-3-Clause) + 8 animale somnoroase, cu povești scurte de citit cu voce tare.
 
 **Propoziția obligatorie de onestitate (pe fiecare canal):**
@@ -40,7 +40,7 @@ Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire 
    - `og-ro.png` pentru `/ro/` și `despre.html`
    - `og-en.png` pentru `/en/` și `about.html`
    - `og.png` (neutru, fără text) pentru rădăcină și limbile beta.
-3. **Pagini de prezentare pentru zi (statice, 0 trackere):**
+3. **Pagini de prezentare pentru zi (statice, fără cookie-uri, doar statistici anonime agregate Cloudflare Web Analytics):**
    - RO: `https://luminita.publimag.ro/despre.html`
    - EN: `https://luminita.publimag.ro/about.html`
 4. **Clip video nativ de 20–30 s (obligatoriu înainte de Reddit):**
@@ -77,7 +77,7 @@ Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire 
 
 #### B. `r/programare` (RO — unghi tehnic & etic)
 **Titlu:** *Am eliminat Stripe, reclamele și lumina albastră: aplicație web de seară pentru copii care se stinge în #000 pur*
-- Accent pe inginerie: PWA static, offline, 0 scripturi externe, `d3-celestial` (24 constelații reale), Web Audio sintetizat local + `DeviceMotion`, canal albastru ~2/255 în E2E, `peak luminance = 0` la final, MIT. Link în comentariu către `/despre.html` și `/ro/`.
+- Accent pe inginerie: PWA static, offline, fără cookie-uri (doar beacon anonim agregat Cloudflare Web Analytics, zero date personale), `d3-celestial` (24 constelații reale), Web Audio sintetizat local + `DeviceMotion`, canal albastru ~2/255 în E2E, `peak luminance = 0` la final, MIT. Link în comentariu către `/despre.html` și `/ro/`.
 
 #### C. `r/CasualRO` (opțional, doar discuție — NU flair `Jocuri`!)
 - Sare peste `r/Romania` (ostil la autopromovare).

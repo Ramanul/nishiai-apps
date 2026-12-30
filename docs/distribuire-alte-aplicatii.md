@@ -95,7 +95,7 @@ Acest ghid conține **19 canale noi verificate live** (`distribuire-alte-aplicat
 
 ### Reddit `r/webgames`
 - **Title:** `Glimmer – a tiny ad-free bedtime web app: a light comes down only when your kid stays still and quiet`
-- **Body:** folosește textul pregătit din `jocul-linistii/LANSARE.md` cu linkul `https://luminita.publimag.ro/en/` (specifică explicit: fără reclame, fără cont, fără urmărire, 8 limbi, procesare audio/mișcare doar pe dispozitiv).
+- **Body:** folosește textul pregătit din `jocul-linistii/LANSARE.md` cu linkul `https://luminita.publimag.ro/en/` (specifică explicit: fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare, fără date personale; 8 limbi, procesare audio/mișcare doar pe dispozitiv).
 
 ### Facebook — grupuri părinți RO / diaspora
 - Link: `https://luminita.publimag.ro/ro/`

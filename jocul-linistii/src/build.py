@@ -279,7 +279,7 @@ RO_BODY = """
         <ul class="clean">
           <li><b>Microfonul</b> citește doar nivelul sonor (volumul), în memoria browserului. Nu se înregistrează și nu pleacă nimic.</li>
           <li><b>Senzorul de mișcare</b> măsoară doar cât se mișcă telefonul, local.</li>
-          <li><b>Fără cont, fără reclame, fără cookie-uri</b> și fără scripturi sau fonturi externe (Nunito este găzduit local, OFL).</li>
+          <li><b>Fără cookie-uri, fără cont, fără reclame;</b> folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale. Fonturile sunt găzduite local (OFL).</li>
         </ul>
       </div>
       <div class="card">
@@ -287,7 +287,7 @@ RO_BODY = """
         <ul class="clean">
           <li><b>Mod avion:</b> deschide Luminița o dată, pornește Modul Avion și reîncarcă — funcționează integral offline (în modul „Cu degetul”).</li>
           <li><b>DevTools → Network:</b> apasă „Începe” și urmărește cererile — niciun pachet audio sau de mișcare nu pleacă din telefon.</li>
-          <li><b>Transparență găzduire:</b> pagina de <a href="confidentialitate.html">confidențialitate</a> explică exact totalurile anonime de deschideri citite de găzduire (pe zile și ore, fără date personale).</li>
+          <li><b>Transparență găzduire:</b> pagina de <a href="confidentialitate.html">confidențialitate</a> explică exact statisticile anonime agregate de vizitare (Cloudflare Web Analytics — pe zile și ore, fără cookie-uri și fără date personale).</li>
         </ul>
       </div>
     </div>
@@ -398,7 +398,7 @@ EN_BODY = """
         <ul class="clean">
           <li><b>Microphone</b> reads only loudness in browser memory — never recorded, stored, or uploaded.</li>
           <li><b>Motion sensor</b> detects device movement locally only.</li>
-          <li><b>No account, no ads, no cookies</b> and zero third-party scripts or external fonts (Nunito is self-hosted, OFL).</li>
+          <li><b>No cookies, no account, no ads;</b> we use only anonymous aggregate visit statistics (Cloudflare Web Analytics), with no personal data. Fonts are self-hosted (OFL).</li>
         </ul>
       </div>
       <div class="card">
@@ -406,7 +406,7 @@ EN_BODY = """
         <ul class="clean">
           <li><b>Airplane mode:</b> open Glimmer once, turn on Airplane Mode, reload — runs completely offline (in finger mode).</li>
           <li><b>DevTools → Network:</b> press Start and watch — zero audio or motion payloads leave the browser.</li>
-          <li><b>Hosting transparency:</b> our <a href="confidentialitate.html">privacy page</a> discloses aggregate daily/hourly page-open counts with no personal identifiers.</li>
+          <li><b>Hosting transparency:</b> our <a href="confidentialitate.html">privacy page</a> discloses the anonymous aggregate visit statistics (Cloudflare Web Analytics — daily/hourly counts, no cookies and no personal data).</li>
         </ul>
       </div>
     </div>

@@ -176,7 +176,7 @@
       "produs": "luminita",
       "verificat": "2026-12-29",
       "cauza": "Verificat live 29.12.2026: HTTP 200, zero reclame. Inițiativa UE pentru siguranța copiilor online în Germania.",
-      "propunere": "Propune Lichtlein (https://luminita.publimag.ro/de/) ca exemplu de aplicație web sigură pentru copii (zero tracking, procesare locală, fără reclame).",
+      "propunere": "Propune Lichtlein (https://luminita.publimag.ro/de/) ca exemplu de aplicație web sigură pentru copii (fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare, fără date personale; procesare locală).",
       "cine": "Claude",
       "termen": "2027-01-07"
     },

@@ -5,7 +5,7 @@ Aplicație web interactivă de seară pentru copii, în 8 limbi (română, engle
 - 24 de constelații reale (cele 12 ale zodiacului + Ursa Mare, Ursa Mică, Cassiopeia, Orion, Lebăda, Lira, Vulturul, Pegas, Câinele Mare, Perseu, Boarul, Crucea Sudului) și 8 animale care dorm, cu poveste și „Știai că?” în toate cele 8 limbi.
 - Totul e gratuit, pentru toată lumea: toate cele 24 de constelații și cele 8 animale (din 24 decembrie 2026; nu se vinde nimic).
 - Senzori: microfon (doar nivelul sonor) + mișcare, procesate pe telefon; dacă lipsesc, mod „deget nemișcat”.
-- Fără conturi, reclame, cod de urmărire sau resurse externe (fonturile sunt locale, OFL).
+- Fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale; fonturile sunt locale (OFL).
 - Licență: MIT pentru materialele originale din acest director; fonturile și datele astronomice păstrează licențele lor proprii. Vezi [LICENSE](LICENSE) și [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
 
 ## Instalare și utilizare

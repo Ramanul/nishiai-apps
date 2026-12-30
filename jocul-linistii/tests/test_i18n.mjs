@@ -167,10 +167,17 @@ check('o adresă greșită primește 404.html, iar pagina ajunge în fișierele 
   assert.match(fs.readFileSync(path.join(ROOT, '404.html'), 'utf8'), /noindex/);
   assert.ok(fs.readFileSync(path.join(ROOT, '../.github/workflows/jocul-linistii-pages.yml'), 'utf8').includes('jocul-linistii/404.html'));
 });
-check('privacy explains the aggregate visit totals in both languages', () => {
+check('privacy explains Cloudflare Web Analytics aggregate visit totals in RO, EN and beta languages', () => {
   const p = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
   assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the app was opened, by day and by hour'));
-  assert.ok(!/nu are statistici de utilizare|no usage analytics/.test(p));
+  assert.ok(p.includes('fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare, fără date personale'));
+  assert.ok(p.includes('no cookies, no account, no ads; we use only anonymous aggregate visit statistics, with no personal data'));
+  assert.ok(p.includes('Cloudflare Web Analytics'));
+  assert.ok(p.includes('id="beta-privacy"'));
+  for (const code of EXTRA) {
+    assert.ok(p.includes(`lang="${HTML_LANG[code] || code}"`), `missing beta privacy summary ${code}`);
+  }
+  assert.ok(!/nu are statistici de utilizare|no usage analytics|nu are cod de urmărire|no tracking code/.test(p));
 });
 check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {
   const rootLd = JSON.parse((html.match(/<script type="application\/ld\+json">(.+?)<\/script>/) || [])[1] || '{}');
