@@ -8,6 +8,29 @@ Experiență web interactivă de seară pentru copii, în 8 limbi (română, eng
 - Fără conturi, reclame, cod de urmărire sau resurse externe (fonturile sunt locale, OFL).
 - Licență: MIT pentru materialele originale din acest director; fonturile și datele astronomice păstrează licențele lor proprii. Vezi [LICENSE](LICENSE).
 
+## Instalare și utilizare
+
+### Instalare
+
+Deschide [luminita.publimag.ro/ro/](https://luminita.publimag.ro/ro/) într-un browser. Aplicația poate fi folosită direct, fără instalare și fără cont.
+
+Instalarea pe ecranul principal este opțională:
+- **Android și desktop:** din meniul browserului (de exemplu, Chrome sau Edge) alege „Instalează aplicația” sau „Adaugă pe ecranul de pornire”, apoi confirmă.
+- **iPhone/iPad:** deschide pagina în Safari, apasă „Partajare”, apoi „Adaugă la ecranul principal”.
+
+La prima deschidere ai nevoie de internet. După ce pagina s-a încărcat și aplicația a terminat pregătirea offline, o poți redeschide și fără internet.
+
+### Utilizare
+
+1. Alege o constelație sau „Animale care dorm”. În setările „Pentru părinți” poți selecta durata (1–3 minute), dificultatea și momentul poveștii.
+2. La „Cum funcționează”, alege unul dintre moduri:
+   - **„În liniște”** — lasă telefonul jos. Microfonul măsoară numai volumul sunetului; nu înregistrează audio. Mișcarea și sunetul sunt procesate pe telefon.
+   - **„Cu degetul”** — copilul ține un deget nemișcat pe ecran; nu sunt necesari senzorii.
+3. Redu luminozitatea, așază telefonul pe pat lângă copil și apasă „Începe”. Rămâneți nemișcați și în liniște: la zgomot sau mișcare, Luminița se oprește și așteaptă.
+4. La final, citește povestea cu voce tare. Ecranul se stinge intenționat; atinge-l de două ori pentru a reveni la început.
+
+Dacă microfonul sau senzorul de mișcare nu este disponibil, aplicația trece automat pe modul „Cu degetul”.
+
 ## Structură
 
 | Fișier | Rol |
