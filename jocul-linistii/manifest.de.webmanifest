@@ -1,7 +1,7 @@
 {
   "name": "Lichtlein schläft ein",
   "short_name": "Lichtlein",
-  "description": "Ein leises Spiel für den Abend: Lichtlein kommt nur von den Sternen herab, wenn es still ist, und lässt ein echtes Sternbild leuchten. Kostenlos, ohne Werbung, ohne Konto.",
+  "description": "Ein ruhiges Gute-Nacht-Erlebnis für Kinder: Lichtlein kommt nur dann von den Sternen herab, wenn es still ist, und lässt ein echtes Sternbild leuchten. Kostenlos, ohne Werbung und ohne Konto.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

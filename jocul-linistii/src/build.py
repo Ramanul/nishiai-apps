@@ -103,9 +103,9 @@ def structured(url, code=None):
     """schema.org description for search engines: facts only, the same ones the page shows."""
     d = landing[code or "en"]
     data = {
-        "@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": d["name"], "alternateName": d["short"], "description": d["desc"],
+        "@context": "https://schema.org", "@type": "WebApplication", "name": d["name"], "alternateName": d["short"], "description": d["desc"],
         "url": url, "image": SITE + "og.png", "inLanguage": tag_of(code) if code else [tag_of(k) for k in landing],
-        "applicationCategory": "GameApplication", "operatingSystem": "Any", "gamePlatform": "Web browser", "isAccessibleForFree": True,
+        "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
     }
     return '<script type="application/ld+json">' + dump(data).replace("<", "\\u003c") + "</script>\n"
 

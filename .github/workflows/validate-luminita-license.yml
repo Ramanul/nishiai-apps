@@ -1,4 +1,4 @@
-name: Validate Luminița license
+name: Validate Luminița MIT license
 
 on:
   push:
@@ -16,11 +16,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Require the Luminița LICENSE file
+      - name: Require the Luminița MIT license text
         shell: bash
         run: |
-          if [[ ! -f jocul-linistii/LICENSE ]]; then
-            echo "::error file=jocul-linistii/LICENSE::Required license file jocul-linistii/LICENSE is missing."
+          license="jocul-linistii/LICENSE"
+          if [[ ! -f "$license" ]]; then
+            echo "::error file=$license::Required app license file is missing."
             exit 1
           fi
-          echo "Found jocul-linistii/LICENSE."
+          if ! grep -Fq "Permission is hereby granted, free of charge, to any person obtaining a copy of this software" "$license"; then
+            echo "::error file=$license::The file does not contain the MIT permission grant."
+            exit 1
+          fi
+          if ! grep -Fq "THE SOFTWARE IS PROVIDED" "$license"; then
+            echo "::error file=$license::The MIT warranty disclaimer is missing."
+            exit 1
+          fi
+          echo "Found the app-scoped MIT license."

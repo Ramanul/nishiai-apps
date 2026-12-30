@@ -3,56 +3,56 @@
     "locale": "ro_RO",
     "name": "Luminița adoarme",
     "short": "Luminița",
-    "title": "Luminița – joc liniștit de seară pentru copii, cu povești",
-    "desc": "Joc de seară liniștit pentru copii: Luminița coboară din stele doar când e liniște și aprinde o constelație adevărată. Gratuit, fără reclame, fără cont."
+    "title": "Luminița – o experiență liniștită de seară, cu povești",
+    "desc": "O experiență de seară liniștită pentru copii: Luminița coboară din stele doar când e liniște și aprinde o constelație adevărată. Gratuită, fără reclame, fără cont."
   },
   "en": {
     "locale": "en_US",
     "name": "Glimmer Falls Asleep",
     "short": "Glimmer",
-    "title": "Glimmer – a quiet bedtime game for kids, with stories",
-    "desc": "A quiet bedtime game for kids: Glimmer comes down from the stars only while it is quiet, and lights up a real constellation. Free, no ads, no account."
+    "title": "Glimmer – calm bedtime moments for kids, with stories",
+    "desc": "A calm bedtime experience for children: Glimmer comes down from the stars only while it is quiet, and lights up a real constellation. Free, no ads, no account."
   },
   "es": {
     "locale": "es_ES",
     "name": "Lucecita se duerme",
     "short": "Lucecita",
-    "title": "Lucecita – un juego tranquilo para antes de dormir, con cuentos",
-    "desc": "Un juego tranquilo para antes de dormir: Lucecita baja de las estrellas solo cuando hay silencio y enciende una constelación de verdad. Gratis, sin anuncios y sin cuenta."
+    "title": "Lucecita – una experiencia tranquila antes de dormir, con cuentos",
+    "desc": "Una experiencia tranquila para antes de dormir: Lucecita baja de las estrellas solo cuando hay silencio y enciende una constelación real. Gratis, sin anuncios y sin cuenta."
   },
   "pt": {
     "locale": "pt_BR",
     "name": "Luzinha vai dormir",
     "short": "Luzinha",
-    "title": "Luzinha – uma brincadeira calma para a hora de dormir, com histórias",
-    "desc": "Uma brincadeira calma para a hora de dormir: Luzinha desce das estrelas só quando há silêncio e acende uma constelação de verdade. Grátis, sem anúncios e sem conta."
+    "title": "Luzinha – um momento tranquilo antes de dormir, com histórias",
+    "desc": "Uma experiência tranquila para a hora de dormir: Luzinha desce das estrelas só quando há silêncio e acende uma constelação real. Grátis, sem anúncios e sem conta."
   },
   "zh": {
     "locale": "zh_CN",
     "name": "小微光要睡啦",
     "short": "小微光",
-    "title": "小微光 – 睡前安静小游戏：星座和故事",
-    "desc": "睡前安静小游戏：只有静悄悄的时候，小微光才会从星星上落下来，点亮一个真实的星座。免费、无广告、不用注册。"
+    "title": "小微光 – 宁静的睡前时光：星座与故事",
+    "desc": "宁静的睡前时光：只有周围安静时，小微光才会从星空落下，点亮一个真实的星座。免费、无广告、无需注册。"
   },
   "hi": {
     "locale": "hi_IN",
     "name": "नन्ही रोशनी सो रही है",
     "short": "नन्ही रोशनी",
-    "title": "नन्ही रोशनी – सोने से पहले का शांत खेल, कहानियों के साथ",
-    "desc": "सोने से पहले का एक शांत खेल: नन्ही रोशनी तारों से तभी नीचे आती है जब शांति हो, और एक असली तारामंडल जगमगा उठता है। मुफ़्त, बिना विज्ञापन, बिना अकाउंट।"
+    "title": "नन्ही रोशनी – कहानियों के साथ सोने से पहले का शांत अनुभव",
+    "desc": "सोने से पहले का शांत अनुभव: नन्ही रोशनी तारों से तभी नीचे आती है जब चारों ओर शांति हो और एक वास्तविक तारामंडल जगमगा उठता है। मुफ़्त, बिना विज्ञापन और बिना खाते के।"
   },
   "fr": {
     "locale": "fr_FR",
     "name": "Lueur s’endort",
     "short": "Lueur",
-    "title": "Lueur – un jeu calme du soir pour les enfants, avec des histoires",
-    "desc": "Un jeu calme pour le soir : Lueur descend des étoiles seulement quand tout est silencieux, et allume une vraie constellation. Gratuit, sans pub, sans compte."
+    "title": "Lueur – un moment paisible du soir, avec des histoires",
+    "desc": "Une expérience paisible au coucher pour les enfants : Lueur descend des étoiles seulement quand tout est silencieux et illumine une vraie constellation. Gratuit, sans pub, sans compte."
   },
   "de": {
     "locale": "de_DE",
     "name": "Lichtlein schläft ein",
     "short": "Lichtlein",
-    "title": "Lichtlein – ein leises Abendspiel für Kinder, mit Geschichten",
-    "desc": "Ein leises Spiel für den Abend: Lichtlein kommt nur von den Sternen herab, wenn es still ist, und lässt ein echtes Sternbild leuchten. Kostenlos, ohne Werbung, ohne Konto."
+    "title": "Lichtlein – eine ruhige Gute-Nacht-Zeit mit Geschichten",
+    "desc": "Ein ruhiges Gute-Nacht-Erlebnis für Kinder: Lichtlein kommt nur dann von den Sternen herab, wenn es still ist, und lässt ein echtes Sternbild leuchten. Kostenlos, ohne Werbung und ohne Konto."
   }
 }

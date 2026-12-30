@@ -83,7 +83,23 @@ check('GitHub Pages workflow copies lang/*.json into _site/lang/', () => {
   assert.ok(wf.includes('_site/lang') && wf.includes('jocul-linistii/lang/*.json'));
 });
 
-check('every language has a share page in its own language that opens the game, published by the workflow', () => {
+check('public metadata presents Luminița as a web app, not a game, in every language', () => {
+  const landing = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/landing.json'), 'utf8'));
+  const gameWords = /\b(game|joc|jocul|juego|jogo|jeu|spiel)\b|游戏|खेल/i;
+  for (const [code, data] of Object.entries(landing)) {
+    assert.ok(!gameWords.test(`${data.title} ${data.desc}`), `game wording in ${code}`);
+  }
+  for (const code of ALL) {
+    const page = fs.readFileSync(path.join(ROOT, code, 'index.html'), 'utf8');
+    const get = (re) => (page.match(re) || [])[1] || '';
+    const ld = JSON.parse(get(/<script type="application\/ld\+json">(.+?)<\/script>/));
+    assert.equal(ld['@type'], 'WebApplication', `type ${code}`);
+    assert.equal(ld.applicationCategory, 'LifestyleApplication', `category ${code}`);
+    assert.ok(!Object.hasOwn(ld, 'gamePlatform'), `gamePlatform ${code}`);
+  }
+});
+
+check('every language has a share page in its own language that opens the app, published by the workflow', () => {
   const titles = new Set();
   for (const code of ALL) {
     const page = fs.readFileSync(path.join(ROOT, code, 'index.html'), 'utf8');
@@ -94,8 +110,8 @@ check('every language has a share page in its own language that opens the game, 
     titles.add(title);
     assert.ok(get(/property="og:description" content="([^"]+)"/).length > 20, `description ${code}`);
     assert.equal(get(/property="og:url" content="([^"]+)"/), `https://luminita.publimag.ro/${code}/`);
-    // the game itself is at this address: a redirect would hide the language from search engines
-    assert.ok(!page.includes('location.replace(') && page.includes('id="sky"') && page.includes("const SHARE_URL"), `the game itself ${code}`);
+    // the app itself is at this address: a redirect would hide the language from search engines
+    assert.ok(!page.includes('location.replace(') && page.includes('id="sky"') && page.includes("const SHARE_URL"), `the app itself ${code}`);
     assert.ok(page.indexOf('<base href="../">') > 0 && page.indexOf('<base href="../">') < page.indexOf('id="mf"'), `base ${code}`);
     // a phone may read the name and the manifest before the script runs
     const file = code === 'ro' ? 'manifest.webmanifest' : `manifest.${code}.webmanifest`;
@@ -147,9 +163,9 @@ check('o adresă greșită primește 404.html, iar pagina ajunge în fișierele 
   assert.match(fs.readFileSync(path.join(ROOT, '404.html'), 'utf8'), /noindex/);
   assert.ok(fs.readFileSync(path.join(ROOT, '../.github/workflows/jocul-linistii-pages.yml'), 'utf8').includes('jocul-linistii/404.html'));
 });
-check('confidențialitatea spune, în ambele limbi, ce totaluri citim', () => {
+check('privacy explains the aggregate visit totals in both languages', () => {
   const p = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
-  assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the game was opened, by day and by hour'));
+  assert.ok(p.includes('câte deschideri au fost, pe zile și pe ore') && p.includes('how many times the app was opened, by day and by hour'));
   assert.ok(!/nu are statistici de utilizare|no usage analytics/.test(p));
 });
 

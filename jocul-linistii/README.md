@@ -1,17 +1,18 @@
 # Luminița adoarme · Glimmer Falls Asleep
 
-Joc web de culcare pentru copii, în 8 limbi (română, engleză și, în versiune beta, spaniolă, portugheză braziliană, chineză simplificată, hindi, franceză, germană). Luminița (Glimmer) coboară din stele spre o căsuță doar cât timp copilul stă nemișcat și în liniște; pe drum se aprinde, stea cu stea, o constelație reală. La final apare povestea constelației, de citit cu voce tare.
+Experiență web interactivă de seară pentru copii, în 8 limbi (română, engleză și, în versiune beta, spaniolă, portugheză braziliană, chineză simplificată, hindi, franceză, germană). Luminița (Glimmer) coboară din stele spre o căsuță doar cât timp copilul stă nemișcat și în liniște; pe drum se aprinde, stea cu stea, o constelație reală. La final apare povestea constelației, de citit cu voce tare.
 
 - 24 de constelații reale (cele 12 ale zodiacului + Ursa Mare, Ursa Mică, Cassiopeia, Orion, Lebăda, Lira, Vulturul, Pegas, Câinele Mare, Perseu, Boarul, Crucea Sudului) și 8 animale care dorm, cu poveste și „Știai că?” în toate cele 8 limbi.
 - Totul e gratuit, pentru toată lumea: toate cele 24 de constelații și cele 8 animale (din 24 decembrie 2026; nu se vinde nimic).
 - Senzori: microfon (doar nivelul sonor) + mișcare, procesate pe telefon; dacă lipsesc, mod „deget nemișcat”.
 - Fără conturi, reclame, cod de urmărire sau resurse externe (fonturile sunt locale, OFL).
+- Licență: MIT pentru materialele originale din acest director; fonturile și datele astronomice păstrează licențele lor proprii. Vezi [LICENSE](LICENSE).
 
 ## Structură
 
 | Fișier | Rol |
 |---|---|
-| `src/index.src.html` | codul jocului (șablon) |
+| `src/index.src.html` | codul aplicației (șablon) |
 | `src/constellations.json` | forme reale, proiectate; generat de `src/make_constellations.py` din d3-celestial (BSD-3-Clause) |
 | `src/animals.json` | cele 8 animale care dorm; generat de `src/make_animals.py` |
 | `src/stories.json` | povești RO/EN (miturile grecești sunt domeniu public; textele sunt originale) |

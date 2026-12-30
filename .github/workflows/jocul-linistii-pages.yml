@@ -1,7 +1,7 @@
-# Publică jocul-linistii/ pe GitHub Pages la fiecare push în main care atinge folderul.
+# Publică aplicația Luminița pe GitHub Pages la fiecare push în main care îi atinge fișierele.
 # O singură dată, manual (Alexandru): Settings → Pages → Build and deployment → Source: „GitHub Actions”.
 # Nu are declanșare programată (schedule).
-name: Jocul liniștii — GitHub Pages
+name: Luminița — GitHub Pages
 
 on:
   push:
@@ -25,8 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Construiește index.html din surse
         run: python3 jocul-linistii/src/build.py
+      - name: Rulează testele de regresie
+        run: node --test jocul-linistii/tests/test_coduri_client.mjs jocul-linistii/tests/test_i18n.mjs
       - name: Pregătește doar fișierele publice
         run: |
           mkdir -p _site/fonts

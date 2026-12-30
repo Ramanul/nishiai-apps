@@ -1,7 +1,7 @@
 {
   "name": "Lueur s’endort",
   "short_name": "Lueur",
-  "description": "Un jeu calme pour le soir : Lueur descend des étoiles seulement quand tout est silencieux, et allume une vraie constellation. Gratuit, sans pub, sans compte.",
+  "description": "Une expérience paisible au coucher pour les enfants : Lueur descend des étoiles seulement quand tout est silencieux et illumine une vraie constellation. Gratuit, sans pub, sans compte.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
