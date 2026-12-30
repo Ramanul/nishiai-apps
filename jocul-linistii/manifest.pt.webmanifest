@@ -1,7 +1,7 @@
 {
   "name": "Luzinha vai dormir",
   "short_name": "Luzinha",
-  "description": "Um aplicativo calmo para a hora de dormir: Luzinha desce das estrelas só quando há silêncio e acende uma constelação de verdade. Grátis, sem anúncios e sem conta.",
+  "description": "Silêncio, uma constelação real e uma historinha; depois a tela fica totalmente preta, sem botão de repetir. Grátis, sem anúncios, sem conta e offline.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

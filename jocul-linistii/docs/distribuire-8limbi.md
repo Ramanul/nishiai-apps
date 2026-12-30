@@ -1,57 +1,51 @@
 # Luminița (Glimmer) — Pachet verificat de distribuire pe 8 limbi (ZERO reclame)
 
-Toate cele **26 de destinații noi** din `distribuire-8limbi.json` au fost verificate live pe `2026-12-29`:
-- răspund **HTTP 200**;
-- **nu conțin** scripturi de rețele de reclame terțe (`googlesyndication`, `doubleclick`, `adsbygoogle`, `adservice`, `amazon-adsystem`, `ezoic`, `mediavine`, `adthrive`);
-- **nu se duplică** cu niciun `id`, URL sau hostname deja aflat în `registru.json`;
-- respectă integral regula lui Alexandru: **zero reclame la Luminița** (nici în aplicație, nici în jurul ei).
+> **Actualizare triage (30.12.2026 — audit Arena + Fable):** Acest pachet inventariază **26 de destinații fără reclame terțe**, verificate live HTTP 200 pe `2026-12-29`. **Prioritatea imediată este RO + EN** (după publicarea paginilor `/despre.html` și `/about.html`, a noilor `og-ro.png`/`og-en.png` și a clipului video de 25 s).
+> - **ÎNGHEȚATE / amânate (nu trimiteți emailuri reci scurte):** instituțiile mari și ministerele (`nasa-spaceplace`, `wdrmaus-de`, `lumni-fr`, `planet-schule`, `educred-ro`, `educacion-gob-es`, `mec-red-br`, `dge-mec-pt`, `diksha-hi`, `swayam-hi`) — rată aproape zero fără kit complet, dovezi și parteneriate locale.
+> - **Limbile beta (`es`, `pt`, `zh`, `hi`, `fr`, `de`):** outreach oprit până la validarea mesajului în RO/EN și citirea textelor de către vorbitori nativi.
+> - **Sursa unică de adevăr pentru mesaje și Reddit:** [`../LANSARE.md`](../LANSARE.md).
 
-Acoperire pe limbi: **7/8 limbi** în cataloage noi (`EN: 5`, `RO: 5`, `DE: 4`, `FR: 3`, `ES: 2`, `PT: 4`, `HI: 3`), iar pentru **ZH** canalele active sunt deja în `registru.json` (`cn-indie`, `ruanyf`, `appinn`), completate aici cu textele gata de copiat în toate cele **8 limbi**.
-
----
-
-## Texte gata de trimis pe toate cele 8 limbi
-
-### 1. Română (RO) — https://luminita.publimag.ro/ro/
-> **Luminița** este o aplicație web liniștită și gratuită pentru copii de 3–7 ani și părinți. Pe un cer de noapte, o luminiță coboară doar când copilul stă liniștit și nemișcat, aprinzând pe rând 24 de constelații reale și 8 animale care dorm, fiecare cu o poveste scurtă. Funcționează direct în browser și offline, fără reclame, fără cont, fără urmărire și fără achiziții.
-
-### 2. Engleză (EN) — https://luminita.publimag.ro/en/
-> **Glimmer (Luminița)** is a free, ad-free bedtime web app for ages 3–7 and parents. A tiny light drifts down only when the room stays quiet and still, lighting up 24 real constellations and 8 sleepy animals, each with a short story to read aloud. Runs directly in the browser and offline in 8 languages — no account, no ads, no tracking, and no in-app purchases.
-
-### 3. Spaniolă (ES) — https://luminita.publimag.ro/es/
-> **Lucecita** es una aplicación web gratuita y sin anuncios para niños de 3 a 7 años y familias. Una lucecita baja solo cuando hay silencio y calma, encendiendo 24 constelaciones reales y 8 animales dormilones, cada uno con un cuento corto. Funciona en el navegador y sin conexión, sin registro, sin seguimiento y sin compras.
-
-### 4. Portugheză / Brazilia (PT) — https://luminita.publimag.ro/pt/
-> **Luzinha** é um aplicativo web gratuito e sem anúncios para crianças de 3 a 7 anos e pais. Uma luzinha desce apenas quando há silêncio e calma, acendendo 24 constelações reais e 8 animais sonolentos, cada um com uma historinha curta. Funciona no navegador e offline, sem conta, sem rastreamento e sem compras.
-
-### 5. Chineză simplificată (ZH) — https://luminita.publimag.ro/zh/
-> **小微光 (Glimmer)** 是一款面向 3–7 岁儿童和家长的免费、无广告网页睡前星空应用。只有安静、不动的时候，小微光才会缓缓落下，依次点亮 24 个真实星座和 8 只打瞌睡的小动物，每个都有一段简短故事。打开浏览器即可使用，支持离线使用，无需注册、无广告、不追踪、无内购。
-
-### 6. Hindi (HI) — https://luminita.publimag.ro/hi/
-> **नन्ही रोशनी (Glimmer)** 3–7 साल के बच्चों और माता-पिता के लिए एक मुफ़्त और बिना विज्ञापन वाला वेब ऐप है। जब शांति और स्थिरता होती है, तब एक नन्ही रोशनी नीचे आती है और 24 असली तारामंडलों तथा 8 सोते हुए जानवरों की छोटी कहानियाँ खोलती है। ब्राउज़र में और ऑफ़लाइन चलता है — बिना अकाउंट, बिना विज्ञापन, बिना ट्रैकिंग और बिना किसी ख़रीद के।
-
-### 7. Franceză (FR) — https://luminita.publimag.ro/fr/
-> **Lueur** est une application web gratuite et sans publicité pour les 3–7 ans et leurs parents. Une petite lumière descend seulement quand le calme revient, illuminant 24 vraies constellations et 8 animaux endormis accompagnés d’une courte histoire. Fonctionne dans le navigateur et hors ligne, sans compte, sans pub, sans pistage et sans achats.
-
-### 8. Germană (DE) — https://luminita.publimag.ro/de/
-> **Lichtlein** ist eine kostenlose, werbefreie Web-App für Kinder von 3 bis 7 Jahren und Eltern. Ein kleines Licht sinkt nur dann herab, wenn es ruhig und still ist, und zeigt 24 echte Sternbilder und 8 schläfrige Tiere mit kurzen Geschichten. Funktioniert im Browser und offline — ohne Konto, ohne Werbung, ohne Tracking und ohne Käufe.
+Acoperire pe limbi în fișierul JSON: **7/8 limbi** (`EN: 5`, `RO: 5`, `DE: 4`, `FR: 3`, `ES: 2`, `PT: 4`, `HI: 3`), iar pentru **ZH** canalele active sunt deja în `registru.json` (`cn-indie`, `ruanyf`, `appinn`).
 
 ---
 
-## Pași de trimitere pe categorii
+## Texte gata de trimis pe toate cele 8 limbi (aliniate cu „se stinge singură”)
 
-1. **Directoare / redacții „de trimis” (14 intrări — contact direct sau propunere editorială):**
-   - EN: `commonsensemedia`, `nasa-spaceplace`
-   - RO: `digitaledu-ro`, `astro-urseanu`, `twinkl-ro`
-   - DE: `blinde-kuh`, `klicksafe-de`, `planet-schule`, `wdrmaus-de`
-   - FR: `lumni-fr`, `monecole-fr`
-   - ES: `ceibal-es`
-   - PT: `novaescola-pt`, `cienciaviva-pt`
-   - HI: `storyweaver-hi`
-   - Pași: deschide URL-ul oficial, intră în secțiunea Contact / Redaktion / Rédaction / Sugiere un recurso, trimite textul localizat de mai sus + URL-ul în limba respectivă, notează confirmarea și trece starea la `trimis` în `registru.json`.
+### 1. Română (RO) — https://luminita.publimag.ro/despre.html · https://luminita.publimag.ro/ro/
+> **Luminița** este aplicația de seară care se stinge singură (1–3 minute, 3–8 ani). Pe negru pur (`#000`) și chihlimbar cald, o luminiță coboară doar cât timp e liniște și telefonul stă nemișcat (microfonul măsoară doar volumul, 100% local), aprinzând una dintre cele 24 de constelații reale sau 8 animale somnoroase cu o poveste scurtă. După „Noapte bună”, ecranul rămâne complet negru — fără buton de «încă o dată», gratuită, fără reclame, fără cont și offline. Nu adoarme copii; dacă seara e deja fără ecrane, lăsați-o așa.
 
-2. **Portaluri „decide Alexandru” (11 intrări — cont gratuit, licență deschisă sau cerere instituțională):**
-   - `oercommons`, `openstax`, `archive-org-kids`, `educred-ro`, `livresq-library`, `framasoft-fr`, `educacion-gob-es`, `mec-red-br`, `dge-mec-pt`, `diksha-hi`, `swayam-hi`.
-   - Pași: necesită acordul lui Alexandru pentru crearea contului gratuit, alegerea unei licențe deschise (dacă portalul o cere) sau transmiterea unui mesaj instituțional.
+### 2. Engleză (EN) — https://luminita.publimag.ro/about.html · https://luminita.publimag.ro/en/
+> **Glimmer (Luminița)** is the bedtime app that turns itself off (1–3 quiet minutes, ages 3–8). On pure `#000` black and warm amber, a tiny light drifts down only while the room stays quiet and the phone stays still (mic loudness stays 100% on-device), lighting up 24 real constellations or 8 sleepy animals with a short read-aloud story. After “Good night”, the screen fades to pure black with no “play again” button. Free, no ads, no account, offline. It does not put kids to sleep; if evenings are already screen-free, keep them that way.
+
+### 3. Spaniolă (ES, beta) — https://luminita.publimag.ro/es/
+> **Lucecita** es una aplicación nocturna de 1–3 minutos que se apaga sola (3–8 años). En negro puro (`#000`) y ámbar cálido, una lucecita baja solo cuando hay silencio y calma, encendiendo 24 constelaciones reales y 8 animales dormilones con un cuento corto. Al final, la pantalla pasa a negro puro, sin botón de repetir. Gratis, sin anuncios, sin cuenta y sin conexión. No promete dormir a los niños.
+
+### 4. Portugheză / Brazilia (PT, beta) — https://luminita.publimag.ro/pt/
+> **Luzinha** é um aplicativo noturno de 1–3 minutos que se apaga sozinho (3–8 anos). Em preto puro (`#000`) e âmbar suave, uma luzinha desce apenas quando há silêncio e calma, acendendo 24 constelações reais e 8 animais sonolentos com uma historinha curta. No fim, a tela fica totalmente preta, sem botão de repetir. Grátis, sem anúncios, sem conta e offline. Não promete fazer a criança dormir.
+
+### 5. Chineză simplificată (ZH, beta) — https://luminita.publimag.ro/zh/
+> **小微光 (Glimmer)** 是一款 1–3 分钟会自动熄暗的睡前星空应用（3–8 岁）。在纯黑（`#000`）与暖琥珀光中，只有安静不动时，小微光才会落下并点亮 24 个真实星座或 8 只瞌睡小动物及短故事；说“晚安”后屏幕渐变为纯黑，没有“再来一次”按钮。免费、无广告、不用注册、支持离线。
+
+### 6. Hindi (HI, beta) — https://luminita.publimag.ro/hi/
+> **नन्ही रोशनी (Glimmer)** 3–8 साल के बच्चों के लिए 1–3 मिनट का शांत ऐप है जो अंत में पूरा काला हो जाता है। शुद्ध काले (`#000`) और हल्के एम्बर रंग में शांति होने पर 24 असली तारामंडल और 8 सोते हुए जानवरों की छोटी कहानियाँ खुलती हैं — बिना 'दोबारा चलाएँ' बटन के। मुफ़्त, बिना विज्ञापन, बिना अकाउंट, ऑफ़लाइन।
+
+### 7. Franceză (FR, beta) — https://luminita.publimag.ro/fr/
+> **Lueur** est une application du soir de 1–3 minutes qui s’éteint seule (3–8 ans). Sur noir pur (`#000`) et ambre chaud, une petite lumière descend seulement quand le calme revient, illuminant 24 vraies constellations et 8 animaux endormis avec une courte histoire. À la fin, l’écran devient tout noir, sans bouton « rejouer ». Gratuit, sans pub, sans compte, hors ligne.
+
+### 8. Germană (DE, beta) — https://luminita.publimag.ro/de/
+> **Lichtlein** ist eine ruhige Abend-App (1–3 Min., 3–8 Jahre), die sich selbst abschaltet. Auf tiefem Schwarz (`#000`) und warmem Bernstein senkt sich ein Licht nur bei Stille herab und zeigt 24 echte Sternbilder und 8 schläfrige Tiere mit kurzen Geschichten. Am Ende wird der Bildschirm tiefschwarz, ohne „Nochmal“-Knopf. Kostenlos, ohne Werbung, ohne Konto, offline.
+
+---
+
+## Triage operațional pe categorii
+
+1. **Prioritate realistă după lansarea `/despre.html` + `/about.html` și a clipului video 25 s:**
+   - RO: `digitaledu-ro`, `astro-urseanu`, `twinkl-ro` (mesaje personale scurte cu link la `/despre.html`, nu șabloane reci).
+   - EN: `commonsensemedia` (o singură trimitere atentă cu kitul complet, așteptări realiste).
+2. **Înghețate / amânate (nu se trimit acum):**
+   - Instituții mari și posturi publice: `nasa-spaceplace`, `wdrmaus-de`, `lumni-fr`, `planet-schule`.
+   - Ministere / portaluri guvernamentale și platforme cu cont instituțional: `educred-ro`, `educacion-gob-es`, `mec-red-br`, `dge-mec-pt`, `diksha-hi`, `swayam-hi`, `oercommons`, `openstax`, `archive-org-kids`, `livresq-library`, `framasoft-fr`.
+3. **Alte limbi beta (`blinde-kuh`, `klicksafe-de`, `monecole-fr`, `ceibal-es`, `novaescola-pt`, `cienciaviva-pt`, `storyweaver-hi`):**
+   - Rămân pe listă pentru etapa de după validarea RO/EN și revizia nativă.
 
 > Regula de comunicare (valabilă în toate limbile): nu afirmăm că aplicația „adoarme copilul” sau că este „dovedită științific”; descriem exact ce face și faptul că este gratuită, offline și fără reclame.

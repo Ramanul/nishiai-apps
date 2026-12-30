@@ -135,13 +135,16 @@ check('every language has a share page in its own language that opens the app, p
 check('search engines get a sitemap with every language, and the workflow publishes it', () => {
   const map = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const locs = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`)]);
-  assert.equal((map.match(/hreflang=/g) || []).length, locs.length * (ALL.length + 1));
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre.html', 'https://luminita.publimag.ro/about.html']);
+  assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 2 * 3);
   assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.equal(key.length, 1, 'one IndexNow key file');
   assert.equal(fs.readFileSync(path.join(ROOT, key[0]), 'utf8'), key[0].slice(0, 32));
-  for (const f of ['robots.txt', 'sitemap.xml', key[0]]) assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
+  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'og.png', 'og-ro.png', 'og-en.png', key[0]]) {
+    assert.ok(fs.existsSync(path.join(ROOT, f)), `missing ${f}`);
+    assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
+  }
 });
 
 check('the installed app has its name in each language, on the same app identity', () => {
