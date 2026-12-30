@@ -8,13 +8,13 @@ Small, local-first software products by NISHIAI (Alexandru Stanciu), including L
 | [`chrome-extensions/table-exporter/`](chrome-extensions/table-exporter/) | Chrome MV3 extension: export page tables to CSV. | tested E2E |
 | [`chrome-extensions/cookie-decliner/`](chrome-extensions/cookie-decliner/) | Chrome MV3 extension: clicks "Reject all" on consent banners. | tested E2E |
 | [`csv-viewer/`](csv-viewer/) | Android (Kotlin/Compose) CSV viewer: open from SAF, search/filter. | v1.0, tested on emulator |
-| [Luminița · Glimmer](jocul-linistii/) | Interactive bedtime experience for children (RO/EN): the light descends only while the child stays still and quiet; it illuminates 24 real constellations or 8 sleepy animals, each with a story. Microphone and motion are processed on-device only. Live: https://luminita.publimag.ro/ (free; test-code server in [`jocul-linistii-licente/`](jocul-linistii-licente/)) | live, tested (E2E 112+ checks + Node 25/25) |
+| [Luminița · Glimmer](jocul-linistii/) | Interactive bedtime experience for children (RO/EN): the light descends only while the child stays still and quiet; it illuminates 24 real constellations or 8 sleepy animals, each with a story. Microphone and motion are processed on-device only. Live: https://luminita.publimag.ro/ (free; backend moved to private repo `Ramanul/nishiai-internal`) | live, tested (E2E 112+ checks + Node 25/25) |
 
 This repository contains products with **different licensing scopes** (see [`LICENSE-OVERVIEW.md`](LICENSE-OVERVIEW.md)):
 
 - [`jocul-linistii/`](jocul-linistii/) — original materials licensed under **MIT** ([`jocul-linistii/LICENSE`](jocul-linistii/LICENSE)), already scoped to that folder (PR #41 / #42). Third-party assets keep their own licenses (`fonts/OFL-Nunito.txt`, d3-celestial BSD-3-Clause).
 - [`pdf-batch-excel/`](pdf-batch-excel/), [`chrome-extensions/`](chrome-extensions/), [`csv-viewer/`](csv-viewer/) — **PolyForm Shield License 1.0.0** (free for personal or internal business use; no competing products or resale; not an OSI open-source license).
-- [`jocul-linistii-licente/`](jocul-linistii-licente/) and [`servicii/`](servicii/) — **All Rights Reserved** (proprietary internal/commercial files, staged for migration to a private repository).
+- Internal/commercial folders (`jocul-linistii-licente/` and `servicii/`) were moved to the private repository `Ramanul/nishiai-internal`.
 
 External code contributions are not accepted at this time.
 
