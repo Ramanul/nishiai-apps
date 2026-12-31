@@ -220,7 +220,9 @@ RO_BODY = """
     <div class="cta-row">
       <a class="btn btn-primary" href="ro/">Deschide Luminița</a>
       <a class="btn btn-secondary" href="#privacy">Cum verifici confidențialitatea</a>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="Aplicație web gratuită de seară pentru copii (3–8 ani): 1–3 minute de liniște, o constelație reală și o poveste scurtă, apoi ecran negru pur #000 fără «încă o dată». Fără reclame sau cont:" data-share-url="https://luminita.publimag.ro/despre.html" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre.html">Trimite unui părinte</button>
     </div>
+    <p class="share-status" role="status" aria-live="polite" hidden></p>
     <div class="pills">
       <span class="pill">100% gratuită</span>
       <span class="pill">0 reclame · 0 conturi</span>
@@ -319,8 +321,16 @@ RO_BODY = """
     <h2>Pentru părinți, educatori și presă</h2>
     <div class="grid">
       <div class="card">
-        <h3>Salvează pentru diseară</h3>
-        <p>Pe <b>Android (Chrome):</b> meniul ⋮ → „Instalează aplicația” / „Adaugă pe ecranul de pornire”.<br>Pe <b>iPhone (Safari):</b> Partajare → „Adaugă pe ecranul principal”. Apoi merge și offline.</p>
+        <h3>Salvează pentru diseară (2 pași)</h3>
+        <ol class="steps-list">
+          <li><b>Salvează pe ecran (PWA):</b> pe Android (Chrome) meniul ⋮ → „Instalează aplicația”; pe iPhone (Safari) Partajare → „Adaugă pe ecranul principal”. Merge și offline.</li>
+          <li><b>Activează „Nu deranja”:</b> înainte să apeși „Începe”, ca o notificare WhatsApp sau SMS să nu aprindă brusc ecranul negru #000.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Testare cu primele familii (P2) &amp; feedback real</h3>
+        <p>Încă nu afișăm mărturii publice: testăm acum cu primele 10 familii reale (3–5 seri, fără stimulente și fără date despre copii). Vom publica aici inclusiv reacțiile neutre sau negative („la noi n-a mers”).</p>
+        <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Trimite o impresie după 2–3 seri (e-mail direct)</a><br><span style="font-size:13px;color:var(--muted)">Fără numele copilului și fără fotografii.</span></p>
       </div>
       <div class="card">
         <h3>Fișă scurtă (pentru recenzii și școli)</h3>
@@ -351,7 +361,9 @@ EN_BODY = """
     <div class="cta-row">
       <a class="btn btn-primary" href="en/">Open Glimmer</a>
       <a class="btn btn-secondary" href="#privacy">Verify privacy in 30s</a>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Glimmer — the bedtime app that turns itself off" data-share-text="Free bedtime web app for kids (ages 3–8): 1–3 quiet minutes, one real constellation and a short story, then pure #000 black with no play-again button. No ads or accounts:" data-share-url="https://luminita.publimag.ro/about.html" data-copied="Link copied — ready to paste in WhatsApp or Messages." data-copy-fail="Copy this link: https://luminita.publimag.ro/about.html">Share with a parent</button>
     </div>
+    <p class="share-status" role="status" aria-live="polite" hidden></p>
     <div class="pills">
       <span class="pill">100% free</span>
       <span class="pill">0 ads · 0 accounts</span>
@@ -450,8 +462,16 @@ EN_BODY = """
     <h2>For parents, educators &amp; reviewers</h2>
     <div class="grid">
       <div class="card">
-        <h3>Save for tonight</h3>
-        <p><b>Android (Chrome):</b> ⋮ menu → “Install app” / “Add to Home screen”.<br><b>iPhone (Safari):</b> Share → “Add to Home Screen”. Works offline after first visit.</p>
+        <h3>Save for tonight (2 steps)</h3>
+        <ol class="steps-list">
+          <li><b>Save to home screen (PWA):</b> on Android (Chrome) ⋮ menu → “Install app”; on iPhone (Safari) Share → “Add to Home Screen”. Works offline after first visit.</li>
+          <li><b>Turn on Do Not Disturb:</b> before tapping Start, so a WhatsApp or SMS notification does not light up the pure #000 black screen.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Early family testing (first 10 families) &amp; real feedback</h3>
+        <p>We do not display public testimonials yet: we are testing with the first 10 real families (3–5 evenings, no incentives, no child data). We will publish neutral or negative reactions (“it did not work for us”) alongside positive ones.</p>
+        <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Send feedback after 2–3 evenings (direct email)</a><br><span style="font-size:13px;color:var(--muted)">No child names or photos.</span></p>
       </div>
       <div class="card">
         <h3>Fact sheet</h3>

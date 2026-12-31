@@ -39,10 +39,14 @@ header.hero{padding:36px 0 28px}
 header.hero h1{margin:0 0 12px;font-size:clamp(2rem,4.5vw,3rem);line-height:1.12;color:var(--amber2)}
 header.hero p.lead{margin:0 0 20px;max-width:680px;font-size:1.12rem;color:var(--soft)}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
-.btn-primary{background:linear-gradient(180deg,#ffdfa6,#f2b866);color:#1a1004}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;font-family:inherit;cursor:pointer}
+.btn-primary{background:linear-gradient(180deg,#ffdfa6,#f2b866);color:#1a1004;border:0}
 .btn-secondary{border:1px solid var(--line);color:var(--ink);background:transparent}
 .btn-secondary:hover{border-color:var(--amber)}
+.share-status{font-size:14px;color:var(--amber2);min-height:1.4em;margin:10px 0 0}
+.steps-list{margin:8px 0 0;padding-left:20px;color:var(--soft)}
+.steps-list li{margin-bottom:6px}
+.steps-list b{color:var(--ink)}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--soft);background:#0c0803}
 .hero-art{margin-top:26px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
@@ -70,7 +74,7 @@ ul.clean b{color:var(--ink)}
 .black-demo{aspect-ratio:9/16;max-height:280px;width:100%;background:#000;border-bottom:1px solid var(--line);display:grid;place-items:center;padding:18px;text-align:center;color:#5c3d1e;font-size:13px}
 footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 footer a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -91,7 +95,9 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
     <div class="cta-row">
       <a class="btn btn-primary" href="en/">Open Glimmer</a>
       <a class="btn btn-secondary" href="#privacy">Verify privacy in 30s</a>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Glimmer — the bedtime app that turns itself off" data-share-text="Free bedtime web app for kids (ages 3–8): 1–3 quiet minutes, one real constellation and a short story, then pure #000 black with no play-again button. No ads or accounts:" data-share-url="https://luminita.publimag.ro/about.html" data-copied="Link copied — ready to paste in WhatsApp or Messages." data-copy-fail="Copy this link: https://luminita.publimag.ro/about.html">Share with a parent</button>
     </div>
+    <p class="share-status" role="status" aria-live="polite" hidden></p>
     <div class="pills">
       <span class="pill">100% free</span>
       <span class="pill">0 ads · 0 accounts</span>
@@ -190,8 +196,16 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
     <h2>For parents, educators &amp; reviewers</h2>
     <div class="grid">
       <div class="card">
-        <h3>Save for tonight</h3>
-        <p><b>Android (Chrome):</b> ⋮ menu → “Install app” / “Add to Home screen”.<br><b>iPhone (Safari):</b> Share → “Add to Home Screen”. Works offline after first visit.</p>
+        <h3>Save for tonight (2 steps)</h3>
+        <ol class="steps-list">
+          <li><b>Save to home screen (PWA):</b> on Android (Chrome) ⋮ menu → “Install app”; on iPhone (Safari) Share → “Add to Home Screen”. Works offline after first visit.</li>
+          <li><b>Turn on Do Not Disturb:</b> before tapping Start, so a WhatsApp or SMS notification does not light up the pure #000 black screen.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Early family testing (first 10 families) &amp; real feedback</h3>
+        <p>We do not display public testimonials yet: we are testing with the first 10 real families (3–5 evenings, no incentives, no child data). We will publish neutral or negative reactions (“it did not work for us”) alongside positive ones.</p>
+        <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Send feedback after 2–3 evenings (direct email)</a><br><span style="font-size:13px;color:var(--muted)">No child names or photos.</span></p>
       </div>
       <div class="card">
         <h3>Fact sheet</h3>
@@ -213,5 +227,21 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
     <a href="THIRD-PARTY-LICENSES.md">Third-Party Licenses</a>
   </footer>
 </main>
+<script>
+document.querySelectorAll('[data-share]').forEach((btn) => {
+  const status = btn.closest('header')?.querySelector('.share-status');
+  const show = (msg) => { if (status) { status.textContent = msg; status.hidden = false; } };
+  btn.addEventListener('click', async () => {
+    const title = btn.dataset.shareTitle || document.title;
+    const text = btn.dataset.shareText || '';
+    const url = btn.dataset.shareUrl || location.href;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share({ title, text, url }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(`${text} ${url}`.trim()); show(btn.dataset.copied || url); }
+    catch { show(btn.dataset.copyFail || url); }
+  });
+});
+</script>
 </body>
 </html>

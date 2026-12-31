@@ -211,6 +211,21 @@ check('despre.html și about.html includ clipurile demo Orion 16:9 cu poster opt
   }
   assert.ok(wf.includes('jocul-linistii/media/*'), 'workflow must copy media/*');
 });
+check('despre.html și about.html includ buton de partajare părinte, pasul Nu deranja și cardul onest P2', () => {
+  const ro = fs.readFileSync(path.join(ROOT, 'despre.html'), 'utf8');
+  const en = fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8');
+  for (const [label, content, tip, shareUrl, mail] of [
+    ['despre.html', ro, 'Nu deranja', 'https://luminita.publimag.ro/despre.html', 'mailto:contact@publimag.ro?subject=Feedback%20Luminita'],
+    ['about.html', en, 'Do Not Disturb', 'https://luminita.publimag.ro/about.html', 'mailto:contact@publimag.ro?subject=Glimmer%20feedback'],
+  ]) {
+    assert.ok(content.includes('data-share'), `missing data-share button in ${label}`);
+    assert.ok(content.includes(`data-share-url="${shareUrl}"`), `wrong share URL in ${label}`);
+    assert.ok(content.includes('navigator.share') && content.includes('navigator.clipboard.writeText'), `missing share/copy script in ${label}`);
+    assert.ok(content.includes(tip), `missing "${tip}" guidance in ${label}`);
+    assert.ok(content.includes(mail), `missing honest feedback mailto in ${label}`);
+    assert.ok(content.includes('10 familii reale') || content.includes('first 10 real families'), `missing honest P2 note in ${label}`);
+  }
+});
 
 console.log(`PASS ${pass} FAIL ${fail}`);
 if (fail > 0) process.exit(1);
