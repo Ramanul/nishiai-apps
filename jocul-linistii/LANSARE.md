@@ -105,11 +105,12 @@ Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire 
 ## 4. Testul P2 cu familii reale & mesaje directe (0 €)
 
 ### Test P2 (gratuit, fără întrebare despre plată!)
-Trimite `/ro/` sau `/ro/despre.html` către 5–10 părinți cu copii de 3–8 ani (WhatsApp 1-la-1, nu grupuri reci). Întrebări după 3 seri:
+Trimite `/ro/` sau `https://luminita.publimag.ro/despre` către **10 familii** țintă (cu copii de 3–8 ani, WhatsApp 1-la-1, nu grupuri reci; cele **15 coduri** generate în D1 includ 5 rezerve pentru înlocuiri, iar numitorul se fixează înainte de start). Întrebări după 3 seri:
 1. Cum a fost prima deschidere pe telefonul vostru (ați găsit imediat „Începe” și a mers microfonul)?
 2. A ajuns Luminița acasă? Pragul „Normal” a fost prea ușor, bun sau prea greu?
 3. Ați citit povestea la final? A contat faptul că ecranul devine negru fără «încă o dată»?
 4. Ce v-ar face să nu aveți încredere în aplicație sau să renunțați?
+5. *(Opțional, acord explicit):* Putem cita anonim o frază din răspunsul tău pe pagina `/despre` (de exemplu „părinte, copil de 5 ani”)? **Da / Nu** (fără nume sau fotografii).
 
 ### Facebook — grupuri de părinți RO (cu acordul adminului)
 > Am făcut o aplicație web de seară pentru copii de 3–8 ani, gândită pe dos față de cele obișnuite: se stinge singură.

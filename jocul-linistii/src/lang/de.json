@@ -126,7 +126,8 @@
     "langNote": "Die Übersetzung ist neu und wurde noch von keiner deutschsprachigen Familie geprüft. Wenn ein Satz beim Vorlesen holpert, sag uns bitte, welcher.",
     "langNoteLink": "Schreib uns",
     "langFail": "Diese Sprache braucht beim ersten Mal Internet. Bitte versuch es noch einmal.",
-    "about": "Über"
+    "about": "Über",
+    "suggestLink": "Privaten Vorschlag senden (für Eltern)"
   },
   "names": {
     "Ari": "Widder",

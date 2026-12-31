@@ -126,7 +126,8 @@
     "langNote": "A tradução é nova e ainda não foi revisada por uma família brasileira. Se alguma frase soar estranha em voz alta, conte para a gente qual é.",
     "langNoteLink": "Escreva para nós",
     "langFail": "Este idioma precisa de internet na primeira vez. Tente de novo.",
-    "about": "Sobre"
+    "about": "Sobre",
+    "suggestLink": "Enviar uma sugestão privada (para pais)"
   },
   "names": {
     "Ari": "Áries, o Carneiro",

@@ -220,6 +220,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
     <form id="codeF"><input id="codeIn" autocomplete="off" spellcheck="false"><button data-t="apply"></button></form>
     <p id="codeMsg" aria-live="polite"></p>
     <button type="button" class="inst" id="shareBtn" data-t="shareBtn"></button>
+    <p class="pnote"><a class="inLink" id="suggestLink" href="despre.html#scrie" data-t="suggestLink"></a></p>
     <p class="pnote" id="langNote" hidden><span id="langNoteT"></span> <a class="inLink" href="confidentialitate.html#contact" data-t="langNoteLink"></a></p>
   </details>
   <div class="foot"><select id="langSel" class="langsel" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="es">Español (beta)</option><option value="pt">Português · Brasil (beta)</option><option value="zh">中文 · 简体 (beta)</option><option value="hi">हिन्दी (beta)</option><option value="fr">Français (beta)</option><option value="de">Deutsch (beta)</option></select><button type="button" id="shareFoot" data-t="shareBtn"></button><a id="aboutLink" href="despre.html" data-t="about"></a><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
@@ -261,7 +262,7 @@ p3:'Povestea constelației e de citit cu voce tare, la final sau înainte să î
 p4:'Cel mai bine: telefonul pus pe pat lângă copil, luminozitatea la minim, înainte de somn. După „Începe”, ecranul trece în culori calde și întunecate și se stinge la final. Ecranul negru e intenționat: ca să revii la început, atinge-l de două ori.',install:'📲 Instalează Luminița pe telefon',p5:'Îl poți păstra ca aplicație: în meniul browserului alegi „Instalează aplicația” sau „Adaugă pe ecranul de pornire”. După prima deschidere merge și fără internet.',
 apply:'Folosește',codePh:'Cod de testare',codeBad:'Codul nu e corect.',codeOk:'Mulțumim! Codul e salvat.',codeFree:'Nu mai ai nevoie de cod: totul e gratuit.',codeWait:'Verificăm codul…',codeNet:'Nu am putut contacta serverul. Verifică internetul și încearcă din nou.',codeRate:'Prea multe încercări. Așteaptă un minut și încearcă din nou.',langFail:'Limba aceasta are nevoie de internet prima dată. Încearcă din nou.',copyFail:'Nu am putut copia automat. Apasă lung pe cod și copiază-l manual.',
 unlocked:'Participi la testul cu familii. Codul tău: ',free:'Totul e gratuit: toate cele 24 de constelații și cele 8 animale care dorm. Codul de mai jos e doar pentru familiile din test.',
-privacy:'Confidențialitate',terms:'Termeni',about:'Despre',stop:'Oprește',toFinger:'Cu degetul',
+privacy:'Confidențialitate',terms:'Termeni',about:'Despre',suggestLink:'Trimite o sugestie privată (pentru părinți)',stop:'Oprește',toFinger:'Cu degetul',
 calib:'Șșș… ascultăm liniștea',hTouch:'Pune degetul pe ecran și ține-l nemișcat',hStill:'Stai nemișcat și în liniște',
 still:'Nemișcat',moving:'Mișcare',quiet:'Liniște',noise:'Zgomot',fStill:'Deget nemișcat',fMove:'Degetul mișcă',fPlace:'Pune degetul',
 night:'Noapte bună',endTxt:n=>`Luminița a intrat pe fereastra camerei tale și s-a culcat lângă tine. Ai aprins constelația ${n}.`,endTxtA:n=>`Luminița a intrat pe fereastra camerei tale și s-a culcat lângă tine. Pe cer, din stele: ${n}, care doarme.`,zod:'Este una dintre cele 12 constelații ale zodiacului.',
@@ -276,7 +277,7 @@ p3:'The constellation’s story is for you to read aloud, at the end or before i
 p4:'Works best with the phone lying on the bed next to your child, brightness all the way down, just before sleep. After “Start” the screen turns warm and dark and goes black at the end. The black screen is on purpose: to come back to the start, tap it twice.',install:'📲 Install Glimmer on this phone',p5:'You can keep it as an app: in the browser menu choose “Install app” or “Add to Home screen”. After the first visit it also works offline.',
 apply:'Apply',codePh:'Test code',codeBad:'That code is not correct.',codeOk:'Thank you! Your code is saved.',codeFree:'You no longer need a code: everything is free.',codeWait:'Checking the code…',codeNet:'Could not reach the server. Check your internet connection and try again.',codeRate:'Too many attempts. Wait a minute and try again.',langFail:'This language needs an internet connection the first time. Please try again.',copyFail:'Could not copy automatically. Long-press the code to copy it manually.',
 unlocked:'You are taking part in the family test. Your code: ',free:'Everything is free: all 24 constellations and all 8 sleepy animals. The code below is only for families in the test.',
-privacy:'Privacy',terms:'Terms',about:'About',stop:'Stop',toFinger:'Use finger',
+privacy:'Privacy',terms:'Terms',about:'About',suggestLink:'Send a private suggestion (for parents)',stop:'Stop',toFinger:'Use finger',
 calib:'Shh… listening to the quiet',hTouch:'Rest a finger on the screen and keep it still',hStill:'Stay still and quiet',
 still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',fMove:'Finger moving',fPlace:'Place a finger',
 night:'Good night',endTxt:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. You lit up ${n}.`,endTxtA:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. In the sky, made of stars: ${n}, fast asleep.`,zod:'It is one of the 12 constellations of the zodiac.',
@@ -625,6 +626,7 @@ function render(){
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
   $('langSel').value=L;$('mf').href=L==='ro'?'manifest.webmanifest':`manifest.${L}.webmanifest`;$('codeIn').placeholder=t('codePh');
   if($('aboutLink'))$('aboutLink').href=L==='ro'?'despre.html':'about.html';
+  if($('suggestLink'))$('suggestLink').href=L==='ro'?'despre.html#scrie':'about.html#write';
   $('langNoteT').textContent=t('langNote');$('langNote').hidden=!t('langNote');
   if(S.phase==='idle')$('sub').textContent=t('idle');
   $('nights').textContent=nights()?t('nights')(nights()):'';

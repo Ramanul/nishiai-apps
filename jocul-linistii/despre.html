@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Despre Luminița – aplicația de seară care se stinge singură</title>
 <meta name="description" content="Cum funcționează Luminița (4 etape), ce NU face, dovada de confidențialitate verificabilă, cercetarea care a ghidat designul și fișa pentru părinți și educatori.">
-<link rel="canonical" href="https://luminita.publimag.ro/despre.html">
-<link rel="alternate" hreflang="ro" href="https://luminita.publimag.ro/despre.html">
-<link rel="alternate" hreflang="en" href="https://luminita.publimag.ro/about.html">
-<link rel="alternate" hreflang="x-default" href="https://luminita.publimag.ro/about.html">
+<link rel="canonical" href="https://luminita.publimag.ro/despre">
+<link rel="alternate" hreflang="ro" href="https://luminita.publimag.ro/despre">
+<link rel="alternate" hreflang="en" href="https://luminita.publimag.ro/about">
+<link rel="alternate" hreflang="x-default" href="https://luminita.publimag.ro/about">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://luminita.publimag.ro/despre.html">
+<meta property="og:url" content="https://luminita.publimag.ro/despre">
 <meta property="og:title" content="Despre Luminița – aplicația de seară care se stinge singură">
 <meta property="og:description" content="Cum funcționează Luminița (4 etape), ce NU face, dovada de confidențialitate verificabilă, cercetarea care a ghidat designul și fișa pentru părinți și educatori.">
 <meta property="og:image" content="https://luminita.publimag.ro/og-ro.png">
@@ -72,6 +72,12 @@ ul.clean{margin:8px 0 0;padding-left:20px;color:var(--soft)}
 ul.clean li{margin-bottom:6px}
 ul.clean b{color:var(--ink)}
 .black-demo{aspect-ratio:9/16;max-height:280px;width:100%;background:#000;border-bottom:1px solid var(--line);display:grid;place-items:center;padding:18px;text-align:center;color:#5c3d1e;font-size:13px}
+.fb-form{display:flex;flex-direction:column;gap:12px;max-width:620px;margin-top:14px}
+.fb-form label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink)}
+.fb-form textarea,.fb-form input[type="email"]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#050301;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+.fb-form textarea:focus-visible,.fb-form input[type="email"]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-note{margin:0;font-size:14px;color:var(--soft)}
 footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 footer a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -86,6 +92,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       <a href="#etape">Cum funcționează</a>
       <a href="#privacy">Confidențialitate</a>
       <a href="#surse">Cercetare</a>
+      <a href="#scrie">Scrie-ne</a>
       <a href="about.html">English</a>
     </div>
   </nav>
@@ -95,7 +102,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
     <div class="cta-row">
       <a class="btn btn-primary" href="ro/">Deschide Luminița</a>
       <a class="btn btn-secondary" href="#privacy">Cum verifici confidențialitatea</a>
-      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="Aplicație web gratuită de seară pentru copii (3–8 ani): 1–3 minute de liniște, o constelație reală și o poveste scurtă, apoi ecran negru pur #000 fără «încă o dată». Fără reclame sau cont:" data-share-url="https://luminita.publimag.ro/despre.html" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre.html">Trimite unui părinte</button>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="Aplicație web gratuită de seară pentru copii (3–8 ani): 1–3 minute de liniște, o constelație reală și o poveste scurtă, apoi ecran negru pur #000 fără «încă o dată». Fără reclame sau cont:" data-share-url="https://luminita.publimag.ro/despre" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre">Trimite unui părinte</button>
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
     <div class="pills">
@@ -215,6 +222,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
           <li><b>Contact:</b> vezi secțiunea de contact din <a href="confidentialitate.html#contact">confidențialitate.html</a>.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="scrie">
+    <h2>Scrie-ne o sugestie (privat)</h2>
+    <div class="card">
+      <p class="fb-note"><b>Mesajul ajunge privat pe email la autor</b> — nu se publică și nu se salvează în nicio bază de date. <b>Nu scrie numele, vârsta exactă sau date medicale ale copilului.</b></p>
+      <form class="fb-form" method="POST" action="https://publimag.ro/luminita/mesaj">
+        <input type="hidden" name="lang" value="ro">
+        <div class="fb-hp" aria-hidden="true"><label>Lasă gol <input type="text" name="hp_w9" tabindex="-1" autocomplete="off"></label></div>
+        <label>Mesajul tău (3–1.000 caractere)
+          <textarea name="mesaj" required minlength="3" maxlength="1000" rows="4" placeholder="Ce a mers bine, ce ar putea fi mai simplu sau o idee pentru o seară viitoare…"></textarea>
+        </label>
+        <label>Email pentru răspuns (opțional)
+          <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="doar dacă vrei un răspuns">
+        </label>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-primary">Trimite privat</button>
+          <a class="btn btn-secondary" href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Sau prin email direct</a>
+        </div>
+      </form>
+      <p class="fb-note" style="margin-top:10px">Detalii de confidențialitate: <a href="confidentialitate.html#sugestii">politica de confidențialitate</a>.</p>
     </div>
   </section>
   <footer>

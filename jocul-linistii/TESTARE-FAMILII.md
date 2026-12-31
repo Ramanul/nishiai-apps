@@ -1,6 +1,6 @@
-# Testul cu 15 familii — cum se face
+# Testul P2 — 10 familii țintă (15 coduri emise, 5 rezerve)
 
-Scopul: înainte de reclame, aflăm de la părinți reali dacă Luminița e folosită seară de seară, dacă merge fără probleme și dacă ar susține-o de bunăvoie. Aplicația e gratuită pentru toată lumea (din 24.12.2026).
+Scopul: înainte de reclame, aflăm de la părinți reali dacă Luminița e folosită seară de seară și dacă merge fără probleme. Aplicația e gratuită pentru toată lumea, fără reclame și fără donații (din 24.12.2026). Numitorul fixat înainte de start este **10 familii** (cele 15 coduri generate în D1 includ 5 coduri de rezervă pentru înlocuiri, raportate separat).
 Nu promitem nimic despre somn: întrebăm doar cum a decurs seara.
 
 ## 1. Pregătire (o dată)
@@ -15,7 +15,7 @@ Nu promitem nimic despre somn: întrebăm doar cum a decurs seara.
 - Deschide luminita.publimag.ro în Chrome sau Safari, apoi „Pentru părinți” → introduce codul.
 - Seara joacă normal cu copilul. Întrebările NU apar la culcare.
 - După ce copilul a adormit (dublă atingere pe ecranul negru) sau a doua zi, la „Pentru părinți” apare cardul „Testare · seara N”: 3 întrebări, sub 30 de secunde, sau „Sari peste” (care nu trimite nimic).
-- După 14 seri (sau 13 zile de la prima) apare chestionarul final: ar mai folosi, ar susține cu o sumă mică de bunăvoie, ar recomanda, ce ar schimba.
+- După 14 seri (sau 13 zile de la prima) apare chestionarul final: ar mai folosi, ar recomanda, ce ar schimba și întrebarea opțională de acord pentru citat anonim.
 
 ## 3. Unde ajung răspunsurile
 
@@ -31,9 +31,11 @@ Raportul se salvează în `Documente\Luminita-testare\raport-<data>.md` și dă 
 
 | Măsură | GO | Repară și retestează | STOP |
 |---|---|---|---|
-| Familii cu ≥5 seri răspunse | ≥9 din 15 | 5–8 | <5 |
-| „Ați susține cu o sumă mică, de bunăvoie?” = Da | ≥6 | 3–5 | <3 |
+| Familii cu ≥5 seri răspunse (din 10 țintă) | ≥6 din 10 | 4–5 din 10 | <4 din 10 |
+| „Ați recomanda-o altor părinți?” = Da | ≥5 din 10 | 3–4 din 10 | <3 din 10 |
 | Seri cu probleme („Nu” = 1, „Parțial” = ½, din serile cu răspuns) | <15% | 15–30% | >30% |
+
+Întrebare opțională de acord pentru pagina `/despre` (separat, pe WhatsApp sau email, cu dovadă scrisă): *„Putem cita anonim o frază din răspunsul tău (ex. «părinte, copil de 5 ani»)? Da / Nu”*. Nu publicăm niciun citat fără un „Da” explicit.
 
 Serile neterminate apar separat („abandon”): copilul poate adormi înainte de final, deci nu intră în decizie.
 Decizia: GO doar dacă toate trei sunt GO; STOP dacă oricare e STOP; altfel „repară și retestează”.

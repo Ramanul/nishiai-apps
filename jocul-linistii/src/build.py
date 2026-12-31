@@ -211,6 +211,7 @@ RO_BODY = """
       <a href="#etape">Cum funcționează</a>
       <a href="#privacy">Confidențialitate</a>
       <a href="#surse">Cercetare</a>
+      <a href="#scrie">Scrie-ne</a>
       <a href="about.html">English</a>
     </div>
   </nav>
@@ -220,7 +221,7 @@ RO_BODY = """
     <div class="cta-row">
       <a class="btn btn-primary" href="ro/">Deschide Luminița</a>
       <a class="btn btn-secondary" href="#privacy">Cum verifici confidențialitatea</a>
-      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="Aplicație web gratuită de seară pentru copii (3–8 ani): 1–3 minute de liniște, o constelație reală și o poveste scurtă, apoi ecran negru pur #000 fără «încă o dată». Fără reclame sau cont:" data-share-url="https://luminita.publimag.ro/despre.html" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre.html">Trimite unui părinte</button>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="Aplicație web gratuită de seară pentru copii (3–8 ani): 1–3 minute de liniște, o constelație reală și o poveste scurtă, apoi ecran negru pur #000 fără «încă o dată». Fără reclame sau cont:" data-share-url="https://luminita.publimag.ro/despre" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre">Trimite unui părinte</button>
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
     <div class="pills">
@@ -342,6 +343,28 @@ RO_BODY = """
       </div>
     </div>
   </section>
+
+  <section id="scrie">
+    <h2>Scrie-ne o sugestie (privat)</h2>
+    <div class="card">
+      <p class="fb-note"><b>Mesajul ajunge privat pe email la autor</b> — nu se publică și nu se salvează în nicio bază de date. <b>Nu scrie numele, vârsta exactă sau date medicale ale copilului.</b></p>
+      <form class="fb-form" method="POST" action="https://publimag.ro/luminita/mesaj">
+        <input type="hidden" name="lang" value="ro">
+        <div class="fb-hp" aria-hidden="true"><label>Lasă gol <input type="text" name="hp_w9" tabindex="-1" autocomplete="off"></label></div>
+        <label>Mesajul tău (3–1.000 caractere)
+          <textarea name="mesaj" required minlength="3" maxlength="1000" rows="4" placeholder="Ce a mers bine, ce ar putea fi mai simplu sau o idee pentru o seară viitoare…"></textarea>
+        </label>
+        <label>Email pentru răspuns (opțional)
+          <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="doar dacă vrei un răspuns">
+        </label>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-primary">Trimite privat</button>
+          <a class="btn btn-secondary" href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Sau prin email direct</a>
+        </div>
+      </form>
+      <p class="fb-note" style="margin-top:10px">Detalii de confidențialitate: <a href="confidentialitate.html#sugestii">politica de confidențialitate</a>.</p>
+    </div>
+  </section>
 """
 
 EN_BODY = """
@@ -352,6 +375,7 @@ EN_BODY = """
       <a href="#stages">How it works</a>
       <a href="#privacy">Privacy</a>
       <a href="#research">Research</a>
+      <a href="#write">Write to us</a>
       <a href="despre.html">Română</a>
     </div>
   </nav>
@@ -361,7 +385,7 @@ EN_BODY = """
     <div class="cta-row">
       <a class="btn btn-primary" href="en/">Open Glimmer</a>
       <a class="btn btn-secondary" href="#privacy">Verify privacy in 30s</a>
-      <button type="button" class="btn btn-secondary" data-share data-share-title="Glimmer — the bedtime app that turns itself off" data-share-text="Free bedtime web app for kids (ages 3–8): 1–3 quiet minutes, one real constellation and a short story, then pure #000 black with no play-again button. No ads or accounts:" data-share-url="https://luminita.publimag.ro/about.html" data-copied="Link copied — ready to paste in WhatsApp or Messages." data-copy-fail="Copy this link: https://luminita.publimag.ro/about.html">Share with a parent</button>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Glimmer — the bedtime app that turns itself off" data-share-text="Free bedtime web app for kids (ages 3–8): 1–3 quiet minutes, one real constellation and a short story, then pure #000 black with no play-again button. No ads or accounts:" data-share-url="https://luminita.publimag.ro/about" data-copied="Link copied — ready to paste in WhatsApp or Messages." data-copy-fail="Copy this link: https://luminita.publimag.ro/about">Share with a parent</button>
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
     <div class="pills">
@@ -483,11 +507,34 @@ EN_BODY = """
       </div>
     </div>
   </section>
+
+  <section id="write">
+    <h2>Send a private suggestion</h2>
+    <div class="card">
+      <p class="fb-note"><b>Your message goes privately by email to the author</b> — it is never published and is not stored in any database. <b>Do not include your child’s name, exact age, or medical details.</b></p>
+      <form class="fb-form" method="POST" action="https://publimag.ro/luminita/mesaj">
+        <input type="hidden" name="lang" value="en">
+        <div class="fb-hp" aria-hidden="true"><label>Leave empty <input type="text" name="hp_w9" tabindex="-1" autocomplete="off"></label></div>
+        <label>Your message (3–1,000 characters)
+          <textarea name="mesaj" required minlength="3" maxlength="1000" rows="4" placeholder="What worked well, what felt awkward, or an idea for calmer evenings…"></textarea>
+        </label>
+        <label>Reply email (optional)
+          <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="only if you would like a reply">
+        </label>
+        <div class="cta-row">
+          <button type="submit" class="btn btn-primary">Send privately</button>
+          <a class="btn btn-secondary" href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Or email directly</a>
+        </div>
+      </form>
+      <p class="fb-note" style="margin-top:10px">Privacy details: <a href="confidentialitate.html#suggestions">privacy policy</a>.</p>
+    </div>
+  </section>
 """
 
 SHOWCASE_PAGES = [
     {
         "file": "despre.html",
+        "canonical": "despre",
         "lang": "ro",
         "title": "Despre Luminița – aplicația de seară care se stinge singură",
         "desc": "Cum funcționează Luminița (4 etape), ce NU face, dovada de confidențialitate verificabilă, cercetarea care a ghidat designul și fișa pentru părinți și educatori.",
@@ -504,6 +551,7 @@ SHOWCASE_PAGES = [
     },
     {
         "file": "about.html",
+        "canonical": "about",
         "lang": "en",
         "title": "About Glimmer – the bedtime app that turns itself off",
         "desc": "How Glimmer works (4 stages), what it will NOT do, verifiable privacy checks, research that informed the design, and fact sheet for parents and educators.",
@@ -526,7 +574,7 @@ for sp in SHOWCASE_PAGES:
         .replace("__LANG__", sp["lang"])
         .replace("__TITLE__", esc(sp["title"]))
         .replace("__DESC__", esc(sp["desc"]))
-        .replace("__URL__", SITE + sp["file"])
+        .replace("__URL__", SITE + sp["canonical"])
         .replace("__OG__", sp["og"])
         .replace("__OG_ALT__", esc(sp["og_alt"]))
         .replace("__BODY__", sp["body"].strip())
@@ -544,19 +592,19 @@ for sp in SHOWCASE_PAGES:
     built_html_files.append(p)
 print(f"showcase: despre.html, about.html")
 
-# Sitemap: main app URLs + despre.html / about.html
+# Sitemap: main app URLs + canonical /despre and /about
 urls = [SITE] + [f"{SITE}{k}/" for k in landing]
 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{k}/"/>' for k in landing) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
 about_alt = (
-    f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}despre.html"/>'
-    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}about.html"/>'
-    f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}about.html"/>'
+    f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}despre"/>'
+    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}about"/>'
+    f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}about"/>'
 )
 (here.parent / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f"<url><loc>{u}</loc>{alt}</url>\n" for u in urls)
-    + f"<url><loc>{SITE}despre.html</loc>{about_alt}</url>\n"
-    + f"<url><loc>{SITE}about.html</loc>{about_alt}</url>\n"
+    + f"<url><loc>{SITE}despre</loc>{about_alt}</url>\n"
+    + f"<url><loc>{SITE}about</loc>{about_alt}</url>\n"
     + "</urlset>\n",
     encoding="utf-8",
 )

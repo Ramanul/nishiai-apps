@@ -126,7 +126,8 @@
     "langNote": "La traduction est toute neuve et aucune famille francophone ne l’a encore relue. Si une phrase sonne mal à voix haute, dis-nous laquelle.",
     "langNoteLink": "Nous écrire",
     "langFail": "Cette langue a besoin d’internet la première fois. Réessaie.",
-    "about": "À propos"
+    "about": "À propos",
+    "suggestLink": "Envoyer une suggestion privée (pour les parents)"
   },
   "names": {
     "Ari": "Le Bélier",

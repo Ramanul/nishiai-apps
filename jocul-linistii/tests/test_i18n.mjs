@@ -135,7 +135,7 @@ check('every language has a share page in its own language that opens the app, p
 check('search engines get a sitemap with every language, and the workflow publishes it', () => {
   const map = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const locs = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre.html', 'https://luminita.publimag.ro/about.html']);
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about']);
   assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 2 * 3);
   assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
@@ -214,12 +214,14 @@ check('despre.html și about.html includ clipurile demo Orion 16:9 cu poster opt
 check('despre.html și about.html includ buton de partajare părinte, pasul Nu deranja și cardul onest P2', () => {
   const ro = fs.readFileSync(path.join(ROOT, 'despre.html'), 'utf8');
   const en = fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8');
-  for (const [label, content, tip, shareUrl, mail] of [
-    ['despre.html', ro, 'Nu deranja', 'https://luminita.publimag.ro/despre.html', 'mailto:contact@publimag.ro?subject=Feedback%20Luminita'],
-    ['about.html', en, 'Do Not Disturb', 'https://luminita.publimag.ro/about.html', 'mailto:contact@publimag.ro?subject=Glimmer%20feedback'],
+  for (const [label, content, tip, shareUrl, mail, formId, canonical] of [
+    ['despre.html', ro, 'Nu deranja', 'https://luminita.publimag.ro/despre', 'mailto:contact@publimag.ro?subject=Feedback%20Luminita', 'id="scrie"', 'https://luminita.publimag.ro/despre'],
+    ['about.html', en, 'Do Not Disturb', 'https://luminita.publimag.ro/about', 'mailto:contact@publimag.ro?subject=Glimmer%20feedback', 'id="write"', 'https://luminita.publimag.ro/about'],
   ]) {
     assert.ok(content.includes('data-share'), `missing data-share button in ${label}`);
     assert.ok(content.includes(`data-share-url="${shareUrl}"`), `wrong share URL in ${label}`);
+    assert.ok(content.includes(`rel="canonical" href="${canonical}"`), `wrong canonical in ${label}`);
+    assert.ok(content.includes(formId) && content.includes('action="https://publimag.ro/luminita/mesaj"') && content.includes('name="hp_w9"'), `missing private feedback form in ${label}`);
     assert.ok(content.includes('navigator.share') && content.includes('navigator.clipboard.writeText'), `missing share/copy script in ${label}`);
     assert.ok(content.includes(tip), `missing "${tip}" guidance in ${label}`);
     assert.ok(content.includes(mail), `missing honest feedback mailto in ${label}`);
