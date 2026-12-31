@@ -207,6 +207,7 @@ RO_BODY = """
   <nav class="top">
     <a class="brand" href="ro/">Luminița</a>
     <div class="links">
+      <a href="#demo">Demo</a>
       <a href="#etape">Cum funcționează</a>
       <a href="#privacy">Confidențialitate</a>
       <a href="#surse">Cercetare</a>
@@ -229,6 +230,17 @@ RO_BODY = """
     </div>
     <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Orion și o fereastră luminată cald pe fond negru pur"></div>
   </header>
+
+  <section id="demo">
+    <h2>Vezi aplicația în ritm real (76 s)</h2>
+    <figure class="demo-wrap">
+      <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/demo-orion-ro-poster.jpg" aria-label="Demo video Luminița cu constelația Orion la ritm real">
+        <source src="media/luminita-orion-lateral-ro.mp4" type="video/mp4">
+        Browserul tău nu poate reda clipul video. <a href="media/luminita-orion-lateral-ro.mp4">Descarcă demo-ul MP4 (1,3 MB)</a>.
+      </video>
+      <figcaption class="demo-cap">3 momente calme din Orion cu desenul stelelor la viteza reală (1–3 minute, 10,3 px/s): început, pauză blândă la zgomot, povestea «Noapte bună» și stingerea pe negru pur #000. Fără sunet, fără reclame.</figcaption>
+    </figure>
+  </section>
 
   <section id="etape">
     <h2>Cum arată o seară de 1–3 minute (4 etape)</h2>
@@ -326,6 +338,7 @@ EN_BODY = """
   <nav class="top">
     <a class="brand" href="en/">Glimmer</a>
     <div class="links">
+      <a href="#demo">Demo</a>
       <a href="#stages">How it works</a>
       <a href="#privacy">Privacy</a>
       <a href="#research">Research</a>
@@ -348,6 +361,17 @@ EN_BODY = """
     </div>
     <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"></div>
   </header>
+
+  <section id="demo">
+    <h2>Watch Glimmer at real calm pace (76 s)</h2>
+    <figure class="demo-wrap">
+      <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/demo-orion-en-poster.jpg" aria-label="Glimmer demo video showing Orion constellation at real calm pace">
+        <source src="media/glimmer-orion-side-en.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="media/glimmer-orion-side-en.mp4">Download the MP4 demo (1.3 MB)</a>.
+      </video>
+      <figcaption class="demo-cap">3 calm Orion moments with star drawing at real pace (1–3 minutes, 10.3 px/s): start, gentle pause on noise, the “Good night” story, and fade to pure #000 black. Silent, no ads.</figcaption>
+    </figure>
+  </section>
 
   <section id="stages">
     <h2>How a 1–3 minute session works (4 stages)</h2>

@@ -196,6 +196,21 @@ check('termeni.html și pagina principală menționează licența MIT și licen�
     assert.ok(part && part.includes('MIT') && part.includes('THIRD-PARTY-LICENSES.md') && part.includes('OFL-Nunito.txt'), `terms ${label} license refs`);
   }
 });
+check('despre.html și about.html includ clipurile demo Orion 16:9 cu poster optimizat', () => {
+  const pairs = [
+    ['despre.html', 'media/luminita-orion-lateral-ro.mp4', 'media/demo-orion-ro-poster.jpg'],
+    ['about.html', 'media/glimmer-orion-side-en.mp4', 'media/demo-orion-en-poster.jpg'],
+  ];
+  for (const [page, video, poster] of pairs) {
+    const content = fs.readFileSync(path.join(ROOT, page), 'utf8');
+    assert.ok(content.includes(`<source src="${video}" type="video/mp4">`), `missing video source in ${page}`);
+    assert.ok(content.includes(`poster="${poster}"`), `missing poster in ${page}`);
+    assert.ok(content.includes('preload="metadata"') && !content.includes('autoplay'), `safe video attrs in ${page}`);
+    assert.ok(fs.existsSync(path.join(ROOT, video)), `missing file ${video}`);
+    assert.ok(fs.existsSync(path.join(ROOT, poster)), `missing file ${poster}`);
+  }
+  assert.ok(wf.includes('jocul-linistii/media/*'), 'workflow must copy media/*');
+});
 
 console.log(`PASS ${pass} FAIL ${fail}`);
 if (fail > 0) process.exit(1);
