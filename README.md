@@ -1,5 +1,7 @@
 # NISHIAI local-first products
 
+![License](https://img.shields.io/github/license/Ramanul/nishiai-apps)
+
 Small, local-first software products by NISHIAI (Alexandru Stanciu), including Luminița (bedtime web app), a Windows PDF-to-Excel tool, Chrome extensions, and an Android CSV viewer. No cloud, no telemetry, no uploads.
 
 | Product | What it does | Status |
