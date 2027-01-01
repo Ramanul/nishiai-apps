@@ -74,7 +74,7 @@ for code in EXTRA_LANGS:
 
     runtime_pack = dump({"names": {cid: names[cid] for cid in ids}, "stories": {cid: st[cid] for cid in ids}})
     out_file = lang_out_dir / f"{code}.json"
-    out_file.write_text(runtime_pack, encoding="utf-8")
+    out_file.write_text(runtime_pack + "\n", encoding="utf-8")
     generated_lang_bytes.append(f"{code}:{runtime_pack}".encode("utf-8"))
     ui_extra[code] = {"meta": meta, "ui": ui}
 
