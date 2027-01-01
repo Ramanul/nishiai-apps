@@ -78,6 +78,9 @@ ul.clean b{color:var(--ink)}
 .fb-form textarea:focus-visible,.fb-form input[type="email"]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fb-note{margin:0;font-size:14px;color:var(--soft)}
+details.tech{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card)}
+details.tech summary{min-height:28px;cursor:pointer;color:var(--soft);font-weight:700}
+details.tech h3{margin-top:18px}
 footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 footer a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -88,140 +91,86 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <nav class="top">
     <a class="brand" href="ro/">Luminița</a>
     <div class="links">
-      <a href="#demo">Demo</a>
-      <a href="#etape">Cum funcționează</a>
-      <a href="#privacy">Confidențialitate</a>
-      <a href="#surse">Cercetare</a>
       <a href="#scrie">Scrie-ne</a>
       <a href="about.html">English</a>
     </div>
   </nav>
   <header class="hero">
     <h1>Aplicația de seară care se stinge singură.</h1>
-    <p class="lead">1–3 minute de liniște împreună cu copilul (3–8 ani), o constelație adevărată și o poveste scurtă de citit cu voce tare — apoi ecranul devine negru pur (#000), fără buton de «încă o dată».</p>
+    <p class="lead">Copilul stă liniștit, iar o luminiță coboară încet spre casă. Apoi îi citești o poveste scurtă și ecranul se face negru. Durează 1–3 minute și nu cere „încă o dată”.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="ro/">Deschide Luminița</a>
-      <a class="btn btn-secondary" href="#privacy">Cum verifici confidențialitatea</a>
-      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="Aplicație web gratuită de seară pentru copii (3–8 ani): 1–3 minute de liniște, o constelație reală și o poveste scurtă, apoi ecran negru pur #000 fără «încă o dată». Fără reclame sau cont:" data-share-url="https://luminita.publimag.ro/despre" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre">Trimite unui părinte</button>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Luminița — aplicația de seară care se stinge singură" data-share-text="O aplicație gratuită de seară pentru copii: o luminiță coboară cât e liniște, citești o poveste scurtă, apoi ecranul se face negru. Fără reclame și fără cont:" data-share-url="https://luminita.publimag.ro/despre" data-copied="Link copiat — îl poți lipi direct pe WhatsApp." data-copy-fail="Copiază adresa: https://luminita.publimag.ro/despre">Trimite unui părinte</button>
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
-    <div class="pills">
-      <span class="pill">100% gratuită</span>
-      <span class="pill">0 reclame · 0 conturi</span>
-      <span class="pill">Negru pur #000 + chihlimbar</span>
-      <span class="pill">Funcționează offline</span>
-      <span class="pill">Licență MIT</span>
-    </div>
+    <p class="fb-note" style="margin-top:14px">Gratuită, fără reclame și fără cont. Pentru copii de 3–8 ani, împreună cu un părinte.</p>
     <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Orion și o fereastră luminată cald pe fond negru pur"></div>
   </header>
 
   <section id="demo">
-    <h2>Vezi aplicația în ritm real (76 s)</h2>
+    <h2>Vezi cum arată</h2>
     <figure class="demo-wrap">
       <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/demo-orion-ro-poster.jpg" aria-label="Demo video Luminița cu constelația Orion la ritm real">
         <source src="media/luminita-orion-lateral-ro.mp4" type="video/mp4">
         Browserul tău nu poate reda clipul video. <a href="media/luminita-orion-lateral-ro.mp4">Descarcă demo-ul MP4 (1,3 MB)</a>.
       </video>
-      <figcaption class="demo-cap">3 momente calme din Orion cu desenul stelelor la viteza reală (1–3 minute, 10,3 px/s): început, pauză blândă la zgomot, povestea «Noapte bună» și stingerea pe negru pur #000. Fără sunet, fără reclame.</figcaption>
+      <figcaption class="demo-cap">Un minut și un sfert, la viteza reală, fără sunet.</figcaption>
     </figure>
   </section>
 
   <section id="etape">
-    <h2>Cum arată o seară de 1–3 minute (4 etape)</h2>
+    <h2>Cum decurge seara</h2>
     <div class="grid">
       <article class="card">
         <span class="step-num">1</span>
-        <h3>3 respirații lente (3s / 4s)</h3>
-        <p>Opțional, la început: „miroase floarea” (3 s inspir) și „suflă lumânarea” (4 s expir), ritm potrivit preșcolarilor, cu sunet sintetic opțional de valuri care se stinge înainte de microfon. Se poate sări.</p>
+        <h3>Pui telefonul pe pat</h3>
+        <p>Dai luminozitatea la minim, pornești „Nu deranja” și apeși „Începe”. Dacă vreți, faceți întâi împreună trei respirații lente.</p>
       </article>
       <article class="card">
         <span class="step-num">2</span>
-        <h3>Liniște fără eșec și fără frică</h3>
-        <p>După „Începe”, totul trece în negru pur (#000) și chihlimbar cald (canalul albastru ~2/255 în testele automate). Luminița coboară doar cât e liniște și telefonul stă nemișcat; la zgomot doar așteaptă. Fără senzori, merge cu degetul.</p>
+        <h3>Stați liniștiți</h3>
+        <p>Luminița coboară cât timp e liniște. Dacă se aude ceva, se oprește și așteaptă. Nu se pierde și nu se greșește nimic.</p>
       </article>
       <article class="card">
         <span class="step-num">3</span>
-        <h3>24 de constelații reale + poveste</h3>
-        <p>Pe drum se aprind stelele unor constelații astronomice reale (date proiectate din <code>d3-celestial</code>, BSD-3-Clause) sau 8 animale somnoroase. Părintele alege dacă citește povestea și „Știai că?” înainte sau la final.</p>
+        <h3>Citești povestea</h3>
+        <p>Pe cer se aprinde o constelație adevărată sau un animal care doarme, cu o poveste scurtă de citit cu voce tare.</p>
       </article>
       <article class="card">
         <span class="step-num">4</span>
-        <h3>Regula serii: ecran negru pur</h3>
-        <p>Copilul atinge fereastra ca să spună „Noapte bună”. Întreaga scenă se stinge treptat până la negru pur (#000, luminozitate maximă 0 în teste). Nu există buton «încă o dată», puncte, insigne sau notificări. Dublă atingere readuce meniul pentru părinte.</p>
+        <h3>Noapte bună</h3>
+        <p>Copilul atinge fereastra, iar ecranul se face negru și rămâne așa. Tu revii la meniu cu două atingeri rapide.</p>
       </article>
     </div>
     <div class="shots">
-      <figure><img src="media/preview-ro-start.png" alt="Ecranul de start Luminița pe mobil cu cerul înstelat și butonul Începe vizibil fără scroll"><figcaption>1. Start pe mobil: cerul vizibil și butonul „Începe” direct deasupra pliului.</figcaption></figure>
-      <figure><img src="media/preview-ro-poveste.png" alt="Povestea Orion în nuanțe calde de chihlimbar pe fundal întunecat"><figcaption>2. Poveste scurtă în lumină caldă, aleasă de părinte.</figcaption></figure>
-      <figure><img src="media/preview-ro-end.png" alt="Finalul serii: Orion aprinsă în chihlimbar și butonul Noapte bună"><figcaption>3. Final cald cu fereastra deschisă pentru „Noapte bună”.</figcaption></figure>
-      <figure><div class="black-demo"><span>Negru pur #000<br>Fără „încă o dată”<br>(dublă atingere pentru părinte)</span></div><figcaption>4. După „Noapte bună”, ecranul rămâne complet negru.</figcaption></figure>
+      <figure><img src="media/preview-ro-start.png" alt="Ecranul de start Luminița pe mobil cu cerul înstelat și butonul Începe vizibil fără scroll"><figcaption>Începutul</figcaption></figure>
+      <figure><img src="media/preview-ro-poveste.png" alt="Povestea Orion în nuanțe calde de chihlimbar pe fundal întunecat"><figcaption>Povestea, în lumină caldă</figcaption></figure>
+      <figure><img src="media/preview-ro-end.png" alt="Finalul serii: Orion aprinsă în chihlimbar și butonul Noapte bună"><figcaption>Înainte de „Noapte bună”</figcaption></figure>
     </div>
   </section>
 
   <section id="onestitate">
-    <h2>Ce NU face Luminița</h2>
+    <h2>Ce nu promitem</h2>
     <div class="box">
-      <p><b>Nu adoarme copii și nu este un produs medical sau dovedit clinic.</b> Dacă seara voastră este deja fără ecrane, lăsați-o așa — este varianta cea mai bună.</p>
-      <p><b>„Negru pur #000” nu înseamnă „ecran oprit fizic” pe orice telefon:</b> pe ecranele OLED pixelii se sting, dar pe ecranele LCD lumina de fundal rămâne aprinsă. Reduceți luminozitatea telefonului la minim înainte de start.</p>
-      <p><b>Limbi:</b> româna și engleza sunt revizuite. Celelalte 6 limbi (es, pt, zh, hi, fr, de) sunt marcate „beta” până sunt citite de vorbitori nativi.</p>
+      <p><b>Nu adoarme copilul și nu este un produs medical.</b> Dacă serile voastre sunt deja fără ecrane, lăsați-le așa: e cel mai bine.</p>
+      <p>Pe unele telefoane ecranul negru mai luminează puțin. De aceea e bine să dai luminozitatea la minim.</p>
     </div>
   </section>
 
   <section id="privacy">
-    <h2>Confidențialitate verificabilă (în 30 de secunde)</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Ce rămâne strict pe telefon</h3>
-        <ul class="clean">
-          <li><b>Microfonul</b> citește doar nivelul sonor (volumul), în memoria browserului. Nu se înregistrează și nu pleacă nimic.</li>
-          <li><b>Senzorul de mișcare</b> măsoară doar cât se mișcă telefonul, local.</li>
-          <li><b>Fără cookie-uri, fără cont, fără reclame;</b> folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale. Fonturile sunt găzduite local (OFL).</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Cum verifici singur</h3>
-        <ul class="clean">
-          <li><b>Mod avion:</b> deschide Luminița o dată, pornește Modul Avion și reîncarcă — funcționează integral offline (în modul „Cu degetul”).</li>
-          <li><b>DevTools → Network:</b> apasă „Începe” și urmărește cererile — niciun pachet audio sau de mișcare nu pleacă din telefon.</li>
-          <li><b>Transparență găzduire:</b> pagina de <a href="confidentialitate.html">confidențialitate</a> explică exact statisticile anonime agregate de vizitare (Cloudflare Web Analytics — pe zile și ore, fără cookie-uri și fără date personale).</li>
-        </ul>
-      </div>
+    <h2>De ce cere microfonul</h2>
+    <div class="box">
+      <p>Ca să știe dacă e liniște. Măsoară doar cât de tare se aude; nu înregistrează și nu trimite nimic din telefon. Dacă nu vrei, alege „Cu degetul” și merge fără microfon.</p>
+      <p>Numărăm doar câte vizite are pagina, fără să știm cine ești. Detalii: <a href="confidentialitate.html">confidențialitate</a>.</p>
     </div>
   </section>
 
-  <section id="surse">
-    <h2>Principii și cercetare (sursă de inspirație, nu validare clinică)</h2>
-    <ul class="clean">
-      <li><b>Hartstein et al. (Journal of Pineal Research, 2022):</b> preșcolarii prezintă suprimare ridicată a melatoninei chiar la lumină slabă de seară (5–40 lux) → ne-a determinat să limităm paleta la negru pur și chihlimbar cald (nu face ecranul „inofensiv”, doar cât mai întunecat).</li>
-      <li><b>Radesky et al. (JAMA Network Open, 2022):</b> într-un eșantion de aplicații folosite de copii de 3–5 ani, aproximativ 4 din 5 conțineau elemente de design manipulativ („dark patterns”) → ne-a determinat să interzicem punctele, seriile zilnice, notificările și butonul «încă o dată».</li>
-      <li><b>Obradović et al. (Developmental Psychobiology, 2021):</b> exercițiile scurte de respirație lentă ghidată („miroase floarea / suflă lumânarea”) la copii → au inspirat cele 3 cicluri opționale de 3 s / 4 s de la început.</li>
-    </ul>
-    <p style="color:var(--muted);font-size:14px;margin-top:10px">Aceste studii au ghidat constrângerile de design; Luminița în sine nu a fost testată clinic.</p>
-  </section>
-
-  <section id="educatori">
-    <h2>Pentru părinți, educatori și presă</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Salvează pentru diseară (2 pași)</h3>
-        <ol class="steps-list">
-          <li><b>Salvează pe ecran (PWA):</b> pe Android (Chrome) meniul ⋮ → „Instalează aplicația”; pe iPhone (Safari) Partajare → „Adaugă pe ecranul principal”. Merge și offline.</li>
-          <li><b>Activează „Nu deranja”:</b> înainte să apeși „Începe”, ca o notificare WhatsApp sau SMS să nu aprindă brusc ecranul negru #000.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Testare cu primele familii (P2) &amp; feedback real</h3>
-        <p>Încă nu afișăm mărturii publice: testăm acum cu primele 10 familii reale (3–5 seri, fără stimulente și fără date despre copii). Vom publica aici inclusiv reacțiile neutre sau negative („la noi n-a mers”).</p>
-        <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Trimite o impresie după 2–3 seri (e-mail direct)</a><br><span style="font-size:13px;color:var(--muted)">Fără numele copilului și fără fotografii.</span></p>
-      </div>
-      <div class="card">
-        <h3>Fișă scurtă (pentru recenzii și școli)</h3>
-        <ul class="clean">
-          <li><b>Vârstă recomandată:</b> 3–8 ani, împreună cu un adult.</li>
-          <li><b>Preț / licență:</b> gratuită, cod MIT, 0 reclame, 0 colectare de date despre copii.</li>
-          <li><b>Contact:</b> vezi secțiunea de contact din <a href="confidentialitate.html#contact">confidențialitate.html</a>.</li>
-        </ul>
-      </div>
+  <section id="familii">
+    <h2>Ne ajuți cu o părere?</h2>
+    <div class="card">
+      <p>Luminița e în versiune beta: o poate folosi oricine, gratuit, și așa rămâne. Pe viitor am putea primi donații, doar de bunăvoie. Ne ajuți mult dacă ne spui cum a fost, chiar și „la noi n-a mers”. Durează cam 20 de secunde și nu cerem nume sau e-mail. Publicăm un comentariu doar cu acordul tău.</p>
+      <p style="margin-top:10px"><a class="btn btn-secondary" href="ro/#parere">Spune-ne cum a fost</a></p>
+      <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Sau scrie-ne pe e-mail</a></p>
     </div>
   </section>
 
@@ -245,6 +194,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       </form>
       <p class="fb-note" style="margin-top:10px">Detalii de confidențialitate: <a href="confidentialitate.html#sugestii">politica de confidențialitate</a>.</p>
     </div>
+  </section>
+
+  <section id="surse">
+    <details class="tech">
+      <summary>Detalii tehnice și cercetare</summary>
+      <ul class="clean">
+        <li>Merge și fără internet după prima deschidere. O poți pune pe ecranul telefonului: în Chrome, meniul ⋮ → „Instalează aplicația”; în Safari, Partajare → „Adaugă pe ecranul principal”.</li>
+        <li>După „Începe”, culorile sunt negru pur (#000) și chihlimbar; la final, luminozitatea maximă măsurată în teste este 0.</li>
+        <li>Cele 24 de constelații folosesc date astronomice reale (<code>d3-celestial</code>, BSD-3-Clause). Codul are licență MIT.</li>
+        <li>Poți verifica singur: în DevTools → Network nu apare nicio cerere cu sunet sau mișcare. Vizitele sunt numărate cu Cloudflare Web Analytics, fără cookie-uri.</li>
+        <li>Româna și engleza sunt revizuite. Celelalte 6 limbi sunt „beta” până le citește un vorbitor nativ.</li>
+      </ul>
+      <h3>Studii care ne-au inspirat</h3>
+      <ul class="clean">
+      <li><b>Hartstein et al. (Journal of Pineal Research, 2022):</b> preșcolarii prezintă suprimare ridicată a melatoninei chiar la lumină slabă de seară (5–40 lux) → ne-a determinat să limităm paleta la negru pur și chihlimbar cald (nu face ecranul „inofensiv”, doar cât mai întunecat).</li>
+      <li><b>Radesky et al. (JAMA Network Open, 2022):</b> într-un eșantion de aplicații folosite de copii de 3–5 ani, aproximativ 4 din 5 conțineau elemente de design manipulativ („dark patterns”) → ne-a determinat să interzicem punctele, seriile zilnice, notificările și butonul «încă o dată».</li>
+      <li><b>Obradović et al. (Developmental Psychobiology, 2021):</b> exercițiile scurte de respirație lentă ghidată („miroase floarea / suflă lumânarea”) la copii → au inspirat cele 3 cicluri opționale de 3 s / 4 s de la început.</li>
+    </ul>
+      <p class="fb-note" style="margin-top:10px">Studiile ne-au ghidat alegerile. Luminița nu a fost testată clinic.</p>
+    </details>
   </section>
   <footer>
     <span>Luminița adoarme · gratuită, cod MIT</span>

@@ -211,7 +211,7 @@ check('despre.html și about.html includ clipurile demo Orion 16:9 cu poster opt
   }
   assert.ok(wf.includes('jocul-linistii/media/*'), 'workflow must copy media/*');
 });
-check('despre.html și about.html includ buton de partajare părinte, pasul Nu deranja și cardul onest P2', () => {
+check('despre.html și about.html includ buton de partajare părinte, pasul Nu deranja și invitația la beta deschisă', () => {
   const ro = fs.readFileSync(path.join(ROOT, 'despre.html'), 'utf8');
   const en = fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8');
   for (const [label, content, tip, shareUrl, mail, formId, canonical] of [
@@ -225,7 +225,15 @@ check('despre.html și about.html includ buton de partajare părinte, pasul Nu d
     assert.ok(content.includes('navigator.share') && content.includes('navigator.clipboard.writeText'), `missing share/copy script in ${label}`);
     assert.ok(content.includes(tip), `missing "${tip}" guidance in ${label}`);
     assert.ok(content.includes(mail), `missing honest feedback mailto in ${label}`);
-    assert.ok(content.includes('10 familii reale') || content.includes('first 10 real families'), `missing honest P2 note in ${label}`);
+    assert.ok(/href="(ro|en)\/#parere"/.test(content) && !/10 familii|10 real families/.test(content), `missing open beta link in ${label}`);
+  }
+});
+check('despre.html și about.html vorbesc pe limba părinților: termenii tehnici stau doar în secțiunea pliată de la final', () => {
+  for (const page of ['despre.html', 'about.html']) {
+    const body = fs.readFileSync(path.join(ROOT, page), 'utf8').match(/<nav class="top">[\s\S]*?<details class="tech">/);
+    assert.ok(body, `missing collapsed technical section in ${page}`);
+    const hit = body[0].match(/#000|DevTools|\bP2\b|\bPWA\b|\bMIT\b|px\/s|d3-celestial|Web Audio|testăm acum|we are testing/);
+    assert.equal(hit, null, `${page}: developer wording or untrue test claim shown to parents: ${hit}`);
   }
 });
 

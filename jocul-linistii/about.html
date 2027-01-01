@@ -78,6 +78,9 @@ ul.clean b{color:var(--ink)}
 .fb-form textarea:focus-visible,.fb-form input[type="email"]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fb-note{margin:0;font-size:14px;color:var(--soft)}
+details.tech{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--card)}
+details.tech summary{min-height:28px;cursor:pointer;color:var(--soft);font-weight:700}
+details.tech h3{margin-top:18px}
 footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
 footer a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
@@ -88,140 +91,86 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <nav class="top">
     <a class="brand" href="en/">Glimmer</a>
     <div class="links">
-      <a href="#demo">Demo</a>
-      <a href="#stages">How it works</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#research">Research</a>
       <a href="#write">Write to us</a>
       <a href="despre.html">Română</a>
     </div>
   </nav>
   <header class="hero">
     <h1>The bedtime app that turns itself off.</h1>
-    <p class="lead">1–3 quiet minutes with a parent (ages 3–8), one real constellation and a short read-aloud story — then the screen fades to pure black (#000) with no “play again” button.</p>
+    <p class="lead">While your child stays quiet, a small light drifts slowly home. Then you read a short story and the screen goes black. It takes 1–3 minutes and never asks for “one more”.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="en/">Open Glimmer</a>
-      <a class="btn btn-secondary" href="#privacy">Verify privacy in 30s</a>
-      <button type="button" class="btn btn-secondary" data-share data-share-title="Glimmer — the bedtime app that turns itself off" data-share-text="Free bedtime web app for kids (ages 3–8): 1–3 quiet minutes, one real constellation and a short story, then pure #000 black with no play-again button. No ads or accounts:" data-share-url="https://luminita.publimag.ro/about" data-copied="Link copied — ready to paste in WhatsApp or Messages." data-copy-fail="Copy this link: https://luminita.publimag.ro/about">Share with a parent</button>
+      <button type="button" class="btn btn-secondary" data-share data-share-title="Glimmer — the bedtime app that turns itself off" data-share-text="A free bedtime app for kids: a small light drifts down while it is quiet, you read a short story, then the screen goes black. No ads, no account:" data-share-url="https://luminita.publimag.ro/about" data-copied="Link copied — ready to paste in WhatsApp or Messages." data-copy-fail="Copy this link: https://luminita.publimag.ro/about">Share with a parent</button>
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
-    <div class="pills">
-      <span class="pill">100% free</span>
-      <span class="pill">0 ads · 0 accounts</span>
-      <span class="pill">Pure #000 + warm amber</span>
-      <span class="pill">Works offline</span>
-      <span class="pill">MIT license</span>
-    </div>
-    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"></div>
+    <p class="fb-note" style="margin-top:14px">Free, no ads, no account. For ages 3–8, together with a parent.</p>
+    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Orion constellation and a warm amber bedroom window on a black background"></div>
   </header>
 
   <section id="demo">
-    <h2>Watch Glimmer at real calm pace (76 s)</h2>
+    <h2>See what it looks like</h2>
     <figure class="demo-wrap">
       <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/demo-orion-en-poster.jpg" aria-label="Glimmer demo video showing Orion constellation at real calm pace">
         <source src="media/glimmer-orion-side-en.mp4" type="video/mp4">
         Your browser cannot play this video. <a href="media/glimmer-orion-side-en.mp4">Download the MP4 demo (1.3 MB)</a>.
       </video>
-      <figcaption class="demo-cap">3 calm Orion moments with star drawing at real pace (1–3 minutes, 10.3 px/s): start, gentle pause on noise, the “Good night” story, and fade to pure #000 black. Silent, no ads.</figcaption>
+      <figcaption class="demo-cap">A minute and a quarter, at real speed, no sound.</figcaption>
     </figure>
   </section>
 
   <section id="stages">
-    <h2>How a 1–3 minute session works (4 stages)</h2>
+    <h2>How the evening goes</h2>
     <div class="grid">
       <article class="card">
         <span class="step-num">1</span>
-        <h3>3 slow breaths (3s / 4s)</h3>
-        <p>Optional start calibrated for young children: “smell the flower” (3s inhale) and “blow out the candle” (4s exhale), with optional synthesized Web Audio ocean waves that fade cleanly before the microphone starts. Skippable.</p>
+        <h3>Put the phone on the bed</h3>
+        <p>Turn the brightness all the way down, switch on Do Not Disturb and tap Start. If you like, take three slow breaths together first.</p>
       </article>
       <article class="card">
         <span class="step-num">2</span>
-        <h3>Stillness without failure</h3>
-        <p>After Start, everything shifts to pure #000 black and warm amber (blue channel ~2/255 in automated tests). Glimmer drifts down only while the room is quiet and the phone is still; noise simply pauses it. Seamless finger-still fallback.</p>
+        <h3>Stay quiet</h3>
+        <p>The light drifts down while it is quiet. If there is a noise, it stops and waits. There is nothing to lose or get wrong.</p>
       </article>
       <article class="card">
         <span class="step-num">3</span>
-        <h3>24 real constellations + story</h3>
-        <p>Star coordinates projected from <code>d3-celestial</code> (BSD-3-Clause) light up 24 real constellations, plus 8 sleepy star-animals. Parents choose whether to read the short story and “Did you know?” before or after the calm phase.</p>
+        <h3>Read the story</h3>
+        <p>A real constellation or a sleeping animal lights up in the sky, with a short story to read aloud.</p>
       </article>
       <article class="card">
         <span class="step-num">4</span>
-        <h3>The Evening Rule: pure black ending</h3>
-        <p>Your child taps the window to say “Good night”. The entire scene fades to pure #000 black (peak luminance = 0 in automated tests). No “play again” button, no points, badges, streaks, or notifications. Double-tap black to return (parent gesture).</p>
+        <h3>Good night</h3>
+        <p>Your child taps the window, and the screen goes black and stays black. You get the menu back with a quick double tap.</p>
       </article>
     </div>
     <div class="shots">
-      <figure><img src="media/preview-en-start.png" alt="Glimmer mobile start screen with starry sky visible and Start button above the fold"><figcaption>1. Mobile start: starry sky visible and Start button above the fold.</figcaption></figure>
-      <figure><img src="media/preview-ro-poveste.png" alt="Warm amber constellation story view on dark background"><figcaption>2. Read-aloud story in warm amber on dark background (RO shown).</figcaption></figure>
-      <figure><img src="media/preview-ro-end.png" alt="Warm amber Orion lit above the Good Night button"><figcaption>3. Warm ending with Orion lit before tapping Good night.</figcaption></figure>
-      <figure><div class="black-demo"><span>Pure #000 black<br>No “play again”<br>(double-tap for parents)</span></div><figcaption>4. After “Good night”, the screen stays completely black.</figcaption></figure>
+      <figure><img src="media/preview-en-start.png" alt="Glimmer mobile start screen with starry sky visible and Start button above the fold"><figcaption>The start</figcaption></figure>
+      <figure><img src="media/preview-ro-poveste.png" alt="Warm amber constellation story view on dark background"><figcaption>The story, in warm light (Romanian shown)</figcaption></figure>
+      <figure><img src="media/preview-ro-end.png" alt="Warm amber Orion lit above the Good Night button"><figcaption>Just before “Good night” (Romanian shown)</figcaption></figure>
     </div>
   </section>
 
   <section id="honesty">
-    <h2>What Glimmer will NOT do</h2>
+    <h2>What we do not promise</h2>
     <div class="box">
-      <p><b>It will not put your child to sleep, and makes no medical or clinical claims.</b> If your evenings are already screen-free, keep them that way — that is better.</p>
-      <p><b>Pure black (#000) is not “screen physically off” on every device:</b> OLED pixels turn off, while LCD backlights remain lit. Lower your phone brightness to minimum before pressing Start.</p>
-      <p><b>Languages:</b> Romanian and English are reviewed. The other 6 languages (es, pt, zh, hi, fr, de) are marked beta pending native speaker review.</p>
+      <p><b>It will not put your child to sleep, and it is not a medical product.</b> If your evenings are already screen-free, keep them that way: that is best.</p>
+      <p>On some phones a black screen still glows a little, which is why it helps to turn the brightness all the way down.</p>
     </div>
   </section>
 
   <section id="privacy">
-    <h2>Verifiable privacy (check it in 30 seconds)</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>What stays strictly on-device</h3>
-        <ul class="clean">
-          <li><b>Microphone</b> reads only loudness in browser memory — never recorded, stored, or uploaded.</li>
-          <li><b>Motion sensor</b> detects device movement locally only.</li>
-          <li><b>No cookies, no account, no ads;</b> we use only anonymous aggregate visit statistics (Cloudflare Web Analytics), with no personal data. Fonts are self-hosted (OFL).</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>How to verify yourself</h3>
-        <ul class="clean">
-          <li><b>Airplane mode:</b> open Glimmer once, turn on Airplane Mode, reload — runs completely offline (in finger mode).</li>
-          <li><b>DevTools → Network:</b> press Start and watch — zero audio or motion payloads leave the browser.</li>
-          <li><b>Hosting transparency:</b> our <a href="confidentialitate.html">privacy page</a> discloses the anonymous aggregate visit statistics (Cloudflare Web Analytics — daily/hourly counts, no cookies and no personal data).</li>
-        </ul>
-      </div>
+    <h2>Why it asks for the microphone</h2>
+    <div class="box">
+      <p>To know whether it is quiet. It only measures how loud the room is; it records nothing and sends nothing from your phone. If you prefer, choose finger mode and it works without the microphone.</p>
+      <p>We only count visits to the page, without knowing who you are. Details: <a href="confidentialitate.html">privacy</a>.</p>
     </div>
   </section>
 
-  <section id="research">
-    <h2>Design principles &amp; cited research (inspiration, not clinical proof)</h2>
-    <ul class="clean">
-      <li><b>Hartstein et al. (Journal of Pineal Research, 2022):</b> preschoolers show strong melatonin suppression even under dim evening light (5–40 lux) → informed keeping the screen as dark and warm-amber as possible (screens are never “safe light”).</li>
-      <li><b>Radesky et al. (JAMA Network Open, 2022):</b> in one study of apps used by children ages 3–5, roughly 4 in 5 contained manipulative design (“dark patterns”) → informed banning points, streaks, notifications, upsells, and “play again”.</li>
-      <li><b>Obradović et al. (Developmental Psychobiology, 2021):</b> short slow-paced breathing with young children (“smell the flower / blow out the candle”) → informed the optional 3s/4s start.</li>
-    </ul>
-    <p style="color:var(--muted);font-size:14px;margin-top:10px">These studies informed our design constraints; Glimmer itself has not been clinically tested.</p>
-  </section>
-
-  <section id="educators">
-    <h2>For parents, educators &amp; reviewers</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Save for tonight (2 steps)</h3>
-        <ol class="steps-list">
-          <li><b>Save to home screen (PWA):</b> on Android (Chrome) ⋮ menu → “Install app”; on iPhone (Safari) Share → “Add to Home Screen”. Works offline after first visit.</li>
-          <li><b>Turn on Do Not Disturb:</b> before tapping Start, so a WhatsApp or SMS notification does not light up the pure #000 black screen.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Early family testing (first 10 families) &amp; real feedback</h3>
-        <p>We do not display public testimonials yet: we are testing with the first 10 real families (3–5 evenings, no incentives, no child data). We will publish neutral or negative reactions (“it did not work for us”) alongside positive ones.</p>
-        <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Send feedback after 2–3 evenings (direct email)</a><br><span style="font-size:13px;color:var(--muted)">No child names or photos.</span></p>
-      </div>
-      <div class="card">
-        <h3>Fact sheet</h3>
-        <ul class="clean">
-          <li><b>Suggested ages:</b> 3–8, together with a parent/adult.</li>
-          <li><b>Price / license:</b> free, MIT license, 0 ads, 0 child data collected.</li>
-          <li><b>Contact:</b> see contact details on <a href="confidentialitate.html#contact">confidentialitate.html</a>.</li>
-        </ul>
-      </div>
+  <section id="families">
+    <h2>Would you tell us how it went?</h2>
+    <div class="card">
+      <p>Glimmer is in beta: anyone can use it, for free, and it will stay free. In the future we may accept donations, always voluntary. It helps us a lot if you tell us how it went, even “it did not work for us”. It takes about 20 seconds and we do not ask for a name or email. We publish a comment only with your permission.</p>
+      <p style="margin-top:10px"><a class="btn btn-secondary" href="en/#parere">Tell us how it went</a></p>
+      <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Or email us</a></p>
     </div>
   </section>
 
@@ -245,6 +194,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       </form>
       <p class="fb-note" style="margin-top:10px">Privacy details: <a href="confidentialitate.html#suggestions">privacy policy</a>.</p>
     </div>
+  </section>
+
+  <section id="research">
+    <details class="tech">
+      <summary>Technical details and research</summary>
+      <ul class="clean">
+        <li>Works offline after the first visit. You can add it to your home screen: in Chrome, ⋮ menu → “Install app”; in Safari, Share → “Add to Home Screen”.</li>
+        <li>After Start, the colours are pure black (#000) and amber; at the end, the peak brightness measured in tests is 0.</li>
+        <li>The 24 constellations use real astronomical data (<code>d3-celestial</code>, BSD-3-Clause). The code is MIT licensed.</li>
+        <li>You can check for yourself: DevTools → Network shows no request carrying sound or motion. Visits are counted with Cloudflare Web Analytics, without cookies.</li>
+        <li>Romanian and English are reviewed. The other 6 languages are marked beta until a native speaker reads them.</li>
+      </ul>
+      <h3>Studies that inspired us</h3>
+      <ul class="clean">
+      <li><b>Hartstein et al. (Journal of Pineal Research, 2022):</b> preschoolers show strong melatonin suppression even under dim evening light (5–40 lux) → informed keeping the screen as dark and warm-amber as possible (screens are never “safe light”).</li>
+      <li><b>Radesky et al. (JAMA Network Open, 2022):</b> in one study of apps used by children ages 3–5, roughly 4 in 5 contained manipulative design (“dark patterns”) → informed banning points, streaks, notifications, upsells, and “play again”.</li>
+      <li><b>Obradović et al. (Developmental Psychobiology, 2021):</b> short slow-paced breathing with young children (“smell the flower / blow out the candle”) → informed the optional 3s/4s start.</li>
+    </ul>
+      <p class="fb-note" style="margin-top:10px">These studies guided our choices. Glimmer has not been clinically tested.</p>
+    </details>
   </section>
   <footer>
     <span>Glimmer Falls Asleep · free, MIT license</span>

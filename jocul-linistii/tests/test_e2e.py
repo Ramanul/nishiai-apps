@@ -159,7 +159,7 @@ async def part_1_start(b, dev):
     full = await pg.inner_text("#start")
     check(not re.search(r"3[.,]99|€|stripe|cumpăr|deblocheaz|plăt|chitanț|link\.com", full, re.I), "nici la „Pentru părinți” nu mai apare preț, plată sau cumpărare")
     check(await pg.evaluate("[...document.querySelectorAll('a[href]')].every(a=>!/stripe|link\\.com/.test(a.href)) && !document.getElementById('pack') && !document.getElementById('buyBtn')"), "niciun link de plată în pagină")
-    check("Totul e gratuit" in (await pg.text_content("#unlockState") or "") and await pg.is_visible("#codeF"), "la părinți: scrie că totul e gratuit; câmpul de cod rămâne pentru familiile din test")
+    check("Totul e gratuit" in (await pg.text_content("#unlockState") or "") and "Așa va rămâne" in await pg.text_content("#unlockState") and "de bunăvoie" in await pg.text_content("#unlockState") and await pg.locator("#codeF,#copyCode,#fb").count() == 0, "la părinți: scrie că totul e gratuit; codurile și chestionarul vechi nu mai există")
     await pg.screenshot(path=str(ROOT / "tests/shots/ro_parinti.png"), full_page=True)
     # secțiunea părinților rămâne deschisă intenționat: jocul trebuie s-o închidă
     # 3. Joc complet în modul deget
@@ -221,13 +221,8 @@ async def part_1_start(b, dev):
     check("the quiet game" not in en_txt.lower() and "ritual" not in en_txt.lower(), "în engleză nu apar vechiul nume sau cuvântul ritual")
     check("Ursa Minor" in await pg.text_content("#cName"), "după Ursa Mare urmează următoarea din listă, Ursa Mică")
     check(not pg.ext, f"nicio cerere către alte site-uri în timpul jocului ({pg.ext[:3]})")
-    # 5. Cod de testare greșit (Worker simulat ermetic, fără rețea externă)
-    await pg.route(f"{WORKER_API}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":false}'))
-    await pg.click("summary"); await pg.fill("#codeIn", "gresit"); await pg.click("#codeF button"); await pg.wait_for_timeout(300)
-    check("not correct" in await pg.text_content("#codeMsg") and await pg.is_visible("#go"), "codul greșit e refuzat, iar jocul rămâne deschis")
     check("Everything is free" in (await pg.text_content("#unlockState") or ""), "în engleză: totul e gratuit")
-    other_ext = [u for u in pg.ext if not u.startswith(WORKER_API)]
-    check(not other_ext, f"nicio cerere către alte site-uri în afara Worker-ului de licențe ({other_ext[:3]})")
+    check(not pg.ext, f"nicio cerere în afara site-ului fără „Trimite” ({pg.ext[:3]})")
     check(not pg.errs, f"fără erori în consolă ({pg.errs[:3]})")
     await ctx.close()
 
@@ -319,20 +314,7 @@ async def part_3_traseu_animale(b, dev):
     check(not pg4.errs, f"fără erori în modul deget ales ({pg4.errs[:3]})")
     await ctx4.close()
 
-async def part_4_coduri_test(b, dev):
-    # 6. Link de testare #cod-...: cod bun și cod greșit
-    ctx, pg = await new_page(b, dev, block_mic=True, lang="en-US")
-    await pg.route(f"{WORKER_API}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":true,"tester":true}'))
-    await pg.goto(URL + "#cod-TSTR-2345-ABCD"); await pg.wait_for_timeout(1000)
-    us_txt = await pg.text_content("#unlockState") or ""
-    check("TSTR-2345-ABCD" in us_txt and "installed as an app" in us_txt and await pg.is_visible("#copyCode") and await pg.is_hidden("#codeF") and "#cod" not in pg.url, "linkul de testare pornește testul, arată codul și îl scoate din bara de adrese")
-    check(await pg.text_content("h1") == "Glimmer Falls Asleep", "browser în engleză -> aplicație în engleză")
-    await ctx.close()
-    ctx, pg = await new_page(b, dev, block_mic=True, lang="en-US")
-    await pg.route(f"{WORKER_API}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":false}'))
-    await pg.goto(URL + "#cod-GRESIT-1"); await pg.wait_for_timeout(1000)
-    check("#cod-GRESIT-1" in pg.url and await pg.is_visible("#go"), "cod greșit în link: linkul rămâne în bară, jocul merge")
-    await ctx.close()
+async def part_4_pareri(b, dev):
     # 6b. Link vechi de după plată + telefon cu pachetul vechi deblocat: aplicația se deschide normal, fără cereri
     ctx, pg = await new_page(b, dev, block_mic=True, lang="ro-RO")
     await ctx.add_init_script("try{localStorage.setItem('jl-unlocked','1');localStorage.setItem('jl-code','VECHI-1234')}catch(e){}")
@@ -349,77 +331,44 @@ async def part_4_coduri_test(b, dev):
     check("https://luminita.publimag.ro/ro/" in clip and "session_id" not in clip and await pg.is_visible("#shareMsg"), f"fallback clipboard copiază linkul curat și afișează confirmarea ({clip!r})")
     check(not pg.errs, f"fără erori pe telefonul cu date vechi ({pg.errs[:3]})")
     await ctx.close()
-    # 6c. Testul cu familii: întrebările apar doar cu cod de tester, după ieșirea din ecranul negru (Worker simulat)
+    # 6c. Beta deschisă: oricine poate lăsa o părere, nimic nu se deschide singur (Worker simulat)
     ctx, pg = await new_page(b, dev, block_mic=True, lang="ro-RO")
-    fb_sent, fb_state = [], {"status": 503}
-    async def mock_fb(route):
-        fb_sent.append(route.request.post_data_json)
-        await route.fulfill(status=fb_state["status"], content_type="application/json", body='{"ok":true}' if fb_state["status"] == 200 else '{"error":"x"}')
-    await pg.route(f"{WORKER_API}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":true,"tester":true}'))
-    await pg.route(f"{WORKER_API}/feedback", mock_fb)
+    await ctx.add_init_script("try{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x','1');localStorage.setItem('jl-tester','1');localStorage.setItem('jl-fbq','[]');}}catch(e){}")
+    sent, state = [], {"status": 503, "body": '{"ok":false}'}
+    async def mock_op(route):
+        sent.append(route.request.post_data_json)
+        await route.fulfill(status=state["status"], content_type="application/json", body=state["body"])
+    await pg.route(f"{WORKER_API}/public-feedback", mock_op)
     await pg.goto(URL); await pg.wait_for_timeout(600)
-    check(await pg.is_hidden("#fb"), "fără cod de tester, cardul de testare nu există pentru părinte")
-    await pg.click("summary"); await pg.fill("#codeIn", "TSTR-2345-ABCD"); await pg.click("#codeF button"); await pg.wait_for_timeout(400)
-    check(await pg.evaluate("localStorage.getItem('jl-tester')") == "1" and await pg.is_visible("#fb") and await pg.is_hidden("#fbNight") and "nimic de completat" in (await pg.text_content("#fbH") or ""), "cod de tester: cardul apare la părinți, fără nimic de completat încă")
-    check("numele, vârsta sau detalii despre sănătatea copilului" in (await pg.text_content("#fb") or "") and "„Sari peste” nu trimite nimic" in (await pg.text_content("#fb") or ""), "sub întrebări: fără nume, vârstă sau sănătate; „Sari peste” nu trimite nimic")
+    check("beta" in await pg.inner_text("#betaNote") and "gratuită pentru toată lumea" in await pg.inner_text("#betaNote") and await pg.is_visible("#opOpen") and await pg.is_hidden("#op"), "pe start: scrie că e beta gratuită, iar întrebările stau închise")
+    check(await pg.evaluate("localStorage.getItem('jl-tester')===null&&localStorage.getItem('jl-fbq')===null"), "datele testului vechi cu coduri se șterg de pe telefon")
     await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
-    check(await pg.evaluate("document.querySelector('#start details').open") is False, "la culcare, secțiunea părinților (cu întrebările) se închide")
-    await pg.evaluate("finish()"); await pg.wait_for_timeout(200)
-    check(await pg.is_hidden("#fb") or not await pg.evaluate("document.getElementById('start').offsetParent"), "pe panoul de final copilul nu vede întrebările")
-    await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(900)
-    check(await pg.evaluate("document.querySelector('#start details').open") and await pg.is_visible("#fbNight") and "seara 1" in (await pg.text_content("#fbH") or ""), "după dubla atingere pe negru: secțiunea părinților se deschide la „seara 1”")
-    await pg.screenshot(path=str(ROOT / "tests/shots/ro_tester_fb.png"))
-    await pg.click("#fbSend"); await pg.wait_for_timeout(150)
-    check("Alege un răspuns" in (await pg.text_content("#fbMsg") or "") and not fb_sent, "fără răspunsuri: nu trimite nimic și cere alegerea")
-    await pg.click("#fbCalm [data-v=partly]"); await pg.click("#fbEase [data-v='4']"); await pg.fill("#fbProb", "a vrut încă o dată")
-    await pg.click("#fbSend"); await pg.wait_for_timeout(400)
-    check(len(fb_sent) == 1 and "Nu s-a putut trimite" in (await pg.text_content("#fbMsg") or "") and await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq')).length") == 1, "Worker căzut: răspunsul rămâne în telefon, cu mesaj clar")
-    fb_state["status"] = 200
-    await pg.click("#fbSend"); await pg.wait_for_timeout(400)
-    body = fb_sent[-1] or {}
-    ans, meta = body.get("answers", {}), body.get("meta", {})
-    check(body.get("code") == "TSTR-2345-ABCD" and body.get("kind") == "night" and body.get("night") == 1 and ans.get("calm") == "partly" and ans.get("ease") == 4 and ans.get("problem") == "a vrut încă o dată" and ans.get("completed") is True and ans.get("started") == 1 and ans.get("mode") in ("quiet", "finger") and ans.get("sec") == "c", f"seara 1 trimisă cu răspunsurile și seara terminată ({body})")
-    check(meta.get("platform") == "android" and re.fullmatch(r"[a-z0-9]{8,32}", meta.get("device", "")) and meta.get("inApp") is False and set(body) == {"code", "kind", "night", "answers", "meta"}, f"meta: doar platforma, id aleator de telefon, fără alte date ({meta})")
-    check(await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq')).length") == 0 and "Mulțumim" in (await pg.text_content("#fbMsg") or "") and await pg.is_hidden("#fbNight"), "după trimitere: coada e goală și apare mulțumirea")
-    check(re.fullmatch(r"\d{4}-\d{2}-\d{2}", ans.get("day", "")) is not None, f"seara poartă ziua logică, ca două telefoane să nu se amestece ({ans.get('day')})")
-    # seara 2 (altă zi logică): pornită de două ori, apoi „Sari peste”
-    old_day = "{const l=JSON.parse(localStorage.getItem('jl-fb-last'));l.day='2000-01-01';localStorage.setItem('jl-fb-last',JSON.stringify(l));}"
-    await pg.evaluate(old_day + "0")
-    await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
-    await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(300)
-    await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
-    await pg.evaluate("window.__jlHome()"); await pg.wait_for_timeout(900)
-    check("seara 2" in (await pg.text_content("#fbH") or ""), "seara următoare (altă zi, tăiere la prânz) devine „seara 2”; a doua pornire în aceeași zi nu face seară nouă")
-    q2 = await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq'))")
-    check(len(q2) == 1 and q2[0].get("started") == 2 and q2[0].get("completed") is False, f"seara 2, pornită de 2 ori, e în coadă ca neterminată ({q2})")
-    n_before = len(fb_sent)
-    await pg.click("#fbSkip"); await pg.wait_for_timeout(400)
-    check(len(fb_sent) == n_before and await pg.evaluate("JSON.parse(localStorage.getItem('jl-fbq')).length") == 0 and await pg.is_hidden("#fbNight"), "„Sari peste” nu trimite nimic (refuzul nu e consimțământ) și scoate seara din coadă")
-    q_len = await pg.evaluate("for(let i=0;i<5;i++){" + old_day + "fbStart();} JSON.parse(localStorage.getItem('jl-fbq')).length")
-    check(q_len == 3, f"coada păstrează cel mult 3 seri necompletate ({q_len})")
-    await pg.evaluate("localStorage.setItem('jl-fbq','[]');localStorage.setItem('jl-nopti','14');render()")
-    check(await pg.is_visible("#fbFinal") and await pg.is_hidden("#fbFinalOpen"), "după 14 seri apare chestionarul final")
-    await pg.click("#fbAgain [data-v=yes]"); await pg.click("#fbPay [data-v=maybe]"); await pg.click("#fbRec [data-v=yes]"); await pg.fill("#fbChange", "mai multe animale")
-    await pg.click("#fbFSend"); await pg.wait_for_timeout(400)
-    fin = fb_sent[-1] or {}
-    check(fin.get("kind") == "final" and fin.get("night") == 0 and fin.get("answers") == {"again": "yes", "pay": "maybe", "recommend": "yes", "change": "mai multe animale", "nights": 14}, f"chestionarul final trimite cele 3 răspunsuri, ce ar schimba și numărul de seri ({fin})")
-    check(await pg.evaluate("localStorage.getItem('jl-fb-final')") == "1" and await pg.is_hidden("#fbFinal") and await pg.is_hidden("#fbFinalOpen"), "după chestionarul final, cardul nu mai cere nimic")
-    other_ext = [u for u in pg.ext if not u.startswith(WORKER_API)]
-    errs = [e for e in pg.errs if "503" not in e]  # 503 e provocat intenționat mai sus (Worker căzut)
-    check(not other_ext and not errs, f"testarea: doar cereri spre Worker-ul de licențe și fără erori ({other_ext[:2]} {errs[:2]})")
-    await ctx.close()
-    # 6d. Cod vechi, care nu e de testare: fără card și fără nicio cerere de feedback
-    ctx, pg = await new_page(b, dev, block_mic=True, lang="ro-RO")
-    fb_buyer = []
-    await pg.route(f"{WORKER_API}/verifica", lambda route: route.fulfill(status=200, content_type="application/json", body='{"valid":true}'))
-    await pg.route(f"{WORKER_API}/feedback", lambda route: (fb_buyer.append(1), route.fulfill(status=200, body="{}"))[1])
-    await pg.goto(URL); await pg.wait_for_timeout(600)
-    await pg.click("summary"); await pg.fill("#codeIn", "VECH-2345-ABCD"); await pg.click("#codeF button"); await pg.wait_for_timeout(400)
-    check("Nu mai ai nevoie de cod" in (await pg.text_content("#codeMsg") or ""), "cod vechi: aplicația spune că nu mai e nevoie de el")
-    await pg.tap("#go"); await pg.wait_for_function("window.__jl.phase==='play'", timeout=8000)
+    check(await pg.is_hidden("#opOpen"), "în timpul jocului copilul nu vede butonul de părere")
     await pg.evaluate("finish();window.__jlHome()"); await pg.wait_for_timeout(900)
-    check(await pg.is_hidden("#fb") and not fb_buyer and await pg.evaluate("localStorage.getItem('jl-fbq')") is None, "fără cod de testare: fără întrebări de testare și fără nicio cerere /feedback")
-    check(not pg.errs, f"fără erori cu un cod vechi ({pg.errs[:2]})")
+    check(await pg.is_visible("#opOpen") and await pg.is_hidden("#op") and not sent, "după seară întrebările nu se deschid singure și nimic nu pleacă")
+    await pg.click("#opOpen")
+    form = await pg.inner_text("#op")
+    check("Nu scrie numele, vârsta sau detalii despre sănătatea copilului" in form and "12 luni" not in form and "îmbunătățim aplicația" in form and await pg.get_attribute("#op a", "href") == "confidentialitate.html#pareri" and not await pg.is_checked("#opPub"), "formularul: avertisment, fără termen de păstrare, link la confidențialitate, publicarea nebifată")
+    await pg.click("#opSend")
+    check("Alege întâi o notă" in await pg.inner_text("#opMsg") and not sent, "fără notă nu se trimite nimic")
+    await pg.click("#opRating [data-v='4']"); await pg.click("#opEvenings [data-v='2-3']"); await pg.click("#opObstacle [data-v=mic]"); await pg.click("#opRecommend [data-v=yes]"); await pg.click("#opRecommend [data-v=yes]")
+    await pg.fill("#opText", "  a vrut încă o dată  "); await pg.check("#opPub")
+    await pg.screenshot(path=str(ROOT / "tests/shots/ro_parere.png"), full_page=True)
+    await pg.click("#opSend"); await pg.wait_for_function("!document.getElementById('opSend').disabled")
+    check(len(sent) == 1 and "Nu s-a putut trimite" in await pg.inner_text("#opMsg") and await pg.input_value("#opText") != "" and await pg.get_attribute("#opRating [data-v='4']", "aria-pressed") == "true", "server căzut: mesaj clar, iar răspunsurile rămân în formular")
+    state.update(status=200, body='{"ok":true,"id":"abcdef0123456789"}')
+    await pg.click("#opSend"); await pg.wait_for_function("document.getElementById('op').hidden")
+    check(sent[-1] == {"rating": 4, "evenings": "2-3", "obstacle": "mic", "recommend": "", "comment": "a vrut încă o dată", "publish": True, "lang": "ro", "meta": {"platform": "android"}, "consent": True, "consentVersion": "v2"}, f"se trimit exact câmpurile din politica de confidențialitate; a doua atingere anulează alegerea ({sent[-1]})")
+    check("Codul răspunsului: abcdef0123456789" in await pg.inner_text("#opMsg") and "ștergem" not in await pg.inner_text("#opMsg") and "Mulțumim" in await pg.inner_text("#opMsg") and await pg.input_value("#opText") == "" and await pg.evaluate("!Object.values(localStorage).some(v=>v.includes('încă o dată'))"), "după trimitere: mulțumire și codul de ștergere; textul nu rămâne pe telefon")
+    errs = [x for x in pg.errs if "503" not in x]
+    check(not errs and all(u.startswith(WORKER_API + "/public-feedback") for u in pg.ext), f"fără erori și fără alte cereri ({errs[:2]} {pg.ext[:3]})")
+    await ctx.close()
+    # 6d. Linkul direct spre întrebări și cele 8 limbi pe 320 px
+    ctx, pg = await new_page(b, {**dev, "viewport": {"width": 320, "height": 640}}, block_mic=True)
+    for code in ("ro", "en", "es", "pt", "zh", "hi", "fr", "de"):
+        await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/{code}/#parere"); await pg.wait_for_function("document.getElementById('opSend').textContent")
+        st = await pg.evaluate("({open:!op.hidden,empty:[...op.querySelectorAll('[data-t]')].filter(e=>!e.textContent.trim()).length,over:[...document.querySelectorAll('#op *,#opOpen,#betaNote')].filter(e=>e.getBoundingClientRect().right>innerWidth||(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+1)).map(e=>e.textContent.slice(0,30))})")
+        check(st["open"] and not st["empty"] and not st["over"], f"{code}: linkul #parere deschide întrebările, traduse și fără depășire la 320 px ({st})")
     await ctx.close()
 
 async def part_5_senzori_respiratie(b, dev):
@@ -570,7 +519,7 @@ async def part_7_pagini_instalare(b, dev):
         check(not re.search(r"stripe|link\.com|3[.,]99|€|ramburs|refund|factur|invoice", txt, re.I), f"{page} nu mai vorbește despre plată")
     await pg.goto(f"http://localhost:{PORT}/confidentialitate.html")
     priv = await pg.content()
-    check("lit. a) GDPR — consimțământ" in priv and "Art. 6(1)(a) — consent" in priv and "cel mult la 6 luni" in priv and "not the code itself" in priv, "politica descrie răspunsurile din test (consimțământ, amprenta codului, ștergere în 6 luni), RO + EN")
+    check("lit. a) GDPR — consimțământ" in priv and "Art. 6(1)(a) — consent" in priv and "cel mult 12 luni" in priv and "at most 12 months" in priv and "codul de testare" not in priv, "politica descrie părerile din beta (consimțământ, 12 luni, ștergere), RO + EN")
     check(not pg.ext, "paginile legale nu încarcă nimic din exterior")
     await ctx.close()
     # 10. Aplicație instalabilă (PWA): manifest, iconițe, buton, offline
