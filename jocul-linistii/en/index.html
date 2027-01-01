@@ -19,7 +19,7 @@
 <link rel="alternate" hreflang="fr" href="https://luminita.publimag.ro/fr/">
 <link rel="alternate" hreflang="de" href="https://luminita.publimag.ro/de/">
 <link rel="alternate" hreflang="x-default" href="https://luminita.publimag.ro/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Glimmer Falls Asleep","alternateName":"Glimmer","description":"Quiet makes the light drift home, lights up a real constellation with a short story, then fades to pure black — no “play again”. Free, no ads, no account, offline.","url":"https://luminita.publimag.ro/en/","image":"https://luminita.publimag.ro/og-en.png","inLanguage":"en","applicationCategory":"LifestyleApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":8},"license":"https://opensource.org/licenses/MIT"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Glimmer Falls Asleep","alternateName":"Glimmer","description":"Quiet makes the light drift home, lights up a real constellation with a short story, then fades to pure black — no “play again”. Free, no ads, no account, offline.","url":"https://luminita.publimag.ro/en/","image":"https://luminita.publimag.ro/og-en-v2.png","inLanguage":"en","applicationCategory":"LifestyleApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"audience":{"@type":"PeopleAudience","suggestedMinAge":3,"suggestedMaxAge":8},"license":"https://opensource.org/licenses/MIT"}</script>
 <title>Glimmer – a 1–3 minute bedtime app for kids that turns itself off</title>
 <meta name="description" content="Quiet makes the light drift home, lights up a real constellation with a short story, then fades to pure black — no “play again”. Free, no ads, no account, offline.">
 <link rel="canonical" href="https://luminita.publimag.ro/en/">
@@ -27,10 +27,10 @@
 <meta property="og:url" content="https://luminita.publimag.ro/en/">
 <meta property="og:title" content="Glimmer – a 1–3 minute bedtime app for kids that turns itself off">
 <meta property="og:description" content="Quiet makes the light drift home, lights up a real constellation with a short story, then fades to pure black — no “play again”. Free, no ads, no account, offline.">
-<meta property="og:image" content="https://luminita.publimag.ro/og-en.png">
+<meta property="og:image" content="https://luminita.publimag.ro/og-en-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black">
+<meta property="og:image:alt" content="Glimmer falls asleep — a house with a lit window under an evening sky with a constellation">
 <meta property="og:locale" content="en_US">
 <script>window.__jlPage={"lang":"en","title":"Glimmer – a 1–3 minute bedtime app for kids that turns itself off"}</script>
 <meta name="twitter:card" content="summary_large_image">
@@ -146,6 +146,7 @@ body.night .langsel{background:rgba(0,0,0,.6);color:#c88a50;border-color:rgba(25
 html[lang="hi"] body{line-height:1.72;letter-spacing:0}
 html[lang="hi"] em,html[lang="hi"] i{font-style:normal}
 html[lang="zh-Hans"] body{line-height:1.65}
+.ppBadge{text-align:center;margin:12px 0 0}.ppBadge img{max-width:100%;height:auto}
 </style>
 <script>
 (function(){
@@ -222,6 +223,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
     <p class="pnote" id="langNote" hidden><span id="langNoteT"></span> <a class="inLink" href="confidentialitate.html#contact" data-t="langNoteLink"></a></p>
   </details>
   <div class="foot"><select id="langSel" class="langsel" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="es">Español (beta)</option><option value="pt">Português · Brasil (beta)</option><option value="zh">中文 · 简体 (beta)</option><option value="hi">हिन्दी (beta)</option><option value="fr">Français (beta)</option><option value="de">Deutsch (beta)</option></select><button type="button" id="shareFoot" data-t="shareBtn"></button><a id="aboutLink" href="despre.html" data-t="about"></a><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
+  <p class="ppBadge" id="ppBadge" hidden><a href="https://peerpush.com/p/glimmer" target="_blank" rel="noopener"><img src="media/peerpush-badge.png" alt="Glimmer on PeerPush" width="184" height="52" loading="lazy"></a></p>
   <p class="pnote" id="shareMsg" aria-live="polite" hidden></p>
 </section>
 
@@ -624,6 +626,7 @@ function render(){
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
   $('langSel').value=L;$('mf').href=L==='ro'?'manifest.webmanifest':`manifest.${L}.webmanifest`;
   if($('aboutLink'))$('aboutLink').href=L==='ro'?'despre.html':'about.html';
+  if($('ppBadge'))$('ppBadge').hidden=L!=='en';
   if($('suggestLink'))$('suggestLink').href=L==='ro'?'despre.html#scrie':'about.html#write';
   $('langNoteT').textContent=t('langNote');$('langNote').hidden=!t('langNote');
   if(S.phase==='idle')$('sub').textContent=t('idle');

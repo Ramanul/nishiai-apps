@@ -141,7 +141,7 @@ check('search engines get a sitemap with every language, and the workflow publis
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.equal(key.length, 1, 'one IndexNow key file');
   assert.equal(fs.readFileSync(path.join(ROOT, key[0]), 'utf8'), key[0].slice(0, 32));
-  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'og.png', 'og-ro.png', 'og-en.png', key[0]]) {
+  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'og.png', 'og-ro.png', 'og-en.png', 'og-ro-v2.png', 'og-en-v2.png', key[0]]) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), `missing ${f}`);
     assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
   }

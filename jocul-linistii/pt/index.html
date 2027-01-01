@@ -146,6 +146,7 @@ body.night .langsel{background:rgba(0,0,0,.6);color:#c88a50;border-color:rgba(25
 html[lang="hi"] body{line-height:1.72;letter-spacing:0}
 html[lang="hi"] em,html[lang="hi"] i{font-style:normal}
 html[lang="zh-Hans"] body{line-height:1.65}
+.ppBadge{text-align:center;margin:12px 0 0}.ppBadge img{max-width:100%;height:auto}
 </style>
 <script>
 (function(){
@@ -222,6 +223,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
     <p class="pnote" id="langNote" hidden><span id="langNoteT"></span> <a class="inLink" href="confidentialitate.html#contact" data-t="langNoteLink"></a></p>
   </details>
   <div class="foot"><select id="langSel" class="langsel" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="es">Español (beta)</option><option value="pt">Português · Brasil (beta)</option><option value="zh">中文 · 简体 (beta)</option><option value="hi">हिन्दी (beta)</option><option value="fr">Français (beta)</option><option value="de">Deutsch (beta)</option></select><button type="button" id="shareFoot" data-t="shareBtn"></button><a id="aboutLink" href="despre.html" data-t="about"></a><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
+  <p class="ppBadge" id="ppBadge" hidden><a href="https://peerpush.com/p/glimmer" target="_blank" rel="noopener"><img src="media/peerpush-badge.png" alt="Glimmer on PeerPush" width="184" height="52" loading="lazy"></a></p>
   <p class="pnote" id="shareMsg" aria-live="polite" hidden></p>
 </section>
 
@@ -624,6 +626,7 @@ function render(){
   for(const el of document.querySelectorAll('[data-a]'))el.setAttribute('aria-label',t(el.dataset.a));
   $('langSel').value=L;$('mf').href=L==='ro'?'manifest.webmanifest':`manifest.${L}.webmanifest`;
   if($('aboutLink'))$('aboutLink').href=L==='ro'?'despre.html':'about.html';
+  if($('ppBadge'))$('ppBadge').hidden=L!=='en';
   if($('suggestLink'))$('suggestLink').href=L==='ro'?'despre.html#scrie':'about.html#write';
   $('langNoteT').textContent=t('langNote');$('langNote').hidden=!t('langNote');
   if(S.phase==='idle')$('sub').textContent=t('idle');
