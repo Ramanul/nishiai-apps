@@ -101,7 +101,7 @@
     "betaNote": "Beta-Version: kostenlos für alle, und das bleibt so. Es hilft uns sehr, wenn du uns sagst, wie es war.",
     "opH": "Wie war es? Sag es uns in 20 Sekunden",
     "opQ1": "Welche Note gibst du? (1 = schlecht, 5 = sehr gut)",
-    "opQ2": "An wie vielen Abenden habt ihr es genutzt?",
+    "opQ2": "An wie vielen Abenden hast du sie genutzt?",
     "opE1": "Ein Abend",
     "opE2": "2–3 Abende",
     "opE4": "4 oder mehr",
@@ -112,14 +112,14 @@
     "opUnclear": "Unklar, was zu tun ist",
     "opLong": "Es dauerte zu lange",
     "opOther": "Etwas anderes",
-    "opQ5": "Was hat euch gefallen, was würdet ihr ändern? (optional)",
+    "opQ5": "Was hat dir gefallen, was würdest du ändern? (optional)",
     "opPub": "Ihr dürft diesen Kommentar ohne Namen veröffentlichen.",
     "opPriv": "Nur die Note ist Pflicht. Bitte schreib keinen Namen, kein Alter und nichts zur Gesundheit deines Kindes. Mit „Senden“ stimmst du zu, dass wir deine Antwort nutzen, um die App zu verbessern.",
     "opNeed": "Bitte wähle zuerst eine Note von 1 bis 5.",
     "opThanks": "Danke! Das hilft uns sehr.",
     "opCode": "Code der Antwort:",
     "opRate": "Zu viele Sendungen. Bitte warte eine Minute und versuche es erneut.",
-    "free": "Alles ist kostenlos: alle 24 Sternbilder und 8 schlafenden Tiere. Das bleibt so. In Zukunft nehmen wir vielleicht Spenden an, immer freiwillig."
+    "free": "Alles ist kostenlos: alle 24 Sternbilder und 8 schlafende Tiere. Das bleibt so. In Zukunft nehmen wir vielleicht Spenden an, immer freiwillig."
   },
   "names": {
     "Ari": "Widder",
