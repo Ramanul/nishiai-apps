@@ -577,6 +577,69 @@ def watch_page(code):
 
 SHOWCASE_PAGES += [watch_page(code) for code in VIDEOS]
 
+# One page per story (RO and EN) plus an index, so that each story can be found by a search.
+import unicodedata
+
+stories = json.loads((here / "stories.json").read_text(encoding="utf-8"))
+skies = json.loads((here / "constellations.json").read_text(encoding="utf-8")) + json.loads((here / "animals.json").read_text(encoding="utf-8"))
+STORY_UI = {
+    "ro": {"dir": "povesti", "app": "ro/", "brand": "Luminița", "index": "Povești de seară", "all": "Toate poveștile",
+           "sky": "Povești despre constelații", "animals": "Povești cu animale", "fact": "Știați că", "prev": "Povestea dinainte", "next": "Povestea următoare",
+           "open": "Deschide Luminița", "draw": "Desenul format din stele: ", "read": "Citiți-o împreună, încet. În aplicația Luminița vine după un minut sau trei de liniște, apoi ecranul se stinge.",
+           "lead": "Povești scurte de citit seara, câte una pe pagină: despre constelații adevărate și despre animale. Gratuit, fără reclame, fără cont."},
+    "en": {"dir": "stories", "app": "en/", "brand": "Glimmer", "index": "Bedtime stories", "all": "All stories",
+           "sky": "Constellation stories", "animals": "Animal stories", "fact": "Did you know", "prev": "Previous story", "next": "Next story",
+           "open": "Open Glimmer", "draw": "The picture made of stars: ", "read": "Read it together, slowly. In the Glimmer app it follows one to three quiet minutes, then the screen goes dark.",
+           "lead": "Short stories to read at bedtime, one per page: about real constellations and about animals. Free, no ads, no account."},
+}
+
+
+def slug(name):
+    flat = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", flat).strip("-")
+
+
+def sky_svg(c, label):
+    pad, k = 24, 300 / max(c["w"], c["h"])
+    pt = [(round(pad + x * k, 1), round(pad + y * k, 1)) for x, y in c["p"]]
+    lines = "".join(f'<line x1="{pt[a][0]}" y1="{pt[a][1]}" x2="{pt[b][0]}" y2="{pt[b][1]}"/>' for a, b in c.get("e", []))
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="4"/>' for x, y in pt)
+    return (f'<svg viewBox="0 0 {round(c["w"] * k + 2 * pad)} {round(c["h"] * k + 2 * pad)}" role="img" aria-label="{esc(label)}" '
+            'style="display:block;width:100%;max-width:340px;margin:22px auto">'
+            f'<g stroke="#b98544" stroke-width="1.5">{lines}</g><g fill="#ffd9a0">{dots}</g></svg>')
+
+
+STORY_PAGES = []
+for code, ui in STORY_UI.items():
+    other = STORY_UI["en" if code == "ro" else "ro"]
+    base = next(p for p in SHOWCASE_PAGES if p["lang"] == code)
+    slugs = [slug(c[code]) for c in skies]
+    assert len(set(slugs)) == len(slugs), slugs
+    common = {**base, "alt_label": "English" if code == "ro" else "Română", "head": ""}
+    for i, c in enumerate(skies):
+        name, st = c[code], stories[c["id"]][code]
+        prev, nxt = (i - 1) % len(skies), (i + 1) % len(skies)
+        body = (f'<nav class="top"><a class="brand" href="{ui["app"]}">{ui["brand"]}</a> <a href="{ui["dir"]}/">{ui["all"]}</a></nav>'
+                f'<h1>{esc(name)}</h1>{sky_svg(c, ui["draw"] + name)}<p>{esc(st["t"])}</p>'
+                f'<h2>{ui["fact"]}</h2><p>{esc(st["f"])}</p><p>{ui["read"]}</p>'
+                f'<div class="cta-row"><a class="btn btn-primary" href="{ui["app"]}">{ui["open"]}</a></div>'
+                f'<p><a href="{ui["dir"]}/{slugs[prev]}">← {ui["prev"]}: {esc(skies[prev][code])}</a></p>'
+                f'<p><a href="{ui["dir"]}/{slugs[nxt]}">{ui["next"]}: {esc(skies[nxt][code])} →</a></p>')
+        pair = (f'povesti/{slug(c["ro"])}', f'stories/{slug(c["en"])}')
+        STORY_PAGES.append({**common, "file": f'{ui["dir"]}/{slugs[i]}.html', "canonical": f'{ui["dir"]}/{slugs[i]}', "pair": pair,
+                            "title": f'{name} · {ui["index"]} · {ui["brand"]}', "desc": st["t"].split(". ")[0].rstrip(".") + ".",
+                            "body": body, "alt_page": pair[1 if code == "ro" else 0]})
+    lists = "".join(
+        f'<h2>{ui["animals" if animal else "sky"]}</h2><ul>'
+        + "".join(f'<li><a href="{ui["dir"]}/{slugs[i]}">{esc(c[code])}</a></li>' for i, c in enumerate(skies) if bool(c.get("a")) is animal)
+        + "</ul>"
+        for animal in (False, True))
+    STORY_PAGES.append({**common, "file": f'{ui["dir"]}/index.html', "canonical": f'{ui["dir"]}/', "pair": ("povesti/", "stories/"),
+                        "title": f'{ui["index"]} · {ui["brand"]}', "desc": ui["lead"],
+                        "body": f'<nav class="top"><a class="brand" href="{ui["app"]}">{ui["brand"]}</a></nav><h1>{ui["index"]}</h1><p>{ui["lead"]}</p>{lists}',
+                        "alt_page": other["dir"] + "/"})
+SHOWCASE_PAGES += STORY_PAGES
+
 for sp in SHOWCASE_PAGES:
     html_out = (
         despre_tpl
@@ -597,15 +660,20 @@ for sp in SHOWCASE_PAGES:
         .replace("__APP_URL__", sp["app_url"])
         .replace("__FOOTER_OPEN__", esc(sp["footer_open"]))
         .replace("__ALT_PAGE__", sp["alt_page"])
+        .replace("__STORIES_HREF__", STORY_UI[sp["lang"]]["dir"] + "/")
+        .replace("__STORIES_LABEL__", STORY_UI[sp["lang"]]["index"])
         .replace("__ALT_LABEL__", esc(sp["alt_label"]))
         .replace("__PRIVACY_LABEL__", esc(sp["privacy_label"]))
         .replace("__TERMS_LABEL__", esc(sp["terms_label"]))
     )
     assert not re.search(r"__[A-Z_]+__", html_out), f"Unreplaced placeholder in {sp['file']}"
+    if "/" in sp["file"]:  # pages in a folder keep the same relative links as the ones at the root
+        html_out = html_out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
     p = here.parent / sp["file"]
+    p.parent.mkdir(exist_ok=True)
     p.write_text(html_out, encoding="utf-8")
     built_html_files.append(p)
-print("showcase: " + ", ".join(sp["file"] for sp in SHOWCASE_PAGES))
+print(f"showcase: {len(SHOWCASE_PAGES)} pages, {len(STORY_PAGES)} of them for stories")
 
 # Sitemap: main app URLs + canonical /despre and /about + the two watch pages with their video data
 urls = [SITE] + [f"{SITE}{k}/" for k in landing]
@@ -629,11 +697,12 @@ watch_urls = "".join(
     + f"<url><loc>{SITE}despre</loc>{about_alt}</url>\n"
     + f"<url><loc>{SITE}about</loc>{about_alt}</url>\n"
     + watch_urls
+    + "".join(f"<url><loc>{SITE}{p['canonical']}</loc></url>\n" for p in STORY_PAGES)
     + "</urlset>\n",
     encoding="utf-8",
 )
 (here.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-print(f"sitemap.xml: {len(urls) + 2 + len(VIDEOS)} adrese")
+print(f"sitemap.xml: {len(urls) + 2 + len(VIDEOS) + len(STORY_PAGES)} adrese")
 
 # Forbidden-term build gate across all built HTML/XML outputs
 for fp in [*built_html_files, here.parent / "sitemap.xml"]:
