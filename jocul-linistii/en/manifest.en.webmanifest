@@ -1,0 +1,38 @@
+{
+  "name": "Glimmer Falls Asleep",
+  "short_name": "Glimmer",
+  "description": "Quiet makes the light drift home, lights up a real constellation with a short story, then fades to pure black — no “play again”. Free, no ads, no account, offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2e",
+  "theme_color": "#120a2e",
+  "lang": "en",
+  "categories": [
+    "kids",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
