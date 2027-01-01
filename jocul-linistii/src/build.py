@@ -511,15 +511,15 @@ WATCH_TPL = """
   </nav>
   <header class="hero watch">
     <h1>{h1}</h1>
-    <figure class="demo-wrap">
-      <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="{thumb}" aria-label="{h1}">
-        <source src="{src}" type="video/mp4">
-        {fallback} <a href="{src}">MP4</a>
-      </video>
-    </figure>
-    <p class="lead" style="margin-top:18px">{desc}</p>
-    <div class="cta-row"><a class="btn btn-primary" href="{app}">{open}</a></div>
   </header>
+  <figure class="demo-wrap">
+    <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="{thumb}" aria-label="{h1}">
+      <source src="{src}" type="video/mp4">
+      {fallback} <a href="{src}">{download}</a>.
+    </video>
+  </figure>
+  <p class="watch-desc">{desc}</p>
+  <div class="cta-row"><a class="btn btn-primary" href="{app}">{open}</a></div>
   <section id="moments">
     <h2>{see}</h2>
     <ol class="steps-list">{moments}</ol>
@@ -531,7 +531,7 @@ VIDEOS = {
         "alt": "watch.html", "alt_label": "English", "src": "media/luminita-orion-lateral-ro.mp4", "thumb": "media/clip-luminita-ro.jpg",
         "duration": 76, "name": "Clip: cum arată o seară cu Luminița", "h1": "Cum arată o seară cu Luminița",
         "desc": "Un minut și un sfert din aplicația de seară Luminița, la viteza ei reală și fără sunet: o luminiță aprinde pe rând stelele din Orion, apoi intră în casă.",
-        "fallback": "Browserul tău nu poate reda clipul.", "open": "Deschide Luminița", "see": "Ce vezi în clip",
+        "fallback": "Browserul tău nu poate reda clipul.", "download": "Descarcă-l (MP4, 1,3 MB)", "open": "Deschide Luminița", "see": "Ce vezi în clip",
         "moments": ("<b>Începutul.</b> Luminița pornește de sus și aprinde primele stele. Se mișcă doar cât e liniște.",
                     "<b>Mai târziu.</b> Orion prinde contur. Dacă se aude ceva, luminița așteaptă și nu se pierde nimic.",
                     "<b>Finalul.</b> Constelația e întreagă, iar luminița coboară în casă. Urmează povestea pe care o citești tu."),
@@ -541,7 +541,7 @@ VIDEOS = {
         "alt": "clip.html", "alt_label": "Română", "src": "media/glimmer-orion-side-en.mp4", "thumb": "media/clip-glimmer-en.jpg",
         "duration": 76, "name": "Video: what an evening with Glimmer looks like", "h1": "What an evening with Glimmer looks like",
         "desc": "A minute and a quarter of the Glimmer bedtime app, at its real speed and with no sound: a small light wakes the stars of Orion one by one, then goes into the house.",
-        "fallback": "Your browser cannot play this video.", "open": "Open Glimmer", "see": "What you see in the video",
+        "fallback": "Your browser cannot play this video.", "download": "Download it (MP4, 1.3 MB)", "open": "Open Glimmer", "see": "What you see in the video",
         "moments": ("<b>The start.</b> The light sets off from the top and wakes the first stars. It moves only while it is quiet.",
                     "<b>Later on.</b> Orion takes shape. If there is a noise, the light waits and nothing is lost.",
                     "<b>The end.</b> The constellation is complete and the light drifts into the house. Next comes the story you read aloud."),
@@ -558,7 +558,7 @@ def watch_page(code):
         "thumbnailUrl": [SITE + v["thumb"]], "uploadDate": VIDEO_DATE, "duration": f"PT{v['duration'] // 60}M{v['duration'] % 60}S",
         "contentUrl": SITE + v["src"], "url": SITE + v["canonical"], "inLanguage": code, "isFamilyFriendly": True,
     }
-    body = WATCH_TPL.format(**{k: v[k] for k in ("app", "brand", "about", "about_label", "alt", "alt_label", "h1", "src", "thumb", "desc", "fallback", "open", "see")},
+    body = WATCH_TPL.format(**{k: esc(v[k]) for k in ("app", "brand", "about", "about_label", "alt", "alt_label", "h1", "src", "thumb", "desc", "fallback", "download", "open", "see")},
                             moments="".join(f"<li>{m}</li>" for m in v["moments"]))
     head = (
         f'<meta property="og:video" content="{SITE}{v["src"]}">\n<meta property="og:video:type" content="video/mp4">\n'

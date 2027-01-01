@@ -43,6 +43,7 @@ nav.top .links{display:flex;gap:14px;flex-wrap:wrap}
 header.hero{padding:36px 0 28px}
 header.hero h1{margin:0 0 12px;font-size:clamp(2rem,4.5vw,3rem);line-height:1.12;color:var(--amber2)}
 header.hero.watch{padding:20px 0 0}
+.watch-desc{margin:18px 0 20px;max-width:680px;font-size:1.12rem;color:var(--soft)}
 header.hero.watch h1{font-size:clamp(1.5rem,3.6vw,2.2rem)}
 header.hero p.lead{margin:0 0 20px;max-width:680px;font-size:1.12rem;color:var(--soft)}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -104,15 +105,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   </nav>
   <header class="hero watch">
     <h1>What an evening with Glimmer looks like</h1>
-    <figure class="demo-wrap">
-      <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/clip-glimmer-en.jpg" aria-label="What an evening with Glimmer looks like">
-        <source src="media/glimmer-orion-side-en.mp4" type="video/mp4">
-        Your browser cannot play this video. <a href="media/glimmer-orion-side-en.mp4">MP4</a>
-      </video>
-    </figure>
-    <p class="lead" style="margin-top:18px">A minute and a quarter of the Glimmer bedtime app, at its real speed and with no sound: a small light wakes the stars of Orion one by one, then goes into the house.</p>
-    <div class="cta-row"><a class="btn btn-primary" href="en/">Open Glimmer</a></div>
   </header>
+  <figure class="demo-wrap">
+    <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/clip-glimmer-en.jpg" aria-label="What an evening with Glimmer looks like">
+      <source src="media/glimmer-orion-side-en.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="media/glimmer-orion-side-en.mp4">Download it (MP4, 1.3 MB)</a>.
+    </video>
+  </figure>
+  <p class="watch-desc">A minute and a quarter of the Glimmer bedtime app, at its real speed and with no sound: a small light wakes the stars of Orion one by one, then goes into the house.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="en/">Open Glimmer</a></div>
   <section id="moments">
     <h2>What you see in the video</h2>
     <ol class="steps-list"><li><b>The start.</b> The light sets off from the top and wakes the first stars. It moves only while it is quiet.</li><li><b>Later on.</b> Orion takes shape. If there is a noise, the light waits and nothing is lost.</li><li><b>The end.</b> The constellation is complete and the light drifts into the house. Next comes the story you read aloud.</li></ol>

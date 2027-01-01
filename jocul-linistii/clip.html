@@ -43,6 +43,7 @@ nav.top .links{display:flex;gap:14px;flex-wrap:wrap}
 header.hero{padding:36px 0 28px}
 header.hero h1{margin:0 0 12px;font-size:clamp(2rem,4.5vw,3rem);line-height:1.12;color:var(--amber2)}
 header.hero.watch{padding:20px 0 0}
+.watch-desc{margin:18px 0 20px;max-width:680px;font-size:1.12rem;color:var(--soft)}
 header.hero.watch h1{font-size:clamp(1.5rem,3.6vw,2.2rem)}
 header.hero p.lead{margin:0 0 20px;max-width:680px;font-size:1.12rem;color:var(--soft)}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -104,15 +105,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   </nav>
   <header class="hero watch">
     <h1>Cum arată o seară cu Luminița</h1>
-    <figure class="demo-wrap">
-      <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/clip-luminita-ro.jpg" aria-label="Cum arată o seară cu Luminița">
-        <source src="media/luminita-orion-lateral-ro.mp4" type="video/mp4">
-        Browserul tău nu poate reda clipul. <a href="media/luminita-orion-lateral-ro.mp4">MP4</a>
-      </video>
-    </figure>
-    <p class="lead" style="margin-top:18px">Un minut și un sfert din aplicația de seară Luminița, la viteza ei reală și fără sunet: o luminiță aprinde pe rând stelele din Orion, apoi intră în casă.</p>
-    <div class="cta-row"><a class="btn btn-primary" href="ro/">Deschide Luminița</a></div>
   </header>
+  <figure class="demo-wrap">
+    <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="media/clip-luminita-ro.jpg" aria-label="Cum arată o seară cu Luminița">
+      <source src="media/luminita-orion-lateral-ro.mp4" type="video/mp4">
+      Browserul tău nu poate reda clipul. <a href="media/luminita-orion-lateral-ro.mp4">Descarcă-l (MP4, 1,3 MB)</a>.
+    </video>
+  </figure>
+  <p class="watch-desc">Un minut și un sfert din aplicația de seară Luminița, la viteza ei reală și fără sunet: o luminiță aprinde pe rând stelele din Orion, apoi intră în casă.</p>
+  <div class="cta-row"><a class="btn btn-primary" href="ro/">Deschide Luminița</a></div>
   <section id="moments">
     <h2>Ce vezi în clip</h2>
     <ol class="steps-list"><li><b>Începutul.</b> Luminița pornește de sus și aprinde primele stele. Se mișcă doar cât e liniște.</li><li><b>Mai târziu.</b> Orion prinde contur. Dacă se aude ceva, luminița așteaptă și nu se pierde nimic.</li><li><b>Finalul.</b> Constelația e întreagă, iar luminița coboară în casă. Urmează povestea pe care o citești tu.</li></ol>
