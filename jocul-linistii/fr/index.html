@@ -298,7 +298,7 @@ T.ro.langNote = T.ro.langNoteLink = '';
 const $ = id => document.getElementById(id);
 const st = k => {try{return localStorage.getItem(k);}catch(e){return null;}};
 const sv = (k,v) => {try{localStorage.setItem(k,v);}catch(e){}};
-const normLang = x => {const p=String(x||'').toLowerCase().split(/[-_]/)[0];return T[p]?p:'';};
+const normLang = x => {const p=String(x||'').toLowerCase().split(/[-_]/)[0];return ['ro','en',...EXTRA_LANGS].find(l=>l===p)||'';};  // întoarce valoarea din lista fixă, nu textul primit
 let L = window.__jlInitLang || normLang(st('jl-lang')) || normLang(navigator.language) || 'en';
 if (!T[L]) L = 'en';
 const t = k => T[L][k] !== undefined ? T[L][k] : T.en[k];
@@ -662,7 +662,7 @@ async function fetchWithTimeout(url,opts,ms=7000){
   try{return await fetch(url,ac?{...opts,signal:ac.signal}:opts);}
   finally{if(tid)clearTimeout(tid);}
 }
-/* Beta deschisă: oricine folosește aplicația poate lăsa o părere. Nimic nu se deschide singur și nimic nu pleacă fără „Trimite”. */
+/* Beta deschisă: oricine folosește aplicația poate lăsa o părere. Nimic nu se deschide singur (doar la atingere sau din linkul #parere) și nimic nu pleacă fără „Trimite”. */
 try{for(const k of ['jl-tester','jl-code','jl-unlocked','jl-dev','jl-fbq','jl-fb-last','jl-fb-first','jl-fb-final'])localStorage.removeItem(k);}catch(e){}
 const OP_GROUPS={opRating:'rating',opEvenings:'evenings',opObstacle:'obstacle',opRecommend:'recommend'};
 let opA={},opBusy=false;
