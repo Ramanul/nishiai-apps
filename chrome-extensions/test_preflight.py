@@ -3,7 +3,7 @@
 Mechanically re-checks the environment lessons from docs/LECTII-TESTARE.md.
 Protocol: whenever a lesson becomes mechanically checkable, add it here.
 
-v4 (2026-10-07, Arena P1/P2 round): 
+v4 (2026-10-07, Arena P1/P2 round):
 - probe classification split into classify_probe() with unit tests
   (tests/test_preflight_unit.py) — regression guard against false green;
 - occupied ports report the owning PID (and process name, best effort);

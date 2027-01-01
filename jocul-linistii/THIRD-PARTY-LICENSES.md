@@ -9,15 +9,15 @@ Third-party components below retain their own licenses and are **NOT relicensed 
 
 ## Nunito Font (`fonts/nunito-*.woff2`)
 
-**Copyright:** 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)  
+**Copyright:** 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 **License:** SIL Open Font License, Version 1.1 (full text in `./fonts/OFL-Nunito.txt`)
 
 ---
 
 ## d3-celestial (`src/constellations.json` projected line coordinates)
 
-**Source:** https://github.com/ofrohn/d3-celestial  
-**Copyright:** 2015, Olaf Frohn  
+**Source:** https://github.com/ofrohn/d3-celestial
+**Copyright:** 2015, Olaf Frohn
 **License:** BSD-3-Clause License
 
 ```
@@ -39,5 +39,5 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ## AI-Generated Derived Assets (Disclosure)
 
-**Files:** `src/animals.json` (star-outline coordinates)  
+**Files:** `src/animals.json` (star-outline coordinates)
 Generated from Gemini image silhouettes and simplified automatically with OpenCV contour tracing (30 November 2026); not claimed as third-party copyrighted artwork.
