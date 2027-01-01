@@ -198,6 +198,12 @@ for code, d in landing.items():
     if code != "ro":  # româna rămâne în manifest.webmanifest, cel al aplicațiilor deja instalate
         man = {**base_manifest, "name": d["name"], "short_name": d["short"], "description": d["desc"], "lang": tag}
         (here.parent / f"manifest.{code}.webmanifest").write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+# Some install checkers ignore <base> and look for the manifest next to the page (/en/manifest.en.webmanifest).
+for code in landing:
+    name = "manifest.webmanifest" if code == "ro" else f"manifest.{code}.webmanifest"
+    man = json.loads((here.parent / name).read_text(encoding="utf-8"))
+    man["icons"] = [{**i, "src": "../" + i["src"]} for i in man["icons"]]
+    (here.parent / code / name).write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"{len(landing)} pagini de limbă, {len(landing) - 1} manifeste")
 
 # Static daytime showcase pages (despre.html RO & about.html EN) — zero trackers, zero external requests

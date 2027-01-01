@@ -1,0 +1,38 @@
+{
+  "name": "नन्ही रोशनी सो रही है",
+  "short_name": "नन्ही रोशनी",
+  "description": "शांति से एक असली तारामंडल जगमगाता है और छोटी कहानी के बाद स्क्रीन पूरी काली हो जाती है — बिना 'दोबारा चलाएँ' बटन के। मुफ़्त, बिना विज्ञापन, बिना अकाउंट, ऑफ़लाइन।",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2e",
+  "theme_color": "#120a2e",
+  "lang": "hi",
+  "categories": [
+    "kids",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
