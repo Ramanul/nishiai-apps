@@ -98,8 +98,8 @@ tag_of = lambda code: ui_extra[code]["meta"]["htmlLang"] if code in ui_extra els
 ALTERNATES = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{k}/">\n' for k in landing) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
 
 OG_MAP = {
-    "ro": ("og-ro.png", "Luminița — constelația Orion și o fereastră luminată cald pe fond negru pur #000"),
-    "en": ("og-en.png", "Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"),
+    "ro": ("og-ro-v2.png", "Luminița adoarme — o casă cu fereastra aprinsă sub un cer de seară cu constelație"),
+    "en": ("og-en-v2.png", "Glimmer falls asleep — a house with a lit window under an evening sky with a constellation"),
 }
 OG_DEFAULT = ("og.png", "Luminița / Glimmer — warm amber constellation and lit bedroom window on pure #000 black")
 
@@ -470,7 +470,7 @@ SHOWCASE_PAGES = [
         "lang": "ro",
         "title": "Despre Luminița – aplicația de seară care se stinge singură",
         "desc": "Cum funcționează Luminița (4 etape), ce NU face, dovada de confidențialitate verificabilă, cercetarea care a ghidat designul și fișa pentru părinți și educatori.",
-        "og": "og-ro.png",
+        "og": "og-ro-v2.png",
         "og_alt": OG_MAP["ro"][1],
         "body": RO_BODY,
         "footer_brand": "Luminița adoarme · gratuită, cod MIT",
@@ -487,7 +487,7 @@ SHOWCASE_PAGES = [
         "lang": "en",
         "title": "About Glimmer – the bedtime app that turns itself off",
         "desc": "How Glimmer works (4 stages), what it will NOT do, verifiable privacy checks, research that informed the design, and fact sheet for parents and educators.",
-        "og": "og-en.png",
+        "og": "og-en-v2.png",
         "og_alt": OG_MAP["en"][1],
         "body": EN_BODY,
         "footer_brand": "Glimmer Falls Asleep · free, MIT license",
