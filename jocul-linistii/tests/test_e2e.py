@@ -660,6 +660,22 @@ async def part_9_presentation(b, dev):
         check(resp and resp.status == 200 and h1 == expected_h1, f"{fn}: HTTP 200 și H1 corect ({h1})")
         check(not broken_imgs and not pg.errs and not pg.ext, f"{fn}: toate imaginile se încarcă, fără erori/cereri externe ({broken_imgs} {pg.errs[:2]} {pg.ext[:2]})")
         await ctx.close()
+    # Watch pages: the clip is the main content, it really plays, and the page, its data and the sitemap name the same files
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for fn, clip, thumb in (("clip.html", "luminita-orion-lateral-ro.mp4", "clip-luminita-ro.jpg"), ("watch.html", "glimmer-orion-side-en.mp4", "clip-glimmer-en.jpg")):
+        ctx, pg = await new_page(b, dev, block_mic=True)
+        await pg.goto(f"http://localhost:{PORT}/{fn}")
+        await pg.wait_for_function("document.querySelector('video').readyState>=1", timeout=8000)
+        v = await pg.evaluate("(()=>{const v=document.querySelector('video'),r=v.getBoundingClientRect();return {n:document.querySelectorAll('video').length,d:v.duration,bottom:r.bottom,w:r.width/innerWidth,h:innerHeight,poster:v.poster}})()")
+        ld = json.loads(await pg.text_content('script[type="application/ld+json"]'))
+        site, url = "https://luminita.publimag.ro/", "https://luminita.publimag.ro/" + fn[:-5]
+        check(v["n"] == 1 and v["bottom"] <= v["h"] and v["w"] > .85, f"{fn}: un singur clip, mare și vizibil fără derulare ({v})")
+        check(ld["@type"] == "VideoObject" and ld["contentUrl"] == f"{site}media/{clip}" and ld["thumbnailUrl"] == [f"{site}media/{thumb}"] and v["poster"].endswith(thumb)
+              and ld["duration"] == f"PT{int(v['d']) // 60}M{int(v['d']) % 60}S" and ld["url"] == url and await pg.get_attribute('link[rel="canonical"]', "href") == url,
+              f"{fn}: datele pentru Google se potrivesc cu clipul de pe pagină")
+        check(f"<loc>{url}</loc>" in sitemap and f"<video:content_loc>{site}media/{clip}<" in sitemap and (ROOT / "media" / thumb).is_file(), f"{fn}: pagina și clipul sunt în sitemap")
+        check(not pg.errs and not pg.ext, f"{fn}: fără erori sau cereri externe ({pg.errs[:2]} {pg.ext[:2]})")
+        await ctx.close()
 
 PARTS = {name[5:]: fn for name, fn in sorted(globals().items()) if name.startswith("part_")}
 

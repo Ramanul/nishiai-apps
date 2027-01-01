@@ -1,4 +1,4 @@
-"""Construiește index.html, lang/*.json, <limbă>/index.html, despre.html, about.html, manifest.*.webmanifest, sitemap.xml, robots.txt și sw.js din surse (fără dependențe)."""
+"""Construiește index.html, lang/*.json, <limbă>/index.html, despre.html, about.html, clip.html, watch.html, manifest.*.webmanifest, sitemap.xml, robots.txt și sw.js din surse (fără dependențe)."""
 import hashlib, html, json, pathlib, re, sys
 
 sys.stdout.reconfigure(encoding="utf-8")  # a Windows console set to cp1252 cannot print "ț" and stopped the build half way
@@ -230,7 +230,7 @@ RO_BODY = """
         <source src="media/luminita-orion-lateral-ro.mp4" type="video/mp4">
         Browserul tău nu poate reda clipul video. <a href="media/luminita-orion-lateral-ro.mp4">Descarcă demo-ul MP4 (1,3 MB)</a>.
       </video>
-      <figcaption class="demo-cap">Un minut și un sfert, la viteza reală, fără sunet.</figcaption>
+      <figcaption class="demo-cap">Un minut și un sfert, la viteza reală, fără sunet. <a href="clip.html" style="color:inherit">Pagina clipului</a></figcaption>
     </figure>
   </section>
 
@@ -360,7 +360,7 @@ EN_BODY = """
         <source src="media/glimmer-orion-side-en.mp4" type="video/mp4">
         Your browser cannot play this video. <a href="media/glimmer-orion-side-en.mp4">Download the MP4 demo (1.3 MB)</a>.
       </video>
-      <figcaption class="demo-cap">A minute and a quarter, at real speed, no sound.</figcaption>
+      <figcaption class="demo-cap">A minute and a quarter, at real speed, no sound. <a href="watch.html" style="color:inherit">Video page</a></figcaption>
     </figure>
   </section>
 
@@ -500,6 +500,77 @@ SHOWCASE_PAGES = [
     },
 ]
 
+# Watch pages: Google indexes a video only when the page exists mainly to show it, so each clip has a page of its own.
+WATCH_TPL = """
+  <nav class="top">
+    <a class="brand" href="{app}">{brand}</a>
+    <div class="links">
+      <a href="{about}">{about_label}</a>
+      <a href="{alt}">{alt_label}</a>
+    </div>
+  </nav>
+  <header class="hero watch">
+    <h1>{h1}</h1>
+    <figure class="demo-wrap">
+      <video class="demo-video" controls playsinline preload="metadata" width="1280" height="720" poster="{thumb}" aria-label="{h1}">
+        <source src="{src}" type="video/mp4">
+        {fallback} <a href="{src}">MP4</a>
+      </video>
+    </figure>
+    <p class="lead" style="margin-top:18px">{desc}</p>
+    <div class="cta-row"><a class="btn btn-primary" href="{app}">{open}</a></div>
+  </header>
+  <section id="moments">
+    <h2>{see}</h2>
+    <ol class="steps-list">{moments}</ol>
+  </section>
+"""
+VIDEOS = {
+    "ro": {
+        "file": "clip.html", "canonical": "clip", "app": "ro/", "brand": "Luminița", "about": "despre.html", "about_label": "Despre",
+        "alt": "watch.html", "alt_label": "English", "src": "media/luminita-orion-lateral-ro.mp4", "thumb": "media/clip-luminita-ro.jpg",
+        "duration": 76, "name": "Clip: cum arată o seară cu Luminița", "h1": "Cum arată o seară cu Luminița",
+        "desc": "Un minut și un sfert din aplicația de seară Luminița, la viteza ei reală și fără sunet: o luminiță aprinde pe rând stelele din Orion, apoi intră în casă.",
+        "fallback": "Browserul tău nu poate reda clipul.", "open": "Deschide Luminița", "see": "Ce vezi în clip",
+        "moments": ("<b>Începutul.</b> Luminița pornește de sus și aprinde primele stele. Se mișcă doar cât e liniște.",
+                    "<b>Mai târziu.</b> Orion prinde contur. Dacă se aude ceva, luminița așteaptă și nu se pierde nimic.",
+                    "<b>Finalul.</b> Constelația e întreagă, iar luminița coboară în casă. Urmează povestea pe care o citești tu."),
+    },
+    "en": {
+        "file": "watch.html", "canonical": "watch", "app": "en/", "brand": "Glimmer", "about": "about.html", "about_label": "About",
+        "alt": "clip.html", "alt_label": "Română", "src": "media/glimmer-orion-side-en.mp4", "thumb": "media/clip-glimmer-en.jpg",
+        "duration": 76, "name": "Video: what an evening with Glimmer looks like", "h1": "What an evening with Glimmer looks like",
+        "desc": "A minute and a quarter of the Glimmer bedtime app, at its real speed and with no sound: a small light wakes the stars of Orion one by one, then goes into the house.",
+        "fallback": "Your browser cannot play this video.", "open": "Open Glimmer", "see": "What you see in the video",
+        "moments": ("<b>The start.</b> The light sets off from the top and wakes the first stars. It moves only while it is quiet.",
+                    "<b>Later on.</b> Orion takes shape. If there is a noise, the light waits and nothing is lost.",
+                    "<b>The end.</b> The constellation is complete and the light drifts into the house. Next comes the story you read aloud."),
+    },
+}
+VIDEO_DATE = "2026-12-31T05:30:00+02:00"  # when both clips first went online
+
+
+def watch_page(code):
+    v = VIDEOS[code]
+    base = next(p for p in SHOWCASE_PAGES if p["lang"] == code)
+    data = {
+        "@context": "https://schema.org", "@type": "VideoObject", "name": v["name"], "description": v["desc"],
+        "thumbnailUrl": [SITE + v["thumb"]], "uploadDate": VIDEO_DATE, "duration": f"PT{v['duration'] // 60}M{v['duration'] % 60}S",
+        "contentUrl": SITE + v["src"], "url": SITE + v["canonical"], "inLanguage": code, "isFamilyFriendly": True,
+    }
+    body = WATCH_TPL.format(**{k: v[k] for k in ("app", "brand", "about", "about_label", "alt", "alt_label", "h1", "src", "thumb", "desc", "fallback", "open", "see")},
+                            moments="".join(f"<li>{m}</li>" for m in v["moments"]))
+    head = (
+        f'<meta property="og:video" content="{SITE}{v["src"]}">\n<meta property="og:video:type" content="video/mp4">\n'
+        '<meta property="og:video:width" content="1280">\n<meta property="og:video:height" content="720">\n'
+        f'<script type="application/ld+json">{dump(data)}</script>\n'
+    )
+    return {**base, "file": v["file"], "canonical": v["canonical"], "title": v["name"], "desc": v["desc"], "og": v["thumb"], "og_alt": v["h1"],
+            "body": body, "alt_page": v["alt"], "alt_label": v["alt_label"], "pair": ("clip", "watch"), "og_type": "video.other", "og_size": (1280, 720), "head": head}
+
+
+SHOWCASE_PAGES += [watch_page(code) for code in VIDEOS]
+
 for sp in SHOWCASE_PAGES:
     html_out = (
         despre_tpl
@@ -509,6 +580,12 @@ for sp in SHOWCASE_PAGES:
         .replace("__URL__", SITE + sp["canonical"])
         .replace("__OG__", sp["og"])
         .replace("__OG_ALT__", esc(sp["og_alt"]))
+        .replace("__HREF_RO__", SITE + sp.get("pair", ("despre", "about"))[0])
+        .replace("__HREF_EN__", SITE + sp.get("pair", ("despre", "about"))[1])
+        .replace("__OG_TYPE__", sp.get("og_type", "website"))
+        .replace("__OG_W__", str(sp.get("og_size", (1200, 630))[0]))
+        .replace("__OG_H__", str(sp.get("og_size", (1200, 630))[1]))
+        .replace("__HEAD_EXTRA__", sp.get("head", ""))
         .replace("__BODY__", sp["body"].strip())
         .replace("__FOOTER_BRAND__", esc(sp["footer_brand"]))
         .replace("__APP_URL__", sp["app_url"])
@@ -522,9 +599,9 @@ for sp in SHOWCASE_PAGES:
     p = here.parent / sp["file"]
     p.write_text(html_out, encoding="utf-8")
     built_html_files.append(p)
-print(f"showcase: despre.html, about.html")
+print("showcase: " + ", ".join(sp["file"] for sp in SHOWCASE_PAGES))
 
-# Sitemap: main app URLs + canonical /despre and /about
+# Sitemap: main app URLs + canonical /despre and /about + the two watch pages with their video data
 urls = [SITE] + [f"{SITE}{k}/" for k in landing]
 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{k}/"/>' for k in landing) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
 about_alt = (
@@ -532,16 +609,25 @@ about_alt = (
     f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}about"/>'
     f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}about"/>'
 )
+watch_alt = about_alt.replace(f"{SITE}despre", f"{SITE}clip").replace(f"{SITE}about", f"{SITE}watch")
+watch_urls = "".join(
+    f"<url><loc>{SITE}{v['canonical']}</loc>{watch_alt}<video:video><video:thumbnail_loc>{SITE}{v['thumb']}</video:thumbnail_loc>"
+    f"<video:title>{esc(v['name'])}</video:title><video:description>{esc(v['desc'])}</video:description>"
+    f"<video:content_loc>{SITE}{v['src']}</video:content_loc><video:duration>{v['duration']}</video:duration>"
+    f"<video:publication_date>{VIDEO_DATE}</video:publication_date></video:video></url>\n"
+    for v in VIDEOS.values()
+)
 (here.parent / "sitemap.xml").write_text(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
     + "".join(f"<url><loc>{u}</loc>{alt}</url>\n" for u in urls)
     + f"<url><loc>{SITE}despre</loc>{about_alt}</url>\n"
     + f"<url><loc>{SITE}about</loc>{about_alt}</url>\n"
+    + watch_urls
     + "</urlset>\n",
     encoding="utf-8",
 )
 (here.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-print(f"sitemap.xml: {len(urls) + 2} adrese")
+print(f"sitemap.xml: {len(urls) + 2 + len(VIDEOS)} adrese")
 
 # Forbidden-term build gate across all built HTML/XML outputs
 for fp in [*built_html_files, here.parent / "sitemap.xml"]:
