@@ -1,6 +1,6 @@
 # Lansare și prezentare — Luminița adoarme / Glimmer Falls Asleep
 
-Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire (rebuilt 30.12.2026 după auditul Arena + Fable). **Produsul este 100% gratuit pentru totdeauna: fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale; fără plăți și fără donații.**
+Sursa unică de adevăr pentru poziționare, prezentare, Reddit și distribuire (rebuilt 30.12.2026 după auditul Arena + Fable). **Produsul este 100% gratuit pentru totdeauna: fără cookie-uri, fără cont, fără reclame; folosim doar statistici anonime agregate de vizitare (Cloudflare Web Analytics), fără date personale; fără plăți. Pe viitor pot apărea doar donații de bunăvoie, care nu deblochează nimic (hotărât de Alexandru, 01.01.2027).**
 
 ---
 

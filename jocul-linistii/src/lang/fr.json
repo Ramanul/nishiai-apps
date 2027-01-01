@@ -98,7 +98,7 @@
     "langFail": "Cette langue a besoin d’internet la première fois. Réessaie.",
     "about": "À propos",
     "suggestLink": "Envoyer une suggestion privée (pour les parents)",
-    "betaNote": "Version bêta : gratuite pour tous. Dis-nous comment c’était, ça nous aide beaucoup.",
+    "betaNote": "Version bêta : gratuite pour tous, et elle le restera. Dis-nous comment c’était, ça nous aide beaucoup.",
     "opH": "C’était comment ? Dis-le-nous en 20 secondes",
     "opQ1": "Quelle note lui donnes-tu ? (1 = mauvais, 5 = très bien)",
     "opQ2": "Combien de soirs l’avez-vous utilisée ?",
@@ -119,7 +119,7 @@
     "opThanks": "Merci ! Ça nous aide beaucoup.",
     "opCode": "Code de la réponse :",
     "opRate": "Trop d’envois. Attends une minute et réessaie.",
-    "free": "Tout est gratuit : les 24 constellations et les 8 animaux endormis."
+    "free": "Tout est gratuit : les 24 constellations et les 8 animaux endormis. Et ça le restera. À l’avenir, nous pourrions accepter des dons, toujours volontaires."
   },
   "names": {
     "Ari": "Le Bélier",

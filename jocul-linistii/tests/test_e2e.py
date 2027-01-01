@@ -159,7 +159,7 @@ async def part_1_start(b, dev):
     full = await pg.inner_text("#start")
     check(not re.search(r"3[.,]99|€|stripe|cumpăr|deblocheaz|plăt|chitanț|link\.com", full, re.I), "nici la „Pentru părinți” nu mai apare preț, plată sau cumpărare")
     check(await pg.evaluate("[...document.querySelectorAll('a[href]')].every(a=>!/stripe|link\\.com/.test(a.href)) && !document.getElementById('pack') && !document.getElementById('buyBtn')"), "niciun link de plată în pagină")
-    check("Totul e gratuit" in (await pg.text_content("#unlockState") or "") and await pg.locator("#codeF,#copyCode,#fb").count() == 0, "la părinți: scrie că totul e gratuit; codurile și chestionarul vechi nu mai există")
+    check("Totul e gratuit" in (await pg.text_content("#unlockState") or "") and "Așa va rămâne" in await pg.text_content("#unlockState") and "de bunăvoie" in await pg.text_content("#unlockState") and await pg.locator("#codeF,#copyCode,#fb").count() == 0, "la părinți: scrie că totul e gratuit; codurile și chestionarul vechi nu mai există")
     await pg.screenshot(path=str(ROOT / "tests/shots/ro_parinti.png"), full_page=True)
     # secțiunea părinților rămâne deschisă intenționat: jocul trebuie s-o închidă
     # 3. Joc complet în modul deget
