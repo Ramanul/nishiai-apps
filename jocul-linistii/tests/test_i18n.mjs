@@ -135,7 +135,11 @@ check('every language has a share page in its own language that opens the app, p
 check('search engines get a sitemap with every language, and the workflow publishes it', () => {
   const map = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const locs = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about', 'https://luminita.publimag.ro/clip', 'https://luminita.publimag.ro/watch']);
+  // 32 stories and one index per language
+  const storyUrls = locs.filter((u) => /\.ro\/(povesti|stories)\//.test(u));
+  assert.equal(storyUrls.length, 66);
+  for (const u of storyUrls) { const p = u.slice('https://luminita.publimag.ro/'.length); assert.ok(fs.existsSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p + '.html')), p); }
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about', 'https://luminita.publimag.ro/clip', 'https://luminita.publimag.ro/watch', ...storyUrls]);
   assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 4 * 3);
   assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));

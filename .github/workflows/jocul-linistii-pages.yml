@@ -35,6 +35,7 @@ jobs:
       - name: Pregătește doar fișierele publice
         run: |
           mkdir -p _site/fonts
+          cp -r jocul-linistii/povesti jocul-linistii/stories _site/
           cp jocul-linistii/index.html jocul-linistii/404.html jocul-linistii/despre.html jocul-linistii/about.html jocul-linistii/clip.html jocul-linistii/watch.html jocul-linistii/confidentialitate.html jocul-linistii/termeni.html _site/
           cp jocul-linistii/LICENSE jocul-linistii/THIRD-PARTY-LICENSES.md _site/
           cp jocul-linistii/fonts/* _site/fonts/
