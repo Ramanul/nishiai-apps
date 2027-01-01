@@ -5,7 +5,7 @@ sys.stdout.reconfigure(encoding="utf-8")  # a Windows console set to cp1252 cann
 
 SITE = "https://luminita.publimag.ro/"
 EXTRA_LANGS = ("es", "pt", "zh", "hi", "fr", "de")
-TEMPLATE_KEYS = {"fbH", "endTxt", "endTxtA", "nights", "cons", "consA"}
+TEMPLATE_KEYS = {"endTxt", "endTxtA", "nights", "cons", "consA"}
 FORBIDDEN_TERMS = ("stripe", "ko-fi", "kofi", "patreon", "paypal", "link.com")
 BUILD_FORBIDDEN_RE = re.compile(
     r"VideoGame|GameApplication|3[.,]99|buy\.stripe|pages\.dev|aplicatieul|un aplicatie",
@@ -284,8 +284,9 @@ RO_BODY = """
   <section id="familii">
     <h2>Ne ajuți cu o părere?</h2>
     <div class="card">
-      <p>Căutăm primele 10 familii reale care să o încerce seara. Încă nu avem păreri de arătat; când vor fi, le publicăm și pe cele de tipul „la noi n-a mers”, doar cu acordul vostru. Te rugăm să nu ne trimiți numele sau poza copilului.</p>
-      <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Scrie-ne pe e-mail cum a fost</a></p>
+      <p>Luminița e în versiune beta: o poate folosi oricine, gratuit. Ne ajuți mult dacă ne spui cum a fost, chiar și „la noi n-a mers”. Durează cam 20 de secunde și nu cerem nume sau e-mail. Publicăm un comentariu doar cu acordul tău.</p>
+      <p style="margin-top:10px"><a class="btn btn-secondary" href="ro/#parere">Spune-ne cum a fost</a></p>
+      <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Sau scrie-ne pe e-mail</a></p>
     </div>
   </section>
 
@@ -413,8 +414,9 @@ EN_BODY = """
   <section id="families">
     <h2>Would you tell us how it went?</h2>
     <div class="card">
-      <p>We are looking for the first 10 real families to try it at bedtime. We have no reviews to show yet; when we do, we will also publish the “it did not work for us” ones, only with your permission. Please do not send your child’s name or photo.</p>
-      <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Email us how it went</a></p>
+      <p>Glimmer is in beta: anyone can use it, for free. It helps us a lot if you tell us how it went, even “it did not work for us”. It takes about 20 seconds and we do not ask for a name or email. We publish a comment only with your permission.</p>
+      <p style="margin-top:10px"><a class="btn btn-secondary" href="en/#parere">Tell us how it went</a></p>
+      <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Or email us</a></p>
     </div>
   </section>
 
