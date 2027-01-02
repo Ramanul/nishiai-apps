@@ -149,8 +149,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
   try{s=norm(localStorage.getItem('jl-lang'));}catch(e){}
   var n='';
   try{var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length&&!n;i++)n=norm(ls[i]);}catch(e){}
-  var l=q||s||p||n||'en';
-  if(auto)try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}
+  var l=q||s||p||n||'en'; // "#auto" stays in the address, so a reload or a bookmark applies the saved language too
   document.documentElement.lang=map[l]||l;
   if(l!=='ro')document.getElementById('mf').href='manifest.'+l+'.webmanifest';
   window.__jlInitLang=l;window.__jlLinkLang=q&&!s?q:'';
