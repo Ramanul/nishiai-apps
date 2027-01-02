@@ -796,7 +796,7 @@ print("build gate: 0 forbidden terms across generated HTML/XML")
 h = hashlib.sha256((root + dump(landing) + despre_tpl).encode("utf-8"))
 for chunk in generated_lang_bytes:
     h.update(chunk)
-for icon in sorted((here.parent / "icons").iterdir()):  # the service worker serves icons from its cache first
+for icon in sorted((here.parent / "icons").glob("*.png")):  # the service worker serves icons from its cache first
     h.update(icon.read_bytes())
 ver = h.hexdigest()[:12]
 sw = (here / "sw.src.js").read_text(encoding="utf-8").replace("__VER__", ver)

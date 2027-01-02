@@ -197,7 +197,7 @@ check('/parinti: how to install and the feedback form inside the app, in Romania
     assert.ok(p.includes(part), `parinti: ${part}`);
   assert.ok(!p.includes('hreflang='), 'no translation is announced');
   assert.ok(!/document\.cookie|<form/i.test(p), 'no cookie and no second form');
-  assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /location\.hash==='#parere'/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'ro/index.html'), 'utf8'), /location\.hash==='#parere'/);
   assert.match(fs.readFileSync(path.join(ROOT, 'despre.html'), 'utf8'), /href="parinti"/);
 });
 check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {

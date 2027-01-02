@@ -68,11 +68,12 @@ test('no loops: only "/" redirects, and "/?shell" is the page itself', async () 
 
 // The real sw.js, run against a host that behaves like production: a plain "/" is redirected.
 function loadWorker() {
-  const store = new Map(), handlers = {}, asked = [];
+  const store = new Map(), handlers = {}, asked = [], reloaded = [];
   const abs = (k) => new URL(typeof k === 'string' ? k : k.url, SITE + '/sw.js').href;
   let online = true;
-  const fakeFetch = async (input) => {
+  const fakeFetch = async (input, opt) => {
     const url = abs(input);
+    if (opt?.cache === 'reload') reloaded.push(new URL(url).pathname);
     asked.push(url);
     if (!online) throw new TypeError('offline');
     return new URL(url).pathname === '/' && !new URL(url).searchParams.has('shell')
@@ -80,7 +81,6 @@ function loadWorker() {
       : new Response('page ' + new URL(url).pathname, { status: 200 });
   };
   const cache = {
-    addAll: async (list) => { for (const u of list) store.set(abs(u), (await fakeFetch(u)).clone()); },
     put: async (k, v) => { store.set(abs(k), v); },
   };
   const caches = {
@@ -94,12 +94,13 @@ function loadWorker() {
   });
   const run = async (name, event) => { let p; handlers[name]({ ...event, waitUntil: (x) => { p = x; }, respondWith: (x) => { p = x; } }); return p; };
   const visit = (url) => run('fetch', { request: { method: 'GET', mode: 'navigate', url: SITE + url } });
-  return { run, visit, store, asked, offline: () => { online = false; } };
+  return { run, visit, store, asked, reloaded, offline: () => { online = false; } };
 }
 
 test('a returning visitor keeps "/" and gets the page, not a redirect', async () => {
   const sw = loadWorker();
   await sw.run('install', {});
+  assert.ok(sw.reloaded.includes('/icons/icon-192.png'), 'icons are asked from the server, not from the browser cache');
   assert.equal(await sw.store.get(SITE + '/').clone().text(), 'page /');
   assert.equal(await sw.store.get(SITE + '/index.html').clone().text(), 'page /');
   for (const url of ['/', '/?lang=de', '/index.html']) {
