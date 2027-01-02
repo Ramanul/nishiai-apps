@@ -97,11 +97,18 @@ esc = lambda v: html.escape(v, quote=True)
 tag_of = lambda code: ui_extra[code]["meta"]["htmlLang"] if code in ui_extra else code
 ALTERNATES = "".join(f'<link rel="alternate" hreflang="{k}" href="{SITE}{k}/">\n' for k in landing) + f'<link rel="alternate" hreflang="x-default" href="{SITE}">\n'
 
+# Bright OG images generated from the real app start screen (make_og_bright.py)
+# Versioned URLs for anti-cache: og-ro-v2.png?v=YYYYMMDD
+import datetime as _dt
+_OG_VER = _dt.date.today().strftime("%Y%m%d")
+_OG_RO = f"og-ro-v2.png?v={_OG_VER}"
+_OG_EN = f"og-en-v2.png?v={_OG_VER}"
+
 OG_MAP = {
-    "ro": ("og-ro.png", "Luminița — constelația Orion și o fereastră luminată cald pe fond negru pur #000"),
-    "en": ("og-en.png", "Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"),
+    "ro": (_OG_RO, "Luminița — constelația Orion și seară luminată în aplicație"),
+    "en": (_OG_EN, "Glimmer — Orion constellation and luminous bedtime screen"),
 }
-OG_DEFAULT = ("og.png", "Luminița / Glimmer — warm amber constellation and lit bedroom window on pure #000 black")
+OG_DEFAULT = (_OG_RO, "Luminița / Glimmer — luminous bedtime screen with Orion")
 
 NOSCRIPT_EXTRA = {
     "ro": (
@@ -231,7 +238,7 @@ RO_BODY = """
       <span class="pill">Funcționează offline</span>
       <span class="pill">Licență MIT</span>
     </div>
-    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Orion și o fereastră luminată cald pe fond negru pur"></div>
+    <div class="hero-art"><img src="../{_OG_RO}" width="1200" height="630" alt="Luminița — constelația Orion și ecran luminos de seară"></div>
   </header>
 
   <section id="demo">
@@ -395,7 +402,7 @@ EN_BODY = """
       <span class="pill">Works offline</span>
       <span class="pill">MIT license</span>
     </div>
-    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Orion constellation and a warm amber bedroom window on pure #000 black"></div>
+    <div class="hero-art"><img src="../{_OG_EN}" width="1200" height="630" alt="Glimmer — Orion constellation and luminous bedtime screen"></div>
   </header>
 
   <section id="demo">
@@ -538,8 +545,8 @@ SHOWCASE_PAGES = [
         "lang": "ro",
         "title": "Despre Luminița – aplicația de seară care se stinge singură",
         "desc": "Cum funcționează Luminița (4 etape), ce NU face, dovada de confidențialitate verificabilă, cercetarea care a ghidat designul și fișa pentru părinți și educatori.",
-        "og": "og-ro.png",
-        "og_alt": OG_MAP["ro"][1],
+        "og": _OG_RO,
+        "og_alt": "Luminița — constelația Orion și ecran luminos de seară",
         "body": RO_BODY,
         "footer_brand": "Luminița adoarme · gratuită, cod MIT",
         "app_url": "ro/",
@@ -555,8 +562,8 @@ SHOWCASE_PAGES = [
         "lang": "en",
         "title": "About Glimmer – the bedtime app that turns itself off",
         "desc": "How Glimmer works (4 stages), what it will NOT do, verifiable privacy checks, research that informed the design, and fact sheet for parents and educators.",
-        "og": "og-en.png",
-        "og_alt": OG_MAP["en"][1],
+        "og": _OG_EN,
+        "og_alt": "Glimmer — Orion constellation and luminous bedtime screen",
         "body": EN_BODY,
         "footer_brand": "Glimmer Falls Asleep · free, MIT license",
         "app_url": "en/",
