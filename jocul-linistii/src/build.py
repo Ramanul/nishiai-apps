@@ -599,7 +599,7 @@ for sp in SHOWCASE_PAGES:
     built_html_files.append(p)
 print(f"showcase: despre.html, about.html")
 
-# Sitemap: main app URLs + canonical /despre and /about
+# Sitemap: main app URLs + canonical /despre and /about + clip, watch, parinti, povesti, stories
 urls = [SITE] + [f"{SITE}{k}/" for k in landing]
 alt = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{SITE}{k}/"/>' for k in landing) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}"/>'
 about_alt = (
@@ -607,16 +607,45 @@ about_alt = (
     f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}about"/>'
     f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}about"/>'
 )
+
+# Additional pages with VideoObject schema (clip, watch) and per-constellation story pages
+story_ids = [c["id"] for c in cons]
+
+clip_alt = (
+    f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}clip"/>'
+    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}watch"/>'
+    f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}watch"/>'
+)
+watch_alt = clip_alt
+parinti_alt = (
+    f'<xhtml:link rel="alternate" hreflang="ro" href="{SITE}parinti"/>'
+    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}parents"/>'
+    f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}parents"/>'
+)
+
+# Story pages: RO /povesti/{id}, EN /stories/{id}
+story_entries = []
+for sid in story_ids:
+    story_entries.append(f'<url><loc>{SITE}povesti/{sid}</loc><xhtml:link rel="alternate" hreflang="ro" href="{SITE}povesti/{sid}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}stories/{sid}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}stories/{sid}"/></url>')
+    story_entries.append(f'<url><loc>{SITE}stories/{sid}</loc><xhtml:link rel="alternate" hreflang="ro" href="{SITE}povesti/{sid}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}stories/{sid}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}stories/{sid}"/></url>')
+story_entries.append(f'<url><loc>{SITE}povesti/</loc><xhtml:link rel="alternate" hreflang="ro" href="{SITE}povesti/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}stories/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}stories/"/></url>')
+story_entries.append(f'<url><loc>{SITE}stories/</loc><xhtml:link rel="alternate" hreflang="ro" href="{SITE}povesti/"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}stories/"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}stories/"/></url>')
+
 (here.parent / "sitemap.xml").write_text(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
     + "".join(f"<url><loc>{u}</loc>{alt}</url>\n" for u in urls)
     + f"<url><loc>{SITE}despre</loc>{about_alt}</url>\n"
     + f"<url><loc>{SITE}about</loc>{about_alt}</url>\n"
+    + f'<url><loc>{SITE}clip</loc>{clip_alt}<video:video><video:thumbnail_loc>{SITE}media/clip-luminita-ro.jpg</video:thumbnail_loc><video:title>Clip: cum arată o seară cu Luminița</video:title><video:description>Un minut și un sfert din aplicația de seară Luminița, la viteza ei reală și fără sunet: o luminiță aprinde pe rând stelele din Orion, apoi intră în casă.</video:description><video:content_loc>{SITE}media/luminita-orion-lateral-ro.mp4</video:content_loc><video:duration>76</video:duration><video:publication_date>2026-12-31T05:30:00+02:00</video:publication_date></video:video></url>\n'
+    + f'<url><loc>{SITE}watch</loc>{watch_alt}<video:video><video:thumbnail_loc>{SITE}media/clip-glimmer-en.jpg</video:thumbnail_loc><video:title>Video: what an evening with Glimmer looks like</video:title><video:description>A minute and a quarter of the Glimmer bedtime app, at its real speed and with no sound: a small light wakes the stars of Orion one by one, then goes into the house.</video:description><video:content_loc>{SITE}media/glimmer-orion-side-en.mp4</video:content_loc><video:duration>76</video:duration><video:publication_date>2026-12-31T05:30:00+02:00</video:publication_date></video:video></url>\n'
+    + f'<url><loc>{SITE}parinti</loc>{parinti_alt}</url>\n'
+    + "".join(story_entries)
     + "</urlset>\n",
     encoding="utf-8",
 )
 (here.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-print(f"sitemap.xml: {len(urls) + 2} adrese")
+total_urls = len(urls) + 2 + 2 + 1 + len(story_entries)
+print(f"sitemap.xml: {total_urls} adrese")
 
 # Forbidden-term build gate across all built HTML/XML outputs
 for fp in [*built_html_files, here.parent / "sitemap.xml"]:
