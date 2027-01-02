@@ -23,17 +23,38 @@ test('"/" redirects by Accept-Language, English when nothing fits', async () => 
   for (const [header, lang] of cases) {
     const res = await ask('/', header);
     assert.equal(res.status, 302, String(header));
-    assert.equal(res.headers.get('location'), `/${lang}/`, String(header));
+    assert.equal(res.headers.get('location'), `/${lang}/#auto`, String(header));
     assert.equal(res.headers.get('vary'), 'Accept-Language');
     assert.match(res.headers.get('cache-control'), /no-cache/);
   }
 });
 
 test('a language in the link wins and the query is kept', async () => {
-  assert.equal((await ask('/?lang=de&utm_source=x', 'ro')).headers.get('location'), '/de/?lang=de&utm_source=x');
-  assert.equal((await ask('/?utm_source=x', 'ro')).headers.get('location'), '/ro/?utm_source=x');
-  assert.equal((await ask('/?lang=xx', 'fr')).headers.get('location'), '/fr/?lang=xx');
-  assert.equal((await ask('/', 'ro', 'HEAD')).headers.get('location'), '/ro/');
+  assert.equal((await ask('/?lang=de&utm_source=x', 'ro')).headers.get('location'), '/de/?lang=de&utm_source=x#auto');
+  assert.equal((await ask('/?utm_source=x', 'ro')).headers.get('location'), '/ro/?utm_source=x#auto');
+  assert.equal((await ask('/?lang=xx', 'fr')).headers.get('location'), '/fr/?lang=xx#auto');
+  assert.equal((await ask('/', 'ro', 'HEAD')).headers.get('location'), '/ro/#auto');
+});
+
+// The real head script of the built /en/ page: which language it starts in.
+function startLanguage(address, saved, browser = 'en-US') {
+  const script = read('en/index.html').match(/<script>\s*(\(function\(\)\{\s*var ok=\['ro'[\s\S]*?)<\/script>/)[1];
+  const window = {}, cleaned = [];
+  vm.runInNewContext(script, {
+    window, URLSearchParams, location: new URL(SITE + address), navigator: { languages: [browser] },
+    localStorage: { getItem: () => saved }, history: { state: null, replaceState: (s, t, u) => cleaned.push(u) },
+    document: { documentElement: {}, getElementById: () => ({}) },
+  });
+  return { lang: window.__jlInitLang, keep: window.__jlLinkLang, cleaned };
+}
+
+test('after the redirect the saved language wins; a link chosen by someone keeps its own', () => {
+  assert.deepEqual(startLanguage('/en/#auto', 'de'), { lang: 'de', keep: '', cleaned: ['/en/'] });
+  assert.deepEqual(startLanguage('/ro/?utm_source=x#auto', null, 'ro-RO'), { lang: 'ro', keep: '', cleaned: ['/ro/?utm_source=x'] });
+  assert.equal(startLanguage('/en/#auto', null, 'ja-JP').lang, 'en');
+  assert.equal(startLanguage('/de/?lang=de#auto', 'fr').lang, 'de');
+  assert.deepEqual(startLanguage('/en/', 'de'), { lang: 'en', keep: '', cleaned: [] });
+  assert.deepEqual(startLanguage('/en/', null, 'de-DE'), { lang: 'en', keep: 'en', cleaned: [] });
 });
 
 test('no loops: only "/" redirects, and "/?shell" is the page itself', async () => {

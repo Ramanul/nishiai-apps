@@ -29,7 +29,8 @@ export default {
     const lang = pickLanguage(url.searchParams.get('lang'), request.headers.get('Accept-Language'));
     return new Response(null, {
       status: 302,
-      headers: { Location: `/${lang}/${url.search}`, Vary: 'Accept-Language', 'Cache-Control': 'private, no-cache' },
+      // "#auto" tells the page that nobody picked this language, so a saved one still applies (index.src.html)
+      headers: { Location: `/${lang}/${url.search}#auto`, Vary: 'Accept-Language', 'Cache-Control': 'private, no-cache' },
     });
   },
 };
