@@ -139,13 +139,13 @@ check('search engines get a sitemap with every language, and the workflow publis
   const storyUrls = locs.filter((u) => /\.ro\/(povesti|stories)\//.test(u));
   assert.equal(storyUrls.length, 66);
   for (const u of storyUrls) { const p = u.slice('https://luminita.publimag.ro/'.length); assert.ok(fs.existsSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p + '.html')), p); }
-  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about', 'https://luminita.publimag.ro/clip', 'https://luminita.publimag.ro/watch', ...storyUrls]);
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about', 'https://luminita.publimag.ro/clip', 'https://luminita.publimag.ro/watch', 'https://luminita.publimag.ro/parinti', ...storyUrls]);
   assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 4 * 3);
   assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.equal(key.length, 1, 'one IndexNow key file');
   assert.equal(fs.readFileSync(path.join(ROOT, key[0]), 'utf8'), key[0].slice(0, 32));
-  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'og.png', 'og-ro.png', 'og-en.png', 'og-ro-v2.png', 'og-en-v2.png', key[0]]) {
+  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'favicon.ico', 'og.png', 'og-ro.png', 'og-en.png', 'og-ro-v2.png', 'og-en-v2.png', key[0]]) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), `missing ${f}`);
     assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
   }
@@ -185,11 +185,20 @@ check('privacy explains Cloudflare Web Analytics aggregate visit totals in RO, E
 });
 check('Cloudflare Web Analytics beacon snippet is present in every public page', () => {
   const snippet = `<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24e1e5ada9eb49d3aff4d2c3a12881db"}'></script>`;
-  const pages = ['index.html', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`)];
+  const pages = ['index.html', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`)];
   for (const rel of pages) {
     const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     assert.ok(content.includes(snippet), `missing CF beacon snippet in ${rel}`);
   }
+});
+check('/parinti: how to install and the feedback form inside the app, in Romanian only, with no cookies', () => {
+  const p = fs.readFileSync(path.join(ROOT, 'parinti.html'), 'utf8');
+  for (const part of ['<html lang="ro">', 'href="ro/#parere"', 'Instalează aplicația', 'Adaugă pe ecranul principal', '<link rel="canonical" href="https://luminita.publimag.ro/parinti">'])
+    assert.ok(p.includes(part), `parinti: ${part}`);
+  assert.ok(!p.includes('hreflang='), 'no translation is announced');
+  assert.ok(!/document\.cookie|<form/i.test(p), 'no cookie and no second form');
+  assert.match(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), /location\.hash==='#parere'/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'despre.html'), 'utf8'), /href="parinti"/);
 });
 check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {
   const rootLd = JSON.parse((html.match(/<script type="application\/ld\+json">(.+?)<\/script>/) || [])[1] || '{}');

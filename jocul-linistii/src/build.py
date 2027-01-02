@@ -101,7 +101,7 @@ OG_MAP = {
     "ro": ("og-ro-v2.png", "Luminița adoarme — o casă cu fereastra aprinsă sub un cer de seară cu constelație"),
     "en": ("og-en-v2.png", "Glimmer falls asleep — a house with a lit window under an evening sky with a constellation"),
 }
-OG_DEFAULT = ("og.png", "Luminița / Glimmer — warm amber constellation and lit bedroom window on pure #000 black")
+OG_DEFAULT = ("og.png", "Luminița / Glimmer — a house with a lit window under an evening sky with a constellation")
 
 NOSCRIPT_EXTRA = {
     "ro": (
@@ -213,6 +213,7 @@ RO_BODY = """
   <nav class="top">
     <a class="brand" href="ro/">Luminița</a>
     <div class="links">
+      <a href="parinti">Pentru părinți</a>
       <a href="#scrie">Scrie-ne</a>
       <a href="about.html">English</a>
     </div>
@@ -226,7 +227,7 @@ RO_BODY = """
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
     <p class="fb-note" style="margin-top:14px">Gratuită, fără reclame și fără cont. Pentru copii de 3–8 ani, împreună cu un părinte.</p>
-    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița — Orion și o fereastră luminată cald pe fond negru pur"></div>
+    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița adoarme — o casă cu fereastra aprinsă sub un cer de seară cu constelație"></div>
   </header>
 
   <section id="demo">
@@ -356,7 +357,7 @@ EN_BODY = """
     </div>
     <p class="share-status" role="status" aria-live="polite" hidden></p>
     <p class="fb-note" style="margin-top:14px">Free, no ads, no account. For ages 3–8, together with a parent.</p>
-    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer — Orion constellation and a warm amber bedroom window on a black background"></div>
+    <div class="hero-art"><img src="og-en.png" width="1200" height="630" alt="Glimmer falls asleep — a house with a lit window under an evening sky with a constellation"></div>
   </header>
 
   <section id="demo">
@@ -640,9 +641,84 @@ for code, ui in STORY_UI.items():
                         "alt_page": other["dir"] + "/"})
 SHOWCASE_PAGES += STORY_PAGES
 
+# A Romanian-only page for parents: how to put the app on the phone, and where to say how it went (the form inside the app).
+PARENTS_BODY = """
+  <nav class="top">
+    <a class="brand" href="ro/">Luminița</a>
+    <div class="links">
+      <a href="#instalare">Instalare</a>
+      <a href="#pareri">Părerea ta</a>
+      <a href="despre.html">Despre</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <h1>Pentru părinți: pune Luminița pe telefon</h1>
+    <p class="lead">Luminița e o aplicație de seară pentru copii de 3–8 ani, folosită împreună cu un părinte: 1–3 minute de liniște, o poveste scurtă, apoi ecranul se face negru. E gratuită, fără reclame și fără cont.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="ro/">Deschide Luminița</a>
+      <a class="btn btn-secondary" href="ro/#parere">Spune-ne cum a fost</a>
+    </div>
+    <div class="hero-art"><img src="og-ro.png" width="1200" height="630" alt="Luminița adoarme — o casă cu fereastra aprinsă sub un cer de seară cu constelație"></div>
+  </header>
+
+  <section id="instalare">
+    <h2>Instalare, fără magazin de aplicații</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Android (Chrome)</h3>
+        <ol class="steps-list">
+          <li>Deschide <a href="ro/" style="color:inherit">Luminița</a> în Chrome.</li>
+          <li>Apasă meniul <b>⋮</b>.</li>
+          <li>Alege <b>„Instalează aplicația”</b> sau <b>„Adaugă pe ecranul de pornire”</b>.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h3>iPhone și iPad (Safari)</h3>
+        <ol class="steps-list">
+          <li>Deschide <a href="ro/" style="color:inherit">Luminița</a> în Safari.</li>
+          <li>Apasă butonul <b>Partajare</b>.</li>
+          <li>Alege <b>„Adaugă pe ecranul principal”</b>.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="box">
+      <p><b>Ai deschis linkul din TikTok, Instagram sau Facebook?</b> Alege întâi „Deschide în browser” din meniu, ca să meargă microfonul, salvarea și instalarea.</p>
+      <p>După prima deschidere, Luminița merge și fără internet.</p>
+    </div>
+  </section>
+
+  <section id="seara">
+    <h2>Prima seară</h2>
+    <div class="box">
+      <p>Pune telefonul pe pat, cu luminozitatea la minim și „Nu deranja” pornit, apoi apasă „Începe”.</p>
+      <p>Microfonul măsoară doar cât de tare se aude; nu înregistrează și nu trimite nimic din telefon. Dacă nu vrei, alege „Cu degetul”.</p>
+      <p><b>Luminița nu adoarme copilul și nu este un produs medical.</b></p>
+    </div>
+  </section>
+
+  <section id="pareri">
+    <h2>Ne ajuți cu o părere?</h2>
+    <div class="card">
+      <p>Luminița e în versiune beta. Ne ajuți mult dacă ne spui cum a fost, chiar și „la noi n-a mers”. Durează cam 20 de secunde și nu cerem nume sau e-mail. Publicăm un comentariu doar cu acordul tău.</p>
+      <p style="margin-top:10px"><a class="btn btn-primary" href="ro/#parere">Spune-ne cum a fost</a></p>
+      <p style="margin-top:10px"><a href="despre.html#scrie" style="color:inherit">Trimite o sugestie privată</a> · <a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita" style="color:inherit">scrie-ne pe e-mail</a></p>
+    </div>
+    <p class="fb-note" style="margin-top:12px">Această pagină nu pune cookie-uri. Numărăm doar vizitele, fără să știm cine ești: <a href="confidentialitate.html" style="color:inherit">confidențialitate</a>.</p>
+  </section>
+"""
+SHOWCASE_PAGES.append({
+    **SHOWCASE_PAGES[0],
+    "file": "parinti.html", "canonical": "parinti", "pair": ("parinti", "parinti"), "ro_only": True,
+    "title": "Pentru părinți: instalează Luminița și spune-ne cum a fost",
+    "desc": "Cum pui Luminița, aplicația gratuită de seară pentru copii, pe ecranul telefonului (Android sau iPhone) și unde ne spui cum a fost. Fără reclame și fără cont.",
+    "body": PARENTS_BODY,
+})
+
 for sp in SHOWCASE_PAGES:
+    # a page that exists in one language only announces no translation
+    tpl = re.sub(r'<link rel="alternate" hreflang=[^\n]*\n', "", despre_tpl) if sp.get("ro_only") else despre_tpl
     html_out = (
-        despre_tpl
+        tpl
         .replace("__LANG__", sp["lang"])
         .replace("__TITLE__", esc(sp["title"]))
         .replace("__DESC__", esc(sp["desc"]))
@@ -697,12 +773,13 @@ watch_urls = "".join(
     + f"<url><loc>{SITE}despre</loc>{about_alt}</url>\n"
     + f"<url><loc>{SITE}about</loc>{about_alt}</url>\n"
     + watch_urls
+    + f"<url><loc>{SITE}parinti</loc></url>\n"
     + "".join(f"<url><loc>{SITE}{p['canonical']}</loc></url>\n" for p in STORY_PAGES)
     + "</urlset>\n",
     encoding="utf-8",
 )
 (here.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-print(f"sitemap.xml: {len(urls) + 2 + len(VIDEOS) + len(STORY_PAGES)} adrese")
+print(f"sitemap.xml: {len(urls) + 3 + len(VIDEOS) + len(STORY_PAGES)} adrese")
 
 # Forbidden-term build gate across all built HTML/XML outputs
 for fp in [*built_html_files, here.parent / "sitemap.xml"]:
@@ -719,6 +796,8 @@ print("build gate: 0 forbidden terms across generated HTML/XML")
 h = hashlib.sha256((root + dump(landing) + despre_tpl).encode("utf-8"))
 for chunk in generated_lang_bytes:
     h.update(chunk)
+for icon in sorted((here.parent / "icons").iterdir()):  # the service worker serves icons from its cache first
+    h.update(icon.read_bytes())
 ver = h.hexdigest()[:12]
 sw = (here / "sw.src.js").read_text(encoding="utf-8").replace("__VER__", ver)
 assert "__VER__" not in sw
