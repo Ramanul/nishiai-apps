@@ -139,13 +139,13 @@ check('search engines get a sitemap with every language, and the workflow publis
   const storyUrls = locs.filter((u) => /\.ro\/(povesti|stories)\//.test(u));
   assert.equal(storyUrls.length, 66);
   for (const u of storyUrls) { const p = u.slice('https://luminita.publimag.ro/'.length); assert.ok(fs.existsSync(path.join(ROOT, p.endsWith('/') ? p + 'index.html' : p + '.html')), p); }
-  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about', 'https://luminita.publimag.ro/clip', 'https://luminita.publimag.ro/watch', 'https://luminita.publimag.ro/parinti', ...storyUrls]);
-  assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 4 * 3);
+  assert.deepEqual(locs, ['https://luminita.publimag.ro/', ...ALL.map((c) => `https://luminita.publimag.ro/${c}/`), 'https://luminita.publimag.ro/despre', 'https://luminita.publimag.ro/about', 'https://luminita.publimag.ro/clip', 'https://luminita.publimag.ro/watch', 'https://luminita.publimag.ro/parinti', 'https://luminita.publimag.ro/en/parents', ...storyUrls]);
+  assert.equal((map.match(/hreflang=/g) || []).length, (ALL.length + 1) * (ALL.length + 1) + 6 * 3);
   assert.match(fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/luminita\.publimag\.ro\/sitemap\.xml$/m);
   const key = fs.readdirSync(ROOT).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
   assert.equal(key.length, 1, 'one IndexNow key file');
   assert.equal(fs.readFileSync(path.join(ROOT, key[0]), 'utf8'), key[0].slice(0, 32));
-  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'favicon.ico', 'og.png', 'og-ro.png', 'og-en.png', 'og-ro-v2.png', 'og-en-v2.png', key[0]]) {
+  for (const f of ['robots.txt', 'sitemap.xml', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'en/parents.html', 'favicon.ico', 'og.png', 'og-ro.png', 'og-en.png', 'og-ro-v2.png', 'og-en-v2.png', key[0]]) {
     assert.ok(fs.existsSync(path.join(ROOT, f)), `missing ${f}`);
     assert.ok(wf.includes(`jocul-linistii/${f}`), `workflow copies ${f}`);
   }
@@ -185,19 +185,37 @@ check('privacy explains Cloudflare Web Analytics aggregate visit totals in RO, E
 });
 // Cloudflare injects the beacon on luminita.publimag.ro by itself; a hand-written tag makes every visit get refused.
 check('no public page carries a hand-written Web Analytics tag', () => {
-  const pages = ['index.html', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`), ...['povesti', 'stories'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.html')).map((f) => `${d}/${f}`))];
+  const pages = ['index.html', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'en/parents.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`), ...['povesti', 'stories'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.html')).map((f) => `${d}/${f}`))];
   for (const rel of pages) {
     assert.ok(!fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('data-cf-beacon'), `hand-written beacon tag in ${rel}`);
   }
 });
-check('/parinti: how to install and the feedback form inside the app, in Romanian only, with no cookies', () => {
-  const p = fs.readFileSync(path.join(ROOT, 'parinti.html'), 'utf8');
-  for (const part of ['<html lang="ro">', 'href="ro/#parere"', 'Instalează aplicația', 'Adaugă pe ecranul principal', '<link rel="canonical" href="https://luminita.publimag.ro/parinti">'])
-    assert.ok(p.includes(part), `parinti: ${part}`);
-  assert.ok(!p.includes('hreflang='), 'no translation is announced');
-  assert.ok(!/document\.cookie|<form/i.test(p), 'no cookie and no second form');
-  assert.match(fs.readFileSync(path.join(ROOT, 'ro/index.html'), 'utf8'), /location\.hash==='#parere'/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'despre.html'), 'utf8'), /href="parinti"/);
+check('/parinti and /en/parents: how to install and the feedback form inside the app, linked as translations, with no cookies', () => {
+  const site = 'https://luminita.publimag.ro/';
+  const pages = [
+    { file: 'parinti.html', lang: 'ro', url: 'parinti', other: 'en/parents', about: 'despre.html', says: ['Instalează aplicația', 'Adaugă pe ecranul principal'] },
+    { file: 'en/parents.html', lang: 'en', url: 'en/parents', other: 'parinti', about: 'about.html', says: ['<base href="../">', 'Install app', 'Add to Home Screen', 'With a finger'] },
+  ];
+  for (const { file, lang, url, other, about, says } of pages) {
+    const p = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    for (const part of [`<html lang="${lang}">`, `href="${lang}/#parere"`, `<link rel="canonical" href="${site}${url}">`, `<a href="${other}">`, ...says])
+      assert.ok(p.includes(part), `${file}: ${part}`);
+    for (const [tag, to] of [['ro', 'parinti'], ['en', 'en/parents'], ['x-default', 'en/parents']])
+      assert.ok(p.includes(`<link rel="alternate" hreflang="${tag}" href="${site}${to}">`), `${file}: hreflang ${tag}`);
+    assert.ok(!/document\.cookie|<form/i.test(p), `${file}: no cookie and no second form`);
+    if (lang === 'en') assert.ok(!/offline|og-en/i.test(p), `${file}: no offline claim, in text or in the picture`);
+    assert.match(fs.readFileSync(path.join(ROOT, `${lang}/index.html`), 'utf8'), /location\.hash==='#parere'/);
+    assert.ok(fs.readFileSync(path.join(ROOT, about), 'utf8').includes(`href="${url}"`), `${about} links to ${url}`);
+    // every link of the page leads to a published file, and every anchor to an id on it
+    const base = new URL(says[0].startsWith('<base') ? '../' : './', site + url);
+    for (const [, href] of p.matchAll(/<a [^>]*href="([^"]+)"/g)) {
+      const to = new URL(href, href.startsWith('#') && !p.includes('<base') ? site + url : base);
+      if (to.protocol !== 'https:') continue;
+      const rel = to.pathname.slice(1), target = [rel, `${rel}.html`, `${rel}index.html`].find((f) => f && fs.existsSync(path.join(ROOT, f)) && fs.statSync(path.join(ROOT, f)).isFile());
+      assert.ok(target, `${file}: dead link ${href}`);
+      if (to.hash && to.hash !== '#parere') assert.ok(fs.readFileSync(path.join(ROOT, target), 'utf8').includes(`id="${to.hash.slice(1)}"`), `${file}: dead anchor ${href}`);
+    }
+  }
 });
 check('termeni.html și pagina principală menționează licența MIT și licențele terțe', () => {
   const rootLd = JSON.parse((html.match(/<script type="application\/ld\+json">(.+?)<\/script>/) || [])[1] || '{}');
