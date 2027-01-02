@@ -183,12 +183,11 @@ check('privacy explains Cloudflare Web Analytics aggregate visit totals in RO, E
   }
   assert.ok(!/nu are statistici de utilizare|no usage analytics|nu are cod de urmărire|no tracking code/.test(p));
 });
-check('Cloudflare Web Analytics beacon snippet is present in every public page', () => {
-  const snippet = `<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "24e1e5ada9eb49d3aff4d2c3a12881db"}'></script>`;
-  const pages = ['index.html', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`)];
+// Cloudflare injects the beacon on luminita.publimag.ro by itself; a hand-written tag makes every visit get refused.
+check('no public page carries a hand-written Web Analytics tag', () => {
+  const pages = ['index.html', 'despre.html', 'about.html', 'clip.html', 'watch.html', 'parinti.html', 'confidentialitate.html', 'termeni.html', ...ALL.map((c) => `${c}/index.html`), ...['povesti', 'stories'].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.html')).map((f) => `${d}/${f}`))];
   for (const rel of pages) {
-    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    assert.ok(content.includes(snippet), `missing CF beacon snippet in ${rel}`);
+    assert.ok(!fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('data-cf-beacon'), `hand-written beacon tag in ${rel}`);
   }
 });
 check('/parinti: how to install and the feedback form inside the app, in Romanian only, with no cookies', () => {
