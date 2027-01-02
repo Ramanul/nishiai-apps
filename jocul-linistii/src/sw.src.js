@@ -2,14 +2,20 @@
    Pagina: rețea întâi, cache dacă nu e rețea. Fișierele de limbă (lang/*.json) le ține pagina însăși (memoria „glimmer-lang”),
    ca să rămână și după o versiune nouă. Restul (fonturi, iconițe, pagini legale): cache întâi.
    Versiunea e amprenta lui index.html + lang/*.json, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
-const VER = 'jl-__VER__-2';
-const SHELL = ['./', 'index.html', 'despre.html', 'about.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
+const VER = 'jl-__VER__-3';
+// The host redirects a plain "/" to the visitor's language (_worker.js); "/?shell" is the home page itself. Asking for that
+// keeps returning visitors and installed apps on "/", where the page applies the language saved on the phone.
+const HOME = './?shell';
+const SHELL = ['despre.html', 'about.html', 'confidentialitate.html', 'termeni.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/nunito-latin-400-normal.woff2', 'fonts/nunito-latin-700-normal.woff2',
   'fonts/nunito-latin-ext-400-normal.woff2', 'fonts/nunito-latin-ext-700-normal.woff2'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VER).then(c => Promise.all([c.addAll(SHELL), fetch(HOME).then(res => {
+    if (!res.ok || res.redirected) throw new Error('home page');
+    return Promise.all([c.put('./', res.clone()), c.put('index.html', res)]);
+  })])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -35,7 +41,11 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (u.origin !== location.origin || u.pathname.includes('/media/') || u.pathname.includes('/lang/')) return;
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then(res => {
+    const home = new URL('./', location.href);
+    const atHome = u.pathname === home.pathname || u.pathname === home.pathname + 'index.html';
+    // the copy drops the "?shell" address from the response, so the tab keeps the one the visitor asked for
+    const net = atHome ? fetch(new URL(HOME, location.href).href).then(res => new Response(res.body, res)) : fetch(r);
+    e.respondWith(net.then(res => {
       if (res.ok && !res.redirected) {
         const copy = res.clone();
         const clean = new URL(r.url);

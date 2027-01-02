@@ -151,12 +151,14 @@ html[lang="zh-Hans"] body{line-height:1.65}
 (function(){
   var ok=['ro','en','es','pt','zh','hi','fr','de'], map={ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de'};
   var norm=function(x){var p=String(x||'').toLowerCase().split(/[-_]/)[0];return ok.indexOf(p)>=0?p:'';};
-  var q='', s='';
-  try{q=norm(new URLSearchParams(location.search).get('lang'))||norm((location.pathname.match(/\/([a-z]{2})\/(?:index\.html)?$/)||[])[1]);}catch(e){}
+  var q='', s='', p='';
+  var auto=location.hash==='#auto'; // "/" redirected here (_worker.js): the address is a guess, the language saved on the phone wins
+  try{q=norm(new URLSearchParams(location.search).get('lang'));p=norm((location.pathname.match(/\/([a-z]{2})\/(?:index\.html)?$/)||[])[1]);}catch(e){}
+  if(!auto)q=q||p;
   try{s=norm(localStorage.getItem('jl-lang'));}catch(e){}
   var n='';
   try{var ls=navigator.languages||[navigator.language||''];for(var i=0;i<ls.length&&!n;i++)n=norm(ls[i]);}catch(e){}
-  var l=q||s||n||'en';
+  var l=q||s||p||n||'en'; // "#auto" stays in the address, so a reload or a bookmark applies the saved language too
   document.documentElement.lang=map[l]||l;
   if(l!=='ro')document.getElementById('mf').href='manifest.'+l+'.webmanifest';
   window.__jlInitLang=l;window.__jlLinkLang=q&&!s?q:'';
