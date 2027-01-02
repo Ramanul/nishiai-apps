@@ -54,5 +54,12 @@
     "short": "Lichtlein",
     "title": "Lichtlein – ruhige Abend-App (1–3 Min.), die sich selbst abschaltet",
     "desc": "Stille, ein echtes Sternbild und eine kurze Geschichte – danach wird der Bildschirm tiefschwarz, ohne „Nochmal“-Knopf. Kostenlos, ohne Werbung, ohne Konto, offline."
+  },
+  "it": {
+    "locale": "it_IT",
+    "name": "Lucina si addormenta",
+    "short": "Lucina",
+    "title": "Lucina – app serale da 1–3 min che si spegne da sola",
+    "desc": "Silenzio, una vera costellazione e una storia breve; poi lo schermo diventa nero puro, senza «ancora una volta». Gratuita, senza pubblicità e senza account."
   }
 }

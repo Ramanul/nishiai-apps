@@ -2,7 +2,7 @@
 // in their own language: a valid ?lang, otherwise the browser's Accept-Language, otherwise English.
 // No cookie: the service worker asks for "/?shell", so returning visitors and installed apps keep "/",
 // where the page applies the language saved on the phone.
-const LANGS = ['ro', 'en', 'es', 'pt', 'zh', 'hi', 'fr', 'de'];
+const LANGS = ['ro', 'en', 'es', 'pt', 'zh', 'hi', 'fr', 'de', 'it'];
 
 const primary = (tag) => {
   const p = String(tag || '').trim().toLowerCase().split(/[-_]/)[0];

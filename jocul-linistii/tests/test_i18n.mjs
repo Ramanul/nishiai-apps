@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EXTRA = ['es', 'pt', 'zh', 'hi', 'fr', 'de'];
+const EXTRA = ['es', 'pt', 'zh', 'hi', 'fr', 'de', 'it'];
 const ALL = ['ro', 'en', ...EXTRA];
 const HTML_LANG = { pt: 'pt-BR', zh: 'zh-Hans' };
 const FORBIDDEN = /stripe|ko-fi|kofi|patreon|paypal|link\.com/i;

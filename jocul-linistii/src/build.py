@@ -4,7 +4,7 @@ import hashlib, html, json, pathlib, re, sys
 sys.stdout.reconfigure(encoding="utf-8")  # a Windows console set to cp1252 cannot print "ț" and stopped the build half way
 
 SITE = "https://luminita.publimag.ro/"
-EXTRA_LANGS = ("es", "pt", "zh", "hi", "fr", "de")
+EXTRA_LANGS = ("es", "pt", "zh", "hi", "fr", "de", "it")
 TEMPLATE_KEYS = {"endTxt", "endTxtA", "nights", "cons", "consA"}
 FORBIDDEN_TERMS = ("stripe", "ko-fi", "kofi", "patreon", "paypal", "link.com")
 BUILD_FORBIDDEN_RE = re.compile(

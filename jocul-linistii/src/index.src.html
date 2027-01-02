@@ -140,7 +140,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
 </style>
 <script>
 (function(){
-  var ok=['ro','en','es','pt','zh','hi','fr','de'], map={ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de'};
+  var ok=['ro','en','es','pt','zh','hi','fr','de','it'], map={ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de',it:'it'};
   var norm=function(x){var p=String(x||'').toLowerCase().split(/[-_]/)[0];return ok.indexOf(p)>=0?p:'';};
   var q='', s='', p='';
   var auto=location.hash==='#auto'; // "/" redirected here (_worker.js): the address is a guess, the language saved on the phone wins
@@ -215,7 +215,7 @@ html[lang="zh-Hans"] body{line-height:1.65}
     <p class="pnote" id="langNote" hidden><span id="langNoteT"></span> <a class="inLink" href="confidentialitate.html#contact" data-t="langNoteLink"></a></p>
     <p class="ppBadge" id="ppBadge" hidden><a href="https://peerpush.com/p/glimmer" target="_blank" rel="noopener"><img src="media/peerpush-badge.png" alt="Glimmer on PeerPush" width="184" height="52" loading="lazy"></a></p>
   </details>
-  <div class="foot"><select id="langSel" class="langsel" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="es">Español (beta)</option><option value="pt">Português · Brasil (beta)</option><option value="zh">中文 · 简体 (beta)</option><option value="hi">हिन्दी (beta)</option><option value="fr">Français (beta)</option><option value="de">Deutsch (beta)</option></select><button type="button" id="shareFoot" data-t="shareBtn"></button><a id="aboutLink" href="despre.html" data-t="about"></a><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
+  <div class="foot"><select id="langSel" class="langsel" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="es">Español (beta)</option><option value="pt">Português · Brasil (beta)</option><option value="zh">中文 · 简体 (beta)</option><option value="hi">हिन्दी (beta)</option><option value="fr">Français (beta)</option><option value="de">Deutsch (beta)</option><option value="it">Italiano (beta)</option></select><button type="button" id="shareFoot" data-t="shareBtn"></button><a id="aboutLink" href="despre.html" data-t="about"></a><a href="confidentialitate.html" data-t="privacy"></a><a href="termeni.html" data-t="terms"></a></div>
   <p class="pnote" id="shareMsg" aria-live="polite" hidden></p>
 </section>
 
@@ -275,8 +275,8 @@ still:'Still',moving:'Moving',quiet:'Quiet',noise:'Noise',fStill:'Finger still',
 night:'Good night',endTxt:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. You lit up ${n}.`,endTxtA:n=>`Glimmer came in through your bedroom window and is sleeping right next to you. In the sky, made of stars: ${n}, fast asleep.`,zod:'It is one of the 12 constellations of the zodiac.',
 story:'Tonight’s story',didyou:'Did you know?',nights:n=>`Quiet nights: ${n}`,cons:n=>`Constellation: ${n}`,consA:n=>`From the stars: ${n}`,langNote:'',langNoteLink:'',
 }};
-const EXTRA_LANGS = ['es','pt','zh','hi','fr','de'];
-const HTML_LANG = {ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de'};
+const EXTRA_LANGS = ['es','pt','zh','hi','fr','de','it'];
+const HTML_LANG = {ro:'ro',en:'en',es:'es',pt:'pt-BR',zh:'zh-Hans',hi:'hi',fr:'fr',de:'de',it:'it'};
 const UI_EXTRA = __UI_EXTRA__;
 const EXTRA_PACKS = {};
 const tplFn = s => n => String(s).replace(/\{n\}/g, n);
@@ -300,7 +300,7 @@ const storyOf = id => (EXTRA_PACKS[L] && EXTRA_PACKS[L].stories && EXTRA_PACKS[L
 /* Pachetul de limbă îl ține pagina, nu service worker-ul: la prima vizită worker-ul încă nu controlează pagina, iar la fiecare
    versiune nouă își golește memoria. Găzduirea poate răspunde 200 cu index.html la un fișier lipsă, deci se verifică și conținutul. */
 const LANG_CACHE = 'glimmer-lang';
-const SHORT = {ro:'Luminița',en:'Glimmer',es:'Lucecita',pt:'Luzinha',zh:'小微光',hi:'नन्ही रोशनी',fr:'Lueur',de:'Lichtlein'};  // numele de sub iconiță pe iPhone; pe Android vine din manifest
+const SHORT = {ro:'Luminița',en:'Glimmer',es:'Lucecita',pt:'Luzinha',zh:'小微光',hi:'नन्ही रोशनी',fr:'Lueur',de:'Lichtlein',it:'Lucina'};  // numele de sub iconiță pe iPhone; pe Android vine din manifest
 const goodPack = d => !!(d && d.names && d.stories && CONS.every(c => d.names[c.id] && d.stories[c.id] && d.stories[c.id].t && d.stories[c.id].f));
 async function loadLang(code){
   if (code === 'ro' || code === 'en' || EXTRA_PACKS[code]) return true;
