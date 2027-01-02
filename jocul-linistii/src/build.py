@@ -344,6 +344,7 @@ EN_BODY = """
   <nav class="top">
     <a class="brand" href="en/">Glimmer</a>
     <div class="links">
+      <a href="en/parents">For parents</a>
       <a href="#write">Write to us</a>
       <a href="despre.html">Română</a>
     </div>
@@ -641,7 +642,7 @@ for code, ui in STORY_UI.items():
                         "alt_page": other["dir"] + "/"})
 SHOWCASE_PAGES += STORY_PAGES
 
-# A Romanian-only page for parents: how to put the app on the phone, and where to say how it went (the form inside the app).
+# A page for parents, in Romanian and English: how to put the app on the phone, and where to say how it went (the form inside the app).
 PARENTS_BODY = """
   <nav class="top">
     <a class="brand" href="ro/">Luminița</a>
@@ -706,19 +707,91 @@ PARENTS_BODY = """
     <p class="fb-note" style="margin-top:12px">Această pagină nu pune cookie-uri. Numărăm doar vizitele, fără să știm cine ești: <a href="confidentialitate.html" style="color:inherit">confidențialitate</a>.</p>
   </section>
 """
+# The same page in English. It lives in en/, where <base href="../"> would send a bare "#install" to the home page,
+# so its own anchors carry the full path.
+PARENTS_BODY_EN = """
+  <nav class="top">
+    <a class="brand" href="en/">Glimmer</a>
+    <div class="links">
+      <a href="en/parents#install">Install</a>
+      <a href="en/parents#feedback">Your feedback</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <h1>For parents: put Glimmer on your phone</h1>
+    <p class="lead">Glimmer is a bedtime app for children aged 3–8, used together with a parent: 1–3 minutes of quiet, a short story, then the screen goes black. It is free, with no ads and no account.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="en/">Open Glimmer</a>
+      <a class="btn btn-secondary" href="en/#parere">Tell us how it went</a>
+    </div>
+    <div class="hero-art"><img src="og.png" width="1200" height="630" alt="A house with a lit window under an evening sky with a constellation"></div>
+  </header>
+
+  <section id="install">
+    <h2>Install it without an app store</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Android (Chrome)</h3>
+        <ol class="steps-list">
+          <li>Open <a href="en/" style="color:inherit">Glimmer</a> in Chrome.</li>
+          <li>Tap the <b>⋮</b> menu.</li>
+          <li>Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h3>iPhone and iPad (Safari)</h3>
+        <ol class="steps-list">
+          <li>Open <a href="en/" style="color:inherit">Glimmer</a> in Safari.</li>
+          <li>Tap the <b>Share</b> button. If you do not see it, tap <b>⋯</b> first.</li>
+          <li>Choose <b>“Add to Home Screen”</b>.</li>
+        </ol>
+      </article>
+    </div>
+    <div class="box">
+      <p><b>Did you open the link from TikTok, Instagram or Facebook?</b> First choose “Open in browser” from the menu, so that the microphone, saving and installing work.</p>
+    </div>
+  </section>
+
+  <section id="first-evening">
+    <h2>The first evening</h2>
+    <div class="box">
+      <p>Put the phone on the bed, with the brightness all the way down and Do Not Disturb on, then tap “Start”.</p>
+      <p>The microphone only measures how loud the room is; it records nothing and sends nothing from your phone. If you prefer not to use it, choose “With a finger”.</p>
+      <p><b>Glimmer will not put your child to sleep, and it is not a medical product.</b></p>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <h2>Would you tell us how it went?</h2>
+    <div class="card">
+      <p>Glimmer is in beta. It helps us a lot if you tell us how it went, even “it did not work for us”. It takes about 20 seconds and we do not ask for a name or email. We publish a comment only with your permission.</p>
+      <p style="margin-top:10px"><a class="btn btn-primary" href="en/#parere">Tell us how it went</a></p>
+      <p style="margin-top:10px"><a href="about.html#write" style="color:inherit">Send a private suggestion</a> · <a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback" style="color:inherit">email us</a></p>
+    </div>
+    <p class="fb-note" style="margin-top:12px">This page sets no cookies. We only count visits, without knowing who you are: <a href="confidentialitate.html" style="color:inherit">privacy</a>.</p>
+  </section>
+"""
+PARENTS_PAIR = ("parinti", "en/parents")
 SHOWCASE_PAGES.append({
     **SHOWCASE_PAGES[0],
-    "file": "parinti.html", "canonical": "parinti", "pair": ("parinti", "parinti"), "ro_only": True,
+    "file": "parinti.html", "canonical": "parinti", "pair": PARENTS_PAIR, "alt_page": "en/parents",
     "title": "Pentru părinți: instalează Luminița și spune-ne cum a fost",
     "desc": "Cum pui Luminița, aplicația gratuită de seară pentru copii, pe ecranul telefonului (Android sau iPhone) și unde ne spui cum a fost. Fără reclame și fără cont.",
     "body": PARENTS_BODY,
 })
+SHOWCASE_PAGES.append({
+    **SHOWCASE_PAGES[1],
+    "file": "en/parents.html", "canonical": "en/parents", "pair": PARENTS_PAIR, "alt_page": "parinti",
+    "og": "og.png",  # the English card says "works offline", not proven on a phone yet
+    "title": "For parents: install Glimmer and tell us how it went",
+    "desc": "How to put Glimmer, the free bedtime app for kids, on your phone's home screen (Android or iPhone), and where to tell us how it went. No ads, no account.",
+    "body": PARENTS_BODY_EN,
+})
 
 for sp in SHOWCASE_PAGES:
-    # a page that exists in one language only announces no translation
-    tpl = re.sub(r'<link rel="alternate" hreflang=[^\n]*\n', "", despre_tpl) if sp.get("ro_only") else despre_tpl
     html_out = (
-        tpl
+        despre_tpl
         .replace("__LANG__", sp["lang"])
         .replace("__TITLE__", esc(sp["title"]))
         .replace("__DESC__", esc(sp["desc"]))
@@ -759,6 +832,7 @@ about_alt = (
     f'<xhtml:link rel="alternate" hreflang="en" href="{SITE}about"/>'
     f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}about"/>'
 )
+parents_alt = about_alt.replace(f"{SITE}despre", f"{SITE}parinti").replace(f"{SITE}about", f"{SITE}en/parents")
 watch_alt = about_alt.replace(f"{SITE}despre", f"{SITE}clip").replace(f"{SITE}about", f"{SITE}watch")
 watch_urls = "".join(
     f"<url><loc>{SITE}{v['canonical']}</loc>{watch_alt}<video:video><video:thumbnail_loc>{SITE}{v['thumb']}</video:thumbnail_loc>"
@@ -773,13 +847,13 @@ watch_urls = "".join(
     + f"<url><loc>{SITE}despre</loc>{about_alt}</url>\n"
     + f"<url><loc>{SITE}about</loc>{about_alt}</url>\n"
     + watch_urls
-    + f"<url><loc>{SITE}parinti</loc></url>\n"
+    + "".join(f"<url><loc>{SITE}{p}</loc>{parents_alt}</url>\n" for p in PARENTS_PAIR)
     + "".join(f"<url><loc>{SITE}{p['canonical']}</loc></url>\n" for p in STORY_PAGES)
     + "</urlset>\n",
     encoding="utf-8",
 )
 (here.parent / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
-print(f"sitemap.xml: {len(urls) + 3 + len(VIDEOS) + len(STORY_PAGES)} adrese")
+print(f"sitemap.xml: {len(urls) + 4 + len(VIDEOS) + len(STORY_PAGES)} adrese")
 
 # Forbidden-term build gate across all built HTML/XML outputs
 for fp in [*built_html_files, here.parent / "sitemap.xml"]:
