@@ -268,15 +268,15 @@ check('despre.html și about.html vorbesc pe limba părinților: termenii tehnic
 });
 check('future voluntary donations sentence appears on all adult pages and live languages, never on story screens or with payment links', () => {
   const texts = {
-    ro: 'Luminița e gratuită și așa rămâne, fără reclame. Pe viitor am putea primi donații, doar de bunăvoie.',
-    en: 'Glimmer is free and will stay free, with no ads. In the future we may accept donations, always voluntary.',
-    es: 'Lucecita es gratis y seguirá siéndolo, sin anuncios. En el futuro podríamos aceptar donaciones, siempre voluntarias.',
-    pt: 'Luzinha é grátis e vai continuar assim, sem anúncios. No futuro poderemos aceitar doações, sempre voluntárias.',
-    zh: '小微光免费，以后也一直免费，没有广告。将来我们可能会接受捐赠，完全自愿。',
-    hi: 'नन्ही रोशनी मुफ़्त है और हमेशा मुफ़्त रहेगी, बिना विज्ञापन के। भविष्य में हम दान स्वीकार कर सकते हैं, केवल स्वेच्छा से।',
-    fr: 'Lueur est gratuite et le restera, sans publicité. À l’avenir, nous pourrions accepter des dons, toujours volontaires.',
-    de: 'Lichtlein ist kostenlos und bleibt es auch, ohne Werbung. In Zukunft nehmen wir vielleicht Spenden an, immer freiwillig.',
-    it: 'Lucina è gratuita e resterà gratuita, senza pubblicità. In futuro potremmo accettare donazioni, sempre volontarie.',
+    ro: 'Luminița e gratuită și așa rămâne, fără reclame. Pe viitor am putea primi donații, doar de bunăvoie, fără să schimbe accesul gratuit.',
+    en: 'Glimmer is free and will stay free, with no ads. In the future we may accept donations, always voluntary, without changing free access.',
+    es: 'Lucecita es gratis y seguirá siéndolo, sin anuncios. En el futuro podríamos aceptar donaciones, siempre voluntarias, sin cambiar el acceso gratuito.',
+    pt: 'Luzinha é grátis e vai continuar assim, sem anúncios. No futuro poderemos aceitar doações, sempre voluntárias, sem mudar o acesso gratuito.',
+    zh: '小微光免费，以后也一直免费，没有广告。将来我们可能会接受捐赠，完全自愿，不会改变免费使用。',
+    hi: 'नन्ही रोशनी मुफ़्त है और हमेशा मुफ़्त रहेगी, बिना विज्ञापन के। भविष्य में हम दान स्वीकार कर सकते हैं, केवल स्वेच्छा से, बिना मुफ़्त पहुँच बदले।',
+    fr: 'Lueur est gratuite et le restera, sans publicité. À l’avenir, nous pourrions accepter des dons, toujours volontaires, sans changer l’accès gratuit.',
+    de: 'Lichtlein ist kostenlos und bleibt es auch, ohne Werbung. In Zukunft nehmen wir vielleicht Spenden an, immer freiwillig, ohne den kostenlosen Zugang zu ändern.',
+    it: 'Lucina è gratuita e resterà gratuita, senza pubblicità. In futuro potremmo accettare donazioni, sempre volontarie, senza cambiare l’accesso gratuito.',
   };
   assert.ok(html.includes('id="donateNote" data-t="donateNote"'));
   for (const [code, msg] of Object.entries(texts)) {
