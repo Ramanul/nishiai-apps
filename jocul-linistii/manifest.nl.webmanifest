@@ -1,0 +1,38 @@
+{
+  "name": "Lichtje valt in slaap",
+  "short_name": "Lichtje",
+  "description": "Stilte, een echt sterrenbeeld en een kort verhaaltje; daarna wordt het scherm helemaal zwart, zonder «nog een keer»-knop. Gratis, zonder reclame en zonder account.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2e",
+  "theme_color": "#120a2e",
+  "lang": "nl",
+  "categories": [
+    "kids",
+    "lifestyle",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

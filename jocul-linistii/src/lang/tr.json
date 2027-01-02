@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "code": "tr",
+    "htmlLang": "tr",
+    "label": "Türkçe (beta)",
+    "beta": true
+  },
+  "ui": {
+    "title": "Işıkçık uyuyor",
+    "fbYes": "Evet",
+    "fbNo": "Hayır",
+    "fbMaybe": "Belki",
+    "fbSend": "Gönder",
+    "fbErr": "Şu an gönderilemedi. Daha sonra tekrar dene; cevabın burada kalır.",
+    "fbFQ3": "Bunu başka ebeveynlere önerir misin?",
+    "dimTip": "Ekran parlaklığını en düşüğe getirerek başla.",
+    "lStory": "Masal",
+    "lBreath": "Başlangıçta nefes",
+    "lWave": "Dalga sesi",
+    "yes": "Evet",
+    "no": "Hayır",
+    "skip": "Geç",
+    "back": "Geri",
+    "waveNote": "iPhone’da telefon sessiz moddaysa dalga sesi duyulmaz.",
+    "bIn": "Yavaşça nefes al… Işıkçık büyüyor",
+    "bOut": "Yavaşça üfle… bir mumu üfler gibi",
+    "storyB": "Sonda",
+    "storyA": "Başlamadan önce",
+    "preGo": "Masalı okuduk, başla",
+    "gnBtn": "İyi geceler",
+    "gnHint": "Işıkçık’a iyi geceler de: pencereye dokun.",
+    "sleepTxt": "Işık yavaşça sönerken her yer sıcak, sakin ve güvenli. Işıkçık senin yanında kalır.",
+    "tired": "Işıkçık’ın uykusu geldi. Onu eve götürmek için nazikçe dokun.",
+    "docTitle": "Işıkçık – sakin yıldızlar ve uyku masalları",
+    "pnote": "Ebeveynler için: akşamları 1 ila 3 dakika sakinlik. Her şey ücretsiz, reklamsız ve hesapsız: 24 takımyıldız ve 8 uyuyan hayvancık, kendi masallarıyla. Ayarlar aşağıda, «Ebeveynler için» bölümünde.",
+    "micNote": "Mikrofon yalnızca ses düzeyini ölçer, %100 telefonunda: hiçbir şey kaydedilmez.",
+    "inAppChrome": "Tarayıcıda aç",
+    "inAppCopy": "Bağlantıyı kopyala",
+    "inAppCopied": "Bağlantı kopyalandı. Chrome veya Safari’ye yapıştır.",
+    "inAppFail": "Bu adresi elle kopyala:",
+    "inApp": "Mikrofonun ve kaydetmenin çalışması için Chrome veya Safari kullan (üç nokta menüsü).",
+    "shareBtn": "Başka bir ebeveynle paylaş",
+    "shareTxt": "Işıkçık – çocuklar için sakin yıldızlar ve masallar, akşamları 1–3 dakika, ücretsiz, reklamsız ve hesapsız. Tarayıcıda dene:",
+    "shareCopied": "Bağlantı kopyalandı — WhatsApp’a veya bir mesaja yapıştırabilirsin.",
+    "shareFail": "Otomatik kopyalanamadı. Bu bağlantıyı paylaş: https://luminita.publimag.ro/tr/",
+    "idle": "Işıkçık yalnızca sessizlik olduğunda iner",
+    "h2": "Işıkçık’ın eve dönmesine yardım et",
+    "intro": "Hareketsiz ve sessiz kal. Ses veya hareket olursa Işıkçık durur ve bekler. Onunla birlikte yavaşça nefes al.",
+    "lCons": "Takımyıldız",
+    "lAnim": "Hayvancık",
+    "lSec": "Işıkçık ne çiziyor",
+    "secC": "Takımyıldızlar",
+    "secA": "Uyuyan hayvanlar",
+    "eyesTip": "Fısılda: «gözlerini kapat». Sonra çok yumuşak bir sesle yavaşça oku:",
+    "lMode": "Nasıl çalışır",
+    "mQuiet": "Sessizce",
+    "mFinger": "Parmakla",
+    "lDur": "Süre",
+    "lLvl": "Zorluk",
+    "easy": "Kolay",
+    "normal": "Normal",
+    "hard": "Zor",
+    "go": "Başla",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "parents": "Ebeveynler için",
+    "p1": "Telefon yalnızca sesin ne kadar yüksek olduğunu ölçer ve hareket edip etmediğini hisseder. Hiçbir şey kaydedilmez ve telefondan hiçbir veri çıkmaz.",
+    "p2": "«Nasıl çalışır» altında «Sessizce» (telefon sessizliği dinler ve hareketi hisseder; yatağa bırakabilirsin) veya «Parmakla» (çocuğun parmağını ekranda hareketsiz tutar) seçeneğini seç. Seçim kaydedilir. Mikrofon veya sensör yoksa kendiliğinden parmak moduna geçer.",
+    "p3": "Masal sesli okunur; sonda veya başlamadan önce (aşağıdan seç). Takımyıldızlar gerçektir: 12 burç ve çok bilinen 12 başka takımyıldız. «Uyuyan hayvanlar» bölümündeki yıldız şekilleri bizim çizimimizdir (takımyıldız değildir) ve masallar kısa ve sakindir.",
+    "p4": "En iyi uyumadan hemen önce, telefon yatağın üzerindeyken ve parlaklık en düşükteyken çalışır. «Başla» dedikten sonra ekran sıcak ve koyu bir tona döner, sonda kapanır. Siyah ekran bilerek yapılmıştır: başa dönmek için iki kez dokun.",
+    "install": "📲 Işıkçık’ı bu telefona yükle",
+    "p5": "Uygulama olarak saklayabilirsin: tarayıcı menüsünden «Uygulamayı yükle» veya «Ana ekrana ekle» seçeneğini seç.",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "stop": "Durdur",
+    "toFinger": "Parmakla devam",
+    "calib": "Şşş… sessizliği dinliyoruz",
+    "hTouch": "Ekrana bir parmağını koy ve hareketsiz tut",
+    "hStill": "Hareketsiz ve sessiz kal",
+    "still": "Hareketsiz",
+    "moving": "Hareket",
+    "quiet": "Sessiz",
+    "noise": "Ses",
+    "fStill": "Parmak hareketsiz",
+    "fMove": "Parmak hareket ediyor",
+    "fPlace": "Parmak koy",
+    "night": "İyi geceler",
+    "endTxt": "Işıkçık odanın penceresinden girdi ve yanına uzandı. {n} yıldızını yaktın.",
+    "endTxtA": "Işıkçık odanın penceresinden girdi ve yanına uzandı. Yıldızlı gökyüzünde: {n}, dinleniyor.",
+    "zod": "Bu, 12 burç takımyıldızından biridir.",
+    "story": "Bu akşamın masalı",
+    "didyou": "Biliyor muydun?",
+    "nights": "Sakin geceler: {n}",
+    "cons": "Takımyıldız: {n}",
+    "consA": "Yıldızlardan: {n}",
+    "langNote": "Bu çeviri yenidir ve henüz hiçbir Türkçe konuşan aile tarafından gözden geçirilmedi. Sesli okurken kulağa garip gelen bir cümle olursa bize yaz.",
+    "langNoteLink": "Bize yaz",
+    "langFail": "Bu dil ilk açılışta internet gerektirir. Tekrar dene.",
+    "about": "Hakkında",
+    "suggestLink": "Özel bir öneri gönder (ebeveynler için)",
+    "betaNote": "Beta sürümü: herkes için ücretsiz ve öyle kalacak. Nasıl geçtiğini bize anlatırsan çok yardımcı olur.",
+    "opH": "Nasıl geçti? 20 saniyede anlat",
+    "opQ1": "Kaç puan verirsin? (1 = kötü, 5 = çok iyi)",
+    "opQ2": "Kaç akşam kullandınız?",
+    "opE1": "Bir akşam",
+    "opE2": "2–3 akşam",
+    "opE4": "4 veya daha fazla",
+    "opQ3": "En çok ne zorlaştırdı?",
+    "opNone": "Hiçbir şey",
+    "opMic": "Mikrofon",
+    "opBored": "Çocuğumun sabrı tükendi",
+    "opUnclear": "Ne yapılacağı belli değildi",
+    "opLong": "Çok uzun sürdü",
+    "opOther": "Başka bir şey",
+    "opQ5": "Neyi sevdiniz ya da neyi değiştirirdiniz? (isteğe bağlı)",
+    "opPub": "Bu yorumu isim olmadan yayımlayabilirsiniz.",
+    "opPriv": "Yalnızca puan zorunludur. Çocuğunun adını, yaşını veya sağlık bilgilerini yazma. «Gönder»e basarak cevabını uygulamayı iyileştirmek için kullanmamızı kabul etmiş olursun.",
+    "opNeed": "Önce 1 ile 5 arasında bir puan seç.",
+    "opThanks": "Teşekkürler! Çok işimize yarıyor.",
+    "opCode": "Cevap kodu:",
+    "opRate": "Çok fazla gönderim oldu. Bir dakika bekle ve tekrar dene.",
+    "free": "Her şey ücretsiz: 24 takımyıldız ve 8 uyuyan hayvancık. Ve hep böyle kalacak. İleride yalnızca gönüllü bağışlar kabul edebiliriz.",
+    "donateNote": "Işıkçık ücretsizdir ve ücretsiz kalacak, reklamsızdır. İleride yalnızca gönüllü bağışlar kabul edebiliriz."
+  },
+  "names": {
+    "Ari": "Koç",
+    "Tau": "Boğa",
+    "Gem": "İkizler",
+    "Cnc": "Yengeç",
+    "Leo": "Aslan",
+    "Vir": "Başak",
+    "Lib": "Terazi",
+    "Sco": "Akrep",
+    "Sgr": "Yay",
+    "Cap": "Oğlak",
+    "Aqr": "Kova",
+    "Psc": "Balık",
+    "UMa": "Büyük Ayı",
+    "UMi": "Küçük Ayı",
+    "Cas": "Kraliçe (Kasyopya)",
+    "Ori": "Avcı (Orion)",
+    "Cyg": "Kuğu",
+    "Lyr": "Çalgı (Lir)",
+    "Aql": "Kartal",
+    "Peg": "Kanatlı At (Pegasus)",
+    "CMa": "Büyük Köpek",
+    "Per": "Kahraman (Perseus)",
+    "Boo": "Çoban",
+    "Cru": "Güneyhaçı",
+    "Cat": "Minik Kedi",
+    "Fox": "Tilkiçik",
+    "Bear": "Ayıcık",
+    "Dog": "Köpekçik",
+    "Rabbit": "Tavşancık",
+    "Otter": "Su Samuru",
+    "Hedgehog": "Kirpicik",
+    "Bird": "Kuşçuk"
+  },
+  "stories": {
+    "Ari": {
+      "t": "Çok eski zamanlarda uçabilen, altın yünlü bir koç yaşardı. İki kardeşin yardıma ihtiyacı oldu; koç onları sırtına alıp denizin ötesindeki güvenli bir yere götürdü. İyiliği o kadar büyüktü ki yıldızların arasında dinlensin diye gökyüzüne yerleştirildi.",
+      "f": "Koç takımyıldızının en parlak yıldızının adı Hamal’dır; Arapçada «koç» anlamına gelir."
+    },
+    "Tau": {
+      "t": "Bir öğleden sonra Prenses Europa’nın oynadığı deniz kıyısında bembeyaz ve çok uysal bir boğa belirdi. O kadar sakindi ki prenses sırtına bindi. Boğa dalgaların arasında yavaşça yürüyerek güzel Girit adasına kadar gitti. Europa’nın adı Avrupa kıtasına verildi.",
+      "f": "Boğa’nın içinde Ülker ya da Yedi Kız Kardeş denen küçük bir yıldız kümesi parlar."
+    },
+    "Gem": {
+      "t": "Kastor ve Polluks her şeyi birlikte yapan ikiz kardeşlerdi: yan yana koşar, yüzer ve yelken açarlardı. Hiç ayrılmazlardı. Gitme vakti geldiğinde yine birlikte kalmak istediler. Böylece gökyüzünde sonsuza dek yan yana kaldılar.",
+      "f": "İkizler’in en parlak iki yıldızı onların adını taşır: Kastor ve Polluks."
+    },
+    "Cnc": {
+      "t": "Yengeç küçücüktü ama çok cesurdu. Bir gün arkadaşı Hera’ya yardım etmek için sudan çıktı ve en güçlü kahraman Herakles’in ayağını kıstırdı. Kahraman neredeyse hiç hissetmedi ama Hera onun cesaretini unutmadı ve gökyüzünde ona bir yer verdi.",
+      "f": "Yengeç’in ortasında Arı Kovanı denen bir yıldız kümesi vardır; parlak arı sürüsü gibi görünür."
+    },
+    "Leo": {
+      "t": "Altın tüylü bir aslan vardı; öylesine güçlüydü ki hiçbir şey ona zarar veremezdi. Kahraman Herakles ona silahsız, yalnızca kollarının gücüyle karşı çıktı. Sonra tanrıların kralı, herkes cesaretini hatırlasın diye aslanı gökyüzüne koydu.",
+      "f": "Aslan’ın en parlak yıldızı Regulus’tur; «küçük kral» anlamına gelir."
+    },
+    "Vir": {
+      "t": "Astrea adalet tanrıçasıydı ve insanları çok severdi. Eskiden insanların arasında yaşar, adil ve nazik olmayı öğretirdi. İnsanlar çok fazla tartışmaya başlayınca gökyüzüne çıkıp bizi yukarıdan izlemeye başladı. Elinde bir buğday başağı tutar.",
+      "f": "O buğday başağı, gökyüzünün en parlak yıldızlarından biri olan Spica’dır."
+    },
+    "Lib": {
+      "t": "Astrea’nın hemen yanında terazisi asılıdır. Herkese adil olmak için insanların davranışlarını onunla tartardı. Terazi, ne insan ne de hayvan olan, bir nesne olan tek burç takımyıldızıdır.",
+      "f": "Yüzyıllar önce Terazi’nin yıldızları Akrep’in kıskaçları olarak görülürdü."
+    },
+    "Sco": {
+      "t": "Avcı Orion dünyanın en büyüğü olduğuyla övünürdü. Ona biraz alçakgönüllülük öğretmek için Dünya küçük bir akrep gönderdi. İkisi de gökyüzünde kaldı ama birbirinden uzakta: Akrep doğduğunda Orion saklanır. Böylece hiç kavga etmezler.",
+      "f": "Akrep’in kızılımsı kalbi Antares, Güneş’ten yüzlerce kat büyük dev bir yıldızdır."
+    },
+    "Sgr": {
+      "t": "Yay bir kentaurdur; yarısı insan, yarısı attır ve hepsinin en iyi okçusudur. Yayını her zaman sakin ve dikkatli tutar. Böylece gökyüzünü gözetir ve diğer takımyıldızları korur.",
+      "f": "Yay yönünde galaksimiz Samanyolu’nun merkezi bulunur."
+    },
+    "Cap": {
+      "t": "Ormanların tanrısı Pan’ın keçi ayakları vardı. Bir gün bir devden korkup hızla nehre atladı. Alt yarısı balık kuyruğu oldu, üst yarısı keçi olarak kaldı. Tanrılar gülümsediler ve onu gökyüzünde tam öyle bıraktılar.",
+      "f": "Oğlak çok eskidir: 3.000 yıldan fazla süre önce bile balık kuyruklu bir keçi olarak çiziliyordu."
+    },
+    "Aqr": {
+      "t": "Ganymedes, tanrıların şölenlerinde su ve nektar dolduran bir gençti. Gökyüzünde hâlâ testisini eğmeye devam eder. Su, yıldızların arasından güney göğündeki bir balığa akar ve balık ağzı açık onu içer.",
+      "f": "Güney Balığı’nın en parlak yıldızı Fomalhaut’tur; «balığın ağzı» anlamına gelir."
+    },
+    "Psc": {
+      "t": "Afrodit ve oğlu Eros bir gün çok gürültülü bir devden kaçtılar. Güvende olmak için iki balığa dönüşüp suya atladılar. Birbirlerini kaybetmemek için kuyruklarını bir kurdeleyle bağladılar. Gökyüzünde hâlâ birlikte yüzerler.",
+      "f": "Balık büyük bir takımyıldızdır ama yıldızları çok yumuşaktır: görmek için iyice karanlık bir gökyüzü gerekir."
+    },
+    "UMa": {
+      "t": "Kallisto ormanı seven genç bir kadındı. Bir büyü onu ayıya çevirdi ama gökyüzünün kralı onu küçük yavrusu Küçük Ayı’nın yanına, yıldızların arasına koydu. Böylece anne ve yavru hep birbirine yakın kalır.",
+      "f": "Büyük Ayı’nın yedi yıldızı büyük bir kepçe oluşturur. Kenardaki ikisi Kutup Yıldızı’nı gösterir."
+    },
+    "UMi": {
+      "t": "Küçük Ayı, Büyük Ayı’nın yavrusudur. Annesinin hemen yanında yürüyerek gökyüzünde sakin daireler çizer. Kuyruğunun ucunda çok özel bir yıldız parlar: Kutup Yıldızı.",
+      "f": "Kuzey yarımkürede Kutup Yıldızı her zaman kuzeyi gösterir ve yüzyıllardır yolculara rehberlik etmiştir."
+    },
+    "Cas": {
+      "t": "Kasyopya herkesin en güzeli olduğunu söyleyen bir kraliçeydi. Deniz tanrıları onu gökyüzündeki tahtına oturttular; orada durmadan döner. Gecenin bir kısmında baş aşağı durur ve sakince mütevazı olmayı öğrenir.",
+      "f": "Kasyopya kolayca tanınır: beş yıldızı bir W harfi çizer."
+    },
+    "Ori": {
+      "t": "Orion sadık köpekleriyle ormanda dolaşan dev ve cesur bir avcıydı. Gökyüzünde onu ortada yan yana duran üç yıldızdan hemen tanırsın: parlak kemeri.",
+      "f": "Orion’da iki çok ünlü yıldız parlar: kızılımsı Betelgeuse ve mavimsi Rigel."
+    },
+    "Cyg": {
+      "t": "Cygnus’un çok sevdiği bir arkadaşı derin bir nehre düştü. Onu aramak için sabırlı bir kuğu gibi tekrar tekrar daldı. Bu dostluktan etkilenen tanrılar, Samanyolu boyunca uçsun diye onu bir kuğuya dönüştürdüler.",
+      "f": "Kuğu, yıldızlarının şekli nedeniyle Kuzey Haçı olarak da adlandırılır."
+    },
+    "Lyr": {
+      "t": "Orpheus lirini öyle tatlı çalardı ki hayvanlar dinlemek için yaklaşır, ağaçlar yumuşakça eğilir ve nehirler yavaşlardı. Sakin müziği unutulmasın diye liri gökyüzünde saklandı.",
+      "f": "Çalgı’daki Vega yıldızı gecenin en parlak yıldızlarından biridir."
+    },
+    "Aql": {
+      "t": "Kartal gökyüzü kralının haberci kuşuydu. Kanatları geniş ve sakin açık, herkesten daha yüksekte uçardı. Sadakati için yıldızların arasında çok huzurlu bir yer aldı.",
+      "f": "Ana yıldızı Altair, Vega ve Deneb ile birlikte gökyüzünde büyük bir üçgen oluşturur."
+    },
+    "Peg": {
+      "t": "Pegasus bulutların arasında uçan beyaz, kanatlı bir attı. Bir keresinde toynağıyla dağa nazikçe vurdu ve berrak su fışkırdı. O kadar yüksekte ve mutlu uçtu ki yıldızların arasında yaşamaya başladı.",
+      "f": "Pegasus’un dört yıldızı, açık gecelerde çok kolay bulunan büyük bir kare oluşturur."
+    },
+    "CMa": {
+      "t": "Büyük Köpek, avcı Orion’un sadık köpeğidir. Onu korumak için gökyüzünde hep arkadaşını takip eder ve hiç yalnız bırakmaz.",
+      "f": "Büyük Köpek’te gece gökyüzünün en parlak yıldızı Sirius parlar."
+    },
+    "Per": {
+      "t": "Perseus kanatlı sandaletlerle uçan cesur bir gençti. Bir gün deniz kenarında tehlikede olan Prenses Andromeda’ya yardım etti. O günden beri ikisi gökyüzünde birbirine yakın parlar.",
+      "f": "Her ağustosta Perseid denen kayan yıldızlar Perseus’un yakınından doğuyormuş gibi görünür."
+    },
+    "Boo": {
+      "t": "Çoban gökyüzünde iki ayının arkasından yürüyen sakin bir çobandır. Sakin daireler çizsinler ve hiç kaybolmasınlar diye onlara sabırla göz kulak olur.",
+      "f": "En parlak yıldızı Arcturus, «ayının bekçisi» anlamına gelir."
+    },
+    "Cru": {
+      "t": "Güneyhaçı Dünya’nın güney yarısının gökyüzünde parlar. Orada denizciler gece güneyi bulmak için onu arardı; tıpkı kuzeyde yolcuların Kutup Yıldızı’na bakması gibi.",
+      "f": "88 takımyıldızın en küçüğüdür. Avustralya, Yeni Zelanda ve Brezilya bayraklarında yer alır."
+    },
+    "Cat": {
+      "t": "Eve sessizlik çöktü. Minik kedi yavaşça esner… ve yumuşakça gerinir. Sıcacık yastığında yumak olur ve kuyruğuyla üstünü örter. Tüyleri sıcacıktır. Yavaşça… daha yavaş… nefes alır ve uykuya dalar. Sen de yumuşacık yatağındasın. Göz kapakların ağırlaştı. İyi geceler.",
+      "f": "Kediler sıcaklıklarını korumak için yumak olup günde uzun saatler uyur."
+    },
+    "Fox": {
+      "t": "Ormana gece geldi. Tilkiçik yavaşça esner… ve sakince durur. Yumuşak bir top gibi kıvrılır ve kabarık kuyruğunu sıcak bir battaniye gibi burnunun üstüne örter. Yavaşça nefes alır… ve uykuya dalar. Senin battaniyenin altı da sıcacık. İyi geceler.",
+      "f": "Tilki serin gecelerde kabarık kuyruğunu burnunun üstüne battaniye gibi örter."
+    },
+    "Bear": {
+      "t": "Kış ormana sessizliği getirdi. Büyük ayı yavaşça esner… ve sıcak inine yerleşir. Ağır başını yumuşak patilerine yaslar. İçerisi karanlık ve sıcacıktır. Yavaşça… çok yavaş… nefes alır ve bütün kış uyur. Sen de sıcak yatağındasın. Bedenin ağır ve sakin. İyi geceler.",
+      "f": "Ayılar bütün kış inlerinde derin bir uyku uyur."
+    },
+    "Dog": {
+      "t": "Akşam yavaşça diner. Köpekçik uzun bir esneme yapar… ve yumuşak battaniyesinde küçük bir tur döner. Yuvarlak ve sıcak bir top gibi kıvrılır, burnunu kuyruğunun altına saklar. Yavaşça… daha yavaş… nefes alır ve huzurla uyur. Sen de yatağında sıcacık örtünmüşsün. İyi geceler.",
+      "f": "Köpekler sıcak ve güvende hissetmek için sık sık kıvrılarak uyur."
+    },
+    "Rabbit": {
+      "t": "Çayır tatlı ay ışığının altında dinleniyor. Tavşancık usulca esner… kendini güvende hisseder. Sıcak çimenlerin üstüne yan uzanır ve yumuşak kulaklarını bırakır. Yavaşça nefes alır… ve derin bir uykuya dalar. Küçük ellerin de şimdi dinleniyor. İyi geceler.",
+      "f": "Tavşanlar kendilerini tamamen güvende hissettiklerinde yan yatarak uyur."
+    },
+    "Otter": {
+      "t": "Deniz düz ve sakindir. Su samuru yavaşça esner… ve sırtüstü yüzer. Uzaklaşmamak için yumuşak yosunlara küçük bir battaniye gibi sarınır. Su onu yavaşça… yukarı ve aşağı sallar. Yavaşça nefes alır… ve uyur. Yatağın da seni sessizlik içinde taşır. İyi geceler.",
+      "f": "Deniz samurları uyurken aynı yerde kalmak için yosunlara sarınır."
+    },
+    "Hedgehog": {
+      "t": "Kuru yapraklar usulca hışırdar. Kirpicik yavaşça esner… ve yapraklardan sıcak yuvasına girer. Küçük ve sıcak bir top olur. Etraf sessiz ve huzurludur. Yumuşacık nefes alır… ve uykuya dalar. Göz kapakların şimdiden ağırlaştı. İyi geceler.",
+      "f": "Kirpiler kuru yapraklardan yuva yapar ve hava soğuduğunda top olup uyur."
+    },
+    "Bird": {
+      "t": "Rüzgâr dallarda esmeyi bıraktı. Kuşçuk usulca esner… ve dalına yerleşir. Küçük başını çevirir ve gagasını sıcak tüylerinin arasına saklar. Ne kadar sıcak ve yumuşak. Yavaşça nefes alır… ve uykuya dalar. Başın yastığında dinleniyor. İyi geceler.",
+      "f": "Birçok küçük kuş dalında gagasını sırtındaki sıcak tüylerin arasına saklayarak uyur."
+    }
+  }
+}

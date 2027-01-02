@@ -56,7 +56,7 @@ def _noise_wav():
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
             w.writeframes(b"".join(struct.pack("<h", int(rnd.gauss(0, 33))) for _ in range(16000 * 3)))
     return path
-LANGS = {"ro": "ro", "en": "en", "es": "es", "pt": "pt-BR", "zh": "zh-Hans", "hi": "hi", "fr": "fr", "de": "de", "it": "it"}  # codul nostru -> eticheta din <html lang>
+LANGS = {"ro": "ro", "en": "en", "es": "es", "pt": "pt-BR", "zh": "zh-Hans", "hi": "hi", "fr": "fr", "de": "de", "it": "it", "pl": "pl", "tr": "tr", "id": "id", "vi": "vi", "nl": "nl"}  # codul nostru -> eticheta din <html lang>
 fails, notes = [], []
 def light(png):
     """(media canalului albastru, luminanța medie) a unei capturi, 0–255."""
@@ -365,7 +365,7 @@ async def part_4_pareri(b, dev):
     await ctx.close()
     # 6d. Linkul direct spre întrebări și cele 8 limbi pe 320 px
     ctx, pg = await new_page(b, {**dev, "viewport": {"width": 320, "height": 640}}, block_mic=True)
-    for code in ("ro", "en", "es", "pt", "zh", "hi", "fr", "de", "it"):
+    for code in ("ro", "en", "es", "pt", "zh", "hi", "fr", "de", "it", "pl", "tr", "id", "vi", "nl"):
         await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/{code}/#parere"); await pg.wait_for_function("document.getElementById('opSend').textContent")
         st = await pg.evaluate("({open:!op.hidden,empty:[...op.querySelectorAll('[data-t]')].filter(e=>!e.textContent.trim()).length,over:[...document.querySelectorAll('#op *,#opOpen,#betaNote')].filter(e=>e.getBoundingClientRect().right>innerWidth||(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+1)).map(e=>e.textContent.slice(0,30))})")
         check(st["open"] and not st["empty"] and not st["over"], f"{code}: linkul #parere deschide întrebările, traduse și fără depășire la 320 px ({st})")

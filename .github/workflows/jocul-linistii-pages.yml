@@ -41,7 +41,7 @@ jobs:
           cp jocul-linistii/fonts/* _site/fonts/
           mkdir -p _site/media && cp jocul-linistii/media/* _site/media/
           mkdir -p _site/lang && cp jocul-linistii/lang/*.json _site/lang/
-          for l in ro en es pt zh hi fr de it; do mkdir -p "_site/$l" && cp "jocul-linistii/$l/index.html" jocul-linistii/$l/*.webmanifest "_site/$l/"; done
+          for l in ro en es pt zh hi fr de it pl tr id vi nl; do mkdir -p "_site/$l" && cp "jocul-linistii/$l/index.html" jocul-linistii/$l/*.webmanifest "_site/$l/"; done
           cp jocul-linistii/en/parents.html _site/en/
           cp jocul-linistii/manifest*.webmanifest jocul-linistii/sw.js jocul-linistii/og.png jocul-linistii/og-ro.png jocul-linistii/og-en.png jocul-linistii/og-ro-v2.png jocul-linistii/og-en-v2.png jocul-linistii/favicon.ico _site/
           cp jocul-linistii/_headers jocul-linistii/_routes.json jocul-linistii/_worker.js jocul-linistii/robots.txt jocul-linistii/sitemap.xml jocul-linistii/f81a2bc17dc7e2611cfc23b0649b11a1.txt _site/

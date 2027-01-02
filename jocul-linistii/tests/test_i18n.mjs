@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const EXTRA = ['es', 'pt', 'zh', 'hi', 'fr', 'de', 'it'];
+const EXTRA = ['es', 'pt', 'zh', 'hi', 'fr', 'de', 'it', 'pl', 'tr', 'id', 'vi', 'nl'];
 const ALL = ['ro', 'en', ...EXTRA];
 const HTML_LANG = { pt: 'pt-BR', zh: 'zh-Hans' };
 const FORBIDDEN = /stripe|ko-fi|kofi|patreon|paypal|link\.com/i;
@@ -277,6 +277,11 @@ check('future voluntary donations sentence appears on all adult pages and live l
     fr: 'Lueur est gratuite et le restera, sans publicité. À l’avenir, nous pourrions accepter des dons, toujours volontaires.',
     de: 'Lichtlein ist kostenlos und bleibt es auch, ohne Werbung. In Zukunft nehmen wir vielleicht Spenden an, immer freiwillig.',
     it: 'Lucina è gratuita e resterà gratuita, senza pubblicità. In futuro potremmo accettare donazioni, sempre volontarie.',
+    pl: 'Światełko jest darmowe i takie pozostanie, bez reklam. W przyszłości możemy przyjmować darowizny, zawsze dobrowolne.',
+    tr: 'Işıkçık ücretsizdir ve ücretsiz kalacak, reklamsızdır. İleride yalnızca gönüllü bağışlar kabul edebiliriz.',
+    id: 'Cahaya Kecil gratis dan akan tetap gratis, tanpa iklan. Di masa depan kami mungkin menerima donasi, selalu sukarela.',
+    vi: 'Ánh Nhỏ miễn phí và sẽ luôn miễn phí, không quảng cáo. Trong tương lai chúng tôi có thể nhận ủng hộ, hoàn toàn tự nguyện.',
+    nl: 'Lichtje is gratis en blijft gratis, zonder reclame. In de toekomst nemen we misschien donaties aan, altijd vrijwillig.',
   };
   assert.ok(html.includes('id="donateNote" data-t="donateNote"'));
   for (const [code, msg] of Object.entries(texts)) {

@@ -16,7 +16,7 @@ const ask = (url, header, method = 'GET') => worker.fetch(new Request(SITE + url
 test('"/" redirects by Accept-Language, English when nothing fits', async () => {
   const cases = [
     ['ro-RO,ro;q=0.9,en;q=0.8', 'ro'], ['en-US,en;q=0.9', 'en'], ['de-DE,de;q=0.9', 'de'], ['es-419', 'es'],
-    ['pt-BR', 'pt'], ['zh-TW,zh;q=0.9', 'zh'], ['hi-IN', 'hi'], ['fr-CA', 'fr'], ['it-IT,it;q=0.9', 'it'],
+    ['pt-BR', 'pt'], ['zh-TW,zh;q=0.9', 'zh'], ['hi-IN', 'hi'], ['fr-CA', 'fr'], ['it-IT,it;q=0.9', 'it'], ['pl-PL', 'pl'], ['tr-TR', 'tr'], ['id-ID', 'id'], ['vi-VN', 'vi'], ['nl-NL', 'nl'],
     [null, 'en'], ['', 'en'], ['*', 'en'], ['ja-JP,ja;q=0.9', 'en'], ['ja,ro;q=0.5', 'ro'],
     ['en;q=0.2,fr;q=0.9', 'fr'], ['ro;q=0,de;q=0.5', 'de'], ['ro;q=abc,en', 'en'], ['rom,english', 'en'],
   ];

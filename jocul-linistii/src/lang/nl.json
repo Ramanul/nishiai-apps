@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "code": "nl",
+    "htmlLang": "nl",
+    "label": "Nederlands (beta)",
+    "beta": true
+  },
+  "ui": {
+    "title": "Lichtje valt in slaap",
+    "fbYes": "Ja",
+    "fbNo": "Nee",
+    "fbMaybe": "Misschien",
+    "fbSend": "Versturen",
+    "fbErr": "Versturen lukte nu niet. Probeer het later nog eens; je antwoord blijft hier staan.",
+    "fbFQ3": "Zou je dit aan andere ouders aanraden?",
+    "dimTip": "Begin met de schermhelderheid op het laagst.",
+    "lStory": "Het verhaaltje",
+    "lBreath": "Ademhalen aan het begin",
+    "lWave": "Geluid van golven",
+    "yes": "Ja",
+    "no": "Nee",
+    "skip": "Overslaan",
+    "back": "Terug",
+    "waveNote": "Op een iPhone hoor je geen golven als de telefoon op stil staat.",
+    "bIn": "Adem rustig in… Lichtje wordt groter",
+    "bOut": "Blaas langzaam uit… alsof je een kaarsje uitblaast",
+    "storyB": "Aan het eind",
+    "storyA": "Voor het begin",
+    "preGo": "We hebben het verhaaltje gelezen, start",
+    "gnBtn": "Welterusten",
+    "gnHint": "Zeg welterusten tegen Lichtje: tik op het raampje.",
+    "sleepTxt": "Als het lichtje zacht uitgaat, is alles warm, rustig en veilig. Lichtje blijft bij jou.",
+    "tired": "Lichtje wordt moe. Tik er zachtjes op om haar naar huis te brengen.",
+    "docTitle": "Lichtje – rustige sterren en verhaaltjes voor het slapengaan",
+    "pnote": "Voor ouders: 1 tot 3 rustige minuten in de avond. Alles is gratis, zonder reclame en zonder account: 24 sterrenbeelden en 8 slapende diertjes met hun verhaaltjes. De instellingen staan onderaan bij «Voor ouders».",
+    "micNote": "De microfoon meet alleen hoe hard het geluid is, 100% op je telefoon: er wordt niets opgenomen.",
+    "inAppChrome": "Openen in browser",
+    "inAppCopy": "Link kopiëren",
+    "inAppCopied": "Link gekopieerd. Plak hem in Chrome of Safari.",
+    "inAppFail": "Kopieer dit adres handmatig:",
+    "inApp": "Voor microfoon en opslaan gebruik je Chrome of Safari (menu met drie puntjes).",
+    "shareBtn": "Delen met een andere ouder",
+    "shareTxt": "Lichtje – rustige sterren en verhaaltjes voor kinderen, 1–3 minuten in de avond, gratis, zonder reclame en zonder account. Probeer het in de browser:",
+    "shareCopied": "Link gekopieerd — je kunt hem plakken in WhatsApp of een bericht.",
+    "shareFail": "Automatisch kopiëren lukte niet. Deel deze link: https://luminita.publimag.ro/nl/",
+    "idle": "Lichtje zakt alleen als het stil is",
+    "h2": "Help Lichtje naar huis",
+    "intro": "Blijf stil en rustig liggen. Bij geluid of beweging wacht Lichtje gewoon even. Adem langzaam mee.",
+    "lCons": "Sterrenbeeld",
+    "lAnim": "Diertje",
+    "lSec": "Wat Lichtje tekent",
+    "secC": "Sterrenbeelden",
+    "secA": "Slapende dieren",
+    "eyesTip": "Fluister: «doe je ogen dicht». Lees daarna heel rustig en zacht voor:",
+    "lMode": "Hoe het werkt",
+    "mQuiet": "In stilte",
+    "mFinger": "Met een vinger",
+    "lDur": "Duur",
+    "lLvl": "Moeilijkheid",
+    "easy": "Makkelijk",
+    "normal": "Normaal",
+    "hard": "Moeilijk",
+    "go": "Start",
+    "prev": "Vorige",
+    "next": "Volgende",
+    "parents": "Voor ouders",
+    "p1": "De telefoon meet alleen hoe hard het geluid is en voelt of hij beweegt. Er wordt niets opgenomen en niets verlaat de telefoon.",
+    "p2": "Kies bij «Hoe het werkt» voor «In stilte» (de telefoon luistert naar rust en voelt beweging; je kunt hem neerleggen) of «Met een vinger» (je kind houdt een vinger stil op het scherm). De keuze wordt bewaard. Zonder microfoon of sensor schakelt de app vanzelf over op de vingermodus.",
+    "p3": "Het verhaaltje lees je hardop voor, aan het eind of voor het begin (kies hieronder). De sterrenbeelden zijn echt: de 12 van de dierenriem en 12 andere bekende. Bij «Slapende dieren» zijn de sterfiguurtjes door ons getekend (geen echte sterrenbeelden) met korte, rustige verhaaltjes.",
+    "p4": "Werkt het fijnst met de telefoon op bed, helderheid op het laagst, vlak voor het slapengaan. Na «Start» wordt het scherm warm en donker en aan het eind gaat het uit. Het zwarte scherm is bewust: tik er twee keer op om terug te keren.",
+    "install": "📲 Installeer Lichtje op deze telefoon",
+    "p5": "Je kunt haar als app opslaan: kies in het browsermenu «App installeren» of «Toevoegen aan beginscherm».",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "stop": "Stoppen",
+    "toFinger": "Met de vinger",
+    "calib": "Ssst… we luisteren naar de stilte",
+    "hTouch": "Leg een vinger op het scherm en houd hem stil",
+    "hStill": "Blijf stil en rustig",
+    "still": "Stil",
+    "moving": "Beweging",
+    "quiet": "Stilte",
+    "noise": "Geluid",
+    "fStill": "Vinger stil",
+    "fMove": "Vinger beweegt",
+    "fPlace": "Leg een vinger",
+    "night": "Welterusten",
+    "endTxt": "Lichtje kwam door het raam van je kamer naar binnen en ging naast je slapen. Je hebt {n} aangestoken.",
+    "endTxtA": "Lichtje kwam door het raam van je kamer naar binnen en ging naast je slapen. Aan de sterrenhemel: {n}, heerlijk aan het rusten.",
+    "zod": "Dit is een van de 12 sterrenbeelden van de dierenriem.",
+    "story": "Het verhaaltje van vanavond",
+    "didyou": "Wist je dat…?",
+    "nights": "Rustige nachten: {n}",
+    "cons": "Sterrenbeeld: {n}",
+    "consA": "Van sterren: {n}",
+    "langNote": "Deze vertaling is nieuw en nog niet door een Nederlandstalig gezin nagelezen. Klinkt een zin raar bij het voorlezen? Laat het ons weten.",
+    "langNoteLink": "Schrijf ons",
+    "langFail": "Deze taal heeft de eerste keer internet nodig. Probeer het opnieuw.",
+    "about": "Over",
+    "suggestLink": "Stuur een privésuggestie (voor ouders)",
+    "betaNote": "Bètaversie: gratis voor iedereen, en dat blijft zo. Vertellen hoe het ging helpt ons enorm.",
+    "opH": "Hoe ging het? Vertel het in 20 seconden",
+    "opQ1": "Welk cijfer geef je? (1 = matig, 5 = heel goed)",
+    "opQ2": "Hoeveel avonden hebben jullie het gebruikt?",
+    "opE1": "Eén avond",
+    "opE2": "2–3 avonden",
+    "opE4": "4 of meer",
+    "opQ3": "Wat zat het meest in de weg?",
+    "opNone": "Niets",
+    "opMic": "De microfoon",
+    "opBored": "Mijn kind verloor geduld",
+    "opUnclear": "Onduidelijk wat te doen",
+    "opLong": "Duurde te lang",
+    "opOther": "Iets anders",
+    "opQ5": "Wat vonden jullie fijn of wat zou je veranderen? (optioneel)",
+    "opPub": "Jullie mogen deze reactie zonder naam plaatsen.",
+    "opPriv": "Alleen het cijfer is verplicht. Schrijf geen naam, leeftijd of medische gegevens van je kind. Door op «Versturen» te drukken ga je ermee akkoord dat we je antwoord gebruiken om de app te verbeteren.",
+    "opNeed": "Kies eerst een cijfer van 1 tot 5.",
+    "opThanks": "Bedankt! Dat helpt ons enorm.",
+    "opCode": "Antwoordcode:",
+    "opRate": "Te vaak verstuurd. Wacht een minuutje en probeer opnieuw.",
+    "free": "Alles is gratis: alle 24 sterrenbeelden en 8 slapende diertjes. En dat blijft zo. In de toekomst nemen we misschien donaties aan, altijd vrijwillig.",
+    "donateNote": "Lichtje is gratis en blijft gratis, zonder reclame. In de toekomst nemen we misschien donaties aan, altijd vrijwillig."
+  },
+  "names": {
+    "Ari": "Ram",
+    "Tau": "Stier",
+    "Gem": "Tweelingen",
+    "Cnc": "Kreeft",
+    "Leo": "Leeuw",
+    "Vir": "Maagd",
+    "Lib": "Weegschaal",
+    "Sco": "Schorpioen",
+    "Sgr": "Boogschutter",
+    "Cap": "Steenbok",
+    "Aqr": "Waterman",
+    "Psc": "Vissen",
+    "UMa": "Grote Beer (Steelpannetje)",
+    "UMi": "Kleine Beer",
+    "Cas": "Cassiopeia",
+    "Ori": "Orion",
+    "Cyg": "Zwaan",
+    "Lyr": "Lier",
+    "Aql": "Arend",
+    "Peg": "Pegasus",
+    "CMa": "Grote Hond",
+    "Per": "Perseus",
+    "Boo": "Ossenhoeder",
+    "Cru": "Zuiderkruis",
+    "Cat": "Poesje",
+    "Fox": "Vosje",
+    "Bear": "Beertje",
+    "Dog": "Hondje",
+    "Rabbit": "Konijntje",
+    "Otter": "Otter",
+    "Hedgehog": "Egeltje",
+    "Bird": "Vogeltje"
+  },
+  "stories": {
+    "Ari": {
+      "t": "Lang geleden leefde er een ram met gouden wol die kon vliegen. Twee kinderen hadden hulp nodig, dus droeg de ram hen op zijn rug over de zee naar een veilige plek. Hij was zo lief dat hij een rustplekje kreeg tussen de sterren.",
+      "f": "De helderste ster van de Ram heet Hamal, wat in het Arabisch «ram» betekent."
+    },
+    "Tau": {
+      "t": "Op een middag verscheen er een witte, heel tamme stier aan zee, waar prinses Europa speelde. Hij was zo rustig dat zij op zijn rug klom. De stier liep zachtjes door de golven naar het mooie eiland Kreta. Naar de prinses is het werelddeel Europa genoemd.",
+      "f": "In de Stier schittert een groepje sterren dat de Plejaden of de Zeven Zusters heet."
+    },
+    "Gem": {
+      "t": "Castor en Pollux waren tweelingbroers die alles samen deden: rennen, zwemmen en varen naast elkaar. Ze lieten elkaar nooit los. Toen het tijd was om te gaan, vroegen ze om samen te blijven. Zo staan ze voor altijd samen aan de hemel.",
+      "f": "De twee helderste sterren van de Tweelingen dragen hun naam: Castor en Pollux."
+    },
+    "Cnc": {
+      "t": "Het kreeftje was piepklein, maar heel dapper. Op een dag kroop hij uit het water om zijn vriendin Hera te helpen en kneep in de voet van de sterkste held, Herakles. De held voelde het bijna niet, maar Hera vergat zijn moed nooit en gaf hem een plekje aan de hemel.",
+      "f": "Midden in de Kreeft zit een sterrenhoop die de Bijenkorf heet, omdat hij lijkt op een zwerm lichtende bijtjes."
+    },
+    "Leo": {
+      "t": "Er was eens een leeuw met een gouden vacht, zo sterk dat niets hem pijn kon doen. De held Herakles ging hem zonder wapens tegemoet, alleen met zijn armen. Daarna zette de koning der goden de leeuw aan de hemel, zodat iedereen zijn moed zou onthouden.",
+      "f": "De helderste ster van de Leeuw heet Regulus, wat «kleine koning» betekent."
+    },
+    "Vir": {
+      "t": "Astrea was de godin van de rechtvaardigheid en hield veel van mensen. Vroeger woonde ze tussen de mensen en leerde ze eerlijk en vriendelijk te zijn. Toen ze te vaak ruzie maakten, vloog ze naar de hemel om van boven over ons te waken. In haar hand houdt ze een korenaar.",
+      "f": "Die korenaar is Spica, een van de helderste sterren aan de hemel."
+    },
+    "Lib": {
+      "t": "Naast Astrea hangt haar weegschaal. Daarmee woog ze de daden van mensen om altijd eerlijk voor iedereen te zijn. De Weegschaal is het enige sterrenbeeld van de dierenriem dat geen mens en geen dier is, maar een voorwerp.",
+      "f": "Eeuwen geleden werden de sterren van de Weegschaal gezien als de scharen van de Schorpioen."
+    },
+    "Sco": {
+      "t": "De jager Orion schepte op dat hij de grootste van de wereld was. Om hem een beetje bescheidenheid te leren stuurde de aarde een kleine schorpioen. Ze bleven allebei aan de hemel, maar ver uit elkaar: als de Schorpioen opkomt, verstopt Orion zich. Zo maken ze nooit ruzie.",
+      "f": "Het roodachtige hart van de Schorpioen is Antares, een reuzenster honderden keren groter dan de zon."
+    },
+    "Sgr": {
+      "t": "De Boogschutter is een centaur, half mens en half paard, en de beste boogschutter van allemaal. Hij houdt zijn boog altijd kalm en aandachtig klaar. Zo let hij op de hemel en beschermt hij de andere sterrenbeelden.",
+      "f": "In de richting van de Boogschutter ligt het midden van onze Melkweg."
+    },
+    "Cap": {
+      "t": "Pan, de god van de bossen, had bokkenpoten. Op een dag schrok hij van een reus en sprong snel in de rivier. Zijn onderkant werd een vissenstaart en zijn bovenkant bleef een bok. De goden glimlachten en lieten hem precies zo aan de hemel.",
+      "f": "De Steenbok is heel oud: meer dan 3000 jaar geleden tekenden mensen hem al als bok met een vissenstaart."
+    },
+    "Aqr": {
+      "t": "Ganymedes was een jongen die water en nectar schonk bij de feesten van de goden. Aan de hemel kantelt hij nog altijd zijn kruik. Het water stroomt tussen de sterren door naar een vis aan de zuidelijke hemel, die het met open mond opdrinkt.",
+      "f": "De helderste ster van de Zuidervis heet Fomalhaut, wat «bek van de vis» betekent."
+    },
+    "Psc": {
+      "t": "Afrodite en haar zoon Eros vluchtten ooit voor een heel lawaaierige reus. Om veilig te zijn veranderden ze in twee vissen en sprongen in het water. Om elkaar niet kwijt te raken bonden ze hun staarten vast met een lintje. Aan de hemel zwemmen ze nog altijd samen.",
+      "f": "De Vissen zijn groot, maar hun sterren zijn zacht: je hebt een goed donkere hemel nodig om ze te zien."
+    },
+    "UMa": {
+      "t": "Callisto was een jonge vrouw die van het bos hield. Een spreuk veranderde haar in een beer, maar de koning van de hemel zette haar tussen de sterren naast haar kleintje, de Kleine Beer. Zo zijn mama en kind altijd dicht bij elkaar.",
+      "f": "Zeven sterren van de Grote Beer vormen een steelpannetje. De twee aan de rand wijzen naar de Poolster."
+    },
+    "UMi": {
+      "t": "De Kleine Beer is het jonkie van de Grote Beer. Hij loopt dicht bij zijn mama en draait rustige rondjes aan de hemel. Op het puntje van zijn staart schittert een heel bijzondere ster: de Poolster.",
+      "f": "Op het noordelijk halfrond wijst de Poolster altijd naar het noorden en leidde hij eeuwenlang reizigers."
+    },
+    "Cas": {
+      "t": "Cassiopeia was een koningin die zei dat ze de mooiste van allemaal was. De zeegoden zetten haar op haar troon aan de hemel, waar ze steeds ronddraait. Een deel van de nacht hangt ze ondersteboven en leert ze rustig bescheiden te zijn.",
+      "f": "Cassiopeia is makkelijk te herkennen: vijf sterren vormen een letter W."
+    },
+    "Ori": {
+      "t": "Orion was een grote, dappere jager die met zijn trouwe honden door het bos liep. Aan de hemel herken je hem meteen aan de drie sterren op een rij in het midden: zijn stralende riem.",
+      "f": "In Orion schijnen twee beroemde sterren: het roodachtige Betelgeuze en het blauwachtige Rigel."
+    },
+    "Cyg": {
+      "t": "Cygnus had een goede vriend die in een diepe rivier viel. Hij dook telkens opnieuw naar hem, als een geduldige zwaan. Geraakt door zijn vriendschap veranderden de goden hem in een zwaan, zodat hij langs de Melkweg kon vliegen.",
+      "f": "De Zwaan wordt ook wel het Noorderkruis genoemd door de vorm van zijn sterren."
+    },
+    "Lyr": {
+      "t": "Orpheus speelde zo zacht op zijn lier dat de dieren kwamen luisteren, de bomen zachtjes bogen en de rivieren langzamer stroomden. Om zijn rustige muziek niet te vergeten werd zijn lier aan de hemel bewaard.",
+      "f": "De ster Wega in de Lier is een van de helderste sterren van de nacht."
+    },
+    "Aql": {
+      "t": "De arend was de boodschapper van de koning van de hemel. Hij vloog hoger dan wie ook, met wijde, rustige vleugels. Voor zijn trouw kreeg hij een heel stil plekje tussen de sterren.",
+      "f": "Zijn hoofdster Altair vormt samen met Wega en Deneb een grote driehoek aan de hemel."
+    },
+    "Peg": {
+      "t": "Pegasus was een wit gevleugeld paard dat tussen de wolken vloog. Eens tikte hij zacht met zijn hoef op de berg en er spoot helder water uit. Hij vloog zo hoog en blij dat hij tussen de sterren bleef wonen.",
+      "f": "Vier sterren van Pegasus vormen een groot vierkant dat op heldere nachten makkelijk te vinden is."
+    },
+    "CMa": {
+      "t": "De Grote Hond is de trouwe hond van jager Orion. Hij loopt altijd achter zijn vriend aan langs de hemel om hem te beschermen en laat hem nooit alleen.",
+      "f": "In de Grote Hond schittert Sirius, de helderste ster van de hele nachthemel."
+    },
+    "Per": {
+      "t": "Perseus was een dappere jongeman die vloog op gevleugelde sandalen. Op een dag hielp hij prinses Andromeda die bij zee in gevaar was. Sindsdien schijnen ze allebei dicht bij elkaar hoog aan de hemel.",
+      "f": "Elke augustus lijken de vallende sterren die Perseïden heten uit de buurt van Perseus te komen."
+    },
+    "Boo": {
+      "t": "De Ossenhoeder is een rustige herder die achter de twee beren aan de hemel loopt. Hij past met veel geduld op ze, zodat ze kalm hun rondjes draaien en nooit verdwalen.",
+      "f": "Zijn helderste ster, Arcturus, betekent «bewaker van de beer»."
+    },
+    "Cru": {
+      "t": "Het Zuiderkruis schittert aan de hemel van de zuidelijke helft van de aarde. Daar zochten zeelieden het ’s nachts om het zuiden te vinden, net zoals reizigers in het noorden naar de Poolster kijken.",
+      "f": "Het is het kleinste van de 88 sterrenbeelden. Het staat op de vlaggen van Australië, Nieuw-Zeeland en Brazilië."
+    },
+    "Cat": {
+      "t": "Het is stil geworden in huis. Het poesje gaapt zachtjes… en rekt zich lekker uit. Het krult zich op als een bolletje op zijn warme kussen en legt zijn staart over zich heen. Zijn vachtje is heerlijk warm. Het ademt rustig… steeds rustiger… en valt in slaap. Jij ligt ook in je zachte bedje. Je oogjes worden zwaar. Welterusten.",
+      "f": "Katten slapen veel uren per dag, opgerold tot een bolletje om warm te blijven."
+    },
+    "Fox": {
+      "t": "De nacht is gekomen in het bos. Het vosje gaapt langzaam… en blijft rustig liggen. Het krult zich op als een zacht bolletje en dekt zijn neusje toe met zijn pluizige staart, net een warm dekentje. Het ademt zachtjes… en valt in slaap. Onder jouw deken is het ook lekker warm. Welterusten.",
+      "f": "Vossen gebruiken hun pluizige staart op frisse nachten als dekentje over hun neus."
+    },
+    "Bear": {
+      "t": "De winter bracht stilte in het bos. De grote beer gaapt rustig… en zoekt een plekje in zijn warme hol. Hij legt zijn zware kop op zijn zachte poten. Binnen is het donker en knus. Hij ademt langzaam… heel langzaam… en slaapt de hele winter door. Jij ligt ook in je warme bed. Je lijf is zwaar en rustig. Welterusten.",
+      "f": "Beren slapen de hele winter diep in hun hol."
+    },
+    "Dog": {
+      "t": "De avond wordt langzaam stil. Het hondje gaapt diep… en draait een klein rondje op zijn zachte kleed. Het rolt zich warm en rond op en stopt zijn snuitje onder zijn staart. Het ademt rustig… steeds rustiger… en slaapt vredig in. Jij ligt ook lekker ingestopt in bed. Welterusten.",
+      "f": "Honden slapen vaak opgerold om zich warm en veilig te voelen."
+    },
+    "Rabbit": {
+      "t": "Het weiland rust onder de zachte maan. Het konijntje gaapt stil… en voelt zich helemaal veilig. Het strekt zich op zijn zij uit in het warme gras en laat zijn zachte oortjes rusten. Het ademt rustig… en slaapt diep. Jouw handjes rusten nu ook. Welterusten.",
+      "f": "Als konijnen zich helemaal veilig voelen, gaan ze op hun zij liggen slapen."
+    },
+    "Otter": {
+      "t": "De zee is glad en kalm. De otter gaapt zachtjes… en drijft op zijn rug. Hij wikkelt zich in zacht zeewier als een dekentje, zodat hij niet wegdrijft. Het water wiegt hem langzaam… op en neer. Hij ademt rustig… en slaapt in. Jouw bed draagt je in stilte. Welterusten.",
+      "f": "Zeeotters wikkelen zich in zeewier tijdens het slapen zodat ze op dezelfde plek blijven drijven."
+    },
+    "Hedgehog": {
+      "t": "Droge blaadjes ritselen heel zacht. Het egeltje gaapt langzaam… en kruipt in zijn warme nestje van bladeren. Het rolt zich op tot een klein, warm bolletje. Alles om hem heen is stil en vredig. Het ademt zachtjes… en valt in slaap. Je oogleden zijn al zwaar. Welterusten.",
+      "f": "Egels maken een nest van droge bladeren en slapen opgerold als het koud wordt."
+    },
+    "Bird": {
+      "t": "De wind waait niet meer door de takken. Het vogeltje gaapt zachtjes… en gaat lekker op zijn takje zitten. Het draait zijn kopje en verstopt zijn snaveltje in zijn warme veertjes. Wat voelt dat zacht en knus. Het ademt rustig… en valt in slaap. Jouw hoofd rust op het kussen. Welterusten.",
+      "f": "Veel vogeltjes slapen op hun takje met hun snavel verstopt tussen de warme veren op hun rug."
+    }
+  }
+}
