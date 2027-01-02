@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "code": "pl",
+    "htmlLang": "pl",
+    "label": "Polski (beta)",
+    "beta": true
+  },
+  "ui": {
+    "title": "Światełko zasypia",
+    "fbYes": "Tak",
+    "fbNo": "Nie",
+    "fbMaybe": "Może",
+    "fbSend": "Wyślij",
+    "fbErr": "Nie udało się teraz wysłać. Spróbuj później; Twoja odpowiedź tu zostaje.",
+    "fbFQ3": "Czy polecisz tę aplikację innym rodzicom?",
+    "dimTip": "Zacznij z jasnością ustawioną na minimum.",
+    "lStory": "Bajka",
+    "lBreath": "Oddech na początek",
+    "lWave": "Szum fal",
+    "yes": "Tak",
+    "no": "Nie",
+    "skip": "Pomiń",
+    "back": "Wróć",
+    "waveNote": "Na iPhonie nie słychać fal, gdy telefon jest wyciszony.",
+    "bIn": "Wciągnij powietrze… Światełko rośnie",
+    "bOut": "Dmuchaj powoli… jak na świeczkę",
+    "storyB": "Na koniec",
+    "storyA": "Przed rozpoczęciem",
+    "preGo": "Przeczytaliśmy bajkę, zaczynamy",
+    "gnBtn": "Dobranoc",
+    "gnHint": "Powiedz dobranoc Światełku: dotknij okienka.",
+    "sleepTxt": "Gdy światło powoli gaśnie, jest ciepło, spokojnie i bezpiecznie. Światełko zostaje przy Tobie.",
+    "tired": "Światełko jest już śpiące. Dotknij je delikatnie, żeby wróciło do domu.",
+    "docTitle": "Światełko – spokojne gwiazdy i bajki na dobranoc",
+    "pnote": "Dla rodziców: 1 do 3 minut spokoju przed snem. Wszystko jest darmowe, bez reklam i bez konta: 24 gwiazdozbiory i 8 śpiących zwierzątek z bajkami. Ustawienia znajdziesz niżej w „Dla rodziców”.",
+    "micNote": "Mikrofon mierzy tylko głośność, w 100% na telefonie: nic się nie nagrywa.",
+    "inAppChrome": "Otwórz w przeglądarce",
+    "inAppCopy": "Kopiuj link",
+    "inAppCopied": "Link skopiowany. Wklej go w Chrome lub Safari.",
+    "inAppFail": "Skopiuj ten adres ręcznie:",
+    "inApp": "Aby mikrofon i zapisywanie działały, użyj Chrome lub Safari (menu trzech kropek).",
+    "shareBtn": "Udostępnij innemu rodzicowi",
+    "shareTxt": "Światełko – spokojne gwiazdy i bajki dla dzieci, 1–3 minuty wieczorem, za darmo, bez reklam i bez konta. Wypróbuj w przeglądarce:",
+    "shareCopied": "Link skopiowany — możesz wkleić go w WhatsApp lub wiadomość.",
+    "shareFail": "Nie udało się skopiować automatycznie. Udostępnij ten link: https://luminita.publimag.ro/pl/",
+    "idle": "Światełko schodzi tylko wtedy, gdy jest cicho",
+    "h2": "Pomóż Światełku wrócić do domu",
+    "intro": "Leż nieruchomo i cicho. Gdy pojawi się hałas albo ruch, Światełko zatrzyma się i poczeka. Oddychaj powoli razem z nim.",
+    "lCons": "Gwiazdozbiór",
+    "lAnim": "Zwierzątko",
+    "lSec": "Co rysuje Światełko",
+    "secC": "Gwiazdozbiory",
+    "secA": "Śpiące zwierzęta",
+    "eyesTip": "Wyszeptaj: „zamknij oczy”. Potem czytaj powoli, bardzo cichym głosem:",
+    "lMode": "Jak to działa",
+    "mQuiet": "W ciszy",
+    "mFinger": "Palcem",
+    "lDur": "Czas trwania",
+    "lLvl": "Poziom trudności",
+    "easy": "Łatwy",
+    "normal": "Normalny",
+    "hard": "Trudny",
+    "go": "Start",
+    "prev": "Poprzedni",
+    "next": "Następny",
+    "parents": "Dla rodziców",
+    "p1": "Telefon mierzy tylko głośność dźwięku i wyczuwa ruch. Nic nie jest nagrywane i nic nie opuszcza telefonu.",
+    "p2": "W „Jak to działa” wybierz „W ciszy” (telefon słucha spokoju i wyczuwa ruch; możesz go odłożyć) albo „Palcem” (dziecko trzyma palec nieruchomo na ekranie). Wybór zostaje zapamiętany. Bez mikrofonu lub czujnika aplikacja sama przełącza się na tryb palca.",
+    "p3": "Bajkę czyta się na głos na koniec albo przed rozpoczęciem (wybierz poniżej). Gwiazdozbiory są prawdziwe: 12 znaków zodiaku i 12 innych znanych. W „Śpiących zwierzętach” gwiezdne obrazki narysowaliśmy sami (nie są gwiazdozbiorami), a bajki są krótkie i spokojne.",
+    "p4": "Najlepiej działa z telefonem położonym na łóżku, przy minimalnej jasności, tuż przed snem. Po kliknięciu „Start” ekran staje się ciepły i ciemny, a na koniec gaśnie. Czarny ekran jest zamierzony: dotknij go dwa razy, aby wrócić na początek.",
+    "install": "📲 Zainstaluj Światełko na telefonie",
+    "p5": "Możesz zapisać ją jako aplikację: w menu przeglądarki wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.",
+    "privacy": "Prywatność",
+    "terms": "Warunki",
+    "stop": "Stop",
+    "toFinger": "Użyj palca",
+    "calib": "Ciii… słuchamy ciszy",
+    "hTouch": "Połóż palec na ekranie i trzymaj nieruchomo",
+    "hStill": "Leż nieruchomo i cicho",
+    "still": "Nieruchomo",
+    "moving": "Ruch",
+    "quiet": "Cisza",
+    "noise": "Hałas",
+    "fStill": "Palec nieruchomo",
+    "fMove": "Palec się rusza",
+    "fPlace": "Połóż palec",
+    "night": "Dobranoc",
+    "endTxt": "Światełko wpadło przez okno Twojego pokoju i położyło się obok Ciebie. Zapaliłeś/aś {n}.",
+    "endTxtA": "Światełko wpadło przez okno Twojego pokoju i położyło się obok Ciebie. Na rozgwieżdżonym niebie: {n}, odpoczywa.",
+    "zod": "To jeden z 12 gwiazdozbiorów zodiaku.",
+    "story": "Dzisiejsza bajka",
+    "didyou": "Czy wiesz, że…?",
+    "nights": "Spokojne noce: {n}",
+    "cons": "Gwiazdozbiór: {n}",
+    "consA": "Z gwiazd: {n}",
+    "langNote": "To tłumaczenie jest nowe i żadna polska rodzina jeszcze go nie sprawdziła. Jeśli jakieś zdanie brzmi dziwnie podczas głośnego czytania, daj nam znać.",
+    "langNoteLink": "Napisz do nas",
+    "langFail": "Ten język wymaga internetu za pierwszym razem. Spróbuj ponownie.",
+    "about": "O aplikacji",
+    "suggestLink": "Wyślij prywatną sugestię (dla rodziców)",
+    "betaNote": "Wersja beta: darmowa dla wszystkich i taka pozostanie. Bardzo pomoże nam krótka opinia, jak było.",
+    "opH": "Jak było? Powiedz nam w 20 sekund",
+    "opQ1": "Jaką ocenę dajesz? (1 = słabo, 5 = bardzo dobrze)",
+    "opQ2": "Ile wieczorów korzystaliście?",
+    "opE1": "Jeden wieczór",
+    "opE2": "2–3 wieczory",
+    "opE4": "4 lub więcej",
+    "opQ3": "Co najbardziej przeszkadzało?",
+    "opNone": "Nic",
+    "opMic": "Mikrofon",
+    "opBored": "Dziecko straciło cierpliwość",
+    "opUnclear": "Nie było jasne, co robić",
+    "opLong": "Trwało za długo",
+    "opOther": "Coś innego",
+    "opQ5": "Co się spodobało albo co byś zmienił/a? (opcjonalnie)",
+    "opPub": "Możecie opublikować ten komentarz bez podawania imienia.",
+    "opPriv": "Obowiązkowa jest tylko ocena. Nie wpisuj imienia, wieku ani danych o zdrowiu dziecka. Klikając „Wyślij”, zgadzasz się na wykorzystanie odpowiedzi do ulepszania aplikacji.",
+    "opNeed": "Najpierw wybierz ocenę od 1 do 5.",
+    "opThanks": "Dziękujemy! To bardzo nam pomaga.",
+    "opCode": "Kod odpowiedzi:",
+    "opRate": "Za dużo wysłań. Poczekaj minutę i spróbuj ponownie.",
+    "free": "Wszystko jest darmowe: wszystkie 24 gwiazdozbiory i 8 śpiących zwierzątek. I tak pozostanie. W przyszłości możemy przyjmować dobrowolne darowizny.",
+    "donateNote": "Światełko jest darmowe i takie pozostanie, bez reklam. W przyszłości możemy przyjmować darowizny, zawsze dobrowolne, bez zmiany darmowego dostępu."
+  },
+  "names": {
+    "Ari": "Baran",
+    "Tau": "Byk",
+    "Gem": "Bliźnięta",
+    "Cnc": "Rak",
+    "Leo": "Lew",
+    "Vir": "Panna",
+    "Lib": "Waga",
+    "Sco": "Skorpion",
+    "Sgr": "Strzelec",
+    "Cap": "Koziorożec",
+    "Aqr": "Wodnik",
+    "Psc": "Ryby",
+    "UMa": "Wielka Niedźwiedzica (Wielki Wóz)",
+    "UMi": "Mała Niedźwiedzica",
+    "Cas": "Kasjopeja",
+    "Ori": "Orion",
+    "Cyg": "Łabędź",
+    "Lyr": "Lutnia",
+    "Aql": "Orzeł",
+    "Peg": "Pegaz",
+    "CMa": "Wielki Pies",
+    "Per": "Perseusz",
+    "Boo": "Wolarz",
+    "Cru": "Krzyż Południa",
+    "Cat": "Kotek",
+    "Fox": "Lisek",
+    "Bear": "Miś",
+    "Dog": "Piesek",
+    "Rabbit": "Króliczek",
+    "Otter": "Wydra",
+    "Hedgehog": "Jeżyk",
+    "Bird": "Ptaszek"
+  },
+  "stories": {
+    "Ari": {
+      "t": "Dawno temu żył baranek ze złotym runem, który potrafił latać. Dwoje rodzeństwa potrzebowało pomocy, więc baranek przeniósł ich na grzbiecie przez morze w bezpieczne miejsce. Był tak dobry, że umieszczono go na niebie, by odpoczywał wśród gwiazd.",
+      "f": "Najjaśniejsza gwiazda Barana nazywa się Hamal, co po arabsku znaczy „baran”."
+    },
+    "Tau": {
+      "t": "Pewnego popołudnia nad brzegiem morza, gdzie bawiła się księżniczka Europa, pojawił się biały, łagodny byk. Był tak spokojny, że wsiadła na jego grzbiet. Byk przeszedł powoli po falach aż na piękną wyspę Kretę. Od imienia księżniczki nazwano kontynent Europa.",
+      "f": "W gwiazdozbiorze Byka świeci mała gromada gwiazd zwana Plejadami lub Siedmioma Siostrami."
+    },
+    "Gem": {
+      "t": "Kastor i Polluks byli bliźniakami, którzy wszystko robili razem: biegali, pływali i żeglowali ramię w ramię. Nigdy się nie rozstawali. Kiedy nadszedł czas odejścia, poprosili, by zostać razem. Tak zostali na niebie już na zawsze.",
+      "f": "Dwie najjaśniejsze gwiazdy Bliźniąt noszą ich imiona: Kastor i Polluks."
+    },
+    "Cnc": {
+      "t": "Rak był malutki, ale bardzo dzielny. Pewnego dnia wyszedł z wody, by pomóc przyjaciółce Herze, i uszczypnął w stopę najsilniejszego bohatera, Heraklesa. Heros ledwo to poczuł, lecz Hera nie zapomniała odwagi raka i podarowała mu miejsce na niebie.",
+      "f": "W środku Raka jest gromada gwiazd zwana Żłóbkiem albo Ulem, bo przypomina rój świetlistych pszczół."
+    },
+    "Leo": {
+      "t": "Był sobie lew o złocistej sierści, tak silny, że nic nie mogło go zranić. Bohater Herakles stanął przed nim bez broni, używając tylko siły ramion. Potem król bogów umieścił lwa na niebie, by wszyscy pamiętali jego odwagę.",
+      "f": "Najjaśniejsza gwiazda Lwa nazywa się Regulus, co oznacza „mały król”."
+    },
+    "Vir": {
+      "t": "Astrea była boginią sprawiedliwości i bardzo kochała ludzi. Kiedyś mieszkała wśród nich i uczyła, jak być uczciwym i życzliwym. Gdy ludzie zaczęli się za często kłócić, uniosła się w niebo, by czuwać nad nami z góry. W ręku trzyma kłos zboża.",
+      "f": "Ten kłos zboża to Spica, jedna z najjaśniejszych gwiazd na niebie."
+    },
+    "Lib": {
+      "t": "Obok Astrei wisi jej waga. Ważyła na niej ludzkie uczynki, żeby zawsze być sprawiedliwą dla każdego. Waga to jedyny gwiazdozbiór zodiaku, który nie jest ani człowiekiem, ani zwierzęciem, lecz przedmiotem.",
+      "f": "Wiele wieków temu gwiazdy Wagi uważano za szczypce Skorpiona."
+    },
+    "Sco": {
+      "t": "Myśliwy Orion chwalił się, że jest największy na świecie. Aby nauczyć go odrobiny skromności, Ziemia posłała małego skorpiona. Obaj zostali na niebie, ale daleko od siebie: gdy wschodzi Skorpion, Orion się chowa. Dzięki temu nigdy się nie kłócą.",
+      "f": "Czerwonawym sercem Skorpiona jest Antares, olbrzymia gwiazda setki razy większa od Słońca."
+    },
+    "Sgr": {
+      "t": "Strzelec jest centaurem, w połowie człowiekiem, w połowie koniem, i najlepszym łucznikiem na świecie. Zawsze trzyma łuk spokojnie i uważnie. W ten sposób strzeże nieba i innych gwiazdozbiorów.",
+      "f": "W kierunku Strzelca znajduje się środek naszej galaktyki, Drogi Mlecznej."
+    },
+    "Cap": {
+      "t": "Pan, bóg lasów, miał kozie nogi. Pewnego dnia przestraszył się olbrzyma i szybko wskoczył do rzeki. Dolna część jego ciała zamieniła się w rybi ogon, a górna została kozia. Bogowie uśmiechnęli się i zostawili go na niebie właśnie takiego.",
+      "f": "Koziorożec jest bardzo stary: ponad 3000 lat temu rysowano go już jako kozła z rybim ogonem."
+    },
+    "Aqr": {
+      "t": "Ganimedes był chłopcem, który nalewał wodę i nektar na ucztach bogów. Na niebie wciąż przechyla swój dzban. Woda płynie między gwiazdami aż do ryby na południowym niebie, która pije ją szeroko otwartym pyszczkiem.",
+      "f": "Najjaśniejsza gwiazda Ryby Południowej nazywa się Fomalhaut, co oznacza „pyszczek ryby”."
+    },
+    "Psc": {
+      "t": "Afrodyta i jej syn Eros uciekali kiedyś przed bardzo hałaśliwym olbrzymem. Aby się schronić, zamienili się w dwie ryby i wskoczyli do wody. Żeby się nie zgubić, związali ogony wstążką. Na niebie wciąż płyną razem.",
+      "f": "Ryby to duży gwiazdozbiór, ale ich gwiazdy świecą delikatnie: potrzeba naprawdę ciemnego nieba, by je zobaczyć."
+    },
+    "UMa": {
+      "t": "Kallisto była młodą dziewczyną, która kochała las. Zaklęcie zamieniło ją w niedźwiedzicę, ale król nieba umieścił ją wśród gwiazd razem z jej synkiem, Małą Niedźwiedzicą. Dzięki temu mama i synek są zawsze blisko siebie.",
+      "f": "Siedem gwiazd Wielkiej Niedźwiedzicy tworzy wielki wóz lub czerpak. Dwie na końcu wskazują Gwiazdę Polarną."
+    },
+    "UMi": {
+      "t": "Mała Niedźwiedzica to małe niedźwiedziątko Wielkiej Niedźwiedzicy. Chodzi tuż przy mamie, zataczając spokojne kręgi na niebie. Na czubku jej ogona świeci bardzo wyjątkowa gwiazda: Gwiazda Polarna.",
+      "f": "Na półkuli północnej Gwiazda Polarna zawsze wskazuje północ i od wieków prowadziła podróżników."
+    },
+    "Cas": {
+      "t": "Kasjopeja była królową, która mówiła, że jest najpiękniejsza ze wszystkich. Bogowie morza posadzili ją na tronie na niebie, gdzie kręci się bez przerwy. Przez część nocy wisi głową w dół, ucząc się spokojnie skromności.",
+      "f": "Kasjopeję łatwo rozpoznać: jej pięć gwiazd układa się w literę W."
+    },
+    "Ori": {
+      "t": "Orion był wielkim i odważnym myśliwym, który chodził po lesie ze swoimi wiernymi psami. Na niebie poznasz go od razu po trzech gwiazdach w równym rzędzie na środku: to jego błyszczący pas.",
+      "f": "W Orionie świecą dwie bardzo słynne gwiazdy: czerwonawa Betelgeza i niebieskawy Rigel."
+    },
+    "Cyg": {
+      "t": "Kyknos miał bardzo drogiego przyjaciela, który wpadł do głębokiej rzeki. Nurkował raz za razem, żeby go szukać, jak cierpliwy łabędź. Poruszeni jego przyjaźnią bogowie zamienili go w łabędzia, by mógł latać wzdłuż Drogi Mlecznej.",
+      "f": "Łabędzia nazywa się też Krzyżem Północy ze względu na kształt jego gwiazd."
+    },
+    "Lyr": {
+      "t": "Orfeusz grał na lutni tak łagodnie, że zwierzęta podchodziły słuchać, drzewa pochylały się cicho, a rzeki zwalniały bieg. Aby nie zapomnieć jego spokojnej muzyki, jego lutnia została zachowana na niebie.",
+      "f": "Gwiazda Wega w Lutni jest jedną z najjaśniejszych na nocnym niebie."
+    },
+    "Aql": {
+      "t": "Orzeł był ptakiem posłańcem króla nieba. Latał wyżej niż ktokolwiek inny, z szeroko rozłożonymi, spokojnymi skrzydłami. Za swoją wierność dostał bardzo ciche miejsce wśród gwiazd.",
+      "f": "Jego główna gwiazda, Altair, tworzy na niebie wielki trójkąt razem z Wegą i Denebem."
+    },
+    "Peg": {
+      "t": "Pegaz był białym skrzydlatym koniem, który latał wśród chmur. Pewnego razu delikatnie uderzył kopytem w górę i trysnęła krystaliczna woda. Leciał tak wysoko i tak radośnie, że został mieszkać wśród gwiazd.",
+      "f": "Cztery gwiazdy Pegaza tworzą duży kwadrat, który bardzo łatwo znaleźć w bezchmurną noc."
+    },
+    "CMa": {
+      "t": "Wielki Pies to wierny pies myśliwego Oriona. Zawsze idzie za swoim przyjacielem po niebie, by go strzec, i nigdy nie zostawia go samego.",
+      "f": "W Wielkim Psie świeci Syriusz, najjaśniejsza gwiazda całego nocnego nieba."
+    },
+    "Per": {
+      "t": "Perseusz był dzielnym młodzieńcem, który latał w skrzydlatych sandałach. Pewnego dnia pomógł księżniczce Andromedzie, gdy była w niebezpieczeństwie nad morzem. Od tamtej pory oboje świecą blisko siebie wysoko na niebie.",
+      "f": "Każdego sierpnia spadające gwiazdy zwane Perseidami wydają się nadlatywać z okolic Perseusza."
+    },
+    "Boo": {
+      "t": "Wolarz to spokojny pasterz, który idzie za dwiema niedźwiedzicami po niebie. Pilnuje ich z wielką cierpliwością, żeby chodziły w kółko spokojnie i nigdy się nie zgubiły.",
+      "f": "Jego najjaśniejsza gwiazda, Arktur, znaczy „strażnik niedźwiedzicy”."
+    },
+    "Cru": {
+      "t": "Krzyż Południa świeci na niebie południowej półkuli Ziemi. Tam marynarze szukali go nocą, żeby znaleźć południe, tak jak na północy podróżnicy wypatrują Gwiazdy Polarnej.",
+      "f": "To najmniejszy z 88 gwiazdozbiorów. Widnieje na flagach Australii, Nowej Zelandii i Brazylii."
+    },
+    "Cat": {
+      "t": "W domu zapadła cisza. Kotek ziewa powoli… i przeciąga się miękko. Zwija się w kłębuszek na ciepłej poduszce i przykrywa ogonkiem. Jego futerko jest cieplutkie. Oddycha wolno… coraz wolniej… i zasypia. Ty też leżysz w swoim miękkim łóżeczku. Twoje oczka robią się ciężkie. Dobranoc.",
+      "f": "Koty śpią przez wiele godzin dziennie, zwinięte w kłębek, by zatrzymać ciepło."
+    },
+    "Fox": {
+      "t": "Do lasu przyszła noc. Lisek ziewa powoli… i zatrzymuje się spokojnie. Zwija się w miękką kuleczkę i zakrywa nosek puszystym ogonem, jak ciepłym kocykiem. Oddycha cichutko… i zasypia. Pod Twoją kołderką też jest cieplutko. Dobranoc.",
+      "f": "Lisy używają swojego puszystego ogona jak kocyka na nosek w chłodne noce."
+    },
+    "Bear": {
+      "t": "Zima przyniosła ciszę do lasu. Duży miś ziewa powoli… i mości się w swojej ciepłej gawrze. Kładzie ciężką głowę na miękkich łapach. W środku jest ciemno i cieplutko. Oddycha wolno… bardzo wolno… i śpi przez całą zimę. Ty też jesteś w swoim ciepłym łóżku. Twoje ciało jest ciężkie i spokojne. Dobranoc.",
+      "f": "Niedźwiedzie śpią głęboko w swoich gawrach przez całą zimę."
+    },
+    "Dog": {
+      "t": "Wieczór powoli cichnie. Piesek szeroko ziewa… i kręci małe kółeczko na miękkim kocyku. Zwija się okrągło i ciepło i chowa pyszczek pod ogon. Oddycha wolno… coraz wolniej… i spokojnie zasypia. Ty też jesteś ciepło otulony/a w łóżku. Dobranoc.",
+      "f": "Psy często śpią zwinięte w kłębek, żeby było im ciepło i bezpiecznie."
+    },
+    "Rabbit": {
+      "t": "Łąka odpoczywa pod łagodnym księżycem. Króliczek ziewa cichutko… czując się bardzo bezpiecznie. Wyciąga się na boku na ciepłej trawie i kładzie miękkie uszka. Oddycha powoli… i zapada w głęboki sen. Twoje rączki też teraz odpoczywają. Dobranoc.",
+      "f": "Gdy króliki czują się całkowicie bezpiecznie, wyciągają się do snu na boku."
+    },
+    "Otter": {
+      "t": "Morze jest gładkie i spokojne. Wydra ziewa powoli… i unosi się na plecach. Owija się miękkimi wodorostami jak kocykiem, żeby nie odpłynąć daleko. Woda kołysze ją powoli… w górę i w dół. Oddycha wolno… i zasypia. Twoje łóżko trzyma Cię w ciszy. Dobranoc.",
+      "f": "Wydry morskie owijają się wodorostami na czas snu, żeby dryfować w tym samym miejscu."
+    },
+    "Hedgehog": {
+      "t": "Suche listki szeleszczą bardzo cichutko. Jeżyk ziewa powoli… i wchodzi do ciepłego gniazdka z liści. Zwija się w małą, ciepłą kuleczkę. Wokół panuje cisza i spokój. Oddycha mięciutko… i zasypia. Twoje powieki już ciążą. Dobranoc.",
+      "f": "Jeże budują gniazdo z suchych liści i śpią zwinięte w kłębek, gdy robi się zimno."
+    },
+    "Bird": {
+      "t": "Wiatr przestał wiać w gałęziach. Ptaszek ziewa cichutko… i układa się na swojej gałązce. Obraca główkę i chowa dziobek w ciepłych piórkach. Jak tu miękko i cieplutko. Oddycha powoli… i zasypia. Twoja główka odpoczywa na poduszce. Dobranoc.",
+      "f": "Wiele ptaszków śpi na gałązce z dziobkiem schowanym w ciepłych piórkach na grzbiecie."
+    }
+  }
+}

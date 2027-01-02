@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "code": "it",
+    "htmlLang": "it",
+    "label": "Italiano (beta)",
+    "beta": true
+  },
+  "ui": {
+    "title": "Lucina si addormenta",
+    "fbYes": "Sì",
+    "fbNo": "No",
+    "fbMaybe": "Forse",
+    "fbSend": "Invia",
+    "fbErr": "Impossibile inviare ora. Riprova più tardi; la tua risposta resta qui.",
+    "fbFQ3": "La consiglieresti ad altri genitori?",
+    "dimTip": "Inizia con la luminosità al minimo.",
+    "lStory": "La storia",
+    "lBreath": "Respiro iniziale",
+    "lWave": "Suono delle onde",
+    "yes": "Sì",
+    "no": "No",
+    "skip": "Salta",
+    "back": "Indietro",
+    "waveNote": "Su iPhone, le onde non si sentono se il telefono è in modalità silenziosa.",
+    "bIn": "Inspira piano… Lucina cresce",
+    "bOut": "Soffia piano… come su una candelina",
+    "storyB": "Alla fine",
+    "storyA": "Prima di iniziare",
+    "preGo": "Abbiamo letto la storia, inizia",
+    "gnBtn": "Buonanotte",
+    "gnHint": "Di’ buonanotte a Lucina: tocca la finestra.",
+    "sleepTxt": "Quando la luce si spegne piano, tutto è caldo, calmo e sicuro. Lucina resta accanto a te.",
+    "tired": "Lucina ha sonno. Toccala dolcemente per riportarla a casa.",
+    "docTitle": "Lucina – stelle calme e storie della buonanotte",
+    "pnote": "Per i genitori: da 1 a 3 minuti di calma la sera. Tutto è gratuito, senza pubblicità e senza account: 24 costellazioni e 8 animaletti addormentati con le loro storie. Le impostazioni sono in basso, in «Per i genitori».",
+    "micNote": "Il microfono misura solo il volume, al 100% sul telefono: nulla viene registrato.",
+    "inAppChrome": "Apri nel browser",
+    "inAppCopy": "Copia il link",
+    "inAppCopied": "Link copiato. Incollalo in Chrome o Safari.",
+    "inAppFail": "Copia questo indirizzo a mano:",
+    "inApp": "Per far funzionare il microfono e il salvataggio, usa Chrome o Safari (menu con tre puntini).",
+    "shareBtn": "Condividi con un altro genitore",
+    "shareTxt": "Lucina – stelle calme e storie per bambini, da 1 a 3 minuti la sera, gratuita, senza pubblicità e senza account. Provala nel browser:",
+    "shareCopied": "Link copiato — puoi incollarlo su WhatsApp o in un messaggio.",
+    "shareFail": "Impossibile copiare automaticamente. Condividi questo link: https://luminita.publimag.ro/it/",
+    "idle": "Lucina scende solo quando c’è silenzio",
+    "h2": "Aiuta Lucina a tornare a casa",
+    "intro": "Resta fermo e in silenzio. Se c’è rumore o movimento, Lucina si ferma e aspetta. Respira piano, insieme a lei.",
+    "lCons": "Costellazione",
+    "lAnim": "Animaletto",
+    "lSec": "Cosa disegna Lucina",
+    "secC": "Costellazioni",
+    "secA": "Animali addormentati",
+    "eyesTip": "Sussurra: «chiudi gli occhi». Poi leggi piano, con voce molto dolce:",
+    "lMode": "Come funziona",
+    "mQuiet": "In silenzio",
+    "mFinger": "Con il dito",
+    "lDur": "Durata",
+    "lLvl": "Difficoltà",
+    "easy": "Facile",
+    "normal": "Normale",
+    "hard": "Difficile",
+    "go": "Inizia",
+    "prev": "Precedente",
+    "next": "Successivo",
+    "parents": "Per i genitori",
+    "p1": "Il telefono misura solo quanto è forte il suono e sente se viene mosso. Nulla viene registrato e nulla lascia il telefono.",
+    "p2": "In «Come funziona», scegli «In silenzio» (il telefono ascolta la calma e sente il movimento; puoi appoggiarlo) oppure «Con il dito» (il tuo bimbo appoggia un dito sullo schermo senza muoverlo). La scelta viene ricordata. Se mancano microfono o sensore, passa da sola alla modalità con il dito.",
+    "p3": "La storia si legge ad alta voce, alla fine o prima di iniziare (scegli qui sotto). Le costellazioni sono reali: le 12 dello zodiaco e altre 12 molto conosciute. In «Animali addormentati», le figure di stelle sono disegni nostri (non sono costellazioni) e le storie sono brevi e calme.",
+    "p4": "Funziona meglio con il telefono appoggiato sul letto, luminosità al minimo, prima di dormire. Dopo «Inizia», lo schermo diventa caldo e scuro e alla fine si spegne. Lo schermo nero è voluto: toccalo due volte per tornare all’inizio.",
+    "install": "📲 Installa Lucina su questo telefono",
+    "p5": "Puoi salvarla come app: nel menu del browser scegli «Installa app» o «Aggiungi alla schermata Home».",
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "stop": "Ferma",
+    "toFinger": "Con il dito",
+    "calib": "Shh… ascoltiamo il silenzio",
+    "hTouch": "Appoggia un dito sullo schermo e tienilo fermo",
+    "hStill": "Resta fermo e in silenzio",
+    "still": "Fermo",
+    "moving": "Movimento",
+    "quiet": "Silenzio",
+    "noise": "Rumore",
+    "fStill": "Dito fermo",
+    "fMove": "Dito in movimento",
+    "fPlace": "Appoggia un dito",
+    "night": "Buonanotte",
+    "endTxt": "Lucina è entrata dalla finestra della tua cameretta e si è addormentata accanto a te. Hai acceso {n}.",
+    "endTxtA": "Lucina è entrata dalla finestra della tua cameretta e si è addormentata accanto a te. Nel cielo di stelle: {n}, che dorme.",
+    "zod": "È una delle 12 costellazioni dello zodiaco.",
+    "story": "La storia di stasera",
+    "didyou": "Lo sapevi che…?",
+    "nights": "Notti tranquille: {n}",
+    "cons": "Costellazione: {n}",
+    "consA": "Di stelle: {n}",
+    "langNote": "La traduzione è nuova e nessuna famiglia italiana l’ha ancora riletta. Se una frase suona innaturale letta ad alta voce, dicci quale.",
+    "langNoteLink": "Scrivici",
+    "langFail": "Questa lingua richiede internet la prima volta. Riprova.",
+    "about": "Informazioni",
+    "suggestLink": "Invia un suggerimento privato (per i genitori)",
+    "betaNote": "Versione beta: gratuita per tutti, e resterà così. Ci aiuta molto sapere com’è andata.",
+    "donateNote": "Lucina è gratuita e resterà gratuita, senza pubblicità. In futuro potremmo accettare donazioni, sempre volontarie, senza cambiare l’accesso gratuito.",
+    "opH": "Com’è andata? Raccontacelo in 20 secondi",
+    "opQ1": "Che voto le dai? (1 = scarso, 5 = ottimo)",
+    "opQ2": "Per quante sere l’hai usata?",
+    "opE1": "Una sera",
+    "opE2": "2–3 sere",
+    "opE4": "4 o più",
+    "opQ3": "Cosa ha dato più fastidio?",
+    "opNone": "Niente",
+    "opMic": "Il microfono",
+    "opBored": "Il mio bimbo ha perso la pazienza",
+    "opUnclear": "Non era chiaro cosa fare",
+    "opLong": "È durata troppo",
+    "opOther": "Altro",
+    "opQ5": "Cosa ti è piaciuto o cosa cambieresti? (facoltativo)",
+    "opPub": "Potete pubblicare questo commento, senza nome.",
+    "opPriv": "Solo il voto è obbligatorio. Non scrivere il nome, l’età né dati sulla salute del tuo bimbo. Premendo «Invia» accetti che usiamo la risposta per migliorare l’app.",
+    "opNeed": "Scegli prima un voto da 1 a 5.",
+    "opThanks": "Grazie! Ci aiuta molto.",
+    "opCode": "Codice della risposta:",
+    "opRate": "Troppi invii. Aspetta un minuto e riprova.",
+    "free": "Tutto è gratuito: le 24 costellazioni e gli 8 animaletti addormentati. E resterà così. In futuro potremmo accettare donazioni, sempre volontarie."
+  },
+  "names": {
+    "Ari": "Ariete, il Montone",
+    "Tau": "Toro",
+    "Gem": "Gemelli",
+    "Cnc": "Cancro, il Granchio",
+    "Leo": "Leone",
+    "Vir": "Vergine, la Fanciulla",
+    "Lib": "Bilancia",
+    "Sco": "Scorpione",
+    "Sgr": "Sagittario, l'Arciere",
+    "Cap": "Capricorno",
+    "Aqr": "Acquario",
+    "Psc": "Pesci",
+    "UMa": "Orsa Maggiore (il Grande Carro)",
+    "UMi": "Orsa Minore",
+    "Cas": "Cassiopea",
+    "Ori": "Orione",
+    "Cyg": "Cigno",
+    "Lyr": "Lira",
+    "Aql": "Aquila",
+    "Peg": "Pegaso",
+    "CMa": "Cane Maggiore",
+    "Per": "Perseo",
+    "Boo": "Boote, il Pastore",
+    "Cru": "Croce del Sud",
+    "Cat": "Il Gattino",
+    "Fox": "La Volpina",
+    "Bear": "L'Orsetto",
+    "Dog": "Il Cagnolino",
+    "Rabbit": "Il Coniglietto",
+    "Otter": "La Lontra",
+    "Hedgehog": "Il Piccolo Riccio",
+    "Bird": "L'Uccellino"
+  },
+  "stories": {
+    "Ari": {
+      "t": "Tanto tempo fa viveva un montone dalla lana dorata che sapeva volare. Due fratelli avevano bisogno di aiuto, così il montone li portò in groppa oltre il mare fino a un posto sicuro. La sua bontà fu così grande che lo misero a riposare tra le stelle.",
+      "f": "La stella più luminosa dell'Ariete si chiama Hamal, che in arabo significa «il montone»."
+    },
+    "Tau": {
+      "t": "Un toro bianco e molto mansueto apparve un pomeriggio in riva al mare, dove giocava la principessa Europa. Era così tranquillo che lei salì sul suo dorso. Il toro camminò piano tra le onde fino alla splendida isola di Creta. Dal nome della principessa nacque il continente Europa.",
+      "f": "Nel Toro brilla un piccolo gruppo di stelle chiamato le Pleiadi, o le Sette Sorelle."
+    },
+    "Gem": {
+      "t": "Castore e Polluce erano due fratelli gemelli che facevano tutto insieme: correvano, nuotavano e navigavano fianco a fianco. Non si separavano mai. Quando arrivò il momento di partire, chiesero di restare uniti. Così rimasero insieme nel cielo, per sempre.",
+      "f": "Le due stelle più luminose dei Gemelli portano i loro nomi: Castore e Polluce."
+    },
+    "Cnc": {
+      "t": "Il granchio era piccolino, ma molto coraggioso. Un giorno uscì dall'acqua per aiutare la sua amica Era e pizzicò il piede dell'eroe più forte, Eracle. L'eroe quasi non se ne accorse, ma Era non dimenticò mai il suo coraggio e gli regalò un posto nel cielo.",
+      "f": "Nel cuore del Cancro c'è un ammasso di stelle chiamato il Presepe, o Alveare, perché sembra uno sciame di api luminose."
+    },
+    "Leo": {
+      "t": "C'era una volta un leone dal manto dorato, così forte che nulla poteva ferirlo. L'eroe Eracle lo affrontò senza armi, solo con la forza delle sue braccia. Poi il re degli dèi mise il leone nel cielo, perché tutti ricordassero il suo coraggio.",
+      "f": "La stella più luminosa del Leone si chiama Regolo, che vuol dire «piccolo re»."
+    },
+    "Vir": {
+      "t": "Astrea era la dea della giustizia e voleva molto bene alla gente. Un tempo viveva tra le persone, insegnando a essere giusti e gentili. Quando cominciarono a litigare troppo, salì nel cielo per vegliare su di noi dall'alto. Nella mano tiene una spiga di grano.",
+      "f": "Quella spiga di grano è Spica, una delle stelle più luminose del cielo."
+    },
+    "Lib": {
+      "t": "Accanto ad Astrea è sospesa la sua bilancia. Con essa pesava le azioni delle persone per essere sempre giusta con tutti. La Bilancia è l'unica costellazione dello zodiaco che non è né una persona né un animale, ma un oggetto.",
+      "f": "Molti secoli fa, le stelle della Bilancia erano viste come le chele dello Scorpione."
+    },
+    "Sco": {
+      "t": "Il cacciatore Orione si vantava di essere il più grande del mondo. Per insegnargli un po' di umiltà, la Terra mandò un piccolo scorpione. Entrambi rimasero nel cielo, ma lontani l'uno dall'altro: quando sorge lo Scorpione, Orione si nasconde. Così non litigano mai.",
+      "f": "Il cuore rossastro dello Scorpione è Antares, una stella gigante centinaia di volte più grande del Sole."
+    },
+    "Sgr": {
+      "t": "Il Sagittario è un centauro, metà persona e metà cavallo, ed è il miglior arciere di tutti. Tiene sempre il suo arco pronto, con calma e attenzione. Così veglia sul cielo e protegge le altre costellazioni.",
+      "f": "In direzione del Sagittario si trova il centro della nostra galassia, la Via Lattea."
+    },
+    "Cap": {
+      "t": "Pan, il dio dei boschi, aveva zampe di capra. Un giorno si spaventò per un gigante e si tuffò in fretta nel fiume. La parte inferiore diventò una coda di pesce, mentre quella superiore rimase capra. Gli dèi sorrisero e lo lasciarono nel cielo proprio così com'era.",
+      "f": "Il Capricorno è antichissimo: più di 3.000 anni fa lo disegnavano già come una capra con la coda di pesce."
+    },
+    "Aqr": {
+      "t": "Ganimede era un ragazzo che versava acqua e nettare alle feste degli dèi. Nel cielo continua a inclinare la sua anfora. L'acqua scorre tra le stelle fino a un pesce del cielo del sud, che la beve a bocca spalancata.",
+      "f": "La stella più luminosa del Pesce Australe si chiama Fomalhaut, che significa «bocca del pesce»."
+    },
+    "Psc": {
+      "t": "Afrodite e suo figlio Eros un giorno scapparono da un gigante molto rumoroso. Per mettersi al sicuro si trasformarono in due pesci e si tuffarono in acqua. Per non perdersi, legarono le loro code con un nastro. Nel cielo continuano a nuotare insieme.",
+      "f": "I Pesci formano una costellazione grande, ma le loro stelle sono delicate: serve un cielo ben scuro per vederle."
+    },
+    "UMa": {
+      "t": "Callisto era una giovane che amava il bosco. Un incantesimo la trasformò in un'orsa, ma il re del cielo la mise tra le stelle accanto al suo piccolino, l'Orsa Minore. Così mamma e figlio si tengono sempre compagnia da vicino.",
+      "f": "Sette stelle dell'Orsa Maggiore formano un grande mestolo o un carro. Le due sul bordo puntano verso la Stella Polare."
+    },
+    "UMi": {
+      "t": "L'Orsa Minore è il cucciolo dell'Orsa Maggiore. Cammina vicino vicino alla sua mamma, facendo giri tranquilli nel cielo. Sulla punta della sua coda brilla una stella molto speciale: la Stella Polare.",
+      "f": "Nell'emisfero nord, la Stella Polare indica sempre il nord e ha guidato i viaggiatori per secoli."
+    },
+    "Cas": {
+      "t": "Cassiopea era una regina che diceva di essere la più bella di tutte. Gli dèi del mare la fecero sedere sul suo trono nel cielo, dove gira senza fermarsi mai. Per una parte della notte resta a testa in giù, imparando con calma a essere modesta.",
+      "f": "Cassiopea si riconosce facilmente: le sue cinque stelle disegnano una lettera W."
+    },
+    "Ori": {
+      "t": "Orione era un cacciatore gigante e coraggioso che camminava nel bosco con i suoi cani fedeli. Nel cielo lo riconosci subito dalle tre stelle allineate al centro: la sua cintura luminosa.",
+      "f": "In Orione brillano due stelle molto famose: Betelgeuse, rossastra, e Rigel, azzurra."
+    },
+    "Cyg": {
+      "t": "Cicno aveva un caro amico che era caduto in un fiume profondo. Si tuffò ancora e ancora per cercarlo, come un cigno paziente. Commossi dalla sua amicizia, gli dèi lo trasformarono in un cigno, per volare lungo la Via Lattea.",
+      "f": "Il Cigno è chiamato anche la Croce del Nord per la forma delle sue stelle."
+    },
+    "Lyr": {
+      "t": "Orfeo suonava la lira con tanta dolcezza che gli animali si avvicinavano ad ascoltare, gli alberi si chinavano piano e i fiumi rallentavano il loro corso. Per non dimenticare la sua musica quieta, la sua lira fu custodita nel cielo.",
+      "f": "La stella Vega della Lira è una delle più luminose della notte."
+    },
+    "Aql": {
+      "t": "L'aquila era l'uccello messaggero del re del cielo. Volava più in alto di chiunque altro, con le ali ben aperte e serene. Per la sua fedeltà, ricevette un posto molto tranquillo tra le stelle.",
+      "f": "La sua stella principale, Altair, forma un grande triangolo nel cielo insieme a Vega e Deneb."
+    },
+    "Peg": {
+      "t": "Pegaso era un cavallo bianco con le ali che volava tra le nuvole. Una volta colpì dolcemente la montagna con lo zoccolo e ne sgorgò acqua cristallina. Volò così in alto e così felice che rimase a vivere tra le stelle.",
+      "f": "Quattro stelle di Pegaso formano un grande quadrato, facilissimo da trovare nelle notti serene."
+    },
+    "CMa": {
+      "t": "Il Cane Maggiore è il cane fedele di Orione, il cacciatore. Segue sempre il suo amico nel cielo per proteggerlo e non lo lascia mai solo.",
+      "f": "Nel Cane Maggiore brilla Sirio, la stella più luminosa di tutto il cielo notturno."
+    },
+    "Per": {
+      "t": "Perseo era un giovane coraggioso che volava con sandali alati. Un giorno aiutò la principessa Andromeda, che era in pericolo vicino al mare. Da allora i due brillano vicini lassù nel cielo.",
+      "f": "Ogni agosto, le stelle cadenti chiamate Perseidi sembrano nascere vicino a Perseo."
+    },
+    "Boo": {
+      "t": "Boote è un pastore sereno che cammina dietro alle due orse nel cielo. Le custodisce con tanta pazienza, perché facciano giri tranquilli e non si perdano mai.",
+      "f": "La sua stella più luminosa, Arturo, significa «il guardiano dell'orsa»."
+    },
+    "Cru": {
+      "t": "La Croce del Sud brilla nel cielo della metà meridionale della Terra. Laggiù i marinai la cercavano di notte per trovare il sud, proprio come a nord i viaggiatori guardano la Stella Polare.",
+      "f": "È la più piccola delle 88 costellazioni. Compare sulle bandiere di Australia, Nuova Zelanda e Brasile."
+    },
+    "Cat": {
+      "t": "Il silenzio è sceso sulla casa. Il gattino sbadiglia piano… e si stiracchia dolcemente. Si raggomitola a pallina sul suo cuscino tiepido e si copre con la coda. Il suo pelo è caldo caldo. Respira piano… più piano… e si addormenta. Anche tu sei nel tuo lettino morbido. I tuoi occhietti sono pesanti. Buonanotte.",
+      "f": "I gatti dormono molte ore al giorno, acciambellati a pallina per conservare il calore."
+    },
+    "Fox": {
+      "t": "La notte è arrivata nel bosco. La volpina sbadiglia lentamente… e si ferma tranquilla. Si accoccola come una pallina morbida e copre il suo nasino con la coda soffice, come fosse una coperta tiepida. Respira piano… e si addormenta. Anche sotto la tua coperta c'è un bel calduccio. Buonanotte.",
+      "f": "Le volpi usano la loro coda soffice come una coperta sul naso nelle notti fresche."
+    },
+    "Bear": {
+      "t": "L'inverno ha portato il silenzio nel bosco. Il grande orso sbadiglia piano… e si sistema nella sua tana tiepida. Appoggia la testa pesante sulle zampe morbide. Lì dentro è tutto buio e caldo. Respira piano… molto piano… e dorme per tutto l'inverno. E tu sei nel tuo letto caldo. Il tuo corpo è pesante e tranquillo. Buonanotte.",
+      "f": "Gli orsi dormono profondamente nelle loro tane per tutto l'inverno."
+    },
+    "Dog": {
+      "t": "La sera si spegne piano piano. Il cagnolino fa un lungo sbadiglio… e un piccolo giro sulla sua coperta morbida. Si acciambella, tondo e tiepido, e nasconde il musetto sotto la coda. Respira piano… più piano… e si addormenta sereno. Anche tu sei ben coperto nel tuo letto. Buonanotte.",
+      "f": "I cani spesso dormono raggomitolati a gomitolo per sentirsi al caldo e al sicuro."
+    },
+    "Rabbit": {
+      "t": "Il prato riposa sotto la luna dolce. Il coniglietto sbadiglia piano… sentendosi davvero al sicuro. Si distende su un fianco sull'erba tiepida e lascia ricadere le sue orecchie morbide. Respira piano… e si addormenta profondamente. Ora anche le tue manine riposano. Buonanotte.",
+      "f": "Quando si sentono completamente al sicuro, i conigli si distendono su un fianco per dormire."
+    },
+    "Otter": {
+      "t": "Il mare è liscio e calmo. La lontra sbadiglia piano… e galleggia a pancia in su. Si avvolge in alghe morbide come in una copertina per non allontanarsi. L'acqua la culla adagio… su e giù. Respira piano… e si addormenta. Il tuo letto ti sostiene nel silenzio. Buonanotte.",
+      "f": "Le lontre marine si avvolgono nelle alghe mentre dormono per continuare a galleggiare nello stesso punto."
+    },
+    "Hedgehog": {
+      "t": "Le foglioline secche frusciano piano piano. Il piccolo riccio sbadiglia lentamente… ed entra nel suo nido tiepido di foglie. Si chiude in una pallina piccola e calda. Tutto intorno è silenzio e pace. Respira dolcemente… e si addormenta. Le tue palpebre sono già pesanti. Buonanotte.",
+      "f": "I ricci preparano un nido di foglie secche e dormono appallottolati quando fa freddo."
+    },
+    "Bird": {
+      "t": "Il vento ha smesso di soffiare tra i rami. L'uccellino sbadiglia piano… e si sistema sul suo rametto. Gira la testolina e nasconde il becco tra le sue piume tiepide. Che calduccio e che morbidezza si sentono. Respira piano… e si addormenta. La tua testa riposa sul cuscino. Buonanotte.",
+      "f": "Molti uccellini dormono sul loro ramo con il becco nascosto tra le piume tiepide della schiena."
+    }
+  }
+}

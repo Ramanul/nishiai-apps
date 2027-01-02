@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "code": "id",
+    "htmlLang": "id",
+    "label": "Bahasa Indonesia (beta)",
+    "beta": true
+  },
+  "ui": {
+    "title": "Cahaya Kecil tertidur",
+    "fbYes": "Ya",
+    "fbNo": "Tidak",
+    "fbMaybe": "Mungkin",
+    "fbSend": "Kirim",
+    "fbErr": "Belum bisa terkirim sekarang. Coba lagi nanti; jawabanmu tetap ada di sini.",
+    "fbFQ3": "Apakah Anda akan merekomendasikannya ke orang tua lain?",
+    "dimTip": "Mulai dengan kecerahan layar paling rendah.",
+    "lStory": "Cerita",
+    "lBreath": "Napas di awal",
+    "lWave": "Suara ombak",
+    "yes": "Ya",
+    "no": "Tidak",
+    "skip": "Lewati",
+    "back": "Kembali",
+    "waveNote": "Di iPhone, suara ombak tidak terdengar jika ponsel dalam mode senyap.",
+    "bIn": "Tarik napas pelan… Cahaya Kecil membesar",
+    "bOut": "Hembuskan perlahan… seperti meniup lilin",
+    "storyB": "Di akhir",
+    "storyA": "Sebelum mulai",
+    "preGo": "Sudah membaca cerita, mulai",
+    "gnBtn": "Selamat malam",
+    "gnHint": "Ucapkan selamat malam pada Cahaya Kecil: sentuh jendela.",
+    "sleepTxt": "Saat cahaya meredup perlahan, semuanya hangat, tenang, dan aman. Cahaya Kecil tetap menemanimu.",
+    "tired": "Cahaya Kecil sudah mengantuk. Sentuh dengan lembut untuk mengantarnya pulang.",
+    "docTitle": "Cahaya Kecil – bintang tenang dan cerita pengantar tidur",
+    "pnote": "Untuk orang tua: 1 sampai 3 menit tenang di malam hari. Semuanya gratis, tanpa iklan, dan tanpa akun: 24 rasi bintang dan 8 hewan yang tidur lengkap dengan ceritanya. Pengaturan ada di bawah, di bagian «Untuk orang tua».",
+    "micNote": "Mikrofon hanya mengukur volume suara, 100% di ponselmu: tidak ada yang direkam.",
+    "inAppChrome": "Buka di peramban",
+    "inAppCopy": "Salin tautan",
+    "inAppCopied": "Tautan disalin. Tempel di Chrome atau Safari.",
+    "inAppFail": "Salin alamat ini secara manual:",
+    "inApp": "Agar mikrofon dan penyimpanan berfungsi, gunakan Chrome atau Safari (menu tiga titik).",
+    "shareBtn": "Bagikan ke orang tua lain",
+    "shareTxt": "Cahaya Kecil – bintang tenang dan cerita untuk anak, 1–3 menit sebelum tidur, gratis, tanpa iklan, dan tanpa akun. Coba di peramban:",
+    "shareCopied": "Tautan disalin — kamu bisa menempelnya di WhatsApp atau pesan.",
+    "shareFail": "Tidak bisa menyalin otomatis. Bagikan tautan ini: https://luminita.publimag.ro/id/",
+    "idle": "Cahaya Kecil turun hanya saat suasana tenang",
+    "h2": "Bantu Cahaya Kecil pulang ke rumah",
+    "intro": "Tetap diam dan tenang. Jika ada suara atau gerakan, Cahaya Kecil akan berhenti dan menunggu. Bernapaslah pelan bersamanya.",
+    "lCons": "Rasi bintang",
+    "lAnim": "Hewan kecil",
+    "lSec": "Yang digambar Cahaya Kecil",
+    "secC": "Rasi bintang",
+    "secA": "Hewan yang tidur",
+    "eyesTip": "Bisikkan: «pejamkan mata». Lalu bacakan perlahan dengan suara lembut:",
+    "lMode": "Cara kerja",
+    "mQuiet": "Dalam hening",
+    "mFinger": "Dengan jari",
+    "lDur": "Durasi",
+    "lLvl": "Tingkat kesulitan",
+    "easy": "Mudah",
+    "normal": "Normal",
+    "hard": "Sulit",
+    "go": "Mulai",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "parents": "Untuk orang tua",
+    "p1": "Ponsel hanya mengukur seberapa keras suara dan merasakan gerakan. Tidak ada yang direkam dan tidak ada yang keluar dari ponsel.",
+    "p2": "Di «Cara kerja», pilih «Dalam hening» (ponsel mendengarkan ketenangan dan merasakan gerakan; bisa diletakkan) atau «Dengan jari» (anak menempelkan satu jari di layar tanpa menggerakkannya). Pilihan akan disimpan. Jika mikrofon atau sensor tidak tersedia, aplikasi otomatis beralih ke mode jari.",
+    "p3": "Cerita dibacakan dengan suara pelan, di akhir atau sebelum mulai (pilih di bawah). Rasi bintangnya asli: 12 zodiak dan 12 lainnya yang terkenal. Pada «Hewan yang tidur», bentuk bintang adalah gambar buatan kami (bukan rasi bintang asli) dengan cerita yang singkat dan tenang.",
+    "p4": "Paling cocok dengan ponsel diletakkan di tempat tidur, kecerahan paling rendah, menjelang tidur. Setelah «Mulai», layar menjadi hangat dan gelap lalu mati di akhir. Layar hitam memang disengaja: ketuk dua kali untuk kembali ke awal.",
+    "install": "📲 Pasang Cahaya Kecil di ponsel ini",
+    "p5": "Bisa disimpan sebagai aplikasi: di menu peramban pilih «Instal aplikasi» atau «Tambahkan ke layar utama».",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "stop": "Berhenti",
+    "toFinger": "Pakai jari",
+    "calib": "Ssst… mendengarkan keheningan",
+    "hTouch": "Letakkan satu jari di layar dan diamkan",
+    "hStill": "Tetap diam dan tenang",
+    "still": "Diam",
+    "moving": "Bergerak",
+    "quiet": "Tenang",
+    "noise": "Ramai",
+    "fStill": "Jari diam",
+    "fMove": "Jari bergerak",
+    "fPlace": "Tempelkan jari",
+    "night": "Selamat malam",
+    "endTxt": "Cahaya Kecil masuk lewat jendela kamarmu dan berbaring di dekatmu. Kamu menyalakan {n}.",
+    "endTxtA": "Cahaya Kecil masuk lewat jendela kamarmu dan berbaring di dekatmu. Di langit berbintang: {n}, sedang beristirahat.",
+    "zod": "Ini salah satu dari 12 rasi bintang zodiak.",
+    "story": "Cerita malam ini",
+    "didyou": "Tahukah kamu…?",
+    "nights": "Malam tenang: {n}",
+    "cons": "Rasi bintang: {n}",
+    "consA": "Dari bintang: {n}",
+    "langNote": "Terjemahan ini masih baru dan belum ditinjau oleh keluarga berbahasa Indonesia. Jika ada kalimat yang terdengar janggal saat dibacakan, beri tahu kami.",
+    "langNoteLink": "Tulis kepada kami",
+    "langFail": "Bahasa ini membutuhkan internet saat pertama kali dibuka. Coba lagi.",
+    "about": "Tentang",
+    "suggestLink": "Kirim saran pribadi (untuk orang tua)",
+    "betaNote": "Versi beta: gratis untuk semua, dan akan tetap gratis. Cerita pengalamanmu sangat membantu kami.",
+    "opH": "Bagaimana tadi? Ceritakan dalam 20 detik",
+    "opQ1": "Nilai berapa yang kamu berikan? (1 = kurang, 5 = sangat bagus)",
+    "opQ2": "Sudah berapa malam digunakan?",
+    "opE1": "Satu malam",
+    "opE2": "2–3 malam",
+    "opE4": "4 malam atau lebih",
+    "opQ3": "Apa yang paling mengganggu?",
+    "opNone": "Tidak ada",
+    "opMic": "Mikrofon",
+    "opBored": "Anak kurang sabar",
+    "opUnclear": "Kurang jelas harus berbuat apa",
+    "opLong": "Terlalu lama",
+    "opOther": "Hal lain",
+    "opQ5": "Apa yang disukai atau ingin diubah? (opsional)",
+    "opPub": "Komentar ini boleh ditampilkan tanpa nama.",
+    "opPriv": "Hanya penilaian yang wajib. Jangan tulis nama, usia, atau kondisi kesehatan anak. Dengan menekan «Kirim», kamu setuju jawabanmu digunakan untuk memperbaiki aplikasi.",
+    "opNeed": "Pilih nilai 1 sampai 5 terlebih dahulu.",
+    "opThanks": "Terima kasih! Ini sangat membantu kami.",
+    "opCode": "Kode jawaban:",
+    "opRate": "Terlalu banyak kiriman. Tunggu satu menit lalu coba lagi.",
+    "free": "Semuanya gratis: 24 rasi bintang dan 8 hewan yang tidur. Dan akan tetap begitu. Di masa depan kami mungkin menerima donasi, selalu sukarela.",
+    "donateNote": "Cahaya Kecil gratis dan akan tetap gratis, tanpa iklan. Di masa depan kami mungkin menerima donasi, selalu sukarela, tanpa mengubah akses gratis."
+  },
+  "names": {
+    "Ari": "Aries, Domba Jantan",
+    "Tau": "Taurus, Banteng",
+    "Gem": "Gemini, Si Kembar",
+    "Cnc": "Cancer, Kepiting",
+    "Leo": "Leo, Singa",
+    "Vir": "Virgo, Gadis",
+    "Lib": "Libra, Timbangan",
+    "Sco": "Scorpio, Kalajengking",
+    "Sgr": "Sagitarius, Pemanah",
+    "Cap": "Kaprikornus",
+    "Aqr": "Akuarius",
+    "Psc": "Pisces, Ikan",
+    "UMa": "Beruang Besar (Bintang Biduk)",
+    "UMi": "Beruang Kecil",
+    "Cas": "Kasiopeia",
+    "Ori": "Orion",
+    "Cyg": "Angsa",
+    "Lyr": "Lira",
+    "Aql": "Elang",
+    "Peg": "Pegasus",
+    "CMa": "Anjing Besar",
+    "Per": "Perseus",
+    "Boo": "Bootes, Penggembala",
+    "Cru": "Salib Selatan",
+    "Cat": "Anak Kucing",
+    "Fox": "Rubah Kecil",
+    "Bear": "Beruang Kecil",
+    "Dog": "Anak Anjing",
+    "Rabbit": "Kelinci Kecil",
+    "Otter": "Berang-berang",
+    "Hedgehog": "Landak Kecil",
+    "Bird": "Burung Kecil"
+  },
+  "stories": {
+    "Ari": {
+      "t": "Dahulu kala ada seekor domba berbulu emas yang bisa terbang. Dua bersaudara membutuhkan bantuan, lalu domba itu menggendong mereka menyeberangi laut ke tempat aman. Kebaikannya begitu besar sehingga ia ditempatkan beristirahat di antara bintang-bintang.",
+      "f": "Bintang paling terang di Aries bernama Hamal, yang dalam bahasa Arab berarti «domba jantan»."
+    },
+    "Tau": {
+      "t": "Seekor banteng putih yang sangat jinak muncul suatu sore di tepi laut, tempat Putri Europa bermain. Ia begitu tenang hingga sang putri naik ke punggungnya. Banteng itu berjalan pelan di atas ombak sampai ke pulau Kreta yang indah. Nama sang putri menjadi nama benua Eropa.",
+      "f": "Di Taurus bersinar sekelompok bintang kecil bernama Pleiades atau Tujuh Bersaudari."
+    },
+    "Gem": {
+      "t": "Kastor dan Poluks adalah saudara kembar yang selalu melakukan segalanya bersama: berlari, berenang, dan berlayar berdampingan. Mereka tak pernah terpisah. Saat waktunya tiba, mereka meminta tetap bersatu. Maka mereka tinggal bersama di langit selamanya.",
+      "f": "Dua bintang paling terang di Gemini memakai nama mereka: Kastor dan Poluks."
+    },
+    "Cnc": {
+      "t": "Seekor kepiting berukuran mungil, tetapi sangat berani. Suatu hari ia keluar dari air untuk membantu temannya Hera dan mencubit kaki pahlawan terkuat, Herakles. Sang pahlawan hampir tak merasakannya, namun Hera tak pernah melupakan keberaniannya dan memberinya tempat di langit.",
+      "f": "Di tengah Cancer ada gugus bintang bernama Sarang Lebah, karena tampak seperti kerumunan lebah bercahaya."
+    },
+    "Leo": {
+      "t": "Alkisah ada singa berbulu emas, begitu kuat hingga tak ada yang bisa melukainya. Pahlawan Herakles menghadapinya tanpa senjata, hanya dengan kekuatan lengannya. Lalu raja para dewa menempatkan singa itu di langit agar semua mengenang keberaniannya.",
+      "f": "Bintang paling terang di Leo bernama Regulus, yang berarti «raja kecil»."
+    },
+    "Vir": {
+      "t": "Astrea adalah dewi keadilan yang sangat menyayangi manusia. Dulu ia tinggal bersama orang-orang dan mengajarkan untuk bersikap adil serta ramah. Ketika mereka terlalu sering bertengkar, ia naik ke langit untuk menjaga kita dari atas. Di tangannya ia memegang seikat gandum.",
+      "f": "Seikat gandum itu adalah Spica, salah satu bintang paling terang di langit."
+    },
+    "Lib": {
+      "t": "Di samping Astrea tergantung timbangannya. Dengan timbangan itu ia menimbang perbuatan manusia agar selalu adil bagi semua. Libra adalah satu-satunya rasi zodiak yang bukan manusia maupun hewan, melainkan sebuah benda.",
+      "f": "Berabad-abad lalu, bintang-bintang Libra dianggap sebagai capit Scorpio."
+    },
+    "Sco": {
+      "t": "Pemburu Orion menyombongkan diri sebagai yang terhebat di dunia. Untuk mengajarinya sedikit kerendahan hati, Bumi mengirim seekor kalajengking kecil. Keduanya tinggal di langit, tetapi berjauhan: saat Scorpio terbit, Orion bersembunyi. Jadi mereka tak pernah bertengkar.",
+      "f": "Jantung kemerahan Scorpio adalah Antares, bintang raksasa ratusan kali lebih besar dari Matahari."
+    },
+    "Sgr": {
+      "t": "Sagitarius adalah seorang sentaur, setengah manusia setengah kuda, dan pemanah terbaik dari semuanya. Ia selalu menjaga busurnya dengan tenang dan penuh perhatian. Begitulah ia mengawasi langit dan melindungi rasi bintang lainnya.",
+      "f": "Ke arah Sagitarius terletak pusat galaksi kita, Bima Sakti."
+    },
+    "Cap": {
+      "t": "Pan, dewa hutan, berkaki kambing. Suatu hari ia terkejut oleh seorang raksasa dan cepat-cepat melompat ke sungai. Bagian bawah tubuhnya berubah menjadi ekor ikan, sementara bagian atasnya tetap kambing. Para dewa tersenyum dan membiarkannya di langit seperti itu.",
+      "f": "Kaprikornus sangat tua: lebih dari 3.000 tahun lalu orang sudah menggambarnya sebagai kambing berekor ikan."
+    },
+    "Aqr": {
+      "t": "Ganymede adalah seorang pemuda yang menuangkan air dan nektar di perjamuan para dewa. Di langit ia terus memiringkan kendinya. Air mengalir di antara bintang-bintang menuju seekor ikan di langit selatan, yang meminumnya dengan mulut terbuka lebar.",
+      "f": "Bintang paling terang di Ikan Selatan bernama Fomalhaut, yang berarti «mulut ikan»."
+    },
+    "Psc": {
+      "t": "Afrodit dan putranya Eros suatu hari melarikan diri dari raksasa yang sangat berisik. Agar aman, mereka berubah menjadi dua ikan dan melompat ke air. Supaya tidak terpisah, mereka mengikat ekornya dengan pita. Di langit mereka terus berenang bersama.",
+      "f": "Pisces berukuran besar, tetapi bintang-bintangnya lembut: perlu langit yang benar-benar gelap untuk melihatnya."
+    },
+    "UMa": {
+      "t": "Kallisto adalah gadis muda yang mencintai hutan. Sebuah sihir mengubahnya menjadi beruang, tetapi raja langit menempatkannya di antara bintang bersama anak kecilnya, Beruang Kecil. Jadi ibu dan anak selalu saling menemani dari dekat.",
+      "f": "Tujuh bintang di Beruang Besar membentuk gayung besar atau bintang biduk. Dua bintang di ujungnya menunjuk ke Bintang Kutub."
+    },
+    "UMi": {
+      "t": "Beruang Kecil adalah anak dari Beruang Besar. Ia berjalan dekat-dekat di samping ibunya, berkeliling tenang di langit. Di ujung ekornya bersinar bintang yang sangat istimewa: Bintang Kutub.",
+      "f": "Di belahan bumi utara, Bintang Kutub selalu menunjukkan arah utara dan memandu para pelaut selama berabad-abad."
+    },
+    "Cas": {
+      "t": "Kasiopeia adalah ratu yang selalu mengaku paling cantik dari semuanya. Para dewa laut mendudukkannya di singgasana langit yang terus berputar. Di sebagian malam ia berada terbalik, perlahan belajar untuk rendah hati.",
+      "f": "Kasiopeia mudah dikenali: lima bintangnya membentuk huruf W."
+    },
+    "Ori": {
+      "t": "Orion adalah pemburu raksasa yang pemberani dan berjalan di hutan bersama anjing-anjing setianya. Di langit kamu langsung mengenalinya dari tiga bintang yang berjajar di tengah: sabuknya yang bersinar.",
+      "f": "Di Orion bersinar dua bintang yang sangat terkenal: Betelgeuse yang kemerahan dan Rigel yang kebiruan."
+    },
+    "Cyg": {
+      "t": "Cygnus memiliki sahabat terkasih yang jatuh ke sungai dalam. Ia menyelam berulang kali untuk mencarinya, seperti angsa yang sabar. Tersentuh oleh persahabatannya, para dewa mengubahnya menjadi angsa agar dapat terbang di sepanjang Bima Sakti.",
+      "f": "Angsa juga disebut Salib Utara karena bentuk bintang-bintangnya."
+    },
+    "Lyr": {
+      "t": "Orfeus memainkan lira begitu merdu sampai hewan-hewan mendekat mendengarkan, pohon-pohon menunduk lembut, dan sungai mengalir lebih pelan. Agar musik tenangnya tak terlupakan, liranya disimpan di langit.",
+      "f": "Bintang Vega di Lira adalah salah satu bintang paling terang di malam hari."
+    },
+    "Aql": {
+      "t": "Elang adalah burung pembawa pesan raja langit. Ia terbang lebih tinggi dari siapa pun, dengan sayap terbentang luas dan tenang. Atas kesetiaannya, ia mendapat tempat yang sangat damai di antara bintang-bintang.",
+      "f": "Bintang utamanya, Altair, membentuk segitiga besar di langit bersama Vega dan Deneb."
+    },
+    "Peg": {
+      "t": "Pegasus adalah kuda putih bersayap yang terbang di antara awan. Suatu kali ia mengetuk gunung pelan dengan kukunya dan mengalirlah air jernih. Ia terbang begitu tinggi dan bahagia hingga tinggal di antara bintang-bintang.",
+      "f": "Empat bintang Pegasus membentuk persegi besar yang sangat mudah dicari di malam cerah."
+    },
+    "CMa": {
+      "t": "Anjing Besar adalah anjing setia milik Orion sang pemburu. Ia selalu mengikuti sahabatnya di langit untuk menjaganya dan tidak pernah meninggalkannya sendirian.",
+      "f": "Di Anjing Besar bersinar Sirius, bintang paling terang di seluruh langit malam."
+    },
+    "Per": {
+      "t": "Perseus adalah pemuda pemberani yang terbang dengan sandal bersayap. Suatu hari ia menolong Putri Andromeda yang dalam bahaya di tepi laut. Sejak itu keduanya bersinar berdekatan di langit tinggi.",
+      "f": "Setiap bulan Agustus, bintang jatuh bernama Perseid tampak datang dari arah Perseus."
+    },
+    "Boo": {
+      "t": "Bootes adalah penggembala tenang yang berjalan di belakang dua beruang di langit. Ia menjaga mereka dengan sangat sabar agar berputar tenang dan tidak pernah tersesat.",
+      "f": "Bintang paling terangnya, Arcturus, berarti «penjaga beruang»."
+    },
+    "Cru": {
+      "t": "Salib Selatan bersinar di langit belahan bumi selatan. Di sana para pelaut mencarinya di malam hari untuk menemukan arah selatan, seperti pelancong di utara melihat Bintang Kutub.",
+      "f": "Ini adalah yang terkecil dari 88 rasi bintang. Tampak pada bendera Australia, Selandia Baru, dan Brasil."
+    },
+    "Cat": {
+      "t": "Keheningan turun di rumah. Anak kucing menguap pelan… lalu meregangkan badan lembut. Ia meringkuk seperti bola di bantal hangatnya dan menyelimuti diri dengan ekornya. Bulunya terasa hangat. Ia bernapas pelan… makin pelan… lalu tertidur. Kamu juga ada di kasurmu yang empuk. Matamu terasa berat. Selamat malam.",
+      "f": "Kucing tidur berjam-jam sehari sambil meringkuk agar tubuh tetap hangat."
+    },
+    "Fox": {
+      "t": "Malam tiba di hutan. Rubah kecil menguap pelan… lalu berhenti tenang. Ia meringkuk seperti bola lembut dan menutup hidungnya dengan ekornya yang lebat, seperti selimut hangat. Ia bernapas pelan… lalu tertidur. Di bawah selimutmu juga terasa hangat. Selamat malam.",
+      "f": "Rubah memakai ekornya yang lebat sebagai selimut hidung di malam yang sejuk."
+    },
+    "Bear": {
+      "t": "Musim dingin membawa keheningan ke hutan. Beruang besar menguap pelan… lalu masuk ke sarangnya yang hangat. Ia meletakkan kepalanya yang berat di atas cakar yang lembut. Di dalam gelap dan hangat. Ia bernapas pelan… sangat pelan… dan tidur sepanjang musim dingin. Kamu juga di kasur hangatmu. Tubuhmu berat dan tenang. Selamat malam.",
+      "f": "Beruang tidur pulas di dalam sarangnya sepanjang musim dingin."
+    },
+    "Dog": {
+      "t": "Sore meredup perlahan. Anak anjing menguap panjang… lalu berputar kecil di atas selimut lembutnya. Ia meringkuk bulat dan hangat, menyembunyikan moncongnya di bawah ekor. Ia bernapas pelan… makin pelan… dan tidur nyenyak. Kamu juga terselimuti hangat di kasurmu. Selamat malam.",
+      "f": "Anjing sering tidur meringkuk agar merasa hangat dan aman."
+    },
+    "Rabbit": {
+      "t": "Padang rumput beristirahat di bawah bulan yang lembut. Kelinci kecil menguap pelan… merasa sangat aman. Ia berbaring miring di atas rumput hangat dan membiarkan telinganya yang lembut rebah. Ia bernapas pelan… lalu tertidur pulas. Tangan kecilmu juga beristirahat sekarang. Selamat malam.",
+      "f": "Saat merasa benar-benar aman, kelinci akan berbaring miring untuk tidur."
+    },
+    "Otter": {
+      "t": "Laut tenang dan datar. Berang-berang menguap pelan… lalu mengapung telentang. Ia melilitkan rumput laut lembut seperti selimut kecil agar tidak hanyut jauh. Air mengayunnya pelan… naik dan turun. Ia bernapas pelan… lalu tertidur. Kasurmu menyanggamu dalam diam. Selamat malam.",
+      "f": "Berang-berang laut membungkus diri dengan rumput laut saat tidur agar tetap mengapung di tempat yang sama."
+    },
+    "Hedgehog": {
+      "t": "Daun-daun kering berdesir sangat pelan. Landak kecil menguap perlahan… lalu masuk ke sarang daunnya yang hangat. Ia meringkuk menjadi bola kecil yang hangat. Di sekelilingnya hening dan damai. Ia bernapas lembut… lalu tertidur. Kelopak matamu sudah terasa berat. Selamat malam.",
+      "f": "Landak membuat sarang dari daun kering dan tidur meringkuk saat udara dingin."
+    },
+    "Bird": {
+      "t": "Angin berhenti bertiup di antara dahan. Burung kecil menguap pelan… lalu bertengger di rantingnya. Ia menolehkan kepala kecilnya dan menyelipkan paruhnya di antara bulu-bulunya yang hangat. Betapa hangat dan lembut rasanya. Ia bernapas pelan… lalu tertidur. Kepalamu beristirahat di bantal. Selamat malam.",
+      "f": "Banyak burung kecil tidur di ranting dengan paruh terselip di bulu hangat punggungnya."
+    }
+  }
+}
