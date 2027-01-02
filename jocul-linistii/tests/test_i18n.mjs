@@ -266,6 +266,43 @@ check('despre.html și about.html vorbesc pe limba părinților: termenii tehnic
     assert.equal(hit, null, `${page}: developer wording or untrue test claim shown to parents: ${hit}`);
   }
 });
+check('future voluntary donations sentence appears on all adult pages and live languages, never on story screens or with payment links', () => {
+  const texts = {
+    ro: 'Luminița e gratuită și așa rămâne, fără reclame. Pe viitor am putea primi donații, doar de bunăvoie.',
+    en: 'Glimmer is free and will stay free, with no ads. In the future we may accept donations, always voluntary.',
+    es: 'Lucecita es gratis y seguirá siéndolo, sin anuncios. En el futuro podríamos aceptar donaciones, siempre voluntarias.',
+    pt: 'Luzinha é grátis e vai continuar assim, sem anúncios. No futuro poderemos aceitar doações, sempre voluntárias.',
+    zh: '小微光免费，以后也一直免费，没有广告。将来我们可能会接受捐赠，完全自愿。',
+    hi: 'नन्ही रोशनी मुफ़्त है और हमेशा मुफ़्त रहेगी, बिना विज्ञापन के। भविष्य में हम दान स्वीकार कर सकते हैं, केवल स्वेच्छा से।',
+    fr: 'Lueur est gratuite et le restera, sans publicité. À l’avenir, nous pourrions accepter des dons, toujours volontaires.',
+    de: 'Lichtlein ist kostenlos und bleibt es auch, ohne Werbung. In Zukunft nehmen wir vielleicht Spenden an, immer freiwillig.',
+    it: 'Lucina è gratuita e resterà gratuita, senza pubblicità. In futuro potremmo accettare donazioni, sempre volontarie.',
+  };
+  assert.ok(html.includes('id="donateNote" data-t="donateNote"'));
+  for (const [code, msg] of Object.entries(texts)) {
+    assert.ok(html.includes(msg), `index.html missing donateNote for ${code}`);
+    assert.ok(fs.readFileSync(path.join(ROOT, code, 'index.html'), 'utf8').includes(msg), `${code}/index.html missing donateNote`);
+  }
+  const preEnd = html.slice(html.indexOf('id="pre"'), html.indexOf('<script>'));
+  assert.ok(!/donateNote|donați|donat/i.test(preEnd), 'donation text must not appear on child story screens (#pre/#end)');
+  const showcase = [
+    ['ro', ['despre.html', 'parinti.html', 'clip.html', ...fs.readdirSync(path.join(ROOT, 'povesti')).filter((f) => f.endsWith('.html')).map((f) => `povesti/${f}`)]],
+    ['en', ['about.html', 'en/parents.html', 'watch.html', ...fs.readdirSync(path.join(ROOT, 'stories')).filter((f) => f.endsWith('.html')).map((f) => `stories/${f}`)]],
+  ];
+  for (const [lang, files] of showcase) {
+    for (const rel of files) {
+      const txt = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      assert.equal(txt.split(texts[lang]).length - 1, 1, `${rel} must include exact ${lang} donation text once`);
+      assert.ok(!FORBIDDEN.test(txt), `forbidden payment word in ${rel}`);
+    }
+  }
+  const priv = fs.readFileSync(path.join(ROOT, 'confidentialitate.html'), 'utf8');
+  for (const [code, msg] of Object.entries(texts)) assert.ok(priv.includes(msg), `confidentialitate.html missing ${code}`);
+  assert.ok(!FORBIDDEN.test(priv), 'forbidden payment word in confidentialitate.html');
+  const terms = fs.readFileSync(path.join(ROOT, 'termeni.html'), 'utf8');
+  assert.ok(terms.includes(texts.ro) && terms.includes(texts.en), 'termeni.html missing exact RO/EN donation text');
+  assert.ok(!FORBIDDEN.test(terms), 'forbidden payment word in termeni.html');
+});
 
 console.log(`PASS ${pass} FAIL ${fail}`);
 if (fail > 0) process.exit(1);

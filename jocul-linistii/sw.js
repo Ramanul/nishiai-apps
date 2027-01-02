@@ -2,7 +2,7 @@
    Pagina: rețea întâi, cache dacă nu e rețea. Fișierele de limbă (lang/*.json) le ține pagina însăși (memoria „glimmer-lang”),
    ca să rămână și după o versiune nouă. Restul (fonturi, iconițe, pagini legale): cache întâi.
    Versiunea e amprenta lui index.html + lang/*.json, pusă de build.py, deci fiecare build nou golește cache-ul vechi. */
-const VER = 'jl-1983f7ed7d26-4';
+const VER = 'jl-c02f1040355d-4';
 // The host redirects a plain "/" to the visitor's language (_worker.js); "/?shell" is the home page itself. Asking for that
 // keeps returning visitors and installed apps on "/", where the page applies the language saved on the phone.
 const HOME = './?shell';

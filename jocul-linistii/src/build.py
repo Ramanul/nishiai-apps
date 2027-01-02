@@ -291,7 +291,7 @@ RO_BODY = """
   <section id="familii">
     <h2>Ne ajuți cu o părere?</h2>
     <div class="card">
-      <p>Luminița e în versiune beta: o poate folosi oricine, gratuit, și așa rămâne. Pe viitor am putea primi donații, doar de bunăvoie. Ne ajuți mult dacă ne spui cum a fost, chiar și „la noi n-a mers”. Durează cam 20 de secunde și nu cerem nume sau e-mail. Publicăm un comentariu doar cu acordul tău.</p>
+      <p>Luminița e în versiune beta: o poate folosi oricine, gratuit. Luminița e gratuită și așa rămâne, fără reclame. Pe viitor am putea primi donații, doar de bunăvoie. Ne ajuți mult dacă ne spui cum a fost, chiar și „la noi n-a mers”. Durează cam 20 de secunde și nu cerem nume sau e-mail. Publicăm un comentariu doar cu acordul tău.</p>
       <p style="margin-top:10px"><a class="btn btn-secondary" href="ro/#parere">Spune-ne cum a fost</a></p>
       <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Feedback%20Luminita">Sau scrie-ne pe e-mail</a></p>
     </div>
@@ -422,7 +422,7 @@ EN_BODY = """
   <section id="families">
     <h2>Would you tell us how it went?</h2>
     <div class="card">
-      <p>Glimmer is in beta: anyone can use it, for free, and it will stay free. In the future we may accept donations, always voluntary. It helps us a lot if you tell us how it went, even “it did not work for us”. It takes about 20 seconds and we do not ask for a name or email. We publish a comment only with your permission.</p>
+      <p>Glimmer is in beta: anyone can use it, for free. Glimmer is free and will stay free, with no ads. In the future we may accept donations, always voluntary. It helps us a lot if you tell us how it went, even “it did not work for us”. It takes about 20 seconds and we do not ask for a name or email. We publish a comment only with your permission.</p>
       <p style="margin-top:10px"><a class="btn btn-secondary" href="en/#parere">Tell us how it went</a></p>
       <p style="margin-top:10px"><a href="mailto:contact@publimag.ro?subject=Glimmer%20feedback">Or email us</a></p>
     </div>
@@ -789,9 +789,20 @@ SHOWCASE_PAGES.append({
     "body": PARENTS_BODY_EN,
 })
 
+DONATE_TEXT = {
+    "ro": "Luminița e gratuită și așa rămâne, fără reclame. Pe viitor am putea primi donații, doar de bunăvoie.",
+    "en": "Glimmer is free and will stay free, with no ads. In the future we may accept donations, always voluntary.",
+}
+
 for sp in SHOWCASE_PAGES:
+    donate_footer = (
+        ""
+        if sp["file"] in ("despre.html", "about.html")
+        else f'<p style="flex-basis:100%;margin:0 0 6px;color:var(--soft)">{esc(DONATE_TEXT[sp["lang"]])}</p>\n    '
+    )
     html_out = (
         despre_tpl
+        .replace("__DONATE_FOOTER__", donate_footer)
         .replace("__LANG__", sp["lang"])
         .replace("__TITLE__", esc(sp["title"]))
         .replace("__DESC__", esc(sp["desc"]))
