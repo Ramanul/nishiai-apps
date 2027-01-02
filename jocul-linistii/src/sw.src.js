@@ -12,7 +12,12 @@ const SHELL = ['despre.html', 'about.html', 'confidentialitate.html', 'termeni.h
   'fonts/nunito-latin-ext-400-normal.woff2', 'fonts/nunito-latin-ext-700-normal.woff2'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VER).then(c => Promise.all([c.addAll(SHELL), fetch(HOME).then(res => {
+  // "reload": the site lets browsers keep a file for hours, and a new version must not save the old icons again
+  const save = (c, u) => fetch(u, {cache: 'reload'}).then(res => {
+    if (!res.ok) throw new Error(u);
+    return c.put(u, res);
+  });
+  e.waitUntil(caches.open(VER).then(c => Promise.all([...SHELL.map(u => save(c, u)), fetch(HOME).then(res => {
     if (!res.ok || res.redirected) throw new Error('home page');
     return Promise.all([c.put('./', res.clone()), c.put('index.html', res)]);
   })])).then(() => self.skipWaiting()));

@@ -1,66 +1,36 @@
-"""Generează iconițele aplicației instalabile (PWA): cer de noapte, o constelație mică și luminița.
+"""App icons and favicon, cut out of the bright storybook-cottage scene of make_og_bright.py (the house with the lit window).
 
-Rulare: python3 make_icons.py  ->  ../icons/icon-{192,512}.png, icon-maskable-512.png, apple-touch-icon.png
-Desenul stă în zona sigură (80% central), deci aceeași imagine merge și ca „maskable”.
+Run: python src/make_icons.py  ->  ../icons/icon-{192,512}.png, icon-maskable-512.png, apple-touch-icon.png, ../favicon.ico
 """
-import math
-import pathlib
+from PIL import Image
 
-from PIL import Image, ImageDraw, ImageFilter
+import make_og_bright as art
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "icons"
-S = 1024  # desenăm mare și micșorăm, pentru margini netede
-
-
-def sky():
-    img = Image.new("RGB", (S, S), "#120a2e")
-    px = img.load()
-    cx, cy = S * 0.5, S * 0.42
-    for y in range(S):
-        for x in range(S):
-            d = min(1.0, math.hypot(x - cx, y - cy) / (S * 0.75))
-            r = int(0x3a * (1 - d) + 0x12 * d)
-            g = int(0x26 * (1 - d) + 0x0a * d)
-            b = int(0x7a * (1 - d) + 0x2e * d)
-            px[x, y] = (r, g, b)
-    return img
+ROOT = art.HERE.parent
+CANVAS_H = 700  # the hills reach 700; the wider "maskable" cut needs the ground under the house
+# (centre x, centre y, side) in the scene's frame
+ANY = (930, 420, 430)       # the house fills the icon
+MASKABLE = (930, 420, 540)  # Android may cut a circle: the house stays inside the middle 80%
+FAVICON = (930, 405, 390)   # tighter, to stay readable at 16 px
 
 
-def draw():
-    img = sky().convert("RGBA")
-    # constelație: 5 stele unite, în treimea de sus a zonei sigure
-    stars = [(0.27, 0.33), (0.40, 0.25), (0.55, 0.30), (0.67, 0.22), (0.74, 0.36)]
-    pts = [(x * S, y * S) for x, y in stars]
-    lines = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ld = ImageDraw.Draw(lines)
-    ld.line(pts, fill=(200, 190, 255, 150), width=10, joint="curve")
-    img = Image.alpha_composite(img, lines)
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    for x, y in pts:
-        gd.ellipse((x - 34, y - 34, x + 34, y + 34), fill=(210, 200, 255, 120))
-    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(14)))
-    sd = ImageDraw.Draw(img)
-    for x, y in pts:
-        sd.ellipse((x - 16, y - 16, x + 16, y + 16), fill=(245, 242, 255, 255))
-    # luminița: halo mare + nucleu
-    ox, oy = S * 0.5, S * 0.64
-    halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    hd = ImageDraw.Draw(halo)
-    for r, a in ((230, 70), (160, 120), (110, 190)):
-        hd.ellipse((ox - r, oy - r, ox + r, oy + r), fill=(185, 166, 255, a))
-    img = Image.alpha_composite(img, halo.filter(ImageFilter.GaussianBlur(40)))
-    cd = ImageDraw.Draw(img)
-    cd.ellipse((ox - 84, oy - 84, ox + 84, oy + 84), fill=(243, 251, 255, 255))
-    return img.convert("RGB")
+def cut(img, box, size):
+    cx, cy, side = box
+    x, y, half = cx * art.S, cy * art.S, side * art.S / 2
+    assert x - half >= 0 and y - half >= 0 and x + half <= img.width and y + half <= img.height, box
+    return img.crop((round(x - half), round(y - half), round(x + half), round(y + half))).resize((size, size), Image.LANCZOS).convert("RGB")
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    big = draw()
-    for name, size in (("icon-512.png", 512), ("icon-maskable-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)):
-        big.resize((size, size), Image.LANCZOS).save(OUT / name, optimize=True)
-        print(name, (OUT / name).stat().st_size, "bytes")
+    img = art.scene(height=CANVAS_H)
+    for name, box, size in (("icon-512.png", ANY, 512), ("icon-maskable-512.png", MASKABLE, 512),
+                            ("icon-192.png", ANY, 192), ("apple-touch-icon.png", ANY, 180)):
+        out = ROOT / "icons" / name
+        cut(img, box, size).save(out, optimize=True)
+        print(name, out.stat().st_size, "bytes")
+    ico = ROOT / "favicon.ico"
+    cut(img, FAVICON, 256).save(ico, sizes=[(16, 16), (32, 32), (48, 48)])
+    print(ico.name, ico.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":

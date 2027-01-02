@@ -42,7 +42,8 @@ Dacă microfonul sau senzorul de mișcare nu este disponibil, aplicația trece a
 | `src/lang/<limbă>.json` | traducerile (interfață, nume, povești) pentru es, pt, zh, hi, fr, de; `build.py` se oprește dacă lipsește un text |
 | `src/landing.json` | numele aplicației, titlul și descrierea din previzualizarea linkului, pentru fiecare limbă |
 | `src/build.py` | inline-uiește datele → `index.html`, `lang/`, `<limbă>/index.html`, `manifest.<limbă>.webmanifest` și `sw.js` |
-| `src/make_og.py` | imaginea de distribuire `og.png`, fără text, aceeași la toate limbile |
+| `src/make_og_bright.py` | imaginile de distribuire (`og*.png`): căsuța cu fereastra aprinsă |
+| `src/make_icons.py` | iconițele aplicației și `favicon.ico`, decupate din aceeași scenă |
 | `confidentialitate.html`, `termeni.html` | politică de confidențialitate și termeni de utilizare, bilingve |
 | `fonts/` | Nunito 400/700 (latin + latin-ext), licență OFL |
 | `media/` | clipuri scurte de prezentare (`jocul-linistii-short.mp4`, `the-quiet-game-short.mp4`) |

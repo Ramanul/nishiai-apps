@@ -135,7 +135,7 @@ Din 01.01.2027 nu mai căutăm familii: aplicația e gratuită pentru oricine, i
 
 Adresa principală `https://luminita.publimag.ro/` stă pe Cloudflare Pages; GitHub Pages (`https://ramanul.github.io/nishiai-apps/`) se actualizează automat la push în `main`.
 
-1. `python jocul-linistii/src/make_og.py` (doar când se schimbă OG) și `python jocul-linistii/src/build.py` (include poarta automată împotriva termenilor interziși).
+1. `python jocul-linistii/src/make_og_bright.py` și `make_icons.py` (doar când se schimbă ilustrația) și `python jocul-linistii/src/build.py` (include poarta automată împotriva termenilor interziși).
 2. Verificări locale:
    - `node --test jocul-linistii/tests/test_coduri_client.mjs jocul-linistii/tests/test_i18n.mjs jocul-linistii/tests/test_license.mjs`
    - `cd jocul-linistii && python tests/test_e2e.py`

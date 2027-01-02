@@ -1,4 +1,5 @@
-"""Bright share cards for the Romanian and English pages: og-ro-v2.png and og-en-v2.png.
+"""Bright share cards: og-ro-v2.png / og-ro.png (Romanian), og-en-v2.png / og-en.png (English) and og.png (no text,
+house in the middle, so a square preview still shows it). make_icons.py takes the app icons from the same scene.
 
 Drawing taken from the storybook-cottage card of PR #35. Run: python src/make_og_bright.py
 """
@@ -22,6 +23,7 @@ CMAPS = [set(TTFont(FONTS / f).getBestCmap()) for f in SUBSETS] if TTFont else N
 
 PLUM, CORAL, MAUVE = (66, 44, 98), (214, 88, 86), (98, 70, 112)
 CREAM = (255, 246, 228)
+DX = 0  # horizontal shift of what is being drawn, in the 1200x630 frame
 
 
 def font_for(ch, size):
@@ -49,11 +51,11 @@ def text(d, xy, s, size, fill):
 
 def P(*v):
     """Coordonate din cadrul 1200x630 -> pixeli supraeșantionați."""
-    return [round(a * S) for a in v]
+    return [round((a + (0 if i % 2 else DX)) * S) for i, a in enumerate(v)]  # v alternates x, y
 
 
 def pts(seq):
-    return [(x * S, y * S) for x, y in seq]
+    return [((x + DX) * S, y * S) for x, y in seq]
 
 
 def lerp(a, b, t):
@@ -119,17 +121,17 @@ def masked(img, layer, poly):
     return Image.alpha_composite(img, a)
 
 
-def sky(img):
+def sky(img, sun_x=930):
     d = ImageDraw.Draw(img)
     stops = [(0.0, (150, 160, 234)), (0.34, (192, 178, 238)), (0.6, (244, 186, 212)), (0.82, (255, 212, 182)), (1.0, (255, 230, 196))]
-    for y in range(H * S):
-        t = y / (H * S)
+    for y in range(img.height):
+        t = y / img.height
         for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
             if t <= t1:
                 c = lerp(c0, c1, (t - t0) / (t1 - t0))
                 break
-        d.line([(0, y), (W * S, y)], fill=c + (255,))
-    img = glow(img, 930, 470, 300, (255, 226, 186), 170)  # lumina caldă de la orizont, în spatele casei
+        d.line([(0, y), (img.width, y)], fill=c + (255,))
+    img = glow(img, sun_x, 470, 300, (255, 226, 186), 170)  # lumina caldă de la orizont, în spatele casei
     # luna: o seceră subțire, crem, în colț (simbolul cel mai clar de „seară”), fără chip
     img = glow(img, 1112, 84, 58, (255, 244, 214), 150)
     moon = Image.new("L", img.size, 0)
@@ -305,13 +307,30 @@ CARDS = {
 }
 
 
+def scene(height=H, dx=0):
+    """Sky, hills, the house and Luminița, without text, at S times the frame. `dx` moves the house and the light."""
+    global DX
+    img = sky(Image.new("RGBA", (W * S, height * S)), 930 + dx)
+    hills(ImageDraw.Draw(img))
+    DX = dx
+    try:
+        return luminita(house(img))
+    finally:
+        DX = 0
+
+
+def save(img, *names):
+    small = img.resize((W, H), Image.LANCZOS).convert("RGB")
+    for name in names:
+        out = HERE.parent / name
+        small.save(out, optimize=True)
+        print(out.name, out.stat().st_size, "bytes")
+
+
 def main():
+    save(scene(dx=-330), "og.png")
     for lang, (name, verb, line1, line2, tags) in CARDS.items():
-        img = Image.new("RGBA", (W * S, H * S))
-        img = sky(img)
-        hills(ImageDraw.Draw(img))
-        img = house(img)
-        img = luminita(img)
+        img = scene()
         d = ImageDraw.Draw(img)
         big = 108 * S
         text(d, P(66, 104), name, big, PLUM)
@@ -319,9 +338,7 @@ def main():
         text(d, P(72, 378), line1, 36 * S, MAUVE)
         text(d, P(72, 424), line2, 36 * S, MAUVE)
         chips(d, 66, 502, tags, 24)
-        out = HERE.parent / f"og-{lang}-v2.png"
-        img.resize((W, H), Image.LANCZOS).convert("RGB").save(out, optimize=True)
-        print(out.name, out.stat().st_size, "bytes")
+        save(img, f"og-{lang}-v2.png", f"og-{lang}.png")
 
 
 if __name__ == "__main__":
